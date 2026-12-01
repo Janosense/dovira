@@ -15,6 +15,7 @@ use StoutLogic\AcfBuilder\ChoiceFieldBuilder;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingRow.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingForm.php';
 
 foreach ( [ 'Builder', 'NamedBuilder', 'ParentDelegationBuilder', 'FieldBuilder', 'ChoiceFieldBuilder' ] as $dovira_builder ) {

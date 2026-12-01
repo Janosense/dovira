@@ -55,10 +55,12 @@ final class Suggestions {
 	 * @return list<Group>|null Null when the query is not searched: it is too short, or holds only ignored words.
 	 */
 	public static function find( string $query, string $lang ): ?array {
-		$matcher = new Matcher( $query, Limits::current() );
-		$length  = mb_strlen( implode( '', Normalizer::words( $query ) ) );
+		if ( mb_strlen( implode( '', Normalizer::words( $query ) ) ) < self::shortest_query() ) {
+			return null;
+		}
 
-		if ( $length < self::shortest_query() || ! $matcher->has_words() ) {
+		$matcher = Matcher::current( $query );
+		if ( ! $matcher->has_words() ) {
 			return null;
 		}
 

@@ -126,7 +126,7 @@
 | name | — | not Polylang-translatable; a Polylang string `service-city-{term_id}` (group «Dovira: Cities») |
 
 ### options page `acf-options-settings`
-- **Purpose:** contacts per city, the global social links and the booking form (ACF options page «Settings», per language).
+- **Purpose:** contacts per city, the global social links, the booking form and the synonym dictionary (ACF options page «Settings», per language).
 - **Written by:** wp-admin; `wp dovira translate-options`.
 
 | Column | Type | Notes |
@@ -135,6 +135,7 @@
 | `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_iframe`, `email`, `instagram_link` | |
 | `social_links` | repeater: `url`, `is_icon_image_file`, `icon_image`, `icon_svg_tag` | |
 | `booking_form` | select | null; the id of a Contact Form 7 form |
+| `search_synonyms` | repeater: `words` (text, the words and phrases of one group separated by commas) | null; kept and read only in the Ukrainian options, for both languages |
 
 ### options `telegram_bot_chats`, `telegram_webhook_data`
 - **Purpose:** the chats subscribed to form notifications, and the raw updates of the theme bot's webhook.

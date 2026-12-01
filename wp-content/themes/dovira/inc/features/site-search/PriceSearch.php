@@ -19,7 +19,7 @@ final class PriceSearch {
 			return [];
 		}
 
-		$matcher = new Matcher( $query, Limits::current() );
+		$matcher = Matcher::current( $query );
 
 		return array_map(
 			static fn( PriceRow $row ): array => $city->shown( $row ) + [

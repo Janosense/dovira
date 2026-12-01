@@ -7,10 +7,14 @@
 use dovira\SiteSearch\BookingDialog;
 use dovira\SiteSearch\BookingForm;
 use dovira\SiteSearch\PricePageFields;
+use dovira\SiteSearch\Settings;
+use dovira\SiteSearch\Synonyms;
 
 require_once __DIR__ . '/Normalizer.php';
 require_once __DIR__ . '/Title.php';
 require_once __DIR__ . '/Limits.php';
+require_once __DIR__ . '/Settings.php';
+require_once __DIR__ . '/Synonyms.php';
 require_once __DIR__ . '/Matcher.php';
 require_once __DIR__ . '/PricePageFields.php';
 require_once __DIR__ . '/PricePageLink.php';
@@ -39,6 +43,8 @@ require_once __DIR__ . '/SuggestionsBox.php';
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );
 // The closed <dialog>, only on a page that printed «Записатись»; before the footer scripts (20).
 add_action( 'wp_footer', [ BookingDialog::class, 'print_if_needed' ] );
+// The dictionary is one list for both languages.
+add_filter( 'acf/prepare_field/name=' . Synonyms::SETTING, [ Settings::class, 'only_in_source' ] );
 // The price page: its own fields, and the pages a price row may name.
 add_action( 'acf/init', [ PricePageFields::class, 'register' ] );
 add_filter( 'acf/fields/post_object/query/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_args' ], 10, 3 );

@@ -44,6 +44,7 @@ final class BookingRequestTest extends TestCase {
 
 		$theme = dirname( __DIR__, 3 );
 		require_once $theme . '/inc/features/site-search/PriceRows.php';
+		require_once $theme . '/inc/features/site-search/Settings.php';
 		require_once $theme . '/inc/features/site-search/BookingForm.php';
 		require_once $theme . '/inc/features/site-search/BookingRow.php';
 		require_once $theme . '/inc/utils/telegram.php';

@@ -10,23 +10,9 @@ final class BookingForm {
 
 	public const SETTING = 'booking_form';
 
-	/** After the theme's own filter, which gives the language of the page (inc/polylang.php). */
-	private const PRIORITY = 20;
-
-	/**
-	 * The form of a language, 0 when its setting names none.
-	 *
-	 * The language is set for the read: a submission is a REST request, whose
-	 * current language is not that of the page the form was on.
-	 */
+	/** The form of a language, 0 when its setting names none. */
 	public static function in( string $lang ): int {
-		$language = static fn(): string => $lang;
-
-		add_filter( 'acf/settings/current_language', $language, self::PRIORITY );
-		$form_id = (int) dovira_get_acf_field( self::SETTING, 'option' );
-		remove_filter( 'acf/settings/current_language', $language, self::PRIORITY );
-
-		return $form_id;
+		return (int) Settings::in( $lang, self::SETTING );
 	}
 
 	/** Whether the form is the one named in any language. */
