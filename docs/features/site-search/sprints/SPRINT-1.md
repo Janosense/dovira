@@ -53,7 +53,7 @@ deployable on its own once it is on `main`.
 - **Verification (manual):** covered by the tests of this step; the screen changes in Step 3.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — Price rows on the results page
+### [x] Step 3 — Price rows on the results page
 - **Tasks:**
   - A source of this install's price rows for the rule: each row of every published Ukrainian `service` with its title in both languages (the Russian copy's row of the same position, when the copies have the same number of rows), its description, its service, its cities and its price fields.
   - `search.php` takes its price rows from the rule instead of the byte comparison and `similar_text()` — touches shared code, consumed by `search-stats` (`ResultsCount::shown()` keeps counting what is listed).
