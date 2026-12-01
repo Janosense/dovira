@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 4, Step 1: The suggestions route   (status: approved, in progress)
+## Plan — Sprint 4, Step 1: The suggestions route   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-4-suggestions` ← `master`
 ### Tasks (ordered)
@@ -34,3 +34,7 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+
+### Mid-step decisions
+- A list for a query that is too short must not say «Нічого не знайшли» → `results` is null for a query that is not searched, and an address with no groups for one that found nothing.
+- A row has no id of its own → its address is its place in the price list of the copy shown, `#price-{n}` from 1 (`PriceRowAddress`).
