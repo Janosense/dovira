@@ -130,6 +130,63 @@ final class PriceSearchTest extends TestCase {
 		$this->assertSame( 4200, $this->find( 'суки', 'uk', 'kyiv' )[0]['price'] );
 	}
 
+	/**
+	 * The first row of each copy names the page 500 / 600 «Операція кішці».
+	 *
+	 * @return list<string> The titles of the rows found.
+	 */
+	private function found_with_a_page( string $query, string $lang = 'uk' ): array {
+		Functions\when( 'get_site_url' )->justReturn( 'https://dovira.vet' );
+		Functions\when( 'get_term_by' )->justReturn( (object) self::TERMS['kharkiv'] );
+		Functions\when( 'dovira_translate_string' )->returnArg();
+		Functions\when( 'get_posts' )->justReturn( [ (object) [ 'ID' => 60, 'post_title' => 'Репродуктологія' ] ] );
+		Functions\when( 'pll_get_post' )->alias(
+			static fn( int $id, string $to ): int => 60 === $id ? self::RU_ID : ( 'ru' === $to ? 600 : 500 )
+		);
+		Functions\when( 'get_post' )->alias(
+			static fn( int $id ): object => (object) [
+				'ID'          => $id,
+				'post_title'  => [ self::RU_ID => 'Репродуктология', 500 => 'Планова операція кішці', 600 => 'Плановая операция кошке' ][ $id ],
+				'post_status' => 'publish',
+			]
+		);
+		Functions\when( 'get_page_template_slug' )->justReturn( 'templates/price-page.php' );
+		Functions\when( 'pll_get_post_language' )->alias( static fn( int $id ): string => 600 === $id ? 'ru' : 'uk' );
+		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/p$id/" );
+		Functions\when( 'dovira_get_acf_field' )->alias(
+			static function ( string $name, $id ): array {
+				if ( 'contacts_cities' === $name ) {
+					return [];
+				}
+				$rows = self::rows( self::RU_ID === $id ? 'ru' : 'uk' );
+
+				$rows[0]['price_page'] = self::RU_ID === $id ? 600 : 500;
+				$rows[2]['price_page'] = $rows[0]['price_page'];
+
+				return $rows;
+			}
+		);
+
+		return array_map(
+			static function ( array $row ): string {
+				self::assertStringContainsString( '/p', (string) $row['link']?->url, 'A row of the page carries its link.' );
+
+				return $row['title'];
+			},
+			PriceSearch::find( $query, $lang )
+		);
+	}
+
+	public function test_a_price_page_is_found_by_its_title_through_the_rows_that_name_it(): void {
+		$this->assertSame( [ 'Стерилізація кішки' ], $this->found_with_a_page( 'планова операція' ), 'The third row, of Kyiv, is not offered here.' );
+		$this->assertSame( [ 'Стерилізація кішки' ], $this->found_with_a_page( 'плановая операция' ), 'By its Russian title.' );
+		$this->assertSame( [ 'Стерилизация кошки' ], $this->found_with_a_page( 'планова операція', 'ru' ) );
+	}
+
+	public function test_a_query_is_not_split_between_the_row_and_its_page(): void {
+		$this->assertSame( [], $this->found_with_a_page( 'стерилізація планова' ) );
+	}
+
 	public function test_the_statistics_count_the_rows_listed(): void {
 		$this->assertSame( 2, ResultsCount::shown( $this->find( 'стерилізація' ), [] ) );
 		$this->assertSame( 0, ResultsCount::shown( $this->find( 'паспорт' ), [] ) );

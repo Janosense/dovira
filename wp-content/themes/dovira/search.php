@@ -54,6 +54,12 @@
 				endforeach;
 			endif;
 
+			// Feature site-search: a price page is found through the price rows that name it, never as a tile.
+			$search_posts['service'] = array_filter(
+				$search_posts['service'] ?? [],
+				static fn( $service ): bool => ! \dovira\SiteSearch\PricePageLink::is_price_page( $service->ID )
+			);
+
 			// Feature search-stats: the browser module records the query with how many results are listed below.
 			$search_stats_results = \dovira\SearchStats\ResultsCount::shown( $sub_services, $search_posts ); ?>
 
@@ -85,6 +91,7 @@
 													<?= esc_html( $sub_service['linked_page']['title'] ); ?>
 												</a>
 											<?php endif; ?>
+											<?= $sub_service['link']?->html(); ?>
 										</div>
 										<div class="sub-service__prices">
 											<div class="sub-service__price">

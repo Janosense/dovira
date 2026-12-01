@@ -23,11 +23,16 @@ final class PriceSearch {
 
 		$found = [];
 		foreach ( PriceRows::all( $lang ) as $row ) {
-			if ( $row->offered_in( $city->term_id ) && $matcher->finds( $row->title ) ) {
+			if ( $row->offered_in( $city->term_id ) && self::is_found( $matcher, $row ) ) {
 				$found[] = $city->shown( $row );
 			}
 		}
 
 		return $found;
+	}
+
+	/** By the row's own title, or by the title of the price page it links to — never by both together. */
+	private static function is_found( Matcher $matcher, PriceRow $row ): bool {
+		return $matcher->finds( $row->title ) || ( null !== $row->link && $matcher->finds( $row->link->titles ) );
 	}
 }
