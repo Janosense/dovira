@@ -94,7 +94,7 @@ translations. Constraints every step respects:
 - **Started by:** a results page of the header search, or a visitor leaving the filter of the `services` block or of a service's price list.
 1. `search.php` counts what it lists (`ResultsCount::shown()`) and prints the query and the count as `data-search-stats-*` attributes.
 2. On load, `app.js` calls `recordSiteSearch()`, which sends a non-empty query once through `recordSearch()`.
-3. Each filter input carries `data-search-stats-context` (the hosting page or the service), and `debouncedRecorder()` sends its value with the number of items the filter left when the field loses focus or the page is hidden, at least 3 characters once trimmed, never the value that input sent last.
+3. Each filter input carries `data-search-stats-context` (the hosting page or the service), and `debouncedRecorder()` sends its value with the number of items the filter left (in a price list, in the open city tab) when the field loses focus or the page is hidden, at least 3 letters or digits (`record-logic.js`), never the value that input sent last.
 4. `recordSearch()` posts JSON with `navigator.sendBeacon`, falling back to `fetch(keepalive)`, to `POST dovira/v1/search-stats/record` and never reads the answer.
 5. The route validates the whole request, normalizes the text once (`Normalizer`) and inserts one row with `Repository::insert()`, or writes nothing.
 - **State kept in:** the table `{prefix}dovira_search_queries`.

@@ -15,7 +15,7 @@ the owner sees what people look for and what they do not find.
 - **Code path:** `wp-content/themes/dovira/inc/features/search-stats/` (JS in `source/scripts/features/search-stats/`, tests in `tests/Unit/SearchStats/`)
 - **Entry point:** `inc/features/search-stats/bootstrap.php`, required by one line in `functions.php`
 - **Depends on:** `search.php` (prints the query and its results count as data attributes); `source/scripts/modules/services-search.js` and `init-service-price-lists.js` (hand their inputs to the recorder); `inc/acf/blocks/services/template.php` and `single-service.php` (print `data-search-stats-context`); `source/scripts/app.js` (calls `recordSiteSearch()`); `inc/rest-api.php` (registers the controller); plugin `ga-telegram-bridge` ≥ 0.3.0 for the filter `gatb_extra_blocks` — without it nothing is rendered and recording continues
-- **Exposes:** the route `POST dovira/v1/search-stats/record` (`API.md`); the filter `dovira_search_stats_retention_days` (int, default 90, at least 29); `recordSearch( level, query, contextId, results )` in `record.js`
+- **Exposes:** the route `POST dovira/v1/search-stats/record` (`API.md`); the filter `dovira_search_stats_retention_days` (int, default 90, at least 29); `recordSearch( level, query, contextId, results )` and `onHidden( callback )` in `record.js`
 
 ## Structure
 | Module | Where | Responsibility |
@@ -27,7 +27,7 @@ the owner sees what people look for and what they do not find.
 | `ResultsCount` | `inc/features/search-stats/ResultsCount.php` | counts what `search.php` lists |
 | `Periods`, `Stats`, `SearchStats`, `TopQuery` | `inc/features/search-stats/` | yesterday and 28 days in the site's zone; the six top-five lists |
 | `Renderer` | `inc/features/search-stats/Renderer.php` | the blocks of the message; the `gatb_extra_blocks` callback |
-| `record.js` | `source/scripts/features/search-stats/record.js` | the browser recorder |
+| `record.js`, `record-logic.js` | `source/scripts/features/search-stats/` | the browser recorder; what a left filter field records |
 
 ## Data
 - table `{prefix}dovira_search_queries`
