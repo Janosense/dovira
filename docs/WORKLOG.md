@@ -44,6 +44,12 @@
 
 ## Entries
 
+## 2026-12-01 — [site-search] Sprint 4 Step 1 — The suggestions route
+- **Changed:** `GET dovira/v1/site-search/suggestions` answers the price pages, the price rows and the services of this city that a query suggests, with the address of the results page. A price row has an address, its place in the price list of the copy shown (`PriceRowAddress`), which no page prints yet.
+- **Decisions:** —
+- **Shared code:** `inc/rest-api.php` (`core`, `search-stats`).
+- **Opened / closed:** —
+
 ## 2026-12-01 — [site-search] Sprint 3 Step 3 — Price pages through the connector
 - **Changed:** The connector creates, edits and translates a price page (`template` of `create-post` / `update-post`, its own `lead` and `picture`, only under a service), and `update-price-row` names or clears a row's `price_page` with the Russian row following. `create-translation` and `PostCopier` (`wp dovira translate`, `import`) put the page's Russian copy, or nothing, into a copied row.
 - **Decisions:** —

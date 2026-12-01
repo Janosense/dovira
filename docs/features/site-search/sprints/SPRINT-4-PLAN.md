@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 4, Step 1: The suggestions route   (status: implemented, awaiting verification)
+## Plan — Sprint 4, Step 1: The suggestions route   (status: closed)
 ### Branch
 `site-search/sprint-4-suggestions` ← `master`
 ### Tasks (ordered)
