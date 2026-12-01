@@ -71,7 +71,7 @@
 - «Begins with» compares the normalized words joined by a space, so a begun last word counts («узд сер»), as in the matching rule.
 - Services inside another service leave `$search_posts['service']` before the count, which never counted them.
 
-## Plan — Sprint 6, Step 3: The empty results page   (status: approved, in progress)
+## Plan — Sprint 6, Step 3: The empty results page   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-6-empty-page` ← `master`
 ### Tasks (ordered)
@@ -101,3 +101,7 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The condition of the block is the count handed to the statistics, so a page with a quick link only is not empty.
+- A service tile without a picture prints none, where the template read its id from nothing; its unused `data-search` is gone, and its title is escaped.
+- `QuickLink` stands in FEATURE.md with the results page, not with the settings.
