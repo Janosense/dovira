@@ -30,7 +30,7 @@ Staff members are not part of this feature.
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page: `PricePage`, `PricePageFields`, `PricePageLink` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item, the rows that name it and their link to it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
-| Browser modules: `booking.js`, `booking-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
+| Browser modules: `booking.js`, `booking-logic.js`, `suggestions.js`, `suggestions-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
 
 ## Data
 - the subfield `price_page` of a `service`'s `prices` rows
