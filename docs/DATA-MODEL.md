@@ -7,14 +7,14 @@
 
 ## Conventions
 - Each install has its own MariaDB database with WordPress's standard tables (prefix `wp_`), the plugins' own (Polylang, Yoast `wp_yoast_indexable`, CF7), and two custom tables, `{prefix}dovira_search_queries` and `{prefix}dovira_search_clicks`; charset and collation are `$wpdb->get_charset_collate()` (`utf8mb4` / `utf8mb4_unicode_520_ci`).
-- The schema is code: post types in `inc/post-types/`, the taxonomy in `inc/taxonomies/`, ACF field groups in `inc/acf/`, the custom table in `Schema` with `dbDelta()` — a change to any of these is this document's "migration".
+- The schema is code: post types in `inc/post-types/`, the taxonomy in `inc/taxonomies/`, ACF field groups in `inc/acf/`, the custom tables in `Schema` with `dbDelta()` — a change to any of these is this document's "migration".
 - A domain entity is a post type, and its attributes are ACF fields in `wp_postmeta` (a `{name}` value row plus a `_{name}` field-key row; a repeater's rows are `{repeater}_{i}_{subfield}`).
 - A block below is headed by the post type, taxonomy, option, transient or table name, and its column table lists ACF field names, option keys or SQL columns.
 - Every post has WordPress's id (auto-increment), `post_date` and `post_modified`, not repeated per block.
 - Types in the column tables are ACF field types (`text`, `textarea`, `wysiwyg`, `number`, `true_false`, `select`, `radio`, `checkbox`, `image`, `file`, `link`, `repeater`, `group`, `post_object`), "postmeta" for a plain meta row, or SQL types for the custom table.
 - An enumeration is a `select` / `radio` field or a string key, its values listed in Notes.
 - Prices are ACF `number` fields in hryvnias, without a currency column.
-- Time is WordPress's (`post_date` in the site zone, `post_date_gmt` in UTC); the custom tables stores UTC; `processing_date` is a Unix timestamp shifted by +10800 s in code.
+- Time is WordPress's (`post_date` in the site zone, `post_date_gmt` in UTC); the custom tables store UTC; `processing_date` is a Unix timestamp shifted by +10800 s in code.
 - Records (`conversation`, `application`, `questionary`) are facts: they are processed by a status, and removed only to the WordPress trash by an administrator.
 - Options of the ACF options page are `options_{name}` for Ukrainian and `options_ru_{name}` for Russian.
 - Polylang links translations with its taxonomies `language` and `post_translations`; `service`, `vacancy`, `page`, `post` are translatable, `employee` and the three records are not.
