@@ -40,3 +40,32 @@ none — the step adds no rule
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+
+## Plan — Sprint 1, Step 2: The matching rule   (status: approved, in progress)
+### Branch
+`site-search/sprint-1-prices-in-search` ← `master`
+### Tasks (ordered)
+- [x] **1. Normalizer.** `Normalizer` in `inc/features/site-search/` turns a query or a title into its words: case, apostrophes (dropped, so a word typed without one is the same word), «ґ»/«г», «ё»/«е», punctuation and spaces; invalid UTF-8 gives no words. Required by `bootstrap.php` → `feat(site-search): normalize a query and a title into words`
+- [ ] **2. The rule.** `Title` (a Ukrainian and a Russian form, either may be empty), `Limits` (the two filter values) and `Matcher` in the same directory: a title is found when every counted word of the query is in one and the same form; a query with no counted word finds nothing → `feat(site-search): decide by one rule whether a query finds a title`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/Normalizer.php`, `Title.php`, `Limits.php`, `Matcher.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/NormalizerTest.php`, `MatcherTest.php`, `LimitsTest.php` (new); `tests/Unit/SiteSearch/.gitkeep` removed
+- `docs/features/site-search/FEATURE.md`, `docs/DOMAIN.md`
+### Tests to write
+- `NormalizerTest` (Theme unit) — letter case, the apostrophe variants, «ґ»/«г» and «ё»/«е», and punctuation and repeated spaces do not make two texts different
+- `MatcherTest` (Theme unit) — a query word that begins a title word matches; one mistyped letter (wrong, missing, extra, swapped) in a long word matches and two do not; a short word tolerates no misspelling; every query word must match; words of one or two letters are passed over, and a query of only such words finds nothing; a title is found by its Russian form as by its Ukrainian one; letter case, «ґ»/«г» and «ё»/«е» do not decide a match; the limits given decide, not the defaults
+- `LimitsTest` (Theme unit) — the filters' values are the limits, and a value out of range falls back to the lowest allowed
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Matching row (task 2)
+- `docs/features/site-search/FEATURE.md` → Fit → Exposes: the filters `dovira_site_search_typo_length` and `dovira_site_search_ignored_length` (task 2)
+- `docs/DOMAIN.md` → Rules → Site search: a query word of one or two letters is passed over, and a word shorter than five letters may not be mistyped (task 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
