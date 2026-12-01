@@ -30,6 +30,9 @@ $strings = [
 	'Job Applying', // Заявка на вакансію
 	'Search', // Пошук
 	'Prices', // Ціни
+	'Booking an appointment', // Запис на прийом
+	'Thank you!', // Дякуємо!
+	'Your request has been received. The administrator will call you to agree on the time.', // Заявку отримано. Адміністратор зателефонує вам, щоб узгодити час.
 	'Get a price', // Дізнатись ціну
 	'Services found in', // Сервіси знайдено в
 	'More', // Детальніше

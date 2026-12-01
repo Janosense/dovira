@@ -18,7 +18,7 @@ Staff members are not part of this feature.
 ## Fit
 - **Code path:** `wp-content/themes/dovira/inc/features/site-search/` (JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`)
 - **Entry point:** `inc/features/site-search/bootstrap.php`, required by one line in `functions.php`
-- **Depends on:** `search.php` (the results page and what `search-stats` counts on it); `template-parts/header/site-header.php` (the header and mobile search forms); `single-service.php`, `inc/acf/blocks/services/template.php` and the modules `services-search.js`, `init-service-price-lists.js` (the price list, the two filters and their `data-search` text); `inc/acf/fields/post-type-service.php` (the `prices` repeater), `inc/acf/fields/post-type-conversation.php` and `inc/acf/fields/option-page-settings.php`; `inc/utils/conversation.php` and `inc/utils/telegram.php` (the contact-form pipeline); `inc/template-functions.php` (the meta `key_words_services`, by which `search.php` finds service tiles); `inc/rest-api.php`; `source/scripts/app.js` and `source/styles/app.css`; `inc/utils/polylang-string-translations.php`; Polylang (`pll_get_post()`, `pll_current_language()`); Contact Form 7; `search-stats` (`ResultsCount::shown()`, `recordSearch()`); `content-mcp` (`CityPrice::resolve()`, `PostWriter`, `PriceRows`, `UpdatePriceRow`, `CreatePost`, `Catalogue`); `city-popup` (`Sites::city()`)
+- **Depends on:** `search.php` (the results page and what `search-stats` counts on it); `template-parts/header/site-header.php` (the header and mobile search forms); `single-service.php`, `inc/acf/blocks/services/template.php` and the modules `services-search.js`, `init-service-price-lists.js` (the price list, the two filters and their `data-search` text); `inc/acf/fields/post-type-service.php` (the `prices` repeater), `inc/acf/fields/post-type-conversation.php` and `inc/acf/fields/option-page-settings.php`; `inc/utils/conversation.php` and `inc/utils/telegram.php` (the contact-form pipeline); `inc/template-functions.php` (the meta `key_words_services`, by which `search.php` finds service tiles); `inc/rest-api.php`; `source/scripts/app.js` and `source/styles/app.css`; `inc/utils/polylang-string-translations.php`; Polylang (`pll_get_post()`, `pll_current_language()`); Contact Form 7; `search-stats` (`ResultsCount::shown()`, `recordSearch()`); `content-mcp` (`CityPrice::resolve()`, `PostWriter`, `PriceRows`, `UpdatePriceRow`, `CreatePost`, `Catalogue`); `city-popup` (`Sites::city()`, `isOutside()` of `logic.js`)
 - **Exposes:** the filters `dovira_site_search_typo_length` (int letters, default 5, at least 1) and `dovira_site_search_ignored_length` (int letters, default 2, at least 0)
 
 ## Structure
@@ -27,10 +27,10 @@ Staff members are not part of this feature.
 | Matching: `Matcher`, `Title`, `Normalizer`, `Limits` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources: `PriceRows`, `PriceRow`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; what a query finds in this city |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
-| Booking: `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
+| Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page | `inc/features/site-search/`, page template «Сторінка ціни» of `service` | the page of a priced item and the rows that name it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
-| Browser modules | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
+| Browser modules: `booking.js`, `booking-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
 
 ## Data
 - the subfield `price_page` of a `service`'s `prices` rows
@@ -42,7 +42,7 @@ Staff members are not part of this feature.
 |---|---|---|---|
 | SearchResults | `/?s={query}` | `search.php` | `design/site-search-v1/SearchResults--*` |
 | Suggestions | the header search of every page | `template-parts/header/site-header.php` | `design/site-search-v1/Suggestions--*` |
-| BookingDialog | every page that prints «Записатись» | — | `design/site-search-v1/BookingDialog--*` |
+| BookingDialog | every page that prints «Записатись» | `inc/features/site-search/BookingDialog.php` | `design/site-search-v1/BookingDialog--*` |
 | PricePage | `/services/{service}/{slug}/` | — | `design/site-search-v1/PricePage--*` |
 | Service | `/services/{slug}/` | `single-service.php` | `design/site-search-v1/Service--*` |
 

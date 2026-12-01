@@ -44,6 +44,7 @@ of it and is run when a task changes `source/`.
 - Do not register a block outside `inc/acf/blocks/{name}/` (or a feature's `blocks/{name}/`) with its trio `block.json` + `fields.php` + `template.php` — the directory scan in `inc/acf.php` is the only registration, and the name must also be added to `dovira_allowed_block_types()`.
 - Do not register a post type or a taxonomy inline — one file each in `inc/post-types/` or `inc/taxonomies/`, which are glob-loaded.
 - Do not make `service-city` Polylang-translatable or re-create its terms — price field names and stored postmeta derive from its term ids, and its names are Polylang strings.
+- Do not give a `FieldsBuilder` choice field its numeric values as a plain `[ id => label ]` array, where ACF Builder stores the label — give each choice as an array of its own (`BookingForm::choices()`).
 - Do not write an ACF value with `update_post_meta()` or `$wpdb`, nor read one by its stored key — use `update_field()` / `get_field()` by name, which keep the `_{name}` key rows and a repeater's row count (`PostWriter`).
 - Do not read or write an ACF block's `attrs.data` by its flattened keys — go through `acf_setup_meta()` and `get_field_objects()` / ACF's save capture (`PostReader::block_fields()`, `PostWriter::acf_block()`), keep unchanged fields unformatted (`get_fields( $id, false )`), and give a new block every unnamed field's `default_value`.
 - Do not call Telegram before `wp_insert_post()` has succeeded, nor let its result change the form's answer — the record is the source of truth (`dovira_telegram_notify()`).
@@ -55,6 +56,7 @@ of it and is run when a task changes `source/`.
 - Do not escape a value of a Telegram HTML message with `esc_html()`, which keeps named entities Telegram refuses — decode a stored title, then use `htmlspecialchars( $v, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', true )`.
 - Do not print a number in a Telegram message with `number_format_i18n()` — its Ukrainian thousands separator is the entity `&nbsp;`, so print plain digits.
 - Do not treat `event.target === dialog` as a click on a `<dialog>`'s backdrop — also test that the point lies outside `getBoundingClientRect()` (`isOutside()` in `logic.js`).
+- Do not give a modal `<dialog>` a `position` of its own — the browser's `fixed` keeps it in view on a scrolled page, and a close button is placed against it as it is (`booking.css`).
 - Do not colour `::backdrop` with a `:root` custom property — older browsers do not pass custom properties into it, so write the value.
 - Do not expose a core, adapter or other plugin's ability on the `dovira` MCP server, nor a `dovira/*` ability on the adapter's default server — every `dovira/*` ability carries `meta.mcp.public: false` and `meta.show_in_rest: true` and never `meta.public: true` (`DescribeSite::args()`, `Catalogue::TOOLS`).
 - Do not gate a read of `conversation`, `application` or `questionary` with `read_post` — core maps it to plain `read` for a published post, so gate with `edit_others_conversations` (`Scope::can_read_type()`).

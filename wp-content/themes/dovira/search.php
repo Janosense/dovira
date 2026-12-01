@@ -69,8 +69,9 @@
 						<div class="search-results__holder">
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string( 'Prices' ); ?>:</h3>
 							<ul class="search-results__sub-services">
-								<?php foreach ( $sub_services as $sub_service ) : ?>
-									<li class="search-results__sub-service sub-service">
+								<?php foreach ( $sub_services as $sub_service ) :
+									$booking_button = \dovira\SiteSearch\BookingButton::html( $sub_service ); ?>
+									<li class="search-results__sub-service sub-service <?php if ( '' !== $booking_button ) : ?>sub-service--bookable<?php endif; ?>">
 										<div class="sub-service__description">
 											<p class="sub-service__service"><?= esc_html( $sub_service['service'] ); ?></p>
 											<h3 class="heading heading--h6"><?= esc_html( $sub_service['title'] ); ?></h3>
@@ -99,6 +100,7 @@
 												<?php endif; ?>
 											</div>
 										</div>
+										<?= $booking_button; ?>
 									</li>
 								<?php endforeach; ?>
 							</ul>

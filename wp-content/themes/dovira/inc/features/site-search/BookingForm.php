@@ -34,6 +34,13 @@ final class BookingForm {
 		return $form_id > 0 && in_array( $form_id, [ self::in( PriceRows::SOURCE ), self::in( PriceRows::COPY ) ], true );
 	}
 
+	/** The form of a language while it exists, 0 otherwise: without it nothing offers «Записатись». */
+	public static function available( string $lang ): int {
+		$form_id = self::in( $lang );
+
+		return $form_id > 0 && 'wpcf7_contact_form' === get_post_type( $form_id ) ? $form_id : 0;
+	}
+
 	/**
 	 * The inputs of the price row, empty, in the form named in a setting; a
 	 * button fills them. Callback of `wpcf7_form_hidden_fields`.
@@ -53,9 +60,10 @@ final class BookingForm {
 	}
 
 	/**
-	 * The forms the setting offers.
+	 * The forms the setting offers. Each is an array of its own: ACF Builder
+	 * takes a numeric key of a plain list for a position and stores the label.
 	 *
-	 * @return array<int, string> Titles by form id.
+	 * @return list<array<string, string>> The title by the form's id.
 	 */
 	public static function choices(): array {
 		$forms = get_posts(
@@ -65,6 +73,6 @@ final class BookingForm {
 			]
 		);
 
-		return array_column( $forms, 'post_title', 'ID' );
+		return array_map( static fn( object $form ): array => [ (string) $form->ID => $form->post_title ], $forms );
 	}
 }
