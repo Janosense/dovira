@@ -37,4 +37,13 @@
   } catch (error) {
     console.error(error);
   }
+
+  // Feature site-search: the booking dialog, on its own for the same reason.
+  try {
+    const {initBooking} = await import('@scripts/features/site-search/booking');
+
+    initBooking();
+  } catch (error) {
+    console.error(error);
+  }
 })();

@@ -1,0 +1,92 @@
+/* Feature site-search: screen «BookingDialog» (docs/features/site-search/FEATURE.md → UI).
+   The browser's own modal <dialog> rules centre it, scroll it and keep it hidden while closed. */
+.booking {
+  width: calc(100% - 32px);
+  max-width: 520px;
+  padding: 48px 20px 24px;
+  box-sizing: border-box;
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border: none;
+  border-radius: 5px;
+
+  @media (min-width: 768px) {
+    padding: 48px 32px 32px;
+  }
+
+  /* --color-black at 60 %: ::backdrop does not see :root custom properties in browsers before 2024. */
+  &::backdrop {
+    background-color: rgba(27, 27, 27, 0.6);
+  }
+}
+
+/* An h2, which the theme would otherwise set larger: the heading scale's h5. */
+.booking__title {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 23.6px;
+  font-weight: 400;
+  line-height: 1.15;
+
+  @media (min-width: 768px) {
+    font-size: 29.5px;
+  }
+}
+
+.booking__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0 24px;
+  padding: 14px 16px;
+  font-size: 16px;
+  text-align: left;
+  background-color: var(--color-gray-light);
+  border-radius: 10px;
+}
+
+.booking__price {
+  flex-shrink: 0;
+  max-width: 60%;
+  font-weight: 500;
+}
+
+.booking__form .button {
+  width: 100%;
+}
+
+.booking__sent {
+  text-align: center;
+}
+
+.booking__received {
+  margin: 14px 0 24px;
+  color: var(--color-gray-dark);
+}
+
+.booking__close {
+  -webkit-appearance: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-gray-dark);
+  background-color: var(--color-transparent);
+  border: none;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-black);
+    }
+  }
+}
