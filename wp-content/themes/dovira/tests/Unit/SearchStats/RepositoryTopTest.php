@@ -16,6 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/Schema.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/TopQuery.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/Repository.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/RecordController.php';
 
 /**
  * The query built for a level and a period, and the rows it returns shaped
@@ -94,8 +95,8 @@ final class RepositoryTopTest extends TestCase {
 
 	/**
 	 * Flagged only when the largest results count of the period is 0: a query
-	 * searched with 3 results and then with 0 found something once, and the
-	 * filter levels, which store no count, are never flagged.
+	 * searched with 3 results and then with 0 found something once, and a row
+	 * without a count says nothing.
 	 */
 	public function test_nothing_found_only_when_every_search_found_nothing(): void {
 		$this->wpdb->results = [
@@ -112,6 +113,13 @@ final class RepositoryTopTest extends TestCase {
 		);
 
 		$this->assertSame( [ true, false, false ], $flags );
+	}
+
+	public function test_only_a_header_query_is_ever_marked_as_nothing_found(): void {
+		$this->wpdb->results = [ [ $this->row( 'груминг', '12', '2', '0', '2026-09-22 09:00:00' ) ], [ $this->row( 'груминг', '18', '2', '0', '2026-09-22 09:00:00' ) ] ];
+
+		$this->assertFalse( Repository::top( 'services', ...self::YESTERDAY )[0]->nothing_found );
+		$this->assertFalse( Repository::top( 'service', ...self::YESTERDAY )[0]->nothing_found );
 	}
 
 	public function test_no_rows_give_an_empty_list(): void {

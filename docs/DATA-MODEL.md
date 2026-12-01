@@ -214,7 +214,7 @@
 | `level` | varchar(16) | not null; `site` / `services` / `service`; key `level_created_at (level, created_at)` |
 | `query_text` | varchar(100) | not null; normalized |
 | `context_id` | bigint(20) unsigned | not null, default 0 |
-| `results` | int(10) unsigned | null; set for `site` only |
+| `results` | int(10) unsigned | null for a filter row sent without a count; what the results page listed or the suggestions showed (`site`), what the filter left (`services`, `service`) |
 | `created_at` | datetime | not null; UTC; key `created_at` |
 
 ### dovira_search_stats_db_version

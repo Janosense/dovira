@@ -44,7 +44,7 @@ final class Repository {
 	 * on created_at. Rows group by the query text and where it was typed; the
 	 * grouping follows the column's collation (docs/DATA-MODEL.md). A query is
 	 * "nothing found" only when every search of it in the period showed no
-	 * results — MAX(results) = 0; the filter levels store NULL and never are.
+	 * results — MAX(results) = 0 — and only in the header search.
 	 *
 	 * @param string $from UTC lower bound, inclusive, Y-m-d H:i:s.
 	 * @param string $to   UTC upper bound, exclusive, Y-m-d H:i:s.
@@ -75,7 +75,7 @@ final class Repository {
 				(string) $row->query_text,
 				(int) $row->context_id,
 				(int) $row->n,
-				null !== $row->max_results && 0 === (int) $row->max_results
+				RecordController::LEVEL_SITE === $level && null !== $row->max_results && 0 === (int) $row->max_results
 			);
 		}
 
