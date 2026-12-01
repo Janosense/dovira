@@ -134,6 +134,8 @@
 - A price page is found by its own title and through the price rows that name it.
 - Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.
 - Suggestions come in the order price pages, price rows, services, and end with the link to all results; a staff member is never suggested.
+- A query of fewer than three letters or digits is not searched for suggestions.
+- A price page is suggested by its own title or through a found price row that names it, and a service by its title or one of its found price rows, with the number of them.
 - A suggested price row or service opens the service's price list at that row.
 - A query that is a word of a quick link shows that link above the results.
 - In the results an exact match comes first and blog articles last.
