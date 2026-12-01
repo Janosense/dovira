@@ -11,7 +11,8 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-01 · Site-search Sprint 2 Step 2 was closed while the local database held no trace of its guide: `booking_form` still held the two form titles, no conversation had a `price_row` and the dialog's strings were untranslated — items 1, 4, 5 and 6 of `verification/sprint-2/step-2.md` (a saved choice, a really sent form with its row, no button without a form, the texts) are still to be seen once, before the deploy.
+- 2026-12-01 · Site-search 3.1 was closed while the local database held no Russian price page (post 1791 has no `ru` copy, the Russian row 22 of service 1646 names none): item 5 of `verification/sprint-3/step-1.md` is still to be seen once, before the deploy; 3.2 needs the Russian page for its own check.
+- 2026-12-01 · Items 4, 5 and 6 of `verification/sprint-2/step-2.md` (a really sent form with its row, no button without a form, the dialog's texts) left no trace in the local database and are still to be seen once, before the deploy; item 1 is done — `booking_form` holds 6 and 1692.
 - 2026-12-01 · The same holds for item 2 of `verification/sprint-2/step-1.md`: the local database has no conversation sent from the ordinary contact form since 2026-08-18.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Booking an appointment`, `Thank you!`, `Your request has been received. …` and `Book an appointment` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · After the deploy, a request sent through «Записатись» on an install with the bot's key gives a Telegram message with the line «Запис на: …».
@@ -19,7 +20,7 @@
 - 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
-- 2026-12-01 · Site-search 3.1 / 3.3 settle what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry a row's untranslated values over from the Ukrainian copy.
+- 2026-12-01 · Site-search 3.3 settles what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry the Ukrainian page's id into the Russian row, where a price page does not count it (`PricePage::of()`) and 3.2 must not link it.
 - 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
@@ -40,6 +41,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 3 Step 1 — The template and the row's field
+- **Changed:** A `service` can be a price page on the template `templates/price-page.php` with the fields `lead` and `picture` (`PricePageFields`), and a price row names it in `price_page`; `PricePage` gives the page its rows in this city, in the language of the copy that names it and with the Ukrainian rows' prices. `SiteCity` (this install's term, contacts and the one shape of a printed row) is taken out of `PriceSearch`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/post-type-service.php` (`core`, `content-mcp`); `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the Russian price page not seen; narrowed the item about the guide of 2.2 (the form is chosen) and the one about a copied `price_page` (3.3 only).
 
 ## 2026-12-01 — [site-search] Sprint 2 Step 2 — The button and the dialog
 - **Changed:** `search.php` prints «Записатись» (`BookingButton`) in every found price row while the settings name a form of the page's language; `BookingDialog` prints the native `<dialog>` with that form in `wp_footer` of such a page, and `booking.js` over `booking-logic.js` opens it, fills the row and the hidden inputs and shows the thanks. `booking_form` now stores the form's id — in Step 1 it stored the title, so no form was ever the booking form.

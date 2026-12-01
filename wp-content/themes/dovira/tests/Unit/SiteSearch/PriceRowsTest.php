@@ -15,6 +15,7 @@ use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 

@@ -59,6 +59,7 @@ final class PriceRows {
 				(string) ( $row['title'] ?? '' ),
 				(string) ( $row['description'] ?? '' ),
 				is_array( $row['linked_page'] ?? null ) ? $row['linked_page'] : [],
+				(int) ( $row[ PricePageFields::ROW_FIELD ] ?? 0 ),
 				$uk[ $index ] ?? $row,
 			);
 		}

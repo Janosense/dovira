@@ -8,14 +8,17 @@ namespace dovira\SiteSearch;
  */
 final class BookingButton {
 
+	/** The button of a row in a list of rows. */
+	private const ROW_CLASS = 'sub-service__booking';
 	private const LABEL = 'Book an appointment';
 
 	/**
 	 * The button, or '' when the settings name no form in the page's language.
 	 *
-	 * @param array{service: string, title: string, price: int|float|null, phone: string} $row A row of PriceSearch.
+	 * @param array{service: string, title: string, price: int|float|null, phone: string} $row A row of SiteCity::shown().
+	 * @param string $class What the button is in the place it stands.
 	 */
-	public static function html( array $row ): string {
+	public static function html( array $row, string $class = self::ROW_CLASS ): string {
 		if ( 0 === BookingForm::available( (string) pll_current_language( 'slug' ) ) ) {
 			return '';
 		}
@@ -23,7 +26,8 @@ final class BookingButton {
 		BookingDialog::need();
 
 		return sprintf(
-			'<button type="button" class="button button--violet sub-service__booking" data-booking data-booking-title="%s" data-booking-service="%s" data-booking-price="%s">%s</button>',
+			'<button type="button" class="button button--violet %s" data-booking data-booking-title="%s" data-booking-service="%s" data-booking-price="%s">%s</button>',
+			esc_attr( $class ),
 			esc_attr( $row['title'] ),
 			esc_attr( $row['service'] ),
 			esc_attr( self::price( $row ) ),
