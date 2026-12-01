@@ -45,7 +45,7 @@
 `site-search/sprint-6-order` ← `master`
 ### Tasks (ordered)
 - [x] **1. The order of prices.** `TitleOrder` puts the titles that are exactly the query first, then those that begin with it, then the rest in the order given, in either language form of a title and normalized as the matching rule does; `PriceSearch::find()` gives its rows in it. → `feat(site-search): list an exact price first`
-- [ ] **2. The order of services and sections.** `search.php` gives the service tiles in `TitleOrder`, prints the sections in the order card, «Ціни», «Послуги», pages, team, blog articles, and prints the services' heading only with a tile under it. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): put the blog articles last in the results`
+- [x] **2. The order of services and sections.** `search.php` gives the service tiles in `TitleOrder`, prints the sections in the order card, «Ціни», «Послуги», pages, team, blog articles, and prints the services' heading only with a tile under it. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): put the blog articles last in the results`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/site-search/TitleOrder.php` (new), `PriceSearch.php`, `bootstrap.php`
 - `wp-content/themes/dovira/search.php`
