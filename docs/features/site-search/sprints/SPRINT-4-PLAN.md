@@ -39,7 +39,7 @@ none
 - A list for a query that is too short must not say «Нічого не знайшли» → `results` is null for a query that is not searched, and an address with no groups for one that found nothing.
 - A row has no id of its own → its address is its place in the price list of the copy shown, `#price-{n}` from 1 (`PriceRowAddress`).
 
-## Plan — Sprint 4, Step 2: The list under the header search   (status: implemented, awaiting verification)
+## Plan — Sprint 4, Step 2: The list under the header search   (status: closed)
 ### Branch
 `site-search/sprint-4-list` ← `master`
 ### Tasks (ordered)

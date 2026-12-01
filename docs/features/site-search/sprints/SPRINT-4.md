@@ -40,7 +40,7 @@ to that row; a query that finds nothing shows the city's phone and
 - **Verification (manual):** open `/wp-json/dovira/v1/site-search/suggestions?q=стери&lang=uk` on the local site: the price pages of Sprint 3, then rows with prices, then services; `q=ст` gives an empty answer.
 - **Depends on:** — (Sprint 3 closed)
 
-### [ ] Step 2 — The list under the header search
+### [x] Step 2 — The list under the header search
 - **Tasks:**
   - A browser module that asks the route after a short pause in typing, drops an answer that is older than the field's text, and renders the list under the desktop field and inside the mobile menu — touches shared code (`template-parts/header/site-header.php`, `source/scripts/app.js`).
   - The list marks the typed letters in each title, shows «за телефоном» for a row without a price, ends with «Всі результати», and for an empty answer shows the city's phone and «Записатись» (the booking dialog without a row).
