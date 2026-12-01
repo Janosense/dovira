@@ -74,7 +74,7 @@ none
 - Whether an apostrophe is unified or dropped is not fixed → dropped, so a word typed without it is the same word.
 - Digits are counted like letters when a word is passed over for its length → «5» and «10» are passed over.
 
-## Plan — Sprint 1, Step 3: Price rows on the results page   (status: approved, in progress)
+## Plan — Sprint 1, Step 3: Price rows on the results page   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)
@@ -109,3 +109,6 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The contacts name a city in the page's language → the phone is looked up by the term's translated name, and by its own name where no translation is entered.
+- The artboard's title is one size smaller than the page's → the row's title takes the artboard's size, while the price column keeps the page's own width.
