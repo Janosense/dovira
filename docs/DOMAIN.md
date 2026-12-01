@@ -138,6 +138,9 @@
 - Suggestions come in the order price pages, price rows, services, and end with the link to all results; a staff member is never suggested.
 - A query of fewer than three letters or digits is not searched for suggestions.
 - A price page is suggested by its own title or through a found price row that names it, and a service by its title or one of its found price rows, with the number of them.
+- The filter of a price list looks in a row's title in both languages, in its description and in the words of the dictionary groups these belong to.
+- The filter of the services list looks in a service's key words, in its title and its price rows' titles in both languages, and in the words of the dictionary groups these belong to, never in its introductory text.
+- A filter keeps what holds the typed text as it stands, also within a word, and corrects no misspelling the dictionary does not list.
 - A suggested price row or service opens the service's price list at that row.
 - A service tile of the results opens the service's price list at its first found row; without one, the service's page.
 - A query that is a word of a quick link shows that link above the results.

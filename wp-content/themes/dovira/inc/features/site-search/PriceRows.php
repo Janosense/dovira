@@ -36,6 +36,36 @@ final class PriceRows {
 	}
 
 	/**
+	 * The rows of one service, as its copy in the given language shows them.
+	 *
+	 * @param int $post_id That copy.
+	 * @return list<PriceRow> Empty when the Ukrainian copy is not published.
+	 */
+	public static function of( int $post_id, string $lang ): array {
+		$id      = self::SOURCE === $lang ? $post_id : (int) pll_get_post( $post_id, self::SOURCE );
+		$service = $id > 0 ? get_post( $id ) : null;
+
+		return is_object( $service ) && 'publish' === $service->post_status ? self::of_service( $service, $lang ) : [];
+	}
+
+	/**
+	 * A service's titles in both languages; that of a copy that is not published is left out.
+	 *
+	 * @param string $lang The language of the service given.
+	 */
+	public static function titles( object $service, string $lang ): Title {
+		$other = self::COPY === $lang ? self::SOURCE : self::COPY;
+		$id    = (int) pll_get_post( $service->ID, $other );
+		$copy  = $id > 0 ? get_post( $id ) : null;
+
+		$title = is_object( $copy ) && 'publish' === $copy->post_status ? (string) $copy->post_title : '';
+
+		return self::COPY === $lang
+			? new Title( $title, (string) $service->post_title )
+			: new Title( (string) $service->post_title, $title );
+	}
+
+	/**
 	 * @return list<PriceRow>
 	 */
 	private static function of_service( object $service, string $lang ): array {

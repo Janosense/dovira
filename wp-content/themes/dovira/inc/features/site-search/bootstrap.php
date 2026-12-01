@@ -23,6 +23,7 @@ require_once __DIR__ . '/PriceRows.php';
 require_once __DIR__ . '/PriceRowAddress.php';
 require_once __DIR__ . '/SiteCity.php';
 require_once __DIR__ . '/PriceSearch.php';
+require_once __DIR__ . '/SearchText.php';
 
 // Used by SiteCity. content-mcp loads its own classes only while the MCP
 // adapter is active, and the search must not depend on that.
