@@ -78,7 +78,7 @@ none
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 3, Step 3: Price pages through the connector   (status: approved, in progress)
+## Plan — Sprint 3, Step 3: Price pages through the connector   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-3-price-pages` ← `master`
 ### Tasks (ordered)
@@ -117,3 +117,9 @@ none
 ### Questions / ambiguities
 - **1. A service copied into Russian carries the Ukrainian page in its rows** (the open item of 3.1). **A** — the connector's `create-translation` and `wp dovira translate` / `import` both put the page's Russian copy into the row, or nothing (tasks 3 and 4). **B** — neither is changed: tasks 3 and 4 and `PostCopierTest` go; such a row links nowhere until staff choose the Russian page, and a repeated `wp dovira translate --overwrite` removes Russian links already chosen. **Recommended: A.**
   Resolved: A
+
+### Mid-step decisions
+- A price page under another price page → refused, as a page of a service.
+- The connector puts a page on the template but does not take it off → wp-admin does.
+- A price page whose service has no Russian copy → its own Russian copy is refused instead of standing alone.
+- Naming a page without a Russian copy → the Russian row is cleared, also of a page it named before.
