@@ -29,7 +29,7 @@ Say so if you want any of these changed.
 - A text that the reset cross removes while the field still has the focus is recorded only if the field lost the focus first, as it does in Chrome.
 
 ## What I saw myself
-- In Chrome, signed in on the local site: every row of items 2–6, read from the table, except that I did not try a second browser tab.
+- In Chrome, signed in on the local site: items 2.1–2.4, 3, 4 and 5, read from the table (in 2.4 and 4.3 I left by the address, not by the menu). Items 2.5, 2.6, 6 and 7 I did not try.
 - I did not try Safari, Firefox or a phone, nor a price list with two city tabs, and I did not see the production sites.
 
 ## Items
