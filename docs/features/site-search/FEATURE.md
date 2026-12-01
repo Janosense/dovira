@@ -27,7 +27,7 @@ Staff members are not part of this feature.
 | Matching: `Matcher`, `Title`, `Normalizer`, `Limits` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources: `PriceRows`, `PriceRow`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; what a query finds in this city |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
-| Booking: `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
+| Booking: `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page | `inc/features/site-search/`, page template «Сторінка ціни» of `service` | the page of a priced item and the rows that name it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
@@ -42,7 +42,7 @@ Staff members are not part of this feature.
 |---|---|---|---|
 | SearchResults | `/?s={query}` | `search.php` | `design/site-search-v1/SearchResults--*` |
 | Suggestions | the header search of every page | `template-parts/header/site-header.php` | `design/site-search-v1/Suggestions--*` |
-| BookingDialog | every page that prints «Записатись» | — | `design/site-search-v1/BookingDialog--*` |
+| BookingDialog | every page that prints «Записатись» | `inc/features/site-search/BookingDialog.php` | `design/site-search-v1/BookingDialog--*` |
 | PricePage | `/services/{service}/{slug}/` | — | `design/site-search-v1/PricePage--*` |
 | Service | `/services/{slug}/` | `single-service.php` | `design/site-search-v1/Service--*` |
 

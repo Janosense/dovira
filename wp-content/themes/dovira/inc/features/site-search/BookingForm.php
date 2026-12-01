@@ -34,6 +34,13 @@ final class BookingForm {
 		return $form_id > 0 && in_array( $form_id, [ self::in( PriceRows::SOURCE ), self::in( PriceRows::COPY ) ], true );
 	}
 
+	/** The form of a language while it exists, 0 otherwise: without it nothing offers «Записатись». */
+	public static function available( string $lang ): int {
+		$form_id = self::in( $lang );
+
+		return $form_id > 0 && 'wpcf7_contact_form' === get_post_type( $form_id ) ? $form_id : 0;
+	}
+
 	/**
 	 * The inputs of the price row, empty, in the form named in a setting; a
 	 * button fills them. Callback of `wpcf7_form_hidden_fields`.
