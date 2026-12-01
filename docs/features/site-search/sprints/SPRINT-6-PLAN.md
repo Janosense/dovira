@@ -39,3 +39,31 @@
 - A query is compared whole and normalized, without the dictionary and without a tolerance for misspellings.
 - The button's Polylang string is `Go to page`, not «Go», so that the key says where it is used.
 - The heading «Services found in» stands empty when only child services are found; it did before this step and is left as it is.
+
+## Plan — Sprint 6, Step 2: The order of results   (status: approved, in progress)
+### Branch
+`site-search/sprint-6-order` ← `master`
+### Tasks (ordered)
+- [x] **1. The order of prices.** `TitleOrder` puts the titles that are exactly the query first, then those that begin with it, then the rest in the order given, in either language form of a title and normalized as the matching rule does; `PriceSearch::find()` gives its rows in it. → `feat(site-search): list an exact price first`
+- [ ] **2. The order of services and sections.** `search.php` gives the service tiles in `TitleOrder`, prints the sections in the order card, «Ціни», «Послуги», pages, team, blog articles, and prints the services' heading only with a tile under it. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): put the blog articles last in the results`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/TitleOrder.php` (new), `PriceSearch.php`, `bootstrap.php`
+- `wp-content/themes/dovira/search.php`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/TitleOrderTest.php` (new), `PriceSearchTest.php`
+- `docs/DOMAIN.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `TitleOrderTest` (Theme unit) — an exact title comes before one that only begins with the query, and that before the rest, each group in the order given; either language form of a title counts, normalized; a synonym or a misspelt title is one of the rest; a query without a word changes nothing
+- `PriceSearchTest` (Theme unit) — the found rows come in that order, as many as before, and a service's tile leads to the first of its rows in it
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Matching row (task 1)
+- `docs/DOMAIN.md` → Rules → Site search: the sentence about the order of the results (tasks 1 and 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the Tests name the last section, a page's look (Core rule 7) → an item of the guide; services have no price-list order → the order the results page finds them in
+- Design: deviation: `SearchResults--found` titles the sections «Послуги:» and «Статті блогу:» and `SearchResults--quick-link` «Сторінки:» → the shipped strings stay, the wording is their Polylang value
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `search.php` — consuming features: `core`, `search-stats` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+- The services' heading is printed with nothing under it when only services inside another service are found (they are not listed): hide it here? **A (recommended)** — yes: the artboards draw no heading without items, and Step 3's empty page would have it. **B** — no: task 2 leaves the heading's condition as it is. Resolved: A

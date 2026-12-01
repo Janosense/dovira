@@ -17,6 +17,7 @@ require_once __DIR__ . '/Limits.php';
 require_once __DIR__ . '/Settings.php';
 require_once __DIR__ . '/Synonyms.php';
 require_once __DIR__ . '/Matcher.php';
+require_once __DIR__ . '/TitleOrder.php';
 require_once __DIR__ . '/PricePageFields.php';
 require_once __DIR__ . '/PricePageLink.php';
 require_once __DIR__ . '/PriceRow.php';

@@ -19,6 +19,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Limits.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Synonyms.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Matcher.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/TitleOrder.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
@@ -140,6 +141,39 @@ final class PriceSearchTest extends TestCase {
 		$this->assertSame( [ 60 => 'https://dovira.vet/p60/#price-kharkiv-1' ], PriceSearch::first_addresses( $this->find( 'стерилізація' ) ) );
 		$this->assertSame( [ 60 => 'https://dovira.vet/p60/#price-kharkiv-2' ], PriceSearch::first_addresses( $this->find( 'суки' ) ) );
 		$this->assertSame( [], PriceSearch::first_addresses( $this->find( 'паспорт' ) ) );
+	}
+
+	public function test_the_row_that_is_exactly_the_query_is_listed_first(): void {
+		$titles = static fn( array $rows ): array => array_column( $rows, 'title' );
+
+		$found = $this->find_among( [ 'Рання стерилізація', 'Стерилізація кішки', 'Стерилізація' ], 'стерилізація' );
+		$this->assertSame( [ 'Стерилізація', 'Стерилізація кішки', 'Рання стерилізація' ], $titles( $found ) );
+		$this->assertSame( 3, ResultsCount::shown( $found, [] ) );
+		$this->assertSame(
+			[ 60 => 'https://dovira.vet/p60/#price-kharkiv-3' ],
+			PriceSearch::first_addresses( $found ),
+			'The tile of the service leads to that row.'
+		);
+	}
+
+	/**
+	 * @param list<string> $titles The Ukrainian titles of the service's rows, all offered here.
+	 * @return list<array<string, mixed>>
+	 */
+	private function find_among( array $titles, string $query ): array {
+		$this->find( $query );
+		Functions\when( 'dovira_get_acf_field' )->alias(
+			static fn( string $name, $id ): array => match ( true ) {
+				'contacts_cities' === $name => self::CONTACTS['uk'],
+				self::RU_ID === $id         => [],
+				default                     => array_map(
+					static fn( string $title ): array => [ 'title' => $title, 'is_price_general' => true, 'price' => '100', 'cities' => [ 'city_4' ] ],
+					$titles
+				),
+			}
+		);
+
+		return PriceSearch::find( $query, 'uk' );
 	}
 
 	public function test_a_row_without_a_price_here_carries_the_phone_of_the_city(): void {

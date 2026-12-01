@@ -3,7 +3,8 @@
 namespace dovira\SiteSearch;
 
 /**
- * The price rows a query finds in this install's city, ready to be printed.
+ * The price rows a query finds in this install's city, in the order of the
+ * results page, ready to be printed.
  */
 final class PriceSearch {
 
@@ -26,7 +27,11 @@ final class PriceSearch {
 				'service_id' => $row->post_id,
 				'address'    => PriceRowAddress::of( $row ),
 			],
-			self::among( PriceRows::all( $lang ), $matcher, $city )
+			TitleOrder::of(
+				$query,
+				self::among( PriceRows::all( $lang ), $matcher, $city ),
+				static fn( PriceRow $row ): Title => $row->title
+			)
 		);
 	}
 
@@ -46,7 +51,7 @@ final class PriceSearch {
 	}
 
 	/**
-	 * Where the tile of a service leads: the first found row of each service.
+	 * Where the tile of a service leads: the first row of each service on the results page.
 	 *
 	 * @param list<array{service_id: int, address: string, ...}> $found What find() gives.
 	 * @return array<int, string> The address by the service's id.
