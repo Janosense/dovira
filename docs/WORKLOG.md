@@ -11,6 +11,9 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Nothing found`, `Try another word or call us: …` and `Popular services` («Нічого не знайшли», «Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.», «Найпопулярніші послуги») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · Site-search 6.3 was closed while the local database held no chosen popular service and no new request: items 2, 3.2–3.3, 4.2–4.3 and 5 of `verification/sprint-6/step-3.md` (the list saved with «Оновити», a really sent form) are still to be seen once, before the deploy.
+- 2026-12-01 · After the deploy of site-search, staff fill each install's synonym dictionary, quick links and popular services in the Ukrainian «Settings» → «Search».
 - 2026-12-01 · Site-search 6.2 was closed while the local statistics held no search after the build's own: item 3.2 of `verification/sprint-6/step-2.md` (a service tile pressed) is still to be seen once, before the deploy.
 - 2026-12-01 · Before the next deploy, the uk and ru values of `Services found in`, `Pages found` and `News found` take the mockups' wording («Послуги», «Сторінки», «Статті блогу») in Polylang → Strings on dev, Kharkiv and Kyiv, if the owner wants it.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Quick link` and `Go to page` («Швидкий перехід», «Перейти») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
@@ -31,7 +34,6 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Site-search 6.3 reads its list from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Search-stats Sprint 3 changes the same two filter modules as site-search 5.2 and keeps its work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
@@ -50,6 +52,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 6 Step 3 — The empty results page
+- **Changed:** A results page whose count is 0 prints `EmptyResults`: the message, «Записатись» without a row, this city's first phone and the tiles of the services staff chose in `search_popular_services` (tab «Search», `PopularServices`, one list for both languages). The tile of `search.php` is `ServiceTile`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`); `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of three Polylang strings, the items of this step's guide that left no trace and the lists staff fill after the deploy; closed the item about the list read from the Ukrainian options.
+
+Sprint 6 complete — site-search/sprint-6-quick-links-order-empty merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 6 Step 2 — The order of results
 - **Changed:** `TitleOrder` puts the titles that are exactly the query first, then those that begin with it, then the rest; `PriceSearch::find()` and the service tiles of `search.php` are in it. The sections come in the order card, prices, services, pages, team, blog articles, and the services' heading is printed only with a tile under it.

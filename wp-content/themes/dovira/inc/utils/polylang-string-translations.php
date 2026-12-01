@@ -70,6 +70,10 @@ $strings = [
 	'This service has nothing for “%s”. Found in other services:', // У цій послузі за запитом «%s» нічого немає. Знайдено в інших послугах:
 	'Quick link', // Швидкий перехід
 	'Go to page', // Перейти
+	// The empty results page.
+	'Nothing found', // Нічого не знайшли
+	'Try another word or call us: the administrator will tell you the price and book an appointment.', // Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.
+	'Popular services', // Найпопулярніші послуги
 	'Contacts', // Контакти
 	'Send your CV', // Надіслати резюме
 	'This vacancy is no longer active. Back to %s', // Дана вакансія більше не активна. Повернутись до %s

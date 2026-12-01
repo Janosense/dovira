@@ -70,3 +70,38 @@
 ### Mid-step decisions
 - «Begins with» compares the normalized words joined by a space, so a begun last word counts («узд сер»), as in the matching rule.
 - Services inside another service leave `$search_posts['service']` before the count, which never counted them.
+
+## Plan — Sprint 6, Step 3: The empty results page   (status: closed)
+### Branch
+`site-search/sprint-6-empty-page` ← `master`
+### Tasks (ordered)
+- [x] **1. The setting.** The tab «Search» of `option-page-settings.php` gets `search_popular_services`, published Ukrainian services without a parent (no price pages) in the order staff put them; the list is kept, read and offered in Ukrainian only. `PopularServices` gives them in the language of the page, without those not published there. **Touches shared code — may affect other features:** `inc/acf/fields/option-page-settings.php` (`core`) → `feat(site-search): keep the popular services in the settings`
+- [x] **2. The empty page.** When the count handed to the statistics is 0, `search.php` prints `EmptyResults`: «Нічого не знайшли», the text beneath it, «Записатись» without a row, this city's name and first phone, and under it «Найпопулярніші послуги» as service tiles; the tile moves from `search.php` into `ServiceTile`, which both print. Styles in `search-results.css`; three new Polylang strings; `npm run build`. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`), `inc/utils/polylang-string-translations.php`, `assets/` (every feature) → `feat(site-search): offer a booking, the phone and the popular services when nothing is found`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/PopularServices.php`, `EmptyResults.php`, `ServiceTile.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/inc/acf/fields/option-page-settings.php`
+- `wp-content/themes/dovira/search.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/styles/features/site-search/search-results.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/PopularServicesTest.php`, `EmptyResultsTest.php` (new)
+- `docs/DATA-MODEL.md`, `docs/DOMAIN.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `PopularServicesTest` (Theme unit) — the chosen services in their order, on a Russian page their Russian copies; one that is gone, not published, without a copy in the page's language or a price page is skipped; the list is the Ukrainian one in either language; only published Ukrainian services without a parent are offered, and no price page
+- `EmptyResultsTest` (Theme unit) — the block is printed only when nothing is listed; the phone is this city's; without a phone or a form there is no link or no button; without a chosen service there is no «Найпопулярніші послуги»; the button carries no row
+### Docs to update
+- `docs/DATA-MODEL.md` → the block `options page acf-options-settings`; Relations: what `search_popular_services` names (task 1)
+- `docs/features/site-search/FEATURE.md` → Structure: the Settings row (task 1), a row for the empty page (task 2)
+- `docs/DOMAIN.md` → Rules → Site search: the sentence about a results page that found nothing (tasks 1 and 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the options are stored per language, the list is one for both → the Ukrainian options hold it, as the dictionary (task 1)
+- Design: matches the artboard `SearchResults--nothing-found`
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/acf/fields/option-page-settings.php`, `search.php`, `inc/utils/polylang-string-translations.php` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- The condition of the block is the count handed to the statistics, so a page with a quick link only is not empty.
+- A service tile without a picture prints none, where the template read its id from nothing; its unused `data-search` is gone, and its title is escaped.
+- `QuickLink` stands in FEATURE.md with the results page, not with the settings.

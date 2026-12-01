@@ -81,6 +81,7 @@
 						<h2 class="heading heading--h3 search-results__heading"><?= dovira_translate_string( 'Search results for' ); ?>:
 							<span><?= esc_html( $search_query_var ); ?></span></h2>
 					</div>
+					<?= \dovira\SiteSearch\EmptyResults::html( $search_stats_results, pll_current_language( 'slug' ) ); ?>
 					<?php if ( null !== $quick_link ) : ?>
 						<div class="search-results__holder"><?= $quick_link->html(); ?></div>
 					<?php endif; ?>
@@ -130,23 +131,8 @@
 						<div class="search-results__holder">
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('Services found in'); ?>:</h3>
 							<ul class="services__list services__list--3">
-								<?php foreach ( $search_posts['service'] as $service ):
-									$cover = dovira_get_acf_field( 'image', $service->ID );
-									$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
-									<li class="services__item"
-										data-search="<?= mb_strtolower( $service->post_title, 'UTF-8' );; ?>">
-										<a href="<?= esc_url( $row_addresses[ $service->ID ] ?? get_permalink( $service->ID ) ); ?>" class="services__link">
-											<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
-												'class' => 'services__image',
-												'alt' => dovira_translate_string( 'Veterinary clinic' ) . ': ' . $service->post_title,
-											) ); ?>
-											<span
-												class="services__counter"><?= dovira_translate_string( 'Services:' ); ?> <?= is_countable( $prices ) ? count( $prices ) : 0 ?></span>
-											<h3 class="heading heading--h6 services__title"><?= $service->post_title; ?></h3>
-											<span
-												class="button button--black-border services__cta"><?= dovira_translate_string('More'); ?></span>
-										</a>
-									</li>
+								<?php foreach ( $search_posts['service'] as $service ) : ?>
+									<?= \dovira\SiteSearch\ServiceTile::html( $service, $row_addresses[ $service->ID ] ?? (string) get_permalink( $service->ID ) ); ?>
 								<?php endforeach; ?>
 							</ul>
 						</div>

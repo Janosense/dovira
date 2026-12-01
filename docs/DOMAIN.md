@@ -146,7 +146,7 @@
 - A query that is exactly a word or a phrase of a quick link, whatever its letter case and punctuation, shows that link above the results, in the language of the page; a page that is not published in that language is not offered. The link counts as one found result.
 - The results come in the order quick link, prices, services, pages, the team, blog articles.
 - Among the found prices and services a title that is exactly the query comes first, then one that begins with it, then the rest, in either language of the title and whatever the letter case and punctuation.
-- A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose.
+- A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose, in their order and in the language of the page; a service that is not published in that language is left out.
 - A price-list filter that finds nothing in its service lists what the other services have: every price row of this city the header search's rule finds, and never a row of the service itself.
 
 ### City question

@@ -6,6 +6,7 @@
 
 use dovira\SiteSearch\BookingDialog;
 use dovira\SiteSearch\BookingForm;
+use dovira\SiteSearch\PopularServices;
 use dovira\SiteSearch\PricePageFields;
 use dovira\SiteSearch\QuickLink;
 use dovira\SiteSearch\Settings;
@@ -23,6 +24,7 @@ require_once __DIR__ . '/PricePageLink.php';
 require_once __DIR__ . '/PriceRow.php';
 require_once __DIR__ . '/PriceRows.php';
 require_once __DIR__ . '/QuickLink.php';
+require_once __DIR__ . '/PopularServices.php';
 require_once __DIR__ . '/PriceRowAddress.php';
 require_once __DIR__ . '/SiteCity.php';
 require_once __DIR__ . '/PriceSearch.php';
@@ -38,6 +40,9 @@ require_once __DIR__ . '/BookingRow.php';
 require_once __DIR__ . '/BookingDialog.php';
 require_once __DIR__ . '/BookingButton.php';
 
+require_once __DIR__ . '/ServiceTile.php';
+require_once __DIR__ . '/EmptyResults.php';
+
 require_once __DIR__ . '/PricePage.php';
 require_once __DIR__ . '/Suggestions.php';
 require_once __DIR__ . '/SuggestionsController.php';
@@ -48,10 +53,12 @@ require_once __DIR__ . '/ElsewhereBox.php';
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );
 // The closed <dialog>, only on a page that printed «Записатись»; before the footer scripts (20).
 add_action( 'wp_footer', [ BookingDialog::class, 'print_if_needed' ] );
-// The dictionary and the quick links are one list each for both languages.
+// The dictionary, the quick links and the popular services are one list each for both languages.
 add_filter( 'acf/prepare_field/name=' . Synonyms::SETTING, [ Settings::class, 'only_in_source' ] );
 add_filter( 'acf/prepare_field/name=' . QuickLink::SETTING, [ Settings::class, 'only_in_source' ] );
+add_filter( 'acf/prepare_field/name=' . PopularServices::SETTING, [ Settings::class, 'only_in_source' ] );
 add_filter( 'acf/fields/post_object/query/name=' . QuickLink::PAGE_FIELD, [ QuickLink::class, 'choice_args' ] );
+add_filter( 'acf/fields/relationship/query/name=' . PopularServices::SETTING, [ PopularServices::class, 'choice_args' ] );
 // The price page: its own fields, and the pages a price row may name.
 add_action( 'acf/init', [ PricePageFields::class, 'register' ] );
 add_filter( 'acf/fields/post_object/query/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_args' ], 10, 3 );
