@@ -27,9 +27,10 @@ Staff members are not part of this feature.
 | Matching: `Matcher`, `TitleOrder`, `Title`, `Normalizer`, `Limits`, `Synonyms` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources: `PriceRows`, `PriceRow`, `SiteCity`, `PriceSearch`, `SearchText` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; this install's city with its prices and contacts; what a query finds in it; the text the two filters look in |
 | Suggestions: `SuggestionsController`, `Suggestions`, `SuggestionsBox`, `ElsewhereBox`, `PriceRowAddress` | `inc/features/site-search/` | the public read route the header search and the price-list filter ask, what it answers, the list's closed place and texts under a search form and under a price list, and the address of a price row on its service's page |
+| Results page: `QuickLink`, `EmptyResults`, `ServiceTile` | `inc/features/site-search/` | the card above the results, what a page that lists nothing offers, and a service's tile |
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page: `PricePage`, `PricePageFields`, `PricePageLink` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item, the rows that name it and their link to it |
-| Settings: `Settings`, `QuickLink`, `PopularServices` | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
+| Settings: `Settings`, `PopularServices` | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules: `booking.js`, `booking-logic.js`, `suggestions.js`, `suggestions-logic.js`, `price-row.js`, `price-row-logic.js`, `filter-logic.js`, `elsewhere.js`, `elsewhere-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row, what the two filters keep, what the other services have |
 
 ## Data

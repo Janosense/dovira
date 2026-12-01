@@ -40,6 +40,9 @@ require_once __DIR__ . '/BookingRow.php';
 require_once __DIR__ . '/BookingDialog.php';
 require_once __DIR__ . '/BookingButton.php';
 
+require_once __DIR__ . '/ServiceTile.php';
+require_once __DIR__ . '/EmptyResults.php';
+
 require_once __DIR__ . '/PricePage.php';
 require_once __DIR__ . '/Suggestions.php';
 require_once __DIR__ . '/SuggestionsController.php';
