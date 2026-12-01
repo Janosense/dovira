@@ -71,15 +71,16 @@
 | taxonomy `service-city` | — | |
 
 ### conversation
-- **Purpose:** a contact-form or franchise-form submission (post type, not queryable, `capability_type` conversation).
+- **Purpose:** a contact-form, franchise-form or booking-form submission (post type, not queryable, `capability_type` conversation).
 - **Written by:** `dovira_wpcf7_submit_action()`; staff in wp-admin (`is_processed`, `note`); `dovira-bridge/v1` (processed status); `responsible_persons` by the `the_editor_content` filter.
 
 | Column | Type | Notes |
 |---|---|---|
-| `post_title` | — | `{name} \| {phone}`, prefix `Франшиза: ` for form 1430 |
+| `post_title` | — | `{name} \| {phone}`, prefix `Франшиза: ` for forms 1430 and 1695 |
 | `is_processed` | true_false | |
 | `note` | textarea | |
-| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from form 6 only |
+| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from every form but the franchise ones |
+| `price_row` | text | `{row title} — {service title}`; empty unless the booking form named a row |
 | `processing_date` | postmeta, int | set when processed, 0 otherwise |
 | `responsible_persons` | postmeta, array `{user_id: {name, email}}` | |
 

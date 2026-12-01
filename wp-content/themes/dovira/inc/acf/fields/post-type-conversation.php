@@ -40,6 +40,10 @@ function acf_add_post_type_conversation_fields(): void {
 		'label' => __( 'Message', 'dovira' ),
 	) );
 
+	$fields->addText( 'price_row', array(
+		'label' => __( 'Price row', 'dovira' ),
+	) );
+
 	$fields->setLocation( 'post_type', '==', 'conversation' );
 
 	acf_add_local_field_group( $fields->build() );

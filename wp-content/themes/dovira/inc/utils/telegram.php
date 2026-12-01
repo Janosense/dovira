@@ -143,14 +143,21 @@ function dovira_telegram_notify( string $message ): void {
  * (from the site URL, as the header switcher decides it), and a link to this
  * install's own list of conversations.
  *
- * @param int $form_id The CF7 form id: 1430 is the franchise form, anything else the contact form.
+ * @param int    $form_id   The CF7 form id: 1430 and 1695 are the franchise forms, anything else the contact form.
+ * @param string $price_row The price row the request was made from, plain text; '' when there is none.
  *
  * @return string
  */
-function dovira_conversation_telegram_message( int $form_id ): string {
+function dovira_conversation_telegram_message( int $form_id, string $price_row = '' ): string {
 	$form = ( $form_id === 1430 || $form_id === 1695 ) ? 'з форми заявки на Франшизу' : 'з контактної форми';
 	$city = str_contains( get_site_url(), 'kyiv' ) ? 'Києві' : 'Харкові';
 	$link = htmlspecialchars( admin_url( 'edit.php?post_type=conversation' ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', true );
 
-	return 'Надійшло нове звернення ' . $form . ' із сайту в ' . $city . '. <a href="' . $link . '">Всі звернення тут</a>';
+	$message = 'Надійшло нове звернення ' . $form . ' із сайту в ' . $city . '. <a href="' . $link . '">Всі звернення тут</a>';
+
+	if ( '' !== $price_row ) {
+		$message .= "\nЗапис на: " . htmlspecialchars( $price_row, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', true );
+	}
+
+	return $message;
 }
