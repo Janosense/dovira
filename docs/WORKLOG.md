@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `This service has nothing for “%s”. Found in other services:` are entered in Polylang → Strings on dev, Kharkiv and Kyiv, with `%s` kept.
 - 2026-12-01 · Item 8 of `verification/sprint-4/step-3.md`: after the next deploy to an install whose price lists have two city tabs, a suggested row of the service already open opens the tab of this site's city.
 - 2026-12-01 · Item 9.3 of `verification/sprint-4/step-3.md`: after the next deploy of both cities, a row suggested on a `dovira.vet` blog page with the answer «Київ» opens `kyiv.dovira.vet` with no row marked.
 - 2026-12-01 · Site-search 3.3 was closed while `origin/dev` still stood at 72ba53e0 (2026-11-05): items 1–6 of `verification/sprint-3/step-3.md` (the connector's price-page tools called from claude.ai on `dev.dovira.vet`) are still to be seen once after a push to `dev`, before the production deploy; `dev`'s `wp-config.php` needs the dump folder and the Telegram constants first.
@@ -27,7 +28,7 @@
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · Site-search 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
-- 2026-12-01 · Site-search 5.3 and search-stats Sprint 3 change the same two filter modules as site-search 5.2; the later one keeps the earlier one's work.
+- 2026-12-01 · Search-stats Sprint 3 changes the same two filter modules as site-search 5.2 and keeps its work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -45,6 +46,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 5 Step 3 — The price-list filter shows what other services have
+- **Changed:** When the filter of a price list keeps no row, `elsewhere.js` over `elsewhere-logic.js` lists, in the place `ElsewhereBox` prints, every found price row of this city's other services. `GET dovira/v1/site-search/suggestions` takes `outside` and then answers only those rows.
+- **Decisions:** —
+- **Shared code:** `single-service.php` (`core`, `search-stats`, `city-popup`); `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of the new Polylang string; narrowed the item about the two filter modules to search-stats Sprint 3.
+
+Sprint 5 complete — site-search/sprint-5-dictionary-filters merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 5 Step 2 — Both filters know the dictionary and the other language
 - **Changed:** `SearchText` prepares the `data-search` of a price row and of a service tile — normalized, with the other language's titles and the words of the dictionary groups — and both filter modules ask `filter-logic.js`, which normalizes what is typed as `Normalizer` does (one fixture proves both). `PriceRows::of()` gives the rows of one service.

@@ -75,7 +75,7 @@ none
 - The server's and the browser's normalization answer one list of texts, `tests/fixtures/site-search/normalization.json`.
 - `Suggestions::titles()` became `PriceRows::titles()`, and `Matcher` compares two words' lengths before their letters, because the services list now asks it about every row.
 
-## Plan — Sprint 5, Step 3: The price-list filter shows what other services have   (status: implemented, awaiting verification)
+## Plan — Sprint 5, Step 3: The price-list filter shows what other services have   (status: closed)
 ### Branch
 `site-search/sprint-5-elsewhere` ← `master`
 ### Tasks (ordered)

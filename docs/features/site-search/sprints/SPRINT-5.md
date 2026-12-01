@@ -45,7 +45,7 @@ prices and links.
 - **Verification (manual):** on a service's price list type «прививки» and «Вакцинация» into the filter: the vaccination rows stay; on the services list type «прививки»: the tile of their service stays; the statistics still receive the filter queries.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The price-list filter shows what other services have
+### [x] Step 3 — The price-list filter shows what other services have
 - **Tasks:**
   - When the filter of a service's price list leaves no row, the module asks the suggestions route for price rows outside this service and lists them with their service, price and address.
   - The list disappears as soon as the filter finds a row here or is cleared.
