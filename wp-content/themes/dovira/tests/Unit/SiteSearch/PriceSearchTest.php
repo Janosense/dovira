@@ -21,6 +21,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
@@ -79,6 +80,7 @@ final class PriceSearchTest extends TestCase {
 		);
 		Functions\when( 'get_posts' )->justReturn( [ (object) [ 'ID' => 60, 'post_title' => 'Репродуктологія' ] ] );
 		Functions\when( 'pll_get_post' )->justReturn( self::RU_ID );
+		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/p$id/" );
 		Functions\when( 'get_post' )->justReturn( (object) [ 'ID' => self::RU_ID, 'post_title' => 'Репродуктология', 'post_status' => 'publish' ] );
 		Functions\when( 'dovira_get_acf_field' )->alias(
 			static fn( string $name, $id ): array => 'contacts_cities' === $name
@@ -99,11 +101,24 @@ final class PriceSearchTest extends TestCase {
 			'city'        => 'Харків',
 			'price'       => 4000,
 			'phone'       => '',
+			'service_id'  => 60,
+			'address'     => 'https://dovira.vet/p60/#price-kharkiv-1',
 		];
 
 		$this->assertSame( [ $expected ], $this->find( 'Стерилизация кошки' ), 'Found by its Russian title on a Ukrainian page.' );
 		$this->assertSame(
-			[ array_merge( $expected, [ 'service' => 'Репродуктология', 'title' => 'Стерилизация кошки', 'city' => 'Харьков' ] ) ],
+			[
+				array_merge(
+					$expected,
+					[
+						'service'    => 'Репродуктология',
+						'title'      => 'Стерилизация кошки',
+						'city'       => 'Харьков',
+						'service_id' => self::RU_ID,
+						'address'    => 'https://dovira.vet/p160/#price-kharkiv-1',
+					]
+				),
+			],
 			$this->find( 'стерилізація кішки', 'ru' ),
 			'On a Russian page in Russian, with the Ukrainian row\'s price.'
 		);
@@ -117,6 +132,12 @@ final class PriceSearchTest extends TestCase {
 			[ 'Стерилізація кішки', 'Стерилізація суки', 'Стерилізація у Києві' ],
 			$titles( $this->find( 'стерилізація', 'uk', 'kyiv' ) )
 		);
+	}
+
+	public function test_a_service_leads_to_its_first_found_row(): void {
+		$this->assertSame( [ 60 => 'https://dovira.vet/p60/#price-kharkiv-1' ], PriceSearch::first_addresses( $this->find( 'стерилізація' ) ) );
+		$this->assertSame( [ 60 => 'https://dovira.vet/p60/#price-kharkiv-2' ], PriceSearch::first_addresses( $this->find( 'суки' ) ) );
+		$this->assertSame( [], PriceSearch::first_addresses( $this->find( 'паспорт' ) ) );
 	}
 
 	public function test_a_row_without_a_price_here_carries_the_phone_of_the_city(): void {

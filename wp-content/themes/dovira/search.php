@@ -21,6 +21,8 @@
 			global $posts;
 			// Feature site-search: the one rule that finds price rows, in this site's city.
 			$sub_services = \dovira\SiteSearch\PriceSearch::find( $search_query_var, pll_current_language( 'slug' ) );
+			// Feature site-search: a service tile leads to the first found row of its service.
+			$row_addresses = \dovira\SiteSearch\PriceSearch::first_addresses( $sub_services );
 
 			$search_posts  = [];
 			$posts_by_meta = get_posts( [
@@ -123,7 +125,7 @@
 										$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
 										<li class="services__item"
 											data-search="<?= mb_strtolower( $service->post_title, 'UTF-8' );; ?>">
-											<a href="<?= get_permalink( $service->ID ); ?>" class="services__link">
+											<a href="<?= esc_url( $row_addresses[ $service->ID ] ?? get_permalink( $service->ID ) ); ?>" class="services__link">
 												<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
 													'class' => 'services__image',
 													'alt' => dovira_translate_string( 'Veterinary clinic' ) . ': ' . $service->post_title,
