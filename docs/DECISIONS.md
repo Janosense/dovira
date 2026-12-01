@@ -524,6 +524,12 @@
 - **Consequences:** `results` is accepted for all three levels; a visitor who types into a filter and reads the list without leaving the field is recorded when the page is hidden; only the header search still shows "nothing found" in the report.
 - **Supersedes:** in "[search-stats] Every search is recorded from the browser through one public REST route" (2026-09-22), the sending of a filter's value after a 1500 ms pause and the refusal of `results` for the two filter levels; the rest of that entry stands.
 
+## 2026-12-01 — [site-search] A suggestion without a price says «за телефоном» and prints no phone
+- **Context:** Domain invariant 6 gives the city's phone instead of a missing amount; the step, the brief and the mockup draw only the words in the suggestions list.
+- **Decision:** In the suggestions list show the words «за телефоном» alone, for a price row and for a price page without an amount.
+- **Alternatives rejected:** The words with the city's phone under them — every such line becomes taller than drawn, while the phone stands in the header and on the page the item opens.
+- **Consequences:** The invariant holds in full wherever a price is printed on a page; the suggestions list is its one shortened form, and it never shows a blank or an invented price.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

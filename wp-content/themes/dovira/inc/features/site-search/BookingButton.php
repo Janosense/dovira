@@ -19,6 +19,27 @@ final class BookingButton {
 	 * @param string $class What the button is in the place it stands.
 	 */
 	public static function html( array $row, string $class = self::ROW_CLASS ): string {
+		return self::button(
+			$class,
+			sprintf(
+				' data-booking-title="%s" data-booking-service="%s" data-booking-price="%s"',
+				esc_attr( $row['title'] ),
+				esc_attr( $row['service'] ),
+				esc_attr( self::price( $row ) )
+			)
+		);
+	}
+
+	/**
+	 * A button that is for no row, or '' under the same rule.
+	 *
+	 * @param string $class What the button is in the place it stands.
+	 */
+	public static function without_row( string $class ): string {
+		return self::button( $class, '' );
+	}
+
+	private static function button( string $class, string $row ): string {
 		if ( 0 === BookingForm::available( (string) pll_current_language( 'slug' ) ) ) {
 			return '';
 		}
@@ -26,11 +47,9 @@ final class BookingButton {
 		BookingDialog::need();
 
 		return sprintf(
-			'<button type="button" class="button button--violet %s" data-booking data-booking-title="%s" data-booking-service="%s" data-booking-price="%s">%s</button>',
+			'<button type="button" class="button button--violet %s" data-booking%s>%s</button>',
 			esc_attr( $class ),
-			esc_attr( $row['title'] ),
-			esc_attr( $row['service'] ),
-			esc_attr( self::price( $row ) ),
+			$row,
 			esc_html( dovira_translate_string( self::LABEL ) )
 		);
 	}

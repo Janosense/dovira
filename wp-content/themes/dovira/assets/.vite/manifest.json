@@ -13,7 +13,7 @@
     ]
   },
   "source/main.js": {
-    "file": "main.T0YsHft1.js",
+    "file": "main.B5xTuNCe.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -33,10 +33,11 @@
       "source/scripts/modules/init-imask.js",
       "source/scripts/features/search-stats/record.js",
       "source/scripts/features/city-popup/city-popup.js",
-      "source/scripts/features/site-search/booking.js"
+      "source/scripts/features/site-search/booking.js",
+      "source/scripts/features/site-search/suggestions.js"
     ],
     "css": [
-      "main.BD0P-5Zm.css"
+      "main.D5yD7R4v.css"
     ]
   },
   "source/scripts/features/city-popup/city-popup.js": {
@@ -55,12 +56,21 @@
     "isDynamicEntry": true
   },
   "source/scripts/features/site-search/booking.js": {
-    "file": "_chunk.BpPJv6xw.js",
+    "file": "_chunk.D2G3SAFj.js",
     "name": "booking",
     "src": "source/scripts/features/site-search/booking.js",
     "isDynamicEntry": true,
     "imports": [
       "__chunk.Nu4SnBSe.js"
+    ]
+  },
+  "source/scripts/features/site-search/suggestions.js": {
+    "file": "_chunk.CUsopSzL.js",
+    "name": "suggestions",
+    "src": "source/scripts/features/site-search/suggestions.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "source/scripts/features/search-stats/record.js"
     ]
   },
   "source/scripts/modules/init-animations.js": {

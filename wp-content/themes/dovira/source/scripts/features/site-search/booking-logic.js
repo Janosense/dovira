@@ -2,7 +2,8 @@
 // access, so Vitest covers it (docs/features/site-search/FEATURE.md). The DOM
 // glue in booking.js only reads the page and shows what these return.
 
-// The row a «Записатись» button carries (BookingButton prints the attributes).
+// The row a «Записатись» button carries (BookingButton prints the attributes); a
+// button that is for no row gives an empty one.
 const rowOf = (dataset) => ({
   title: dataset.bookingTitle || '',
   service: dataset.bookingService || '',
@@ -20,6 +21,7 @@ const shown = ({view, row}) => ({
   view,
   title: row.title,
   price: row.price,
+  hasRow: row.title !== '',
   inputs: {
     'price-row': row.title,
     'price-row-service': row.service,

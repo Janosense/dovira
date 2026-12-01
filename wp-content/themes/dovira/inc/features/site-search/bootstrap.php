@@ -33,6 +33,7 @@ require_once __DIR__ . '/BookingButton.php';
 require_once __DIR__ . '/PricePage.php';
 require_once __DIR__ . '/Suggestions.php';
 require_once __DIR__ . '/SuggestionsController.php';
+require_once __DIR__ . '/SuggestionsBox.php';
 
 // The inputs that carry a price row, without an edit of the form in Contact Form 7.
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );

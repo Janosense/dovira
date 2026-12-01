@@ -23,7 +23,9 @@
 - 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
-- 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · Site-search 4.3 handles a suggestion that leads to the page already open, only at another row: the list closes, but the opened mobile menu stays over the page.
+- 2026-12-01 · Site-search 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
@@ -43,6 +45,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 4 Step 2 — The list under the header search
+- **Changed:** The header search suggests while typing, in the desktop and in the mobile form: `SuggestionsBox` prints the closed list, `suggestions.js` over `suggestions-logic.js` asks the route, fills it with real links and records a chosen item. `BookingButton` and the booking dialog work without a price row, and the dialog is printed on every page with the ordinary header while a booking form is named.
+- **Decisions:** [site-search] A suggestion without a price says «за телефоном» and prints no phone
+- **Shared code:** `template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of the 8 Polylang strings and the suggestion that leads to the page already open (4.3); closed the 4.2 half of the item about real links.
 
 ## 2026-12-01 — [site-search] Sprint 4 Step 1 — The suggestions route
 - **Changed:** `GET dovira/v1/site-search/suggestions` answers the price pages, the price rows and the services of this city that a query suggests, with the address of the results page. A price row has an address, its place in the price list of the copy shown (`PriceRowAddress`), which no page prints yet.
