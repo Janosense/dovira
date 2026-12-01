@@ -46,7 +46,7 @@ none
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)
 - [x] **1. Normalizer.** `Normalizer` in `inc/features/site-search/` turns a query or a title into its words: case, apostrophes (dropped, so a word typed without one is the same word), «ґ»/«г», «ё»/«е», punctuation and spaces; invalid UTF-8 gives no words. Required by `bootstrap.php` → `feat(site-search): normalize a query and a title into words`
-- [ ] **2. The rule.** `Title` (a Ukrainian and a Russian form, either may be empty), `Limits` (the two filter values) and `Matcher` in the same directory: a title is found when every counted word of the query is in one and the same form; a query with no counted word finds nothing → `feat(site-search): decide by one rule whether a query finds a title`
+- [x] **2. The rule.** `Title` (a Ukrainian and a Russian form, either may be empty), `Limits` (the two filter values) and `Matcher` in the same directory: a title is found when every counted word of the query is in one and the same form; a query with no counted word finds nothing → `feat(site-search): decide by one rule whether a query finds a title`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/site-search/Normalizer.php`, `Title.php`, `Limits.php`, `Matcher.php` (new), `bootstrap.php`
 - `wp-content/themes/dovira/tests/Unit/SiteSearch/NormalizerTest.php`, `MatcherTest.php`, `LimitsTest.php` (new); `tests/Unit/SiteSearch/.gitkeep` removed
