@@ -72,4 +72,13 @@ final class ConversationMessageTest extends TestCase {
 			dovira_conversation_telegram_message( 6 )
 		);
 	}
+
+	public function test_the_price_row_is_a_line_of_its_own_escaped_for_telegram_html(): void {
+		$this->on_site( 'https://dovira.vet' );
+
+		self::assertSame(
+			dovira_conversation_telegram_message( 6 ) . "\nЗапис на: Об&#039;єм &lt;5 кг &amp; &amp;laquo;A&amp;raquo; — Хірургія",
+			dovira_conversation_telegram_message( 6, "Об'єм <5 кг & &laquo;A&raquo; — Хірургія" )
+		);
+	}
 }

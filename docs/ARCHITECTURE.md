@@ -73,12 +73,12 @@ translations. Constraints every step respects:
 - `FIXED`
 
 ### Form submission → record → Telegram
-- **Started by:** Contact Form 7 form 6 (contact) or 1430 (franchise) on `wpcf7_submit`, form 1399 (vacancy) on `wpcf7_before_send_mail`, or `POST dovira/v1/questionary/save`.
-1. A contact or franchise submission whose status is `mail_sent` (any status in DDEV) becomes a `conversation` post, the franchise one titled with the prefix «Франшиза: ».
+- **Started by:** Contact Form 7 form 6 or 1692 (contact, uk and ru), 1430 or 1695 (franchise, uk and ru) or the form the setting `booking_form` names in either language (a contact form too) on `wpcf7_submit`, form 1399 (vacancy) on `wpcf7_before_send_mail`, or `POST dovira/v1/questionary/save`.
+1. A contact or franchise submission whose status is `mail_sent` (in DDEV any but `validation_failed` and `acceptance_missing`) becomes a `conversation` post, the franchise one titled with the prefix «Франшиза: ».
 2. A vacancy submission becomes an `application` post with status `new` and the vacancy id from the shortcode attribute, and its CV is added with `media_handle_sideload()`.
 3. A questionnaire request is checked for its 13 required fields before anything is written, then becomes a `questionary` post and answers `{success, message, post_id}`.
-4. The post's ACF fields are written with `update_field()`.
-5. Only after that the message is built — a conversation's names the city from the site URL and links to the install's own admin list — and `dovira_telegram_notify()` sends it.
+4. The post's ACF fields are written with `update_field()`; a submission of the form of `booking_form` also writes the price row its hidden inputs name (`BookingRow`) into `price_row`.
+5. Only after that the message is built — a conversation's names the city from the site URL, links to the install's own admin list and gives the price row a line of its own — and `dovira_telegram_notify()` sends it.
 6. `dovira_telegram_notify()` sends to every chat in the option `telegram_bot_chats`, then once to `DOVIRA_TELEGRAM_CHAT_ID` with `message_thread_id` = `DOVIRA_TELEGRAM_THREAD_ID` when set, a subscribed chat that is that chat getting it only in the thread.
 7. The send's result is ignored: without the bot token nothing is sent and one `error_log` line names the constant, and the record stays saved.
 - **State kept in:** the `conversation`, `application`, `questionary` posts.

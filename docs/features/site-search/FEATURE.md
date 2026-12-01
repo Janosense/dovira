@@ -27,7 +27,7 @@ Staff members are not part of this feature.
 | Matching: `Matcher`, `Title`, `Normalizer`, `Limits` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources: `PriceRows`, `PriceRow`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; what a query finds in this city |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
-| Booking | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
+| Booking: `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page | `inc/features/site-search/`, page template «Сторінка ціни» of `service` | the page of a priced item and the rows that name it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |

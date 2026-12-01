@@ -71,15 +71,16 @@
 | taxonomy `service-city` | — | |
 
 ### conversation
-- **Purpose:** a contact-form or franchise-form submission (post type, not queryable, `capability_type` conversation).
+- **Purpose:** a contact-form, franchise-form or booking-form submission (post type, not queryable, `capability_type` conversation).
 - **Written by:** `dovira_wpcf7_submit_action()`; staff in wp-admin (`is_processed`, `note`); `dovira-bridge/v1` (processed status); `responsible_persons` by the `the_editor_content` filter.
 
 | Column | Type | Notes |
 |---|---|---|
-| `post_title` | — | `{name} \| {phone}`, prefix `Франшиза: ` for form 1430 |
+| `post_title` | — | `{name} \| {phone}`, prefix `Франшиза: ` for forms 1430 and 1695 |
 | `is_processed` | true_false | |
 | `note` | textarea | |
-| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from form 6 only |
+| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from every form but the franchise ones |
+| `price_row` | text | `{row title} — {service title}`; empty unless the booking form named a row |
 | `processing_date` | postmeta, int | set when processed, 0 otherwise |
 | `responsible_persons` | postmeta, array `{user_id: {name, email}}` | |
 
@@ -122,7 +123,7 @@
 | name | — | not Polylang-translatable; a Polylang string `service-city-{term_id}` (group «Dovira: Cities») |
 
 ### options page `acf-options-settings`
-- **Purpose:** contacts per city and the global social links (ACF options page «Settings», per language).
+- **Purpose:** contacts per city, the global social links and the booking form (ACF options page «Settings», per language).
 - **Written by:** wp-admin; `wp dovira translate-options`.
 
 | Column | Type | Notes |
@@ -130,6 +131,7 @@
 | `contacts_main_phone`, `contacts_telegram`, `contacts_viber` | text | |
 | `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_iframe`, `email`, `instagram_link` | |
 | `social_links` | repeater: `url`, `is_icon_image_file`, `icon_image`, `icon_svg_tag` | |
+| `booking_form` | select | null; the id of a Contact Form 7 form |
 
 ### options `telegram_bot_chats`, `telegram_webhook_data`
 - **Purpose:** the chats subscribed to form notifications, and the raw updates of the theme bot's webhook.
