@@ -3,12 +3,12 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 1, Step 1: Delta-audit of the search   (status: approved, in progress)
+## Plan — Sprint 1, Step 1: Delta-audit of the search   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)
 - [x] **1. Delta-audit.** Re-read on the task branch the `FEATURE.md` → Fit of `core`, `search-stats`, `content-mcp`, `city-popup` and the files of Checks → Shared code; correct that list where the code differs, and carry its "later steps" notes into the verification guide in plain words. The one dependency the Fit does not name yet (`key_words_services`) is added → `docs(site-search): name the service keywords in the feature's fit`
-- [ ] **2. Bootstrap and test directories.** Create `inc/features/site-search/bootstrap.php` (file comment only, no hook, nothing required) and its block in `functions.php` after content-mcp's; create `tests/Unit/SiteSearch/` and `tests/js/site-search/`, each with a `.gitkeep`. **Touches shared code — may affect other features:** `functions.php`, consumed by `core`, `search-stats`, `city-popup`, `content-mcp` → `feat(site-search): register the empty feature`
+- [x] **2. Bootstrap and test directories.** Create `inc/features/site-search/bootstrap.php` (file comment only, no hook, nothing required) and its block in `functions.php` after content-mcp's; create `tests/Unit/SiteSearch/` and `tests/js/site-search/`, each with a `.gitkeep`. **Touches shared code — may affect other features:** `functions.php`, consumed by `core`, `search-stats`, `city-popup`, `content-mcp` → `feat(site-search): register the empty feature`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/site-search/bootstrap.php` (new)
 - `wp-content/themes/dovira/functions.php`
