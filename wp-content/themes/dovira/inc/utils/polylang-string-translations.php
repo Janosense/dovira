@@ -29,7 +29,7 @@ $strings = [
 	'Team',
 	'Job Applying', // Заявка на вакансію
 	'Search', // Пошук
-	'Services found', // Знайдені сервіси
+	'Prices', // Ціни
 	'Get a price', // Дізнатись ціну
 	'Services found in', // Сервіси знайдено в
 	'More', // Детальніше

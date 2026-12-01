@@ -1,0 +1,6 @@
+/* A found price row on the results page: the service above the row's title. */
+.sub-service__service {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--color-gray);
+}

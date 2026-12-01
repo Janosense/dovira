@@ -11,7 +11,8 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-01 · Site-search 1.3 looks a city's phone up by the translated city name, as `single-service.php` does: `search.php` compares the untranslated `service-city` name, so a Russian page may show no phone.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Site-search 3.1 / 3.3 settle what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry a row's untranslated values over from the Ukrainian copy.
 - 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
@@ -34,6 +35,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 1 Step 3 — Price rows on the results page
+- **Changed:** `search.php` lists the price rows `dovira\SiteSearch\PriceSearch` finds — by the matching rule over the paired uk / ru rows (`PriceRows`), only those of this install's city, in the language of the page, with the Ukrainian row's price or the city's phone — and escapes the query in the heading. Service tiles and the other sections are found as before.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php` (`Prices` in, `Services found` out), `source/styles/app.css` and the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the `Prices` string and the differing prices; closed the 1.3 phone lookup.
+
+Sprint 1 complete — site-search/sprint-1-prices-in-search merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 1 Step 2 — The matching rule
 - **Changed:** `dovira\SiteSearch` decides whether a query finds a title (`Matcher` over a `Title` of two forms, words by `Normalizer`, `Limits` from two filters); nothing calls it yet. On the local database every Ukrainian service with price rows has a Russian copy with as many rows (722 rows), so the verification guide's remark about one service with differing rows is mistaken: that service has no rows and no Russian copy.

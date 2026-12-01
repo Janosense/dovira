@@ -16,7 +16,7 @@ changes the remembered city. It never changes what an address shows.
 - **Code path:** `wp-content/themes/dovira/inc/features/city-popup/` (JS in `source/scripts/features/city-popup/`, styles in `source/styles/features/city-popup/`, tests in `tests/Unit/CityPopup/` and `tests/js/city-popup/`)
 - **Entry point:** `inc/features/city-popup/bootstrap.php`, required by one line in `functions.php`
 - **Depends on:** `template-parts/header/site-header.php` (the switcher's links carry `data-city`); `source/scripts/app.js` and `source/styles/app.css` (import the module and its styles); `inc/utils/polylang-string-translations.php` (its four strings, keyed in Ukrainian, the city names reusing the «Dovira: Cities» translations); `.button` and the `colors.css` tokens; Polylang (`pll_get_post()`, `pll_current_language()`, `pll__()`); the Ukrainian pages `news`, `services`, `contacts` and the `service` rewrite base; `bin/check.sh` and the theme's `package.json` (Vitest)
-- **Exposes:** the filter `dovira_city_popup_days` (int days, default 90, below 1 falls back); the query marker `city-popup=1`, understood on a 404 under the service base; `data-city="kharkiv|kyiv"` on any link saves that city on click
+- **Exposes:** the filter `dovira_city_popup_days` (int days, default 90, below 1 falls back); the query marker `city-popup=1`, understood on a 404 under the service base; `data-city="kharkiv|kyiv"` on any link saves that city on click; `Sites::city()`, the city of this install from its site URL
 
 ## Structure
 | Module | Where | Responsibility |

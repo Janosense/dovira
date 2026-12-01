@@ -1,0 +1,93 @@
+<?php
+/**
+ * Tests for dovira\SiteSearch\PriceRows.
+ */
+
+declare( strict_types=1 );
+
+namespace dovira\Tests\Unit\SiteSearch;
+
+use Brain\Monkey\Functions;
+use dovira\SiteSearch\PriceRow;
+use dovira\SiteSearch\PriceRows;
+use dovira\SiteSearch\Title;
+use dovira\Tests\TestCase;
+
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
+
+/**
+ * Which rows there are to find, and how the copies' rows pair up.
+ */
+final class PriceRowsTest extends TestCase {
+
+	private const UK_ID = 60;
+	private const RU_ID = 160;
+
+	/**
+	 * One service with the given rows in each copy.
+	 *
+	 * @param list<array<string, mixed>> $uk
+	 * @param list<array<string, mixed>> $ru
+	 */
+	private function service( array $uk, array $ru, string $ru_status = 'publish' ): void {
+		Functions\when( 'get_posts' )->alias(
+			static function ( array $args ): array {
+				self::assertSame( [ 'service', 'publish', 'uk' ], [ $args['post_type'], $args['post_status'], $args['lang'] ] );
+
+				return [ (object) [ 'ID' => self::UK_ID, 'post_title' => 'Ендоскопія' ] ];
+			}
+		);
+		Functions\when( 'pll_get_post' )->justReturn( self::RU_ID );
+		Functions\when( 'get_post' )->justReturn( (object) [ 'ID' => self::RU_ID, 'post_title' => 'Эндоскопия', 'post_status' => $ru_status ] );
+		Functions\when( 'dovira_get_acf_field' )->alias(
+			static fn( string $name, int $id ): array => self::RU_ID === $id ? $ru : $uk
+		);
+	}
+
+	/**
+	 * @return list<array{string, string}> The service and the title shown of every row.
+	 */
+	private static function shown( string $lang ): array {
+		return array_map( static fn( PriceRow $row ): array => [ $row->service, $row->name ], PriceRows::all( $lang ) );
+	}
+
+	public function test_the_rows_of_one_position_are_one_row(): void {
+		$this->service(
+			[ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування', 'price' => '700' ] ],
+			[ [ 'title' => 'Вакцинация' ], [ 'title' => 'Чипирование', 'price' => '650' ] ]
+		);
+
+		$this->assertSame( [ [ 'Ендоскопія', 'Вакцинація' ], [ 'Ендоскопія', 'Чіпування' ] ], self::shown( 'uk' ) );
+		$this->assertSame( [ [ 'Эндоскопия', 'Вакцинация' ], [ 'Эндоскопия', 'Чипирование' ] ], self::shown( 'ru' ) );
+
+		foreach ( [ 'uk', 'ru' ] as $lang ) {
+			$row = PriceRows::all( $lang )[1];
+			$this->assertEquals( new Title( 'Чіпування', 'Чипирование' ), $row->title );
+			$this->assertSame( '700', $row->prices['price'], 'The price is the Ukrainian row\'s.' );
+		}
+	}
+
+	public function test_copies_with_a_different_number_of_rows_are_not_paired(): void {
+		$this->service(
+			[ [ 'title' => 'Вакцинація', 'price' => '500' ], [ 'title' => 'Чіпування' ] ],
+			[ [ 'title' => 'Чипирование', 'price' => '650' ] ]
+		);
+
+		$this->assertSame( [ [ 'Ендоскопія', 'Вакцинація' ], [ 'Ендоскопія', 'Чіпування' ] ], self::shown( 'uk' ) );
+		$this->assertEquals( new Title( 'Вакцинація' ), PriceRows::all( 'uk' )[0]->title );
+
+		$this->assertSame( [ [ 'Эндоскопия', 'Чипирование' ] ], self::shown( 'ru' ) );
+		$this->assertEquals( new Title( '', 'Чипирование' ), PriceRows::all( 'ru' )[0]->title );
+		$this->assertSame( '650', PriceRows::all( 'ru' )[0]->prices['price'] );
+	}
+
+	public function test_a_copy_that_is_not_published_gives_nothing(): void {
+		$this->service( [ [ 'title' => 'Вакцинація' ] ], [ [ 'title' => 'Вакцинация' ] ], 'draft' );
+
+		$this->assertEquals( new Title( 'Вакцинація' ), PriceRows::all( 'uk' )[0]->title );
+		$this->assertSame( [], PriceRows::all( 'ru' ) );
+	}
+}

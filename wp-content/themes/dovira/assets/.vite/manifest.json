@@ -9,7 +9,7 @@
     ]
   },
   "source/main.js": {
-    "file": "main.ctkqaZCv.js",
+    "file": "main.kru2t1Ul.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -31,7 +31,7 @@
       "source/scripts/features/city-popup/city-popup.js"
     ],
     "css": [
-      "main.B8DBGezb.css"
+      "main.BHjs7Rq6.css"
     ]
   },
   "source/scripts/features/city-popup/city-popup.js": {

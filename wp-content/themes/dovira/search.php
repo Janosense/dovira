@@ -19,25 +19,8 @@
 			<?php
 			$search_query_var = get_query_var( 's' );
 			global $posts;
-			$sub_services = [];
-			$services     = get_posts( array(
-				'numberposts' => - 1,
-				'post_type'   => 'service',
-			) );
-
-			if ( ! empty( $services ) ) :
-				foreach ( $services as $service ) :
-					$prices = dovira_get_acf_field( 'prices', $service->ID );
-					if ( ! empty( $prices ) ) :
-						foreach ( $prices as $price ) :
-							similar_text( strtolower( $price['title'] ), strtolower( $search_query_var ), $percent );
-							if ( str_contains( strtolower( $price['title'] ), strtolower( $search_query_var ) ) || $percent >= 70 ) :
-								$sub_services[] = $price;
-							endif;
-						endforeach;
-					endif;
-				endforeach;
-			endif;
+			// Feature site-search: the one rule that finds price rows, in this site's city.
+			$sub_services = \dovira\SiteSearch\PriceSearch::find( $search_query_var, pll_current_language( 'slug' ) );
 
 			$search_posts  = [];
 			$posts_by_meta = get_posts( [
@@ -80,55 +63,41 @@
 				<div class="wrapper">
 					<div class="section__header">
 						<h2 class="heading heading--h3 search-results__heading"><?= dovira_translate_string( 'Search results for' ); ?>:
-							<span><?= $search_query_var; ?></span></h2>
+							<span><?= esc_html( $search_query_var ); ?></span></h2>
 					</div>
-					<?php if ( ! empty( $sub_services ) ) :
-						$cities = get_terms( array(
-							'taxonomy'   => 'service-city',
-							'hide_empty' => false,
-						) ); ?>
+					<?php if ( ! empty( $sub_services ) ) : ?>
 						<div class="search-results__holder">
-							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('Services found'); ?>:</h3>
+							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string( 'Prices' ); ?>:</h3>
 							<ul class="search-results__sub-services">
 								<?php foreach ( $sub_services as $sub_service ) : ?>
 									<li class="search-results__sub-service sub-service">
 										<div class="sub-service__description">
-											<h3 class="heading heading--h5"><?= $sub_service['title']; ?></h3>
-											<p class="text"><?= $sub_service['description']; ?></p>
-											<?php if ( isset( $sub_service['linked_page'] ) && ! empty( $sub_service['linked_page'] ) ) : ?>
-												<a href="<?= $sub_service['linked_page']['url']; ?>"
+											<p class="sub-service__service"><?= esc_html( $sub_service['service'] ); ?></p>
+											<h3 class="heading heading--h6"><?= esc_html( $sub_service['title'] ); ?></h3>
+											<?php if ( '' !== $sub_service['description'] ) : ?>
+												<p class="text"><?= esc_html( $sub_service['description'] ); ?></p>
+											<?php endif; ?>
+											<?php if ( ! empty( $sub_service['linked_page'] ) ) : ?>
+												<a href="<?= esc_url( $sub_service['linked_page']['url'] ); ?>"
 												   class="sub-service__linked-page"
-												   target="<?= $sub_service['linked_page']['target']; ?>">
-													<?= $sub_service['linked_page']['title']; ?>
+												   target="<?= esc_attr( $sub_service['linked_page']['target'] ); ?>">
+													<?= esc_html( $sub_service['linked_page']['title'] ); ?>
 												</a>
 											<?php endif; ?>
 										</div>
 										<div class="sub-service__prices">
-											<?php foreach ( $cities as $city ) : ?>
-												<div class="sub-service__price">
-													<span class="sub-service__price-city"><?= $city->name; ?></span>
-													<?php $price = $sub_service['is_price_general'] ? $sub_service['price'] : $sub_service['city_prices'][ 'price_city_' . $city->term_id ];
-													if ( empty( $price ) ) :
-														$contacts = dovira_get_acf_field( 'contacts_cities', 'option' );
-														$phone   = '';
-														if ( ! empty( $contacts ) ) :
-															foreach ( $contacts as $contact ) :
-																if ( $contact['city'] === $city->name ) :
-																	$phone = $contact['phones'][0]['number'];
-																	break;
-																endif;
-															endforeach;
-														endif; ?>
-														<div class="sub-service__price-empty"><?= dovira_translate_string('Get a price'); ?>:<br>
-															<span><?= $phone; ?></span></div>
-													<?php else: ?>
-														<div class="sub-service__price-amount">
-															<?= $price; ?>
-															<span><?= dovira_translate_string( 'UAH' ); ?></span>
-														</div>
-													<?php endif; ?>
-												</div>
-											<?php endforeach; ?>
+											<div class="sub-service__price">
+												<span class="sub-service__price-city"><?= esc_html( $sub_service['city'] ); ?></span>
+												<?php if ( null === $sub_service['price'] ) : ?>
+													<div class="sub-service__price-empty"><?= dovira_translate_string( 'Get a price' ); ?>:<br>
+														<span><?= esc_html( $sub_service['phone'] ); ?></span></div>
+												<?php else : ?>
+													<div class="sub-service__price-amount">
+														<?= esc_html( $sub_service['price'] ); ?>
+														<span><?= dovira_translate_string( 'UAH' ); ?></span>
+													</div>
+												<?php endif; ?>
+											</div>
 										</div>
 									</li>
 								<?php endforeach; ?>
