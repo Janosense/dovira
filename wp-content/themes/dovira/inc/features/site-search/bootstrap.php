@@ -23,6 +23,7 @@ require_once __DIR__ . '/../content-mcp/CityPrice.php';
 require_once __DIR__ . '/BookingForm.php';
 require_once __DIR__ . '/BookingRow.php';
 require_once __DIR__ . '/BookingDialog.php';
+require_once __DIR__ . '/BookingButton.php';
 
 // The inputs that carry a price row, without an edit of the form in Contact Form 7.
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );

@@ -99,6 +99,7 @@
 												<?php endif; ?>
 											</div>
 										</div>
+										<?= \dovira\SiteSearch\BookingButton::html( $sub_service ); ?>
 									</li>
 								<?php endforeach; ?>
 							</ul>
