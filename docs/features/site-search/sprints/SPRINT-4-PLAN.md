@@ -81,7 +81,7 @@ none
 - A suggestion may lead to the page already open, only at another row → choosing one closes the list; the opened mobile menu is left to 4.3.
 - The number of prices needs three plural forms → three Polylang strings, chosen by `Intl.PluralRules` of the page's language.
 
-## Plan — Sprint 4, Step 3: A suggestion opens the price list at its row   (status: approved, in progress)
+## Plan — Sprint 4, Step 3: A suggestion opens the price list at its row   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-4-row-address` ← `master`
 ### Tasks (ordered)
@@ -114,3 +114,6 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The mark is the browser's own `:target`, so it lasts as long as the address and goes with it; the browser module only opens the tab, clears the filter, closes the mobile menu and scrolls when it changed something.
+- The tab, the filter and the mobile menu are changed by clicking their own buttons, so that `init-service-price-lists.js` and `toggle-mobile-nav.js` keep their state and stay as they are.
