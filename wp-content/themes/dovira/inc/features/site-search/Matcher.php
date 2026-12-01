@@ -20,6 +20,11 @@ final class Matcher {
 		);
 	}
 
+	/** Whether the query holds a word that counts; without one it finds nothing. */
+	public function has_words(): bool {
+		return [] !== $this->words;
+	}
+
 	/**
 	 * Every counted word of the query is in one and the same form of the
 	 * title. A query without a counted word finds nothing.

@@ -21,14 +21,22 @@ final class PriceSearch {
 
 		$matcher = new Matcher( $query, Limits::current() );
 
-		$found = [];
-		foreach ( PriceRows::all( $lang ) as $row ) {
-			if ( $row->offered_in( $city->term_id ) && self::is_found( $matcher, $row ) ) {
-				$found[] = $city->shown( $row );
-			}
-		}
+		return array_map( [ $city, 'shown' ], self::among( PriceRows::all( $lang ), $matcher, $city ) );
+	}
 
-		return $found;
+	/**
+	 * The rows the query finds in the city.
+	 *
+	 * @param list<PriceRow> $rows
+	 * @return list<PriceRow>
+	 */
+	public static function among( array $rows, Matcher $matcher, SiteCity $city ): array {
+		return array_values(
+			array_filter(
+				$rows,
+				static fn( PriceRow $row ): bool => $row->offered_in( $city->term_id ) && self::is_found( $matcher, $row )
+			)
+		);
 	}
 
 	/** By the row's own title, or by the title of the price page it links to — never by both together. */

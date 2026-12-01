@@ -9,6 +9,7 @@ namespace dovira\Tests\Unit\SiteSearch;
 
 use Brain\Monkey\Functions;
 use dovira\SiteSearch\PriceRow;
+use dovira\SiteSearch\PriceRowAddress;
 use dovira\SiteSearch\PriceRows;
 use dovira\SiteSearch\Title;
 use dovira\Tests\TestCase;
@@ -19,6 +20,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.php';
 
 /**
  * Which rows there are to find, and how the copies' rows pair up.
@@ -99,6 +101,19 @@ final class PriceRowsTest extends TestCase {
 		$this->assertSame( [ [ 'Эндоскопия', 'Чипирование' ] ], self::shown( 'ru' ) );
 		$this->assertEquals( new Title( '', 'Чипирование' ), PriceRows::all( 'ru' )[0]->title );
 		$this->assertSame( '650', PriceRows::all( 'ru' )[0]->prices['price'] );
+	}
+
+	public function test_the_address_of_a_row_is_its_place_in_the_copy_shown(): void {
+		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/?p=$id" );
+
+		$addresses = static fn( string $lang ): array => array_map( [ PriceRowAddress::class, 'of' ], PriceRows::all( $lang ) );
+
+		$this->service( [ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування' ] ], [ [ 'title' => 'Вакцинация' ], [ 'title' => 'Чипирование' ] ] );
+		$this->assertSame( [ 'https://dovira.vet/?p=60#price-1', 'https://dovira.vet/?p=60#price-2' ], $addresses( 'uk' ) );
+		$this->assertSame( [ 'https://dovira.vet/?p=160#price-1', 'https://dovira.vet/?p=160#price-2' ], $addresses( 'ru' ) );
+
+		$this->service( [ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування' ] ], [ [ 'title' => 'Чипирование' ] ] );
+		$this->assertSame( [ 'https://dovira.vet/?p=160#price-1' ], $addresses( 'ru' ), 'The place in its own copy.' );
 	}
 
 	public function test_a_copy_that_is_not_published_gives_nothing(): void {

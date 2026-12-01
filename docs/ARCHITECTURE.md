@@ -25,7 +25,7 @@ translations. Constraints every step respects:
 |---|---|---|---|---|
 | Public pages | `header.php`, `footer.php`, `index.php`, `single*.php`, `search.php`, `404.php`, `templates/*.php`, `template-parts/**` | classic PHP templates of every public screen | branch on the city other than through the site URL | core, search-stats, city-popup |
 | Back office | wp-admin: post-type lists and columns in `inc/utils/{conversation,application,questionary}.php`, options page «Settings», role `customer_support_specialist` (`inc/custom-roles/`) | staff edit content and process records | define ACF field groups in the admin UI | core |
-| REST `dovira/v1` | controllers in `inc/rest-api/` and the features, registered in `inc/rest-api.php` | public JSON endpoints the theme's own pages call, and the Telegram webhook | write before every required field is validated | core, search-stats |
+| REST `dovira/v1` | controllers in `inc/rest-api/` and the features, registered in `inc/rest-api.php` | public JSON endpoints the theme's own pages call, and the Telegram webhook | write before every required field is validated | core, search-stats, site-search |
 | MCP server `mcp/dovira` | `inc/features/content-mcp/` on plugin `mcp-adapter` | the content connector's tools, as the connected user | expose an ability that is not `dovira/*` | content-mcp |
 | REST `dovira-bridge/v1` | plugin `wp-content/plugins/dovira-bridge-conversations/` (one file) | lets the outside app Dovira Bridge read conversations and set their processed status, as a user with `edit_others_conversations` | store data of its own | — (outside caller) |
 | WP-CLI `wp dovira …` | `inc/cli.php`, `inc/cli/` | AI translation uk → ru and translation bundles | run outside WP-CLI | core |

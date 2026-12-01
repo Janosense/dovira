@@ -26,9 +26,19 @@ final class PricePage {
 	 */
 	public static function of( int $page_id, string $lang ): self {
 		$city = SiteCity::current();
-		$rows = [];
 
-		foreach ( null === $city ? [] : PriceRows::all( $lang ) as $row ) {
+		return self::among( null === $city ? [] : PriceRows::all( $lang ), $page_id, $city );
+	}
+
+	/**
+	 * The page over rows already read.
+	 *
+	 * @param list<PriceRow> $all  The rows of the page's language.
+	 * @param SiteCity|null  $city This install's city.
+	 */
+	public static function among( array $all, int $page_id, ?SiteCity $city ): self {
+		$rows = [];
+		foreach ( null === $city ? [] : $all as $row ) {
 			if ( $row->price_page === $page_id && $row->offered_in( $city->term_id ) ) {
 				$rows[] = $city->shown( $row );
 			}

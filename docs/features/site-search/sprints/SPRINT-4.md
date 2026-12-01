@@ -31,7 +31,7 @@ to that row; a query that finds nothing shows the city's phone and
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — The suggestions route
+### [x] Step 1 — The suggestions route
 - **Tasks:**
   - `GET dovira/v1/site-search/suggestions` with the query and the language, registered in `inc/rest-api.php` — touches shared code.
   - The answer holds three groups in this order: price pages (title, parent service, price or «від» price or none), price rows (title, service, this city's price or none, the address of the service's price list at that row), services (title, the number of matching prices, the address at the first matching row), and the address of the results page.
