@@ -16,6 +16,7 @@ require_once __DIR__ . '/PricePageFields.php';
 require_once __DIR__ . '/PricePageLink.php';
 require_once __DIR__ . '/PriceRow.php';
 require_once __DIR__ . '/PriceRows.php';
+require_once __DIR__ . '/PriceRowAddress.php';
 require_once __DIR__ . '/SiteCity.php';
 require_once __DIR__ . '/PriceSearch.php';
 

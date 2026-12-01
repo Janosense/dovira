@@ -8,6 +8,8 @@ namespace dovira\SiteSearch;
 final class PriceRow {
 
 	/**
+	 * @param int                  $post_id     The service's copy the row is shown from.
+	 * @param int                  $index       The row's place in that copy's price list, from 0.
 	 * @param Title                $title       What the rule looks in.
 	 * @param string               $service     The service's title, in the language shown.
 	 * @param string               $name        The row's title, in the language shown.
@@ -18,6 +20,8 @@ final class PriceRow {
 	 * @param array<string, mixed> $prices      The ACF row the cities and the price are read from.
 	 */
 	public function __construct(
+		public readonly int $post_id,
+		public readonly int $index,
 		public readonly Title $title,
 		public readonly string $service,
 		public readonly string $name,
