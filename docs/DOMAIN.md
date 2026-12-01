@@ -146,7 +146,7 @@
 - A query that is a word of a quick link shows that link above the results.
 - In the results an exact match comes first and blog articles last.
 - A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose.
-- A price-list filter that finds nothing in its service lists what the other services have.
+- A price-list filter that finds nothing in its service lists what the other services have: every price row of this city the header search's rule finds, and never a row of the service itself.
 
 ### City question
 - A blog reader is asked their city only when they tap a link to the services list, a service or the contacts page on a blog page — never when a page opens, never on another page.

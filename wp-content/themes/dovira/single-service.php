@@ -156,6 +156,10 @@
 							<?php $lists_index ++;
 						endif; ?>
 					<?php endforeach; ?>
+					<?php // Feature site-search: what the other services have, when the filter finds nothing. ?>
+					<?php if ( ! $post->post_parent ) : ?>
+						<?= \dovira\SiteSearch\ElsewhereBox::html( get_the_ID() ); ?>
+					<?php endif; ?>
 					<div class="loader loader--light loader--absolute">
 						<span class="loader__component"></span>
 					</div>

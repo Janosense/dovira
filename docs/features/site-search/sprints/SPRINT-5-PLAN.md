@@ -74,3 +74,40 @@ none
 - The three letters a filter needs are counted after normalization, without spaces and punctuation, as the suggestions count them.
 - The server's and the browser's normalization answer one list of texts, `tests/fixtures/site-search/normalization.json`.
 - `Suggestions::titles()` became `PriceRows::titles()`, and `Matcher` compares two words' lengths before their letters, because the services list now asks it about every row.
+
+## Plan — Sprint 5, Step 3: The price-list filter shows what other services have   (status: closed)
+### Branch
+`site-search/sprint-5-elsewhere` ← `master`
+### Tasks (ordered)
+- [x] **1. The route answers for outside a service.** `GET dovira/v1/site-search/suggestions` takes the optional `outside` (the id of a service's copy) and then answers only the group `prices`, with every found row of this city that stands in another service; `Suggestions`, `SuggestionsController`. → `feat(site-search): answer the price rows outside a service`
+- [x] **2. The list in the price list.** `ElsewhereBox` prints, under the price list of `single-service.php` that has a filter, the closed list with its texts, the route's address, the language, the service and this city's phone; `elsewhere-logic.js`, pure, decides when the route is asked and what is listed, `elsewhere.js` is the thin glue on the filter's field and its reset button, imported in `app.js` in its own `try`/`catch`; `elsewhere.css`; one new Polylang string; `npm run build`. **Touches shared code — may affect other features:** `single-service.php` (`core`, `search-stats`, `city-popup`), `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, `assets/` (every feature) → `feat(site-search): show what other services have when a price-list filter finds nothing`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/Suggestions.php`, `SuggestionsController.php`, `ElsewhereBox.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/single-service.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/scripts/features/site-search/elsewhere-logic.js`, `elsewhere.js` (new), `source/scripts/app.js`
+- `wp-content/themes/dovira/source/styles/features/site-search/elsewhere.css` (new), `source/styles/app.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/SuggestionsTest.php`, `SuggestionsControllerTest.php`, `tests/js/site-search/elsewhere-logic.test.js` (new)
+- `docs/API.md`, `docs/features/site-search/FEATURE.md`, `docs/DOMAIN.md`
+### Tests to write
+- `SuggestionsTest` (Theme unit) — asked for outside a service, every found row of the other services is answered, however many, and never a row of that service, a price page or a service
+- `SuggestionsControllerTest` (Theme unit) — a malformed `outside` is refused before any read
+- `elsewhere-logic.test.js` (Theme JS unit) — a filter that finds a row here asks for nothing and lists nothing; one that finds none lists the answer; an answer for an older text is never listed; a cleared filter closes the list; an answer without rows shows nothing; a row without a price carries the city's phone
+### Docs to update
+- `docs/API.md` → Exposed: the suggestions row (task 1)
+- `docs/features/site-search/FEATURE.md` → Structure: the Suggestions row, the Browser modules row (task 2)
+- `docs/DOMAIN.md` → Rules → Site search: the sentence about what is listed from the other services (task 1)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the route answers at most three price rows → asked with `outside`, it answers every found one, as DOMAIN says the filter lists what the other services have
+- Design: deviation: `Service--filter-found-elsewhere` draws no row without a price → the words and the city's phone of the price list (Domain invariant 6)
+- Design: deviation: no artboard draws a query nothing anywhere answers → no list, the price list stays empty as before
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `single-service.php`, `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- The list has its own module on the filter's field, so `init-service-price-lists.js` stays as it is; whether a row is kept is asked of `filter-logic.js` again, not read from the page.
+- An answer belongs to the normalized text, so a space typed after a word neither asks again nor closes the list.
+- A row without a price has the phone of the price list, not the «за телефоном» of the suggestions: the list is printed on a page (DECISIONS 2026-12-01 — A suggestion without a price …).

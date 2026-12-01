@@ -64,4 +64,13 @@
   } catch (error) {
     console.error(error);
   }
+
+  // Feature site-search: what the other services have, on its own for the same reason.
+  try {
+    const {initElsewhere} = await import('@scripts/features/site-search/elsewhere');
+
+    initElsewhere();
+  } catch (error) {
+    console.error(error);
+  }
 })();

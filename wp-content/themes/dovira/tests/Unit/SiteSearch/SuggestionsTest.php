@@ -203,6 +203,23 @@ final class SuggestionsTest extends TestCase {
 		);
 	}
 
+	public function test_outside_a_service_every_found_row_of_the_others_is_answered_and_nothing_else(): void {
+		Filters\expectApplied( 'dovira_site_search_suggestions_size' )->never();
+		$titles = static fn( int $outside, string $lang = 'uk' ): array => array_map(
+			static fn( array $items ): array => array_column( $items, 'title' ),
+			array_column( (array) Suggestions::find( 'стерилізація', $lang, $outside ), 'items', 'name' )
+		);
+
+		$this->assertSame(
+			[ 'prices' => [ 'Стерилізація кішки', 'Стерилізація суки до 5 кг', 'Стерилізація суки понад 5 кг', 'Стерилізація за оглядом' ] ],
+			$titles( 60 ),
+			'More than a group of the suggestions holds.'
+		);
+		$this->assertSame( [ 'prices' => [ 'Стерилізація лапароскопічно' ] ], $titles( 70 ) );
+		$this->assertSame( [ 'prices' => [ 'Стерилизация лапароскопически' ] ], $titles( 170, 'ru' ) );
+		$this->assertSame( [], Suggestions::find( 'гастроскопія', 'uk', 60 ), 'Found only in the service itself.' );
+	}
+
 	public function test_the_filters_give_the_sizes_and_the_shortest_query(): void {
 		$this->assertCount( 3, self::find( 'стерилізація' )['prices'] );
 

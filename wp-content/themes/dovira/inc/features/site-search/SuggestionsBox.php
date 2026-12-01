@@ -9,7 +9,7 @@ namespace dovira\SiteSearch;
  */
 final class SuggestionsBox {
 
-	private const ROUTE = 'dovira/v1/site-search/suggestions';
+	public const ROUTE = 'dovira/v1/site-search/suggestions';
 
 	/** The texts by the name the module reads them under; those of a number of prices by its plural form. */
 	private const TEXTS = [

@@ -138,6 +138,9 @@ final class SuggestionsControllerTest extends TestCase {
 			'too long'         => [ [ 'q' => str_repeat( 'с', 101 ), 'lang' => 'uk' ], 'site_search_invalid_query' ],
 			'no language'      => [ [ 'q' => 'стери' ], 'site_search_invalid_language' ],
 			'another language' => [ [ 'q' => 'стери', 'lang' => 'en' ], 'site_search_invalid_language' ],
+			'no service'       => [ [ 'q' => 'стери', 'lang' => 'uk', 'outside' => '0' ], 'site_search_invalid_service' ],
+			'not an id'        => [ [ 'q' => 'стери', 'lang' => 'uk', 'outside' => '60 or 1' ], 'site_search_invalid_service' ],
+			'several services' => [ [ 'q' => 'стери', 'lang' => 'uk', 'outside' => [ '60' ] ], 'site_search_invalid_service' ],
 		];
 	}
 }
