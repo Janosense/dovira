@@ -10,8 +10,8 @@ final class PriceSearch {
 	/**
 	 * @param string $query What the visitor typed.
 	 * @param string $lang  The language of the page, `uk` or `ru`.
-	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string}>
-	 *         As SiteCity::shown() gives them.
+	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string, service_id: int, address: string}>
+	 *         As SiteCity::shown() gives them, with the copy of the service the row stands in and its address there.
 	 */
 	public static function find( string $query, string $lang ): array {
 		$city = SiteCity::current();
@@ -21,7 +21,13 @@ final class PriceSearch {
 
 		$matcher = new Matcher( $query, Limits::current() );
 
-		return array_map( [ $city, 'shown' ], self::among( PriceRows::all( $lang ), $matcher, $city ) );
+		return array_map(
+			static fn( PriceRow $row ): array => $city->shown( $row ) + [
+				'service_id' => $row->post_id,
+				'address'    => PriceRowAddress::of( $row ),
+			],
+			self::among( PriceRows::all( $lang ), $matcher, $city )
+		);
 	}
 
 	/**
@@ -37,6 +43,17 @@ final class PriceSearch {
 				static fn( PriceRow $row ): bool => $row->offered_in( $city->term_id ) && self::is_found( $matcher, $row )
 			)
 		);
+	}
+
+	/**
+	 * Where the tile of a service leads: the first found row of each service.
+	 *
+	 * @param list<array{service_id: int, address: string, ...}> $found What find() gives.
+	 * @return array<int, string> The address by the service's id.
+	 */
+	public static function first_addresses( array $found ): array {
+		// array_column() keeps the last of equal keys.
+		return array_column( array_reverse( $found ), 'address', 'service_id' );
 	}
 
 	/** By the row's own title, or by the title of the price page it links to — never by both together. */

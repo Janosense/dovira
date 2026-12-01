@@ -55,4 +55,13 @@
   } catch (error) {
     console.error(error);
   }
+
+  // Feature site-search: a price list opened at a row, on its own for the same reason.
+  try {
+    const {initPriceRow} = await import('@scripts/features/site-search/price-row');
+
+    initPriceRow();
+  } catch (error) {
+    console.error(error);
+  }
 })();

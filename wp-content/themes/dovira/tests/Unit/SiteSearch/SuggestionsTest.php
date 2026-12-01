@@ -180,7 +180,7 @@ final class SuggestionsTest extends TestCase {
 
 	public function test_a_row_without_a_price_here_carries_no_amount(): void {
 		$this->assertSame(
-			[ [ 'title' => 'Стерилізація за оглядом', 'service' => 'Репродуктологія', 'price' => null, 'url' => 'https://dovira.vet/p70/#price-4' ] ],
+			[ [ 'title' => 'Стерилізація за оглядом', 'service' => 'Репродуктологія', 'price' => null, 'url' => 'https://dovira.vet/p70/#price-kharkiv-4' ] ],
 			self::find( 'за оглядом' )['prices']
 		);
 	}
@@ -193,8 +193,8 @@ final class SuggestionsTest extends TestCase {
 		);
 		$this->assertSame(
 			[
-				[ 'title' => 'Репродуктологія', 'count' => 4, 'url' => 'https://dovira.vet/p70/#price-1' ],
-				[ 'title' => 'Ендоскопія', 'count' => 1, 'url' => 'https://dovira.vet/p60/#price-2' ],
+				[ 'title' => 'Репродуктологія', 'count' => 4, 'url' => 'https://dovira.vet/p70/#price-kharkiv-1' ],
+				[ 'title' => 'Ендоскопія', 'count' => 1, 'url' => 'https://dovira.vet/p60/#price-kharkiv-2' ],
 			],
 			self::find( 'стерилізація' )['services'],
 			'Those with more rows first; a page below a service is not one.'

@@ -1,0 +1,14 @@
+/* Feature site-search: the row of a price list the page was opened at. */
+.service__price-item {
+  /* Clear of the header, fixed below 1280px, and of the main menu above it. */
+  scroll-margin-top: 140px;
+
+  &:target {
+    background-color: rgba(192, 111, 148, 0.08);
+    box-shadow: inset 4px 0 0 var(--color-violet-light);
+  }
+
+  &:last-child:target {
+    border-radius: 0 0 12px 12px;
+  }
+}

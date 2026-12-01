@@ -137,6 +137,7 @@
 - A query of fewer than three letters or digits is not searched for suggestions.
 - A price page is suggested by its own title or through a found price row that names it, and a service by its title or one of its found price rows, with the number of them.
 - A suggested price row or service opens the service's price list at that row.
+- A service tile of the results opens the service's price list at its first found row; without one, the service's page.
 - A query that is a word of a quick link shows that link above the results.
 - In the results an exact match comes first and blog articles last.
 - A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose.

@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Item 8 of `verification/sprint-4/step-3.md`: after the next deploy to an install whose price lists have two city tabs, a suggested row of the service already open opens the tab of this site's city.
+- 2026-12-01 · Item 9.3 of `verification/sprint-4/step-3.md`: after the next deploy of both cities, a row suggested on a `dovira.vet` blog page with the answer «Київ» opens `kyiv.dovira.vet` with no row marked.
 - 2026-12-01 · Site-search 3.3 was closed while `origin/dev` still stood at 72ba53e0 (2026-11-05): items 1–6 of `verification/sprint-3/step-3.md` (the connector's price-page tools called from claude.ai on `dev.dovira.vet`) are still to be seen once after a push to `dev`, before the production deploy; `dev`'s `wp-config.php` needs the dump folder and the Telegram constants first.
 - 2026-12-01 · Item 7 of `verification/sprint-3/step-3.md`: the next `wp dovira translate` of a service with named rows gives Russian rows that name the Russian pages.
 - 2026-12-01 · Site-search 3.1 and 3.2 were closed while the local database held no Russian price page (post 1791 has no `ru` copy, the Russian service 1646 is unchanged since June): item 5 of `verification/sprint-3/step-1.md` and item 3 of `step-2.md` are still to be seen once, before the deploy.
@@ -24,8 +26,6 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Site-search 4.3 handles a suggestion that leads to the page already open, only at another row: the list closes, but the opened mobile menu stays over the page.
-- 2026-12-01 · Site-search 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
@@ -45,6 +45,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 4 Step 3 — A suggestion opens the price list at its row
+- **Changed:** Every row of a price list carries an address that names this install's city (`PriceRowAddress`), in one tab only; `price-row.js` over `price-row-logic.js` opens the tab, clears the filter and closes the mobile menu for an addressed row, and `price-row.css` marks it by `:target`. A service tile of the results leads to the first found row of its service (`PriceSearch::first_addresses()`).
+- **Decisions:** —
+- **Shared code:** `single-service.php` (`core`, `search-stats`, `city-popup`); `search.php` (`core`, `search-stats`); `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened items 8 and 9.3 of this step's guide; closed the item about a suggestion that leads to the page already open and the one about a row ticked for two cities.
+
+Sprint 4 complete — site-search/sprint-4-suggestions merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 4 Step 2 — The list under the header search
 - **Changed:** The header search suggests while typing, in the desktop and in the mobile form: `SuggestionsBox` prints the closed list, `suggestions.js` over `suggestions-logic.js` asks the route, fills it with real links and records a chosen item. `BookingButton` and the booking dialog work without a price row, and the dialog is printed on every page with the ordinary header while a booking form is named.

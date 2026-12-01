@@ -21,6 +21,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.ph
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 
 /**
  * Which rows there are to find, and how the copies' rows pair up.
@@ -105,15 +106,16 @@ final class PriceRowsTest extends TestCase {
 
 	public function test_the_address_of_a_row_is_its_place_in_the_copy_shown(): void {
 		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/?p=$id" );
+		Functions\when( 'get_site_url' )->justReturn( 'https://dovira.vet' );
 
 		$addresses = static fn( string $lang ): array => array_map( [ PriceRowAddress::class, 'of' ], PriceRows::all( $lang ) );
 
 		$this->service( [ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування' ] ], [ [ 'title' => 'Вакцинация' ], [ 'title' => 'Чипирование' ] ] );
-		$this->assertSame( [ 'https://dovira.vet/?p=60#price-1', 'https://dovira.vet/?p=60#price-2' ], $addresses( 'uk' ) );
-		$this->assertSame( [ 'https://dovira.vet/?p=160#price-1', 'https://dovira.vet/?p=160#price-2' ], $addresses( 'ru' ) );
+		$this->assertSame( [ 'https://dovira.vet/?p=60#price-kharkiv-1', 'https://dovira.vet/?p=60#price-kharkiv-2' ], $addresses( 'uk' ) );
+		$this->assertSame( [ 'https://dovira.vet/?p=160#price-kharkiv-1', 'https://dovira.vet/?p=160#price-kharkiv-2' ], $addresses( 'ru' ) );
 
 		$this->service( [ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування' ] ], [ [ 'title' => 'Чипирование' ] ] );
-		$this->assertSame( [ 'https://dovira.vet/?p=160#price-1' ], $addresses( 'ru' ), 'The place in its own copy.' );
+		$this->assertSame( [ 'https://dovira.vet/?p=160#price-kharkiv-1' ], $addresses( 'ru' ), 'The place in its own copy.' );
 	}
 
 	public function test_a_copy_that_is_not_published_gives_nothing(): void {

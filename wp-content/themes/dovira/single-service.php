@@ -17,10 +17,17 @@
 			);
 		}
 
-		foreach ( $prices as $price ) {
+		// Feature site-search: a row is known by its place in the price list, and has its address in one tab.
+		$site_city = \dovira\SiteSearch\SiteCity::current()?->term_id;
+
+		foreach ( $prices as $index => $price ) {
+			$price_tabs = array_values( array_intersect( array_keys( $prices_data ), (array) $price['cities'] ) );
+
 			foreach ( $price['cities'] as $city ) {
 				if ( isset( $prices_data[ $city ] ) ) {
-					$prices_data[ $city ]['services'][] = $price;
+					$prices_data[ $city ]['services'][] = $price + array(
+						'address_id' => \dovira\SiteSearch\PriceRowAddress::id( $index, $city, $price_tabs, $site_city ),
+					);
 				}
 			}
 		}
@@ -103,7 +110,7 @@
 							<ul class="service__price-list <?php if ( $lists_index === 0 ): ?>service__price-list--active<?php endif; ?>"
 								id="<?= $city; ?>">
 								<?php foreach ( $city_price['services'] as $service ) : ?>
-									<li class="service__price-item"
+									<li class="service__price-item" <?php if ( '' !== $service['address_id'] ) : ?>id="<?= esc_attr( $service['address_id'] ); ?>"<?php endif; ?>
 										data-search="<?= mb_strtolower( $service['title'] ); ?><?= mb_strtolower( $service['description'] ); ?>">
 										<div class="service__price-description">
 											<h3 class="heading heading--h5"><?= $service['title']; ?></h3>
