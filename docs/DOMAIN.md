@@ -129,6 +129,7 @@
 - A query word of one or two letters or digits is passed over, a query of only such words finds nothing, and a word shorter than five letters may not be mistyped.
 - The words of one query are all looked for in the title of one language, never some in the Ukrainian and some in the Russian title.
 - A found price row is shown in the language of the page with the price of this site's city, and never when it is not offered in this city.
+- The Ukrainian and the Russian row of one position are one price row while both copies of the service have as many rows; otherwise each is found by its own title and shown only in its own language.
 - A price page is found by its own title and through the price rows that name it.
 - Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.
 - Suggestions come in the order price pages, price rows, services, and end with the link to all results; a staff member is never suggested.

@@ -1,0 +1,32 @@
+<?php
+
+namespace dovira\SiteSearch;
+
+/**
+ * One row of a service's price list as a search finds and shows it.
+ */
+final class PriceRow {
+
+	/**
+	 * @param Title                $title       What the rule looks in.
+	 * @param string               $service     The service's title, in the language shown.
+	 * @param string               $name        The row's title, in the language shown.
+	 * @param string               $description The row's description, in the language shown.
+	 * @param array<string, mixed> $linked_page The row's link; empty when it has none.
+	 * @param array<string, mixed> $prices      The ACF row the cities and the price are read from.
+	 */
+	public function __construct(
+		public readonly Title $title,
+		public readonly string $service,
+		public readonly string $name,
+		public readonly string $description,
+		public readonly array $linked_page,
+		public readonly array $prices,
+	) {
+	}
+
+	/** Whether the row is ticked for the city. */
+	public function offered_in( int $term_id ): bool {
+		return in_array( 'city_' . $term_id, (array) ( $this->prices['cities'] ?? [] ), true );
+	}
+}
