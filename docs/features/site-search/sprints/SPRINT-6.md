@@ -36,7 +36,7 @@ phone and the popular services staff chose.
 - **Verification (manual):** in «Settings» add «контакти» → the contacts page and search «контакти»: `SearchResults--quick-link`, and the card opens the contacts page; search «контакти клініки»: no card.
 - **Depends on:** — (Sprint 5 closed)
 
-### [ ] Step 2 — The order of results
+### [x] Step 2 — The order of results
 - **Tasks:**
   - The sections of `search.php` come in the order: the quick-link card, «Ціни», «Послуги», pages, the team section, blog articles — touches shared code.
   - Inside «Ціни» and «Послуги» an item whose title is exactly the query comes first, then the items that begin with it, then the rest in their price-list order.

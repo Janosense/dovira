@@ -59,10 +59,15 @@
 				endforeach;
 			endif;
 
-			// Feature site-search: a price page is found through the price rows that name it, never as a tile.
-			$search_posts['service'] = array_filter(
-				$search_posts['service'] ?? [],
-				static fn( $service ): bool => ! \dovira\SiteSearch\PricePageLink::is_price_page( $service->ID )
+			// Feature site-search: a price page is found through the price rows that name it, never as a tile,
+			// nor is a service inside another one; the tiles come in the order of the results.
+			$search_posts['service'] = \dovira\SiteSearch\TitleOrder::of(
+				$search_query_var,
+				array_filter(
+					$search_posts['service'] ?? [],
+					static fn( $service ): bool => 0 === $service->post_parent && ! \dovira\SiteSearch\PricePageLink::is_price_page( $service->ID )
+				),
+				static fn( $service ): \dovira\SiteSearch\Title => \dovira\SiteSearch\PriceRows::titles( $service, pll_current_language( 'slug' ) )
 			);
 
 			// Feature search-stats: the browser module records the query with how many results are listed below.
@@ -126,46 +131,20 @@
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('Services found in'); ?>:</h3>
 							<ul class="services__list services__list--3">
 								<?php foreach ( $search_posts['service'] as $service ):
-									if ( $service->post_parent === 0 ) :
-										$cover = dovira_get_acf_field( 'image', $service->ID );
-										$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
-										<li class="services__item"
-											data-search="<?= mb_strtolower( $service->post_title, 'UTF-8' );; ?>">
-											<a href="<?= esc_url( $row_addresses[ $service->ID ] ?? get_permalink( $service->ID ) ); ?>" class="services__link">
-												<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
-													'class' => 'services__image',
-													'alt' => dovira_translate_string( 'Veterinary clinic' ) . ': ' . $service->post_title,
-												) ); ?>
-												<span
-													class="services__counter"><?= dovira_translate_string( 'Services:' ); ?> <?= is_countable( $prices ) ? count( $prices ) : 0 ?></span>
-												<h3 class="heading heading--h6 services__title"><?= $service->post_title; ?></h3>
-												<span
-													class="button button--black-border services__cta"><?= dovira_translate_string('More'); ?></span>
-											</a>
-										</li>
-									<?php endif; ?>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $search_posts['post'] ) ): ?>
-						<div class="search-results__holder">
-							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('News found'); ?>:</h3>
-							<ul class="news__list news__list--3">
-								<?php foreach ( $search_posts['post'] as $article ) : ?>
-									<li class="news__item">
-										<a href="<?= get_permalink( $article->ID ); ?>" class="news__link">
-											<div class="news__thumbnail-holder">
-												<?= get_the_post_thumbnail( $article->ID, 'full', array(
-													'class' => 'news__thumbnail',
-													'alt' => get_the_title( $article->ID ),
-												) ) ?>
-												<span class="news__link-more"><?= dovira_translate_string( 'Read more' ); ?></span>
-											</div>
-											<h3 class="heading heading--h6 news__heading"><?= get_the_title( $article->ID ); ?></h3>
-											<?php if ( ! empty( get_the_excerpt( $article->ID ) ) ) : ?>
-												<p class="news__excerpt"><?= get_the_excerpt( $article->ID ); ?></p>
-											<?php endif; ?>
+									$cover = dovira_get_acf_field( 'image', $service->ID );
+									$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
+									<li class="services__item"
+										data-search="<?= mb_strtolower( $service->post_title, 'UTF-8' );; ?>">
+										<a href="<?= esc_url( $row_addresses[ $service->ID ] ?? get_permalink( $service->ID ) ); ?>" class="services__link">
+											<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
+												'class' => 'services__image',
+												'alt' => dovira_translate_string( 'Veterinary clinic' ) . ': ' . $service->post_title,
+											) ); ?>
+											<span
+												class="services__counter"><?= dovira_translate_string( 'Services:' ); ?> <?= is_countable( $prices ) ? count( $prices ) : 0 ?></span>
+											<h3 class="heading heading--h6 services__title"><?= $service->post_title; ?></h3>
+											<span
+												class="button button--black-border services__cta"><?= dovira_translate_string('More'); ?></span>
 										</a>
 									</li>
 								<?php endforeach; ?>
@@ -204,6 +183,30 @@
 											<span
 												class="heading heading--h6 employees__name"><?= $employee->post_title; ?></span>
 											<span class="employees__position"><?= $position; ?></span>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					<?php endif; ?>
+					<?php if ( ! empty( $search_posts['post'] ) ): ?>
+						<div class="search-results__holder">
+							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('News found'); ?>:</h3>
+							<ul class="news__list news__list--3">
+								<?php foreach ( $search_posts['post'] as $article ) : ?>
+									<li class="news__item">
+										<a href="<?= get_permalink( $article->ID ); ?>" class="news__link">
+											<div class="news__thumbnail-holder">
+												<?= get_the_post_thumbnail( $article->ID, 'full', array(
+													'class' => 'news__thumbnail',
+													'alt' => get_the_title( $article->ID ),
+												) ) ?>
+												<span class="news__link-more"><?= dovira_translate_string( 'Read more' ); ?></span>
+											</div>
+											<h3 class="heading heading--h6 news__heading"><?= get_the_title( $article->ID ); ?></h3>
+											<?php if ( ! empty( get_the_excerpt( $article->ID ) ) ) : ?>
+												<p class="news__excerpt"><?= get_the_excerpt( $article->ID ); ?></p>
+											<?php endif; ?>
 										</a>
 									</li>
 								<?php endforeach; ?>
