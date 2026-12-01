@@ -126,7 +126,7 @@
 | name | — | not Polylang-translatable; a Polylang string `service-city-{term_id}` (group «Dovira: Cities») |
 
 ### options page `acf-options-settings`
-- **Purpose:** contacts per city, the global social links, the booking form, the synonym dictionary and the quick links (ACF options page «Settings», per language).
+- **Purpose:** contacts per city, the global social links, the booking form, the synonym dictionary, the quick links and the popular services (ACF options page «Settings», per language).
 - **Written by:** wp-admin; `wp dovira translate-options`.
 
 | Column | Type | Notes |
@@ -137,6 +137,7 @@
 | `booking_form` | select | null; the id of a Contact Form 7 form |
 | `search_synonyms` | repeater: `words` (text, the words and phrases of one group separated by commas) | null; kept and read only in the Ukrainian options, for both languages |
 | `search_quick_links` | repeater: `words` (text, the words and phrases of one entry separated by commas), `quick_link_page` (post object, a post id, a published Ukrainian `page`, `service` or `post`) | null; kept and read only in the Ukrainian options, for both languages |
+| `search_popular_services` | relationship, a list of post ids in staff's order, each a published Ukrainian `service` without a parent that is no price page | null; kept and read only in the Ukrainian options, for both languages |
 
 ### options `telegram_bot_chats`, `telegram_webhook_data`
 - **Purpose:** the chats subscribed to form notifications, and the raw updates of the theme bot's webhook.
@@ -247,6 +248,7 @@
 - A `service` price row's `cities` values and its `city_prices.price_city_{term_id}` names point at `service-city` term ids, many to many.
 - A `service` price row's `price_page` names one `service` on the template «Сторінка ціни», many to one.
 - A `search_quick_links` row's `quick_link_page` names one Ukrainian `page`, `service` or `post`, many to one; its Russian copy is found through Polylang.
+- `search_popular_services` names Ukrainian `service` posts, many to many; their Russian copies are found through Polylang.
 - `service`, `employee` and `vacancy` belong to `service-city` terms through WordPress's term relationships, many to many.
 - An `application`'s `vacancy` names one `vacancy` post, and its `file` one attachment, many to one.
 - Polylang's `post_translations` links a Ukrainian post to at most one Russian post.

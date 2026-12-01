@@ -174,6 +174,18 @@ function acf_add_options_page_fonts_fields(): void {
 		       'ui'            => 1,
 	       ) );
 
+	// Feature site-search: the popular services, kept in Ukrainian for both languages.
+	$fields->addMessage( 'search_popular_services_note', __( 'A search that finds nothing offers these services, in this order. The list is one for both languages and is kept in the Ukrainian «Settings»; a Russian page shows the Russian copies.', 'dovira' ), array(
+		'label' => __( 'Popular services', 'dovira' ),
+	) );
+
+	$fields->addRelationship( \dovira\SiteSearch\PopularServices::SETTING, array(
+		'label'         => __( 'Services', 'dovira' ),
+		'post_type'     => array( 'service' ),
+		'filters'       => array( 'search' ),
+		'return_format' => 'id',
+	) );
+
 	$fields->setLocation( 'options_page', '==', 'acf-options-settings' );
 	acf_add_local_field_group( $fields->build() );
 
