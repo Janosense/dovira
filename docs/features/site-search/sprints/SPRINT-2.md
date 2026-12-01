@@ -40,7 +40,7 @@ deployable on its own once it is on `main`.
 - **Verification (manual):** in wp-admin → «Settings» choose the contact form for the dialog in both languages; send the ordinary contact form from a page — the conversation and the Telegram message look as before.
 - **Depends on:** — (Sprint 1 closed)
 
-### [ ] Step 2 — The button and the dialog
+### [x] Step 2 — The button and the dialog
 - **Tasks:**
   - One `<dialog>` per page with the heading «Запис на прийом», the place for the row's title and price, and the form of the current language, printed only on a page that prints a «Записатись» button and only when the setting names a form.
   - «Записатись» in each price row of `search.php` — touches shared code — carrying the row's title, service and price in data attributes.

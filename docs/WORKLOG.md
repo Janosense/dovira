@@ -11,6 +11,10 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Site-search Sprint 2 Step 2 was closed while the local database held no trace of its guide: `booking_form` still held the two form titles, no conversation had a `price_row` and the dialog's strings were untranslated — items 1, 4, 5 and 6 of `verification/sprint-2/step-2.md` (a saved choice, a really sent form with its row, no button without a form, the texts) are still to be seen once, before the deploy.
+- 2026-12-01 · The same holds for item 2 of `verification/sprint-2/step-1.md`: the local database has no conversation sent from the ordinary contact form since 2026-08-18.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Booking an appointment`, `Thank you!`, `Your request has been received. …` and `Book an appointment` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · After the deploy, a request sent through «Записатись» on an install with the bot's key gives a Telegram message with the line «Запис на: …».
 - 2026-12-01 · Before «Записатись» is deployed to an install, its «Settings» → «Booking» names the form in both languages (dev, Kharkiv, Kyiv); until then that install shows no button.
 - 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
@@ -36,6 +40,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 2 Step 2 — The button and the dialog
+- **Changed:** `search.php` prints «Записатись» (`BookingButton`) in every found price row while the settings name a form of the page's language; `BookingDialog` prints the native `<dialog>` with that form in `wp_footer` of such a page, and `booking.js` over `booking-logic.js` opens it, fills the row and the hidden inputs and shows the thanks. `booking_form` now stores the form's id — in Step 1 it stored the title, so no form was ever the booking form.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the four items of this date about the guides, the dialog's strings and its Telegram line.
+
+Sprint 2 complete — site-search/sprint-2-booking merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 2 Step 1 — A request carries its price row
 - **Changed:** The setting `booking_form` (per language) names the form of the booking dialog; `BookingForm` / `BookingRow` add its hidden inputs and read the row; the contact-form pipeline takes that form as a contact form, saves `price_row` before the notification and adds the Telegram line. In DDEV a submission refused for its answers no longer makes a record.

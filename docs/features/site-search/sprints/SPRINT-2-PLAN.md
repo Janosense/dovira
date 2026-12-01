@@ -43,7 +43,7 @@
 - A row's title and service are posted slashed and ACF stores what it is given → `BookingRow` unslashes them before they are sanitized.
 - `BookingForm` reads the setting with `acf/settings/current_language` set for that read → each language's value is read wherever the request runs.
 
-## Plan — Sprint 2, Step 2: The button and the dialog   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 2: The button and the dialog   (status: closed)
 ### Branch
 `site-search/sprint-2-booking` ← `master`
 ### Tasks (ordered)
