@@ -67,6 +67,8 @@ const initElsewhere = () => {
       const link = element('a', 'elsewhere__link', row.title);
 
       link.href = row.url;
+      // Feature search-stats: the price list's listener records it (ResultLink.php).
+      Object.assign(link.dataset, {resultKind: 'price', resultPost: row.post, resultRow: row.row});
       link.append(element('span', 'elsewhere__service', row.service));
       item.append(link, priceOf(row));
 

@@ -10,6 +10,7 @@ import {
   moved,
   openedByEnter,
   recordOf,
+  resultOf,
   finished,
   leftRecordOf,
   partsOf,
@@ -31,16 +32,16 @@ const TEXTS = {
 const ANSWER = {
   groups: [
     { name: 'price_pages', items: [
-      { title: 'Стерилізація кішки', service: 'Репродуктологія', price: 4000, is_from: true, url: '/page/' },
-      { title: 'Стерилізація собаки', service: 'Репродуктологія', price: null, is_from: false, url: '/other/' },
+      { title: 'Стерилізація кішки', service: 'Репродуктологія', price: 4000, is_from: true, url: '/page/', post: 500 },
+      { title: 'Стерилізація собаки', service: 'Репродуктологія', price: null, is_from: false, url: '/other/', post: 501 },
     ] },
     { name: 'prices', items: [
-      { title: 'Стерилізація лапароскопічно', service: 'Ендоскопія', price: 3500, url: '/endo/#price-1' },
-      { title: 'Стерилізація суки', service: 'Ендоскопія', price: null, url: '/endo/#price-2' },
+      { title: 'Стерилізація лапароскопічно', service: 'Ендоскопія', price: 3500, url: '/endo/#price-1', post: 60, row: 1 },
+      { title: 'Стерилізація суки', service: 'Ендоскопія', price: null, url: '/endo/#price-2', post: 60, row: 2 },
     ] },
     { name: 'services', items: [
-      { title: 'Ендоскопія', count: 6, url: '/endo/#price-1' },
-      { title: 'Стерилізація', count: 0, url: '/ster/' },
+      { title: 'Ендоскопія', count: 6, url: '/endo/#price-1', post: 60 },
+      { title: 'Стерилізація', count: 0, url: '/ster/', post: 70 },
     ] },
   ],
   results: '/?s=стери',
@@ -104,6 +105,17 @@ describe('the keys', () => {
 
     expect(recordOf(state, 2)).toEqual({ query: ' Стери', results: 6 })
     expect(recordOf(state, 6)).toBe(null)
+  })
+})
+
+describe('a chosen item', () => {
+  it('is recorded as what it is, a price with its row, and «Всі результати» as nothing', () => {
+    const state = shownFor('стери')
+
+    expect(resultOf(state, 0)).toEqual({ kind: 'price_page', post: 500 })
+    expect(resultOf(state, 3)).toEqual({ kind: 'price', post: 60, row: 2 })
+    expect(resultOf(state, 5)).toEqual({ kind: 'service', post: 70 })
+    expect(resultOf(state, 6)).toBe(null)
   })
 })
 
