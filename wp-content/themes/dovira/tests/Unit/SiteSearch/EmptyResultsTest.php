@@ -24,6 +24,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingButton.ph
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/ServiceTile.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/EmptyResults.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * What a results page offers when it lists nothing.
@@ -110,6 +111,8 @@ final class EmptyResultsTest extends TestCase {
 
 		$this->assertStringContainsString( '>Popular services:</h3>', $html );
 		$this->assertSame( 1, preg_match( '~/p20/".*Services: 3.*Послуга &lt;20&gt;.*/p10/".*Послуга &lt;10&gt;~s', $html ), 'In their order, as tiles.' );
+
+		$this->assertStringNotContainsString( 'data-result', $html, 'Offered, not found.' );
 
 		$this->settings['search_popular_services'] = false;
 		$this->assertStringNotContainsString( 'Popular services', EmptyResults::html( 0, 'uk' ) );

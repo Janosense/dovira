@@ -17,6 +17,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * Which page a price row links to.
@@ -45,7 +46,7 @@ final class PricePageLinkTest extends TestCase {
 
 	public function test_a_row_links_to_the_page_in_its_language(): void {
 		$this->assertSame(
-			'<a href="https://dovira.vet/p500/" class="price-page-link">Стерилізація &lt;кішки&gt; <span aria-hidden="true">→</span></a>',
+			'<a href="https://dovira.vet/p500/" class="price-page-link" data-result-kind="price_page" data-result-post="500">Стерилізація &lt;кішки&gt; <span aria-hidden="true">→</span></a>',
 			PricePageLink::of( 500, 'uk' )->html()
 		);
 

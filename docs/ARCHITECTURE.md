@@ -101,6 +101,15 @@ translations. Constraints every step respects:
 - **State kept in:** the table `{prefix}dovira_search_queries`.
 - `FIXED`
 
+### Opened result → click row
+- **Started by:** a followed link of a found item: on the results page, in a filtered services list or price list (the rows the other services have included).
+1. `ResultLink::attributes()` prints `data-result-kind`, `data-result-post` and, for a price row, `data-result-row` on the item or its link.
+2. `recordClicks()` in `record.js` listens on the results section and on the two filtered lists, and takes the query from the section or from the filter's field, where a text too short to filter records nothing.
+3. `recordClick()` posts JSON, as `recordSearch()` does, to `POST dovira/v1/search-stats/click`.
+4. `ClickController` validates the whole request and inserts one row with `ClickRepository::insert()`, or writes nothing.
+- **State kept in:** the table `{prefix}dovira_search_clicks`.
+- `FIXED`
+
 ### Blog click → city question
 - **Started by:** a click on a page that carries the config element `data-city-popup-config`, which `Dialog` prints in `wp_footer` on every page.
 1. `city-popup.js`, imported last by `app.js` inside its own `try`/`catch`, adds one delegated `click` listener and takes every decision from the pure `logic.js`.

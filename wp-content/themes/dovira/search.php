@@ -91,7 +91,7 @@
 							<ul class="search-results__sub-services">
 								<?php foreach ( $sub_services as $sub_service ) :
 									$booking_button = \dovira\SiteSearch\BookingButton::html( $sub_service ); ?>
-									<li class="search-results__sub-service sub-service <?php if ( '' !== $booking_button ) : ?>sub-service--bookable<?php endif; ?>">
+									<li class="search-results__sub-service sub-service <?php if ( '' !== $booking_button ) : ?>sub-service--bookable<?php endif; ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PRICE, $sub_service['service_id'], $sub_service['index'] ); ?>>
 										<div class="sub-service__description">
 											<p class="sub-service__service"><?= esc_html( $sub_service['service'] ); ?></p>
 											<h3 class="heading heading--h6"><?= esc_html( $sub_service['title'] ); ?></h3>
@@ -132,7 +132,11 @@
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('Services found in'); ?>:</h3>
 							<ul class="services__list services__list--3">
 								<?php foreach ( $search_posts['service'] as $service ) : ?>
-									<?= \dovira\SiteSearch\ServiceTile::html( $service, $row_addresses[ $service->ID ] ?? (string) get_permalink( $service->ID ) ); ?>
+									<?= \dovira\SiteSearch\ServiceTile::html(
+										$service,
+										$row_addresses[ $service->ID ] ?? (string) get_permalink( $service->ID ),
+										\dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::SERVICE, $service->ID )
+									); ?>
 								<?php endforeach; ?>
 							</ul>
 						</div>
@@ -142,7 +146,7 @@
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string( 'Pages found' ); ?>:</h3>
 							<ul class="search-results__list">
 								<?php foreach ( $search_posts['page'] as $page ) : ?>
-									<li class="search-results__item">
+									<li class="search-results__item"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PAGE, $page->ID ); ?>>
 										<a href="<?= get_permalink( $page->ID ); ?>"
 										   class="heading heading--h6 search-results__link"><?= $page->post_title; ?></a>
 									</li>
@@ -157,7 +161,7 @@
 								<?php foreach ( $search_posts['employee'] as $employee ) :
 									$photo = dovira_get_acf_field( 'photo', $employee->ID );
 									$position = dovira_get_acf_field( 'position', $employee->ID ); ?>
-									<li class="employees__item">
+									<li class="employees__item"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::EMPLOYEE, $employee->ID ); ?>>
 										<a href="<?= get_permalink( $employee->ID ); ?>" class="employees__link">
 											<div class="employees__photo-holder">
 												<?= wp_get_attachment_image( $photo['id'], 'full', false, array(
@@ -180,7 +184,7 @@
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string('News found'); ?>:</h3>
 							<ul class="news__list news__list--3">
 								<?php foreach ( $search_posts['post'] as $article ) : ?>
-									<li class="news__item">
+									<li class="news__item"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::POST, $article->ID ); ?>>
 										<a href="<?= get_permalink( $article->ID ); ?>" class="news__link">
 											<div class="news__thumbnail-holder">
 												<?= get_the_post_thumbnail( $article->ID, 'full', array(

@@ -100,7 +100,7 @@ endif;
 						$cover = dovira_get_acf_field( 'image', $service->ID );
 						$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
 						<li class="services__item"
-						    <?php if ( $is_search_visible ) : // Feature site-search: what the filter looks in. ?>data-search="<?= esc_attr( \dovira\SiteSearch\SearchText::of_tile( $service, $prices ) ); ?>"<?php endif; ?>>
+						    <?php if ( $is_search_visible ) : // Feature site-search: what the filter looks in. ?>data-search="<?= esc_attr( \dovira\SiteSearch\SearchText::of_tile( $service, $prices ) ); ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::SERVICE, $service->ID ); ?><?php endif; ?>>
 							<a href="<?= get_permalink( $service->ID ); ?>" class="services__link">
 								<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
 									'class' => 'services__image',

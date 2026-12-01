@@ -16,6 +16,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/QuickLink.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * Which page a searched word leads to.
@@ -126,7 +127,7 @@ final class QuickLinkTest extends TestCase {
 		$this->entries( [ 'про нас' => 300 ] );
 
 		$this->assertSame(
-			'<div class="quick-link"><div><p class="quick-link__label">Quick link</p><h3 class="heading heading--h5">Про &lt;нас&gt;</h3></div>'
+			'<div class="quick-link" data-result-kind="quick_link" data-result-post="300"><div><p class="quick-link__label">Quick link</p><h3 class="heading heading--h5">Про &lt;нас&gt;</h3></div>'
 			. '<a href="https://dovira.vet/p300/" class="button button--black quick-link__button">Go to page</a></div>',
 			QuickLink::find( 'про нас', 'uk' )?->html()
 		);

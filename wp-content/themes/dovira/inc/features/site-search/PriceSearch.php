@@ -11,8 +11,8 @@ final class PriceSearch {
 	/**
 	 * @param string $query What the visitor typed.
 	 * @param string $lang  The language of the page, `uk` or `ru`.
-	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string, service_id: int, address: string}>
-	 *         As SiteCity::shown() gives them, with the copy of the service the row stands in and its address there.
+	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string, service_id: int, index: int, address: string}>
+	 *         As SiteCity::shown() gives them, with the copy of the service the row stands in, its place and its address there.
 	 */
 	public static function find( string $query, string $lang ): array {
 		$city = SiteCity::current();
@@ -25,6 +25,7 @@ final class PriceSearch {
 		return array_map(
 			static fn( PriceRow $row ): array => $city->shown( $row ) + [
 				'service_id' => $row->post_id,
+				'index'      => $row->index,
 				'address'    => PriceRowAddress::of( $row ),
 			],
 			TitleOrder::of(

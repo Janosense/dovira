@@ -31,6 +31,7 @@
 					$prices_data[ $city ]['services'][] = $price + array(
 						'address_id'  => \dovira\SiteSearch\PriceRowAddress::id( $index, $city, $price_tabs, $site_city ),
 						'search_text' => $search_texts[ $index ],
+						'row_index'   => $index,
 					);
 				}
 			}
@@ -115,7 +116,7 @@
 								id="<?= $city; ?>">
 								<?php foreach ( $city_price['services'] as $service ) : ?>
 									<li class="service__price-item" <?php if ( '' !== $service['address_id'] ) : ?>id="<?= esc_attr( $service['address_id'] ); ?>"<?php endif; ?>
-										data-search="<?= esc_attr( $service['search_text'] ); ?>">
+										data-search="<?= esc_attr( $service['search_text'] ); ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PRICE, get_the_ID(), $service['row_index'] ); ?>>
 										<div class="service__price-description">
 											<h3 class="heading heading--h5"><?= $service['title']; ?></h3>
 											<p class="text"><?= $service['description']; ?></p>

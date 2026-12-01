@@ -2,6 +2,8 @@
 
 namespace dovira\SiteSearch;
 
+use dovira\SearchStats\ResultLink;
+
 /**
  * The page staff tied to a word, offered above the results of a search for it
  * (the setting `search_quick_links`, one list for both languages).
@@ -16,10 +18,12 @@ final class QuickLink {
 	public const POST_TYPES = [ 'page', 'service', 'post' ];
 
 	/**
+	 * @param int    $id    The page.
 	 * @param string $url   The page's address.
 	 * @param string $title The page's title.
 	 */
 	private function __construct(
+		public readonly int $id,
 		public readonly string $url,
 		public readonly string $title,
 	) {
@@ -63,8 +67,9 @@ final class QuickLink {
 	/** The card above the results. */
 	public function html(): string {
 		return sprintf(
-			'<div class="quick-link"><div><p class="quick-link__label">%s</p><h3 class="heading heading--h5">%s</h3></div>'
+			'<div class="quick-link"%s><div><p class="quick-link__label">%s</p><h3 class="heading heading--h5">%s</h3></div>'
 			. '<a href="%s" class="button button--black quick-link__button">%s</a></div>',
+			ResultLink::attributes( ResultLink::QUICK_LINK, $this->id ),
 			esc_html( dovira_translate_string( 'Quick link' ) ),
 			esc_html( $this->title ),
 			esc_url( $this->url ),
@@ -84,7 +89,7 @@ final class QuickLink {
 		$page = $id > 0 ? get_post( $id ) : null;
 
 		return is_object( $page ) && 'publish' === $page->post_status
-			? new self( (string) get_permalink( $id ), (string) $page->post_title )
+			? new self( $id, (string) get_permalink( $id ), (string) $page->post_title )
 			: null;
 	}
 }

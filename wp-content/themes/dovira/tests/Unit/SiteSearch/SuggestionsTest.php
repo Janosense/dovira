@@ -31,6 +31,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Suggestions.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * The Kharkiv install (term 4). The services 60 and 70 have the Russian copies
