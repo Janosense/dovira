@@ -50,7 +50,7 @@ to that row; a query that finds nothing shows the city's phone and
 - **Verification (manual):** type «Стери» in the header search: `Suggestions--found--desktop`; in the mobile menu: `Suggestions--found--mobile`; type «паспорт»: `Suggestions--nothing-found`; «Всі результати» opens the results page of the typed query; a price page in the list opens that page.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — A suggestion opens the price list at its row
+### [x] Step 3 — A suggestion opens the price list at its row
 - **Tasks:**
   - Each row of a service's price list has an address of its own within the page — touches shared code (`single-service.php`).
   - A page opened at a row's address scrolls to the row and marks it, also when the row is in a price list tab that is not the first.

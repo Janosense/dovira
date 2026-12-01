@@ -81,7 +81,7 @@ none
 - A suggestion may lead to the page already open, only at another row → choosing one closes the list; the opened mobile menu is left to 4.3.
 - The number of prices needs three plural forms → three Polylang strings, chosen by `Intl.PluralRules` of the page's language.
 
-## Plan — Sprint 4, Step 3: A suggestion opens the price list at its row   (status: implemented, awaiting verification)
+## Plan — Sprint 4, Step 3: A suggestion opens the price list at its row   (status: closed)
 ### Branch
 `site-search/sprint-4-row-address` ← `master`
 ### Tasks (ordered)
