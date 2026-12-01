@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 3, Step 1: The template and the row's field   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 1: The template and the row's field   (status: closed)
 ### Branch
 `site-search/sprint-3-price-pages` ← `master`
 ### Tasks (ordered)

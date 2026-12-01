@@ -34,7 +34,7 @@ connector.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — The template and the row's field
+### [x] Step 1 — The template and the row's field
 - **Tasks:**
   - The page template «Сторінка ціни» for `service`, with its own field group (lead text, picture) and without the `prices` group — touches shared code (`inc/acf/fields/post-type-service.php` location rule).
   - The subfield `price_page` of a `prices` row: a choice among the `service` posts on that template in the copy's language — touches shared code.
