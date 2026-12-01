@@ -28,7 +28,7 @@ Say so if you want any of these changed.
 - On a Russian page the Russian copy's number is kept.
 
 ## What I saw myself
-- In Chrome, signed in on the local site, read from the clicks: items 1.3, 2.1, 2.3–2.4 (by script for the links), 3.1–3.2, 4.1–4.2, and that «Book an appointment» gave none. The second list of item 4 I opened by script.
+- In Chrome, signed in on the local site, read from the clicks: items 2.1, 3.1, 3.2 and 4.2 pressed as you will; items 2.3, 2.4, 4.1 and 4.3 and «Book an appointment» pressed by a script.
 - From the terminal: the attributes of a team member and of a price page, and that an empty page has none.
 - I did not try the quick-link card, the Russian site, a price's own link, the deletion of old rows, other browsers or a phone, and I did not see the production sites.
 
@@ -46,7 +46,7 @@ Say so if you want any of these changed.
 4. Go back and press the article under «News found». **Must show:** one new row with the kind `post`.
 5. Open `https://dovira.ddev.site/?s=перевірка` and press the violet link with the arrow under the price. **Must show:** one new row: `site`, `перевірка`, `price_page`, 1791.
 6. Open `https://dovira.ddev.site/?s=узд` and press the team member. **Must show:** one new row: `employee`, 271.
-7. Open `https://dovira.ddev.site/ru/?s=вакцинация`, press the first link under «Prices» that leads anywhere, or a tile if there is one. **Must show:** a new row with the query `вакцинация`; if nothing there can be opened, no row.
+7. Open `https://dovira.ddev.site/ru/?s=стерилизация` and press the first tile under «Services found in». **Must show:** one new row: `site`, `стерилизация`, `service`, 1654.
 
 ### 3. The suggestions
 1. Open `https://dovira.ddev.site/`, type `стери` into the header search, wait for the list and press the first item under «Prices». **Must show:** one new row: `site`, `стери`, `price`, 60, row 22, and the page stands at `#price-kharkiv-22`.
