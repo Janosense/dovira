@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 2, Step 1: A request carries its price row   (status: approved, in progress)
+## Plan — Sprint 2, Step 1: A request carries its price row   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-2-booking` ← `master`
 ### Tasks (ordered)
@@ -38,3 +38,7 @@
 ### Questions / ambiguities
 1. On the local site every submission becomes a conversation, also one refused for a missing answer (`|| getenv( 'IS_DDEV_PROJECT' )`), against Domain invariant 2; the step does not name it, and Step 2's check «send it empty — no conversation appears» cannot hold locally while it stands. **A (recommended):** fixed here — in DDEV `mail_sent` and `mail_failed` make a record (task 3 and one rule of `BookingRequestTest`). **B:** left for an `/adhoc`; task 3 and the test lose that part, and Step 2's check is done on another install.
    Resolved: as recommended — A
+### Mid-step decisions
+- The live site's reCAPTCHA key is active in the local database and may refuse every local form as spam → in DDEV every status but `validation_failed` and `acceptance_missing` makes a record, instead of only `mail_sent` and `mail_failed`.
+- A row's title and service are posted slashed and ACF stores what it is given → `BookingRow` unslashes them before they are sanitized.
+- `BookingForm` reads the setting with `acf/settings/current_language` set for that read → each language's value is read wherever the request runs.
