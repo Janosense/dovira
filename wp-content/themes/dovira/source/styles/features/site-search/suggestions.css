@@ -1,0 +1,128 @@
+/* Feature site-search: screen «Suggestions» (docs/features/site-search/FEATURE.md → UI),
+   the list under a search form of the header. */
+.suggestions {
+  overflow: auto;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-black);
+  border-radius: 10px;
+}
+
+.suggestions[hidden],
+.suggestions__none[hidden] {
+  display: none;
+}
+
+.search-form--desktop .suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 520px;
+  max-height: calc(100vh - 140px);
+  box-shadow: 0 12px 32px rgba(27, 27, 27, 0.14);
+}
+
+.search-form--mobile .suggestions {
+  margin-top: 8px;
+}
+
+.suggestions__caption {
+  margin: 0;
+  padding: 12px 16px 6px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
+
+.suggestions__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  color: var(--color-black);
+  text-decoration: none;
+  border-top: 1px solid var(--color-gray-light);
+
+  &.is-marked {
+    background-color: rgba(192, 111, 148, 0.1);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: rgba(192, 111, 148, 0.1);
+    }
+  }
+}
+
+.suggestions__title {
+  display: block;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.suggestions__mark {
+  color: inherit;
+  background-color: rgba(192, 111, 148, 0.22);
+}
+
+.suggestions__note {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-gray);
+}
+
+.suggestions__price {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.suggestions__currency {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-gray);
+}
+
+.suggestions__all {
+  display: block;
+  padding: 14px 16px;
+  font-size: 16px;
+  color: var(--color-violet-light);
+  text-decoration: none;
+  border-top: 4px solid var(--color-gray-light);
+
+  &.is-marked {
+    background-color: rgba(192, 111, 148, 0.1);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: rgba(192, 111, 148, 0.1);
+    }
+  }
+}
+
+.suggestions__none {
+  padding: 18px 16px;
+  font-size: 16px;
+
+  & p {
+    margin: 0 0 12px;
+  }
+}
+
+.suggestions__phone {
+  font-weight: 500;
+  color: var(--color-black);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.suggestions__booking {
+  padding: 11px 18px;
+  font-size: 16px;
+}

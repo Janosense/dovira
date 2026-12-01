@@ -46,4 +46,13 @@
   } catch (error) {
     console.error(error);
   }
+
+  // Feature site-search: the suggestions of the header search, on their own for the same reason.
+  try {
+    const {initSuggestions} = await import('@scripts/features/site-search/suggestions');
+
+    initSuggestions();
+  } catch (error) {
+    console.error(error);
+  }
 })();
