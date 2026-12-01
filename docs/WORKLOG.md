@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Before the next deploy, the uk and ru values of `Services found in`, `Pages found` and `News found` take the mockups' wording («Послуги», «Сторінки», «Статті блогу») in Polylang → Strings on dev, Kharkiv and Kyiv, if the owner wants it.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Quick link` and `Go to page` («Швидкий перехід», «Перейти») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · Site-search 6.1 was closed while the local options held no `search_quick_links`: items 2–6 and 8 of `verification/sprint-6/step-1.md` (an entry saved with «Оновити» in wp-admin and its card) are still to be seen once, before the deploy.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `This service has nothing for “%s”. Found in other services:` are entered in Polylang → Strings on dev, Kharkiv and Kyiv, with `%s` kept.
@@ -48,6 +49,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 6 Step 2 — The order of results
+- **Changed:** `TitleOrder` puts the titles that are exactly the query first, then those that begin with it, then the rest; `PriceSearch::find()` and the service tiles of `search.php` are in it. The sections come in the order card, prices, services, pages, team, blog articles, and the services' heading is printed only with a tile under it.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`).
+- **Opened / closed:** opened the wording of three section headings in Polylang.
 
 ## 2026-12-01 — [site-search] Sprint 6 Step 1 — Quick links
 - **Changed:** The setting `search_quick_links` (tab «Search») ties words and phrases to a published Ukrainian page, service or article, one list for both languages. `QuickLink` gives the page of a query that is exactly one of them, in the language of the page, and `search.php` shows its card above the results; `ResultsCount::shown()` counts it as one.

@@ -40,7 +40,7 @@
 - The button's Polylang string is `Go to page`, not «Go», so that the key says where it is used.
 - The heading «Services found in» stands empty when only child services are found; it did before this step and is left as it is.
 
-## Plan — Sprint 6, Step 2: The order of results   (status: implemented, awaiting verification)
+## Plan — Sprint 6, Step 2: The order of results   (status: closed)
 ### Branch
 `site-search/sprint-6-order` ← `master`
 ### Tasks (ordered)
