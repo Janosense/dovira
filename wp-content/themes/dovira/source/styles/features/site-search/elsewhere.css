@@ -29,13 +29,19 @@
 .elsewhere__item {
   display: flex;
   justify-content: space-between;
-  column-gap: 24px;
+  column-gap: 16px;
   padding: 12px 0;
   font-size: 17px;
   border-top: 1px solid var(--color-gray-light);
+
+  @media (min-width: 768px) {
+    column-gap: 24px;
+  }
 }
 
 .elsewhere__link {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--color-black);
 
   @media (hover: hover) {
@@ -68,9 +74,13 @@
 
 .elsewhere__no-price {
   flex-shrink: 0;
-  max-width: max(45%, 170px);
+  max-width: 170px;
   font-size: 15px;
   text-align: right;
+
+  @media (min-width: 768px) {
+    max-width: 45%;
+  }
 }
 
 .elsewhere__phone {
