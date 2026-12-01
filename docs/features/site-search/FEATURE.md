@@ -19,12 +19,12 @@ Staff members are not part of this feature.
 - **Code path:** `wp-content/themes/dovira/inc/features/site-search/` (JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`)
 - **Entry point:** `inc/features/site-search/bootstrap.php`, required by one line in `functions.php`
 - **Depends on:** `search.php` (the results page and what `search-stats` counts on it); `template-parts/header/site-header.php` (the header and mobile search forms); `single-service.php`, `inc/acf/blocks/services/template.php` and the modules `services-search.js`, `init-service-price-lists.js` (the price list, the two filters and their `data-search` text); `inc/acf/fields/post-type-service.php` (the `prices` repeater), `inc/acf/fields/post-type-conversation.php` and `inc/acf/fields/option-page-settings.php`; `inc/utils/conversation.php` and `inc/utils/telegram.php` (the contact-form pipeline); `inc/template-functions.php` (the meta `key_words_services`, by which `search.php` finds service tiles); `inc/rest-api.php`; `source/scripts/app.js` and `source/styles/app.css`; `inc/utils/polylang-string-translations.php`; Polylang (`pll_get_post()`, `pll_current_language()`); Contact Form 7; `search-stats` (`ResultsCount::shown()`, `recordSearch()`); `content-mcp` (`PostWriter`, `PriceRows`, `UpdatePriceRow`, `CreatePost`, `Catalogue`)
-- **Exposes:** —
+- **Exposes:** the filters `dovira_site_search_typo_length` (int letters, default 5, at least 1) and `dovira_site_search_ignored_length` (int letters, default 2, at least 0)
 
 ## Structure
 | Module | Where | Responsibility |
 |---|---|---|
-| Matching | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
+| Matching: `Matcher`, `Title`, `Normalizer`, `Limits` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
 | Booking | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
