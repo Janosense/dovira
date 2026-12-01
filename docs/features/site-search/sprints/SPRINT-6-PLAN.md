@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 6, Step 1: Quick links   (status: implemented, awaiting verification)
+## Plan — Sprint 6, Step 1: Quick links   (status: closed)
 ### Branch
 `site-search/sprint-6-quick-links` ← `master`
 ### Tasks (ordered)
