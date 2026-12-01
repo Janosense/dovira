@@ -40,7 +40,7 @@ Say so if you want any of these changed.
 2. Open `https://dovira.ddev.site/?s=мандібулектомія 3 категорія`. **Must show:** «Мандібулектомія: 3 категорія» first, then the categories 1, 2, 4 and 5.
 3. Open `https://dovira.ddev.site/?s=прийом`. **Must show:** first the seven rows that begin with «Прийом», from «Прийом, огляд, консультація», then seven others, from «Екстрений прийом».
 4. Open `https://dovira.ddev.site/?s=исследование спермы`. **Must show:** «Дослідження сперми» first.
-5. Open `https://dovira.ddev.site/ru/?s=дослідження сперми`. **Must show:** the Russian row of the same name first, «цитологически» second.
+5. Open `https://dovira.ddev.site/ru/?s=дослідження сперми`. **Must show:** «Исследование спермы» first, «Цитологическое исследование спермы» second.
 
 ### 3. The order of services
 1. Open `https://dovira.ddev.site/?s=М'якотканинна хірургія`. **Must show:** under «Services found in», «М'якотканинна хірургія» first, «М'якотканинна хірургія: мастектомія» second.
