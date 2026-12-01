@@ -34,7 +34,7 @@ words to add to the synonym dictionary.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — A filter query is recorded when the person leaves the field
+### [x] Step 1 — A filter query is recorded when the person leaves the field
 - **Tasks:**
   - `debouncedRecorder()` of `record.js` sends a filter's text when the field loses focus or the page is hidden, never after a pause in typing, and never the text that field sent last.
   - The two filter modules hand the recorder the number of items the filter left, and the route stores it in `results` for the levels `services` and `service`.

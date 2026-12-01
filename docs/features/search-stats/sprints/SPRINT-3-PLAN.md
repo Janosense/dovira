@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 3, Step 1: A filter query is recorded when the person leaves the field   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 1: A filter query is recorded when the person leaves the field   (status: closed)
 ### Branch
 `search-stats/sprint-3-leave` ← `master`
 ### Tasks (ordered)

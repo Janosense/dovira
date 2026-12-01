@@ -542,6 +542,12 @@
 - **Alternatives rejected:** Counting the results beneath the card alone — the report and the weekly list would name queries staff have already answered, and «Нічого не знайшли» would stand under the card.
 - **Consequences:** `ResultsCount::shown()` takes the quick link; whether a page lists nothing is asked of that count.
 
+## 2026-12-01 — [search-stats] A header query left after «Нічого не знайшли» of the suggestions is not recorded
+- **Context:** A header query whose suggestions were shown and left without a choice is recorded with their number; the suggestions may also answer that nothing was found, and the visitor may leave without a search.
+- **Decision:** Record nothing in that case; only a results page says that a header query found nothing.
+- **Alternatives rejected:** A row with 0 — the suggestions look in no page and no article, so a query such as «контакти», which the results page finds, would be reported and listed weekly as not found.
+- **Consequences:** Every header row with 0 comes from a results page; a visitor who reads «Нічого не знайшли» under the field and leaves is counted nowhere.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,
