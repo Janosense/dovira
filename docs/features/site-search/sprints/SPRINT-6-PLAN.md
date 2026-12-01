@@ -38,4 +38,4 @@
 - An entry may lead to a `page`, a `service` or a `post`; of two entries with one word, the first whose page is published in the language of the page is shown.
 - A query is compared whole and normalized, without the dictionary and without a tolerance for misspellings.
 - The button's Polylang string is `Go to page`, not «Go», so that the key says where it is used.
-- The heading «Services found in» stands empty when only child services are found; it did before this step and is left to Step 2, which orders the sections.
+- The heading «Services found in» stands empty when only child services are found; it did before this step and is left as it is.
