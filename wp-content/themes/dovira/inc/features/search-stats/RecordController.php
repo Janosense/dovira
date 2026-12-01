@@ -75,24 +75,21 @@ final class RecordController extends WP_REST_Controller {
 		}
 
 		$context_id = 0;
-		$results    = null;
 
-		if ( self::LEVEL_SITE === $level ) {
-			$results = $params['results'] ?? null;
-
-			if ( ! is_int( $results ) || $results < 0 ) {
-				return self::refusal( 'search_stats_invalid_results', __( 'A site search needs results, a whole number of zero or more.', 'dovira' ) );
-			}
-		} else {
+		if ( self::LEVEL_SITE !== $level ) {
 			$context_id = $params['context_id'] ?? null;
 
 			if ( ! self::is_context( $level, $context_id ) ) {
 				return self::refusal( 'search_stats_invalid_context', __( 'The context must be a published post, and a service for the service level.', 'dovira' ) );
 			}
+		}
 
-			if ( array_key_exists( 'results', $params ) ) {
-				return self::refusal( 'search_stats_invalid_results', __( 'Only a site search carries results.', 'dovira' ) );
-			}
+		// A filter may send none: a cached page still runs the script that did not.
+		$has_results = self::LEVEL_SITE === $level || array_key_exists( 'results', $params );
+		$results     = $params['results'] ?? null;
+
+		if ( $has_results && ( ! is_int( $results ) || $results < 0 ) ) {
+			return self::refusal( 'search_stats_invalid_results', __( 'The results must be a whole number of zero or more, and a site search needs them.', 'dovira' ) );
 		}
 
 		if ( ! Repository::insert( $level, $query, $context_id, $results ) ) {

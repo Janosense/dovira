@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Search-stats 3.1 was closed while the local table held no row after the build's own: items 2.5, 2.6, 6 and 7 of `verification/sprint-3/step-1.md` (another browser tab, the report's *Preview*) are still to be seen once, before the deploy.
+- 2026-12-01 · After the next deploy to an install whose price lists have two city tabs, a filter query of a price list is recorded with the number of rows of the open tab; and a suggestion chosen in Safari gives one row.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Nothing found`, `Try another word or call us: …` and `Popular services` («Нічого не знайшли», «Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.», «Найпопулярніші послуги») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · Site-search 6.3 was closed while the local database held no chosen popular service and no new request: items 2, 3.2–3.3, 4.2–4.3 and 5 of `verification/sprint-6/step-3.md` (the list saved with «Оновити», a really sent form) are still to be seen once, before the deploy.
 - 2026-12-01 · After the deploy of site-search, staff fill each install's synonym dictionary, quick links and popular services in the Ukrainian «Settings» → «Search».
@@ -34,7 +36,7 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Search-stats Sprint 3 changes the same two filter modules as site-search 5.2 and keeps its work.
+- 2026-12-01 · Search-stats 3.2 changes the same two filter modules as site-search 5.2 and keeps its work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -52,6 +54,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [search-stats] Sprint 3 Step 1 — A filter query is recorded when the person leaves the field
+- **Changed:** `debouncedRecorder()` sends a filter's text on blur or when the page is hidden, once per text, with the number of items the filter left (`record-logic.js` decides); the route stores `results` for all three levels, optionally for the filters. A header text whose suggestions were shown and left without a choice is recorded once with their number (`leftRecordOf()`), and `Repository::top()` marks "nothing found" for the header search only.
+- **Decisions:** [search-stats] A header query left after «Нічого не знайшли» of the suggestions is not recorded
+- **Shared code:** `services-search.js`, `init-service-price-lists.js` (`core`, `site-search`); `suggestions.js`, `suggestions-logic.js` (`site-search`); the built `assets/` (`core`, `site-search`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the items of this step's guide that left no trace and the check on an install with two city tabs; narrowed the item about the two filter modules to 3.2.
 
 ## 2026-12-01 — [site-search] Sprint 6 Step 3 — The empty results page
 - **Changed:** A results page whose count is 0 prints `EmptyResults`: the message, «Записатись» without a row, this city's first phone and the tiles of the services staff chose in `search_popular_services` (tab «Search», `PopularServices`, one list for both languages). The tile of `search.php` is `ServiceTile`.

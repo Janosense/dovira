@@ -10,8 +10,13 @@ const serviceSearch = (priceLists) => {
     const resetButton = document.querySelector('#service-search-reset');
     const services = document.querySelectorAll('.service__price-item');
 
-    // Feature search-stats: records what is searched here (the service).
-    debouncedRecorder(input, 'service', Number(input.dataset.searchStatsContext));
+    // Feature search-stats: records what is searched here (the service) and how many rows it left in the open tab.
+    debouncedRecorder(input, 'service', Number(input.dataset.searchStatsContext), () => {
+      const filter = filterOf(input.value);
+
+      return [...document.querySelectorAll('.service__price-list--active .service__price-item')]
+        .filter((service) => isKept(service.dataset.search, filter)).length;
+    });
 
       input.addEventListener('input', (evt) => {
 

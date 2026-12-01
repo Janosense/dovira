@@ -10,6 +10,8 @@ import {
   moved,
   openedByEnter,
   recordOf,
+  finished,
+  leftRecordOf,
   partsOf,
   groupsOf,
 } from '@scripts/features/site-search/suggestions-logic.js'
@@ -102,6 +104,29 @@ describe('the keys', () => {
 
     expect(recordOf(state, 2)).toEqual({ query: ' Стери', results: 6 })
     expect(recordOf(state, 6)).toBe(null)
+  })
+})
+
+describe('a field left without a choice', () => {
+  it('is recorded with the number of suggestions shown, also after the list was closed', () => {
+    expect(leftRecordOf(shownFor(' Стери'))).toEqual({ query: ' Стери', results: 6 })
+    expect(leftRecordOf(closed(shownFor('стери')))).toEqual({ query: 'стери', results: 6 })
+  })
+
+  it('is not recorded when no suggestion was shown', () => {
+    expect(leftRecordOf(initial)).toBe(null)
+    expect(leftRecordOf(typed(initial, 'стери'))).toBe(null)
+    expect(leftRecordOf(typed(shownFor('стер'), 'стери'))).toBe(null)
+    expect(leftRecordOf(shownFor('паспорт', NOTHING))).toBe(null)
+    expect(leftRecordOf(shownFor('ст', NOT_SEARCHED))).toBe(null)
+  })
+
+  it('is recorded once for a text, and not after a choice or a sent form', () => {
+    const state = finished(shownFor('стери'))
+
+    expect(leftRecordOf(state)).toBe(null)
+    expect(leftRecordOf(answered(typed(state, 'стери '), 'стери ', ANSWER))).toBe(null)
+    expect(leftRecordOf(answered(typed(state, 'узд'), 'узд', ANSWER))).toEqual({ query: 'узд', results: 6 })
   })
 })
 

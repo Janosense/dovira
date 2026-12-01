@@ -7,8 +7,12 @@ const servicesSearch = () => {
     const resetButton = document.querySelector('#services-search-reset');
     const services = document.querySelectorAll('.services__item');
     if (services.length) {
-      // Feature search-stats: records what is searched here (the page hosting the block).
-      debouncedRecorder(input, 'services', Number(input.dataset.searchStatsContext));
+      // Feature search-stats: records what is searched here (the page hosting the block) and how many services it left.
+      debouncedRecorder(input, 'services', Number(input.dataset.searchStatsContext), () => {
+        const filter = filterOf(input.value);
+
+        return [...services].filter((service) => isKept(service.dataset.search, filter)).length;
+      });
 
       input.addEventListener('input', (evt) => {
         if (input.value.length > 0) {

@@ -1,15 +1,13 @@
 // Feature search-stats: sends each search to the one route that records it
 // (docs/features/search-stats/FEATURE.md). The text goes as typed; the server
 // normalizes and validates it.
-const ENDPOINT = '/wp-json/dovira/v1/search-stats/record';
-// A filter's value is sent once it has rested this long, or when the field loses focus.
-const PAUSE_MS = 1500;
-// The two filters start filtering at three characters, and so does recording.
-const MIN_LENGTH = 3;
+import {left} from '@scripts/features/search-stats/record-logic';
 
-// JSON.stringify drops undefined keys: a filter sends no `results` (the route
-// refuses one), the site search no `context_id`. Nothing reads the answer, and
-// a failure is silent — recording never disturbs the page.
+const ENDPOINT = '/wp-json/dovira/v1/search-stats/record';
+
+// JSON.stringify drops undefined keys: the site search sends no `context_id`.
+// Nothing reads the answer, and a failure is silent — recording never disturbs
+// the page.
 const recordSearch = (level, query, contextId, results) => {
   const body = JSON.stringify({level, query, context_id: contextId, results});
   let sent = false;
@@ -40,29 +38,39 @@ const recordSiteSearch = () => {
   }
 };
 
-// A filter's search: sent after the pause or on blur, when it has at least
-// MIN_LENGTH characters and differs from the last value this input sent in this
-// page view. The trim is a gate only; the value goes as typed. Its own
-// listeners leave the filter's handlers untouched.
-const debouncedRecorder = (input, level, contextId) => {
-  let timer = null;
+// Calls back when the page is hidden: closed, left for another one, or behind
+// another tab. Both events are needed; a caller may hear of it twice.
+const onHidden = (callback) => {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      callback();
+    }
+  });
+  window.addEventListener('pagehide', callback);
+};
+
+// A filter's search: sent when the field is left, or the page is hidden while
+// the visitor is still in it, with how many items the filter left; never while
+// they type. Its own listeners leave the filter's handlers untouched.
+const debouncedRecorder = (input, level, contextId, countLeft) => {
   let lastSent = null;
 
   const send = () => {
-    clearTimeout(timer);
-    const value = input.value.trim();
+    const next = left(lastSent, input.value, countLeft());
 
-    if (value.length >= MIN_LENGTH && value !== lastSent) {
-      lastSent = value;
-      recordSearch(level, input.value, contextId);
+    lastSent = next.lastSent;
+
+    if (next.record) {
+      recordSearch(level, next.record.query, contextId, next.record.results);
     }
   };
 
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(send, PAUSE_MS);
-  });
   input.addEventListener('blur', send);
+  onHidden(() => {
+    if (document.activeElement === input) {
+      send();
+    }
+  });
 };
 
-export {recordSearch, recordSiteSearch, debouncedRecorder}
+export {recordSearch, recordSiteSearch, onHidden, debouncedRecorder}

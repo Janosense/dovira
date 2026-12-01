@@ -12,9 +12,11 @@ import {
   moved,
   openedByEnter,
   recordOf,
+  finished,
+  leftRecordOf,
   groupsOf,
 } from '@scripts/features/site-search/suggestions-logic';
-import {recordSearch} from '@scripts/features/search-stats/record';
+import {recordSearch, onHidden} from '@scripts/features/search-stats/record';
 
 // The route is asked once the text has rested this long.
 const PAUSE_MS = 250;
@@ -64,6 +66,7 @@ const initBox = (box) => {
   const nothing = box.querySelector('[data-suggestions-none]');
   let state = initial;
   let timer = null;
+  let isPressedInside = false;
 
   // A real link, so that it opens like any other and the city question sees it.
   const linkTo = (url, place, className) => {
@@ -241,12 +244,52 @@ const initBox = (box) => {
     }
 
     // The link may lead to the page that is open.
-    show(closed(state));
+    show(closed(finished(state)));
   });
 
+  // Feature search-stats: a text whose suggestions were shown and left without a choice.
+  const leave = () => {
+    const record = leftRecordOf(state);
+
+    if (record) {
+      recordSearch('site', record.query, undefined, record.results);
+      state = finished(state);
+    }
+  };
+
+  // Not every browser gives a pressed link the focus: the press tells that the
+  // focus the field loses stays in the form.
+  form.addEventListener('pointerdown', () => {
+    isPressedInside = true;
+  });
+  ['pointerup', 'pointercancel'].forEach((name) => {
+    document.addEventListener(name, () => {
+      isPressedInside = false;
+    });
+  });
+
+  form.addEventListener('focusout', (event) => {
+    const isInside = event.relatedTarget instanceof Node && form.contains(event.relatedTarget);
+
+    if (!isInside && !isPressedInside) {
+      leave();
+    }
+  });
+
+  // The results page records what is sent.
+  form.addEventListener('submit', () => {
+    state = finished(state);
+  });
+
+  onHidden(leave);
+
   document.addEventListener('click', (event) => {
-    if (event.target instanceof Node && !form.contains(event.target) && state.isOpen) {
-      show(closed(state));
+    if (event.target instanceof Node && !form.contains(event.target)) {
+      leave();
+
+      if (state.isOpen) {
+        show(closed(state));
+      }
     }
   });
 };

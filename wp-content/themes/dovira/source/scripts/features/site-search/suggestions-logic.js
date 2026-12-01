@@ -9,8 +9,9 @@ const WORD = /[\p{L}\p{N}]+/gu;
 
 const CAPTIONS = {price_pages: 'pricePages', prices: 'prices', services: 'services'};
 
-// What is typed, the answer of the route to exactly that text, the marked item (-1 is none).
-const initial = {text: '', answer: null, marked: -1, isOpen: false};
+// What is typed, the answer of the route to exactly that text, the marked item
+// (-1 is none), and the last text that has been recorded or is recorded elsewhere.
+const initial = {text: '', answer: null, marked: -1, isOpen: false, done: null};
 
 const fold = (text) => text.toLowerCase().replace(/[ґё]/g, (letter) => SAME_LETTER[letter]);
 
@@ -18,7 +19,7 @@ const fold = (text) => text.toLowerCase().replace(/[ґё]/g, (letter) => SAME_LE
 const isAskedFor = (text, shortest) => [...text.replace(/[^\p{L}\p{N}]/gu, '')].length >= shortest;
 
 // The answer belonged to the former text.
-const typed = (state, text) => (text === state.text ? state : {...initial, text});
+const typed = (state, text) => (text === state.text ? state : {...initial, done: state.done, text});
 
 // An answer for a text that is no longer in the field is dropped.
 const answered = (state, text, answer) => (
@@ -60,6 +61,16 @@ const recordOf = (state, place) => {
   const count = suggestionsOf(state).length;
 
   return place < count ? {query: state.text, results: count} : null;
+};
+
+// The text needs no other record: an item was chosen, or the form goes to the results page.
+const finished = (state) => ({...state, done: state.text.trim()});
+
+// The search a left field is recorded as: its suggestions were shown and none was chosen.
+const leftRecordOf = (state) => {
+  const count = suggestionsOf(state).length;
+
+  return count > 0 && state.text.trim() !== state.done ? {query: state.text, results: count} : null;
 };
 
 // The title in parts: a typed word is marked where a word of the title begins with it.
@@ -131,6 +142,8 @@ export {
   moved,
   openedByEnter,
   recordOf,
+  finished,
+  leftRecordOf,
   partsOf,
   groupsOf,
 };
