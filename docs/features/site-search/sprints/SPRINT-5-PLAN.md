@@ -36,7 +36,7 @@ none
 - A group's entries are told apart by a comma, a semicolon or «=», the last being how the sprint writes them.
 - A query too short for the suggestions is refused before the dictionary is read.
 
-## Plan — Sprint 5, Step 2: Both filters know the dictionary and the other language   (status: approved, in progress)
+## Plan — Sprint 5, Step 2: Both filters know the dictionary and the other language   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-5-filters` ← `master`
 ### Tasks (ordered)
@@ -68,3 +68,9 @@ none
 ### Questions / ambiguities
 1. The step names "the normalized title and description" for a row and a tile alike; the filter of the services list looks today in a tile's key words, title and price titles, not in the service's introductory text. **A (recommended):** the tile keeps what it looks in, without the introduction — 21 of 34 services have one, and it names many things in passing, so «собака» would keep tiles that have no such price. **B:** the introduction is added to the tile's search text.
    Resolved: A
+### Mid-step decisions
+- The texts of one search text are set apart by «|», which normalization never leaves, so a typed text matches within one of them only.
+- A filter looks for what is typed within the dictionary's words too, so a part of a phrase («УЗД» of «УЗД серця») keeps the rows of its group, unlike in the header search → the rule of whole phrases is written for the header search and the suggestions only.
+- The three letters a filter needs are counted after normalization, without spaces and punctuation, as the suggestions count them.
+- The server's and the browser's normalization answer one list of texts, `tests/fixtures/site-search/normalization.json`.
+- `Suggestions::titles()` became `PriceRows::titles()`, and `Matcher` compares two words' lengths before their letters, because the services list now asks it about every row.
