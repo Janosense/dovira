@@ -43,7 +43,7 @@ deployable on its own once it is on `main`.
 - **Verification (manual):** the local site opens as before; the results page of «Стерилізація» shows what it showed before the step.
 - **Depends on:** —
 
-### [ ] Step 2 — The matching rule
+### [x] Step 2 — The matching rule
 - **Tasks:**
   - A normalizer of a query and of a title in `dovira\SiteSearch`: letter case of Cyrillic and Latin, the apostrophe variants, «ґ»/«г» and «ё»/«е», punctuation and repeated spaces.
   - The rule: a title is found when every word of the query, words of one or two letters aside, is the beginning of a word of the title or — for a word of five letters or more — differs from a word of the title by one letter wrong, missing, extra or swapped with its neighbour.

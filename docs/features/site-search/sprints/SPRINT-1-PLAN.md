@@ -41,7 +41,7 @@ none — the step adds no rule
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 1, Step 2: The matching rule   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 2: The matching rule   (status: closed)
 ### Branch
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)

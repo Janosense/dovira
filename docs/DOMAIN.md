@@ -126,7 +126,8 @@
 - A filter query is recorded when the person leaves the field, never while they type.
 - A click on a found item is one row that keeps the query and what was opened, and no personal data.
 - A price row is found by a query whose every word is in the row's title in Ukrainian or in Russian, whatever the letter case, also when a word is only begun or has one letter mistyped.
-- A query word of one or two letters is passed over, a query of only such words finds nothing, and a word shorter than five letters may not be mistyped.
+- A query word of one or two letters or digits is passed over, a query of only such words finds nothing, and a word shorter than five letters may not be mistyped.
+- The words of one query are all looked for in the title of one language, never some in the Ukrainian and some in the Russian title.
 - A found price row is shown in the language of the page with the price of this site's city, and never when it is not offered in this city.
 - A price page is found by its own title and through the price rows that name it.
 - Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.

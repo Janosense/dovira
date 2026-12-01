@@ -35,6 +35,12 @@
 
 ## Entries
 
+## 2026-12-01 — [site-search] Sprint 1 Step 2 — The matching rule
+- **Changed:** `dovira\SiteSearch` decides whether a query finds a title (`Matcher` over a `Title` of two forms, words by `Normalizer`, `Limits` from two filters); nothing calls it yet. On the local database every Ukrainian service with price rows has a Russian copy with as many rows (722 rows), so the verification guide's remark about one service with differing rows is mistaken: that service has no rows and no Russian copy.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
 ## 2026-12-01 — [site-search] Sprint 1 Step 1 — Delta-audit of the search
 - **Changed:** The theme feature site-search exists with an empty `bootstrap.php`, its line in `functions.php` and its two test directories. The audit found no conflict between the six sprints and `core`, `search-stats`, `content-mcp` or `city-popup`; the touchpoints with their consumers are in `SPRINT-1-PLAN.md` → Step 1 → Checks → Shared code.
 - **Decisions:** —
