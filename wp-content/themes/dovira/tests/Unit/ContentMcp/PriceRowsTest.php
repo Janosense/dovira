@@ -14,6 +14,8 @@ use dovira\ContentMcp\FindPriceRows;
 use dovira\ContentMcp\PriceRows;
 use dovira\Tests\TestCase;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Catalogue', 'Scope', 'CityPrice', 'DescribeSite', 'Diff', 'ReadTools', 'PriceRows', 'FindPriceRows' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }

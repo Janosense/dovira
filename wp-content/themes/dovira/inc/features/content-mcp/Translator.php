@@ -2,6 +2,8 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\SiteSearch\PricePageFields;
+
 /**
  * The Russian copy of a Ukrainian post that has none (`create-translation`):
  * the source's values, overlaid by the translated ones the payload carries,
@@ -103,6 +105,11 @@ final class Translator {
 			$changes['parent'] = $parent;
 		}
 
+		$template = 'service' === $type ? (string) get_page_template_slug( $source ) : '';
+		if ( PricePageFields::TEMPLATE === $template && 0 === (int) $parent ) {
+			return new \WP_Error( 'dovira_parent_required', 'Сторінка ціни — завжди дочірня сторінка послуги, а послуга не має російської копії: спершу створіть копію послуги.' );
+		}
+
 		$terms = $this->terms( (array) $read['terms'], (array) ( $input['terms'] ?? [] ), $diff );
 		if ( [] !== $terms ) {
 			$changes['terms'] = $terms;
@@ -124,14 +131,16 @@ final class Translator {
 		}
 
 		$stub = (object) [
-			'ID'           => 0,
-			'post_type'    => $type,
-			'post_status'  => 'auto-draft',
-			'post_title'   => '',
-			'post_name'    => '',
-			'post_parent'  => 0,
-			'menu_order'   => 0,
-			'post_content' => (string) $source->post_content,
+			'ID'            => 0,
+			'post_type'     => $type,
+			'post_status'   => 'auto-draft',
+			'post_title'    => '',
+			'post_name'     => '',
+			'post_parent'   => 0,
+			'menu_order'    => 0,
+			'post_content'  => (string) $source->post_content,
+			// Carried over (`carried_post()`); it decides which fields the copy has.
+			'page_template' => $template,
 		];
 
 		$planned = $this->writer->plan_new( $stub, $changes, self::LANG, $diff, true );

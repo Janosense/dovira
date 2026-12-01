@@ -4,7 +4,7 @@ namespace dovira\ContentMcp;
 
 /**
  * One post in the connector's shape:
- * `{id, type, status, lang, translations, title, slug, parent, link,
+ * `{id, type, status, lang, translations, title, slug, parent, template, link,
  * menu_order, modified, terms, acf, blocks}`.
  *
  * - `acf`: the post's ACF values by field name (`FieldValues`); a service's
@@ -50,6 +50,7 @@ final class PostReader {
 			'title'        => (string) $post->post_title,
 			'slug'         => (string) $post->post_name,
 			'parent'       => (int) $post->post_parent,
+			'template'     => (string) get_page_template_slug( $post ),
 			'link'         => is_post_type_viewable( $type ) ? (string) get_permalink( $id ) : null,
 			'menu_order'   => (int) $post->menu_order,
 			'modified'     => (string) $post->post_modified,

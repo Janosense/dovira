@@ -16,7 +16,7 @@ final class GetPost {
 	public static function args(): array {
 		return [
 			'label'               => 'Запис повністю',
-			'description'         => 'Один запис за id: заголовок, статус, мова й id перекладу (translations.ru), рубрики/міста, усі поля ACF за назвою (у послуги prices[].price — ціна в місті цього сайту, null — ціни немає) і вміст як список блоків {block, fields} або {block, html}.',
+			'description'         => 'Один запис за id: заголовок, статус, мова й id перекладу (translations.ru), рубрики/міста, шаблон (template; templates/price-page.php — «Сторінка ціни»), усі поля ACF за назвою (у послуги prices[].price — ціна в місті цього сайту, null — ціни немає; prices[].price_page {id, title} — сторінка ціни рядка) і вміст як список блоків {block, fields} або {block, html}.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',
@@ -40,6 +40,7 @@ final class GetPost {
 					'title'        => [ 'type' => 'string' ],
 					'slug'         => [ 'type' => 'string' ],
 					'parent'       => [ 'type' => 'integer' ],
+					'template'     => [ 'type' => 'string' ],
 					'link'         => [ 'type' => [ 'string', 'null' ] ],
 					'menu_order'   => [ 'type' => 'integer' ],
 					'modified'     => [ 'type' => 'string' ],

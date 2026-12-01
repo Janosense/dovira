@@ -31,6 +31,7 @@ final class PostReaderTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
+		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => 18 === $post->ID ? 'templates/price-page.php' : '' );
 		Functions\when( 'get_object_taxonomies' )->justReturn( [] );
 		Functions\when( 'is_post_type_viewable' )->alias( static fn( string $type ) => ! in_array( $type, [ 'conversation', 'application' ], true ) );
 		Functions\when( 'get_permalink' )->alias( static fn( int $id ) => "https://dovira.vet/?p={$id}" );
@@ -63,6 +64,7 @@ final class PostReaderTest extends TestCase {
 		$this->assertSame( 'uk', $read['lang'] );
 		$this->assertEquals( (object) [ 'uk' => 18, 'ru' => 1641 ], $read['translations'] );
 		$this->assertSame( 'https://dovira.vet/?p=18', $read['link'] );
+		$this->assertSame( 'templates/price-page.php', $read['template'] );
 		$this->assertEquals( new \stdClass(), $read['acf'] );
 		$this->assertSame( [], $read['blocks'] );
 	}

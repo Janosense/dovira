@@ -28,6 +28,7 @@ final class CreateTranslation extends WriteAbility {
 	 */
 	public static function args(): array {
 		$fields = UpdatePost::fields_schema();
+		unset( $fields['template'] ); // The copy has its source's.
 
 		return [
 			'label'               => 'Російська копія',
