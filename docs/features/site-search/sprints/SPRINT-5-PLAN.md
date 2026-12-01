@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 5, Step 1: The synonym dictionary   (status: approved, in progress)
+## Plan — Sprint 5, Step 1: The synonym dictionary   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-5-dictionary` ← `master`
 ### Tasks (ordered)
@@ -31,3 +31,7 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- A list both languages share is read with `Settings::in( PriceRows::SOURCE, … )` and hidden on the Russian «Settings» by `Settings::only_in_source` on `acf/prepare_field`, so that a Russian save writes nothing.
+- A group's entries are told apart by a comma, a semicolon or «=», the last being how the sprint writes them.
+- A query too short for the suggestions is refused before the dictionary is read.
