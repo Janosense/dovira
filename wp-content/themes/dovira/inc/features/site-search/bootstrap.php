@@ -12,11 +12,13 @@ require_once __DIR__ . '/Normalizer.php';
 require_once __DIR__ . '/Title.php';
 require_once __DIR__ . '/Limits.php';
 require_once __DIR__ . '/Matcher.php';
+require_once __DIR__ . '/PricePageFields.php';
 require_once __DIR__ . '/PriceRow.php';
 require_once __DIR__ . '/PriceRows.php';
+require_once __DIR__ . '/SiteCity.php';
 require_once __DIR__ . '/PriceSearch.php';
 
-// Used by PriceSearch. content-mcp loads its own classes only while the MCP
+// Used by SiteCity. content-mcp loads its own classes only while the MCP
 // adapter is active, and the search must not depend on that.
 require_once __DIR__ . '/../city-popup/Sites.php';
 require_once __DIR__ . '/../content-mcp/CityPrice.php';
@@ -26,7 +28,7 @@ require_once __DIR__ . '/BookingRow.php';
 require_once __DIR__ . '/BookingDialog.php';
 require_once __DIR__ . '/BookingButton.php';
 
-require_once __DIR__ . '/PricePageFields.php';
+require_once __DIR__ . '/PricePage.php';
 
 // The inputs that carry a price row, without an edit of the form in Contact Form 7.
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );
