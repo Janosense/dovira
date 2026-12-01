@@ -77,7 +77,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 		<div class="header__search-form search-form search-form--desktop">
 			<form role="search" method="get" id="searchform" class="searchform"
 				  action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<input type="text" name="s" id="s" class="search-form__input" placeholder="<?= pll__( 'Search...' ); ?>"
+				<input type="text" name="s" id="s" class="search-form__input" autocomplete="off" placeholder="<?= pll__( 'Search...' ); ?>"
 					   value="<?php echo get_search_query(); ?>">
 				<button class="search-form__submit">
 					<svg width="36px" height="36px" viewBox="0 -0.5 25 25" fill="none">
@@ -90,6 +90,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 					</svg>
 				</button>
 			</form>
+			<?= \dovira\SiteSearch\SuggestionsBox::html( 'suggestions-desktop' ); ?>
 		</div>
 
 		<button class="header__hamburger hamburger hamburger--elastic" type="button">
@@ -114,7 +115,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 		<div class="search-form search-form--mobile">
 			<form role="search" method="get" id="searchformmobile" class="searchform"
 				  action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<input type="text" name="s" id="s-mobile" class="search-form__input" placeholder="<?= esc_attr( dovira_translate_string( 'Search...' ) ); ?>"
+				<input type="text" name="s" id="s-mobile" class="search-form__input" autocomplete="off" placeholder="<?= esc_attr( dovira_translate_string( 'Search...' ) ); ?>"
 					   value="<?php echo get_search_query(); ?>">
 				<button class="search-form__submit">
 					<svg width="36px" height="36px" viewBox="0 -0.5 25 25" fill="none">
@@ -127,6 +128,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 					</svg>
 				</button>
 			</form>
+			<?= \dovira\SiteSearch\SuggestionsBox::html( 'suggestions-mobile' ); ?>
 		</div>
 		<?= wp_nav_menu( array(
 			'theme_location' => 'primary',

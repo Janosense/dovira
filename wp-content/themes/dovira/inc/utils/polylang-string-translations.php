@@ -58,6 +58,15 @@ $strings = [
 	'Related news', // Схожі новини
 	'Book an appointment', // Записатись
 	'from', // від
+	// The suggestions under the header search.
+	'Suggestions', // Підказки
+	'Service pages', // Сторінки послуг
+	'All results', // Всі результати
+	'by phone', // за телефоном
+	'%d price for your query', // %d ціна за запитом (1, 21, 31…)
+	'%d prices for your query (2–4)', // %d ціни за запитом (2, 3, 4, 22…)
+	'%d prices for your query', // %d цін за запитом (5, 6, 11…)
+	'Nothing found. Call us and we will help', // Нічого не знайшли. Зателефонуйте — підкажемо
 	'Contacts', // Контакти
 	'Send your CV', // Надіслати резюме
 	'This vacancy is no longer active. Back to %s', // Дана вакансія більше не активна. Повернутись до %s
