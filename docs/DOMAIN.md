@@ -158,6 +158,8 @@
 - Through the connector administrators and editors edit the same content, and only administrators delete, only to the trash.
 - Through the connector a price page is created as a child of a service and named in a price row of the Ukrainian copy, and the Russian row follows with the page's Russian copy.
 - A price row copied into Russian names the Russian copy of its price page, or none.
+- Through the connector a price page stands under a service that is not a price page itself, and its Russian copy under that service's Russian copy.
+- Through the connector a row named with a page that has no Russian copy leaves its Russian row naming none.
 - Through the connector records are read, never changed, and site settings, users and city terms are not touched.
 
 ## Roles

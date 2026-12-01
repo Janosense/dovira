@@ -78,7 +78,7 @@ none
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 3, Step 3: Price pages through the connector   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 3: Price pages through the connector   (status: closed)
 ### Branch
 `site-search/sprint-3-price-pages` ← `master`
 ### Tasks (ordered)

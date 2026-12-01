@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Site-search 3.3 was closed while `origin/dev` still stood at 72ba53e0 (2026-11-05): items 1–6 of `verification/sprint-3/step-3.md` (the connector's price-page tools called from claude.ai on `dev.dovira.vet`) are still to be seen once after a push to `dev`, before the production deploy; `dev`'s `wp-config.php` needs the dump folder and the Telegram constants first.
+- 2026-12-01 · Item 7 of `verification/sprint-3/step-3.md`: the next `wp dovira translate` of a service with named rows gives Russian rows that name the Russian pages.
 - 2026-12-01 · Site-search 3.1 and 3.2 were closed while the local database held no Russian price page (post 1791 has no `ru` copy, the Russian service 1646 is unchanged since June): item 5 of `verification/sprint-3/step-1.md` and item 3 of `step-2.md` are still to be seen once, before the deploy.
 - 2026-12-01 · Items 2.2–2.3 and 4 of `verification/sprint-3/step-2.md` (a second row found by the page's title, no link to a draft) left no trace in the local database — posts 60 and 1791 were not saved after 3.1 — and are still to be seen once, before the deploy.
 - 2026-12-01 · Items 4, 5 and 6 of `verification/sprint-2/step-2.md` (a really sent form with its row, no button without a form, the dialog's texts) left no trace in the local database and are still to be seen once, before the deploy; item 1 is done — `booking_form` holds 6 and 1692.
@@ -21,7 +23,6 @@
 - 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
-- 2026-12-01 · Site-search 3.3 settles what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry the Ukrainian page's id into the Russian row, where it is neither counted (`PricePage::of()`) nor linked (`PricePageLink::of()`).
 - 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
@@ -42,6 +43,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 3 Step 3 — Price pages through the connector
+- **Changed:** The connector creates, edits and translates a price page (`template` of `create-post` / `update-post`, its own `lead` and `picture`, only under a service), and `update-price-row` names or clears a row's `price_page` with the Russian row following. `create-translation` and `PostCopier` (`wp dovira translate`, `import`) put the page's Russian copy, or nothing, into a copied row.
+- **Decisions:** —
+- **Shared code:** `inc/features/content-mcp/` (`content-mcp`); `inc/cli/PostCopier.php`, `tests/bootstrap.php` (`core`).
+- **Opened / closed:** opened items 1–6 and item 7 of this step's guide; closed the item about a copied row's `price_page`.
+
+Sprint 3 complete — site-search/sprint-3-price-pages merged into main.
 
 ## 2026-12-01 — [site-search] Sprint 3 Step 2 — A row links to its price page
 - **Changed:** `PricePageLink` resolves the published price page of a row's own copy; its link stands under the row in `single-service.php` and `search.php`, and `PriceSearch` also finds a row by the title of that page in either language. A price page is left out of the service tiles of the results.
