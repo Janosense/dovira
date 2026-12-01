@@ -115,6 +115,8 @@
 													<?= $service['linked_page']['title']; ?>
 												</a>
 											<?php endif; ?>
+											<?php // Feature site-search: the page of this row, in the language of the copy. ?>
+											<?= \dovira\SiteSearch\PricePageLink::of( (int) ( $service['price_page'] ?? 0 ), (string) pll_current_language( 'slug' ) )?->html(); ?>
 										</div>
 										<?php $price = $service['is_price_general'] ? $service['price'] : $service['city_prices'][ 'price_' . $city ];
 										if ( empty( $price ) ) :
