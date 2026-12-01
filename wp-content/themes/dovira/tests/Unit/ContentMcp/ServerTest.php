@@ -106,6 +106,12 @@ final class ServerTest extends TestCase {
 		$this->assertStringContainsString( 'dovira-update-term', Server::INSTRUCTIONS );
 	}
 
+	public function test_the_instructions_say_how_a_price_page_is_made_and_named(): void {
+		foreach ( [ '"template": "templates/price-page.php"', '"price_page"', 'a parent service' ] as $named ) {
+			$this->assertStringContainsString( $named, Server::INSTRUCTIONS );
+		}
+	}
+
 	public function test_the_instructions_name_every_tool_of_the_catalogue(): void {
 		foreach ( Catalogue::TOOLS as $name ) {
 			$this->assertStringContainsString( str_replace( '/', '-', $name ), Server::INSTRUCTIONS, "{$name} is a tool the instructions never mention" );
