@@ -48,7 +48,7 @@
 - A text under three letters or digits is not recorded, where the former gate counted characters.
 - `debouncedRecorder()` keeps its name, by which ARCHITECTURE and the sprint call it.
 
-## Plan — Sprint 3, Step 2: A click on a result is recorded   (status: approved, in progress)
+## Plan — Sprint 3, Step 2: A click on a result is recorded   (status: implemented, awaiting verification)
 ### Branch
 `search-stats/sprint-3-clicks` ← `master`
 ### Tasks (ordered)
@@ -88,3 +88,8 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- A row's position is counted from 1, as in its address, and the index of `PriceRow` stays from 0.
+- A price row is opened by a link inside it, the only ones being its own link and its price page; a plain row of a price list has none.
+- Only a `click` event counts, as in the suggestions; a middle click does not.
+- `price_page` is checked as a `service`, not by its template: a page that left the template since the list was printed is still what was opened.
