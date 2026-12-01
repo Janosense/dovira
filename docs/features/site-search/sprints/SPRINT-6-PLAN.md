@@ -40,7 +40,7 @@
 - The button's Polylang string is `Go to page`, not «Go», so that the key says where it is used.
 - The heading «Services found in» stands empty when only child services are found; it did before this step and is left as it is.
 
-## Plan — Sprint 6, Step 2: The order of results   (status: approved, in progress)
+## Plan — Sprint 6, Step 2: The order of results   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-6-order` ← `master`
 ### Tasks (ordered)
@@ -67,3 +67,6 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 - The services' heading is printed with nothing under it when only services inside another service are found (they are not listed): hide it here? **A (recommended)** — yes: the artboards draw no heading without items, and Step 3's empty page would have it. **B** — no: task 2 leaves the heading's condition as it is. Resolved: A
+### Mid-step decisions
+- «Begins with» compares the normalized words joined by a space, so a begun last word counts («узд сер»), as in the matching rule.
+- Services inside another service leave `$search_posts['service']` before the count, which never counted them.
