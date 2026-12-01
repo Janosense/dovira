@@ -157,6 +157,7 @@
 - A Russian copy is made through the connector only from a Ukrainian post that has none, and whatever the agent leaves untranslated stays Ukrainian on the copy until it is translated.
 - Through the connector administrators and editors edit the same content, and only administrators delete, only to the trash.
 - Through the connector a price page is created as a child of a service and named in a price row of the Ukrainian copy, and the Russian row follows with the page's Russian copy.
+- A price row copied into Russian names the Russian copy of its price page, or none.
 - Through the connector records are read, never changed, and site settings, users and city terms are not touched.
 
 ## Roles

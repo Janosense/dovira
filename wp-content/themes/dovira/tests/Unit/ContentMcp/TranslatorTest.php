@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 
-foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'PostWriter', 'WriteAbility', 'UpdatePost', 'Translator', 'CreateTranslation' ] as $dovira_class ) {
+foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'PostWriter', 'PriceRows', 'WriteAbility', 'UpdatePost', 'Translator', 'CreateTranslation' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
@@ -41,6 +41,9 @@ final class TranslatorTest extends TestCase {
 
 	private bool $polylang = true;
 
+	/** @var list<array<string, mixed>> */
+	private array $raw_rows = self::RAW_ROWS;
+
 	/** The Russian copy of the service 810, 0 when it has none. */
 	private int $russian_service = 811;
 
@@ -59,6 +62,7 @@ final class TranslatorTest extends TestCase {
 		[ 'key' => 'field_p_general', 'name' => 'is_price_general', 'type' => 'true_false' ],
 		[ 'key' => 'field_p_cities', 'name' => 'cities', 'type' => 'checkbox' ],
 		[ 'key' => 'field_p_city', 'name' => 'city_prices', 'type' => 'group' ],
+		[ 'key' => 'field_p_page', 'name' => 'price_page', 'type' => 'post_object' ],
 	];
 
 	private const LEAD = [ 'key' => 'field_price_page_lead', 'name' => 'lead', 'type' => 'textarea' ];
@@ -104,7 +108,7 @@ final class TranslatorTest extends TestCase {
 		Functions\when( 'wp_get_attachment_url' )->alias( static fn( int $id ) => "https://x/{$id}.jpg" );
 		Functions\when( 'get_post_meta' )->justReturn( '' );
 		Functions\when( 'get_the_title' )->justReturn( 'x' );
-		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => [ 300 => 'templates/sub-service.php', 800 => 'templates/price-page.php' ][ $post->ID ] ?? '' );
+		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => [ 300 => 'templates/sub-service.php', 800 => 'templates/price-page.php', 861 => 'templates/price-page.php' ][ $post->ID ] ?? '' );
 		Functions\when( 'get_post_thumbnail_id' )->alias( static fn( object $post ) => in_array( $post->ID, [ 300, 400 ], true ) ? 55 : 0 );
 		Functions\when( 'post_type_supports' )->alias( static fn( string $type ) => in_array( $type, [ 'page', 'post' ], true ) );
 
@@ -116,6 +120,7 @@ final class TranslatorTest extends TestCase {
 				'310:ru' => 311,
 				'350:uk' => 360,
 				'410:ru' => 411,
+				'860:ru' => 861,
 				'810:ru' => $this->russian_service,
 			][ "{$id}:{$lang}" ] ?? 0
 		);
@@ -161,7 +166,7 @@ final class TranslatorTest extends TestCase {
 					'image'       => $fields['image'] + [ 'value' => 768 ],
 					'description' => $fields['description'] + [ 'value' => $format ? '<p>Опис</p>' : 'Опис' ],
 					'note'        => $fields['note'] + [ 'value' => '' ],
-					'prices'      => $fields['prices'] + [ 'value' => $format ? $rows : self::RAW_ROWS ],
+					'prices'      => $fields['prices'] + [ 'value' => $format ? $rows : $this->raw_rows ],
 				];
 			}
 		);
@@ -272,6 +277,18 @@ final class TranslatorTest extends TestCase {
 		$this->assertStringContainsString( 'blocks', $plan['diff']->warnings()[0] );
 		$this->assertStringNotContainsString( 'acf.description', $plan['diff']->warnings()[0] );
 		$this->assertStringNotContainsString( 'acf.image', $plan['diff']->warnings()[0] );
+	}
+
+	public function test_a_copied_row_names_the_russian_copy_of_its_page_or_none(): void {
+		$this->raw_rows[0]['field_p_page'] = '860';
+		$this->raw_rows[1]['field_p_page'] = '850';
+
+		$plan = $this->translator()->plan( [ 'id' => 300, 'title' => 'Осмотр', 'status' => 'draft' ] );
+		$plan['apply']();
+
+		$rows = array_values( array_filter( $this->writes, static fn( $w ) => 'acf:field_service_prices' === $w[0] ) )[0][1];
+		$this->assertSame( [ '861', '' ], array_column( $rows, 'field_p_page' ) );
+		$this->assertStringContainsString( '850 не має російської копії', implode( ' ', $plan['diff']->warnings() ) );
 	}
 
 	public function test_price_rows_take_translated_texts_and_keep_their_prices(): void {
@@ -520,6 +537,7 @@ final class TranslatorTest extends TestCase {
 			800 => $post( 800, 'service', [ 'post_parent' => 810 ] ),
 			810 => $post( 810, 'service' ),
 			811 => $post( 811, 'service' ),
+			861 => $post( 861, 'service' ),
 		];
 	}
 

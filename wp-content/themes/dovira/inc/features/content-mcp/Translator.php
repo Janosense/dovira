@@ -336,7 +336,7 @@ final class Translator {
 				if ( is_wp_error( $prices ) ) {
 					return $prices;
 				}
-				[ $value, $display ] = $prices;
+				[ $value, $display ] = self::pages( $object, $prices[0], $prices[1], $diff );
 				$priced              = true;
 				if ( ! $has_rows ) {
 					$untranslated[] = 'acf.prices';
@@ -399,6 +399,35 @@ final class Translator {
 					$display[ $i ][ $text ]      = (string) $row[ $text ];
 				}
 			}
+		}
+
+		return [ $raw, $display ];
+	}
+
+	/**
+	 * The copied rows name the Russian copy of their price page, or none.
+	 *
+	 * @param array<string, mixed>       $field   The `prices` field object.
+	 * @param list<array<string, mixed>> $raw     The rows keyed by sub-field key.
+	 * @param list<array<string, mixed>> $display The rows in the reader's shape.
+	 * @return array{0: list<array<string, mixed>>, 1: list<array<string, mixed>>}
+	 */
+	private static function pages( array $field, array $raw, array $display, Diff $diff ): array {
+		$key = array_column( (array) ( $field['sub_fields'] ?? [] ), 'key', 'name' )[ PricePageFields::ROW_FIELD ] ?? null;
+
+		foreach ( null === $key ? [] : $raw as $i => $row ) {
+			$page = (int) ( $row[ $key ] ?? 0 );
+			if ( 0 === $page ) {
+				continue;
+			}
+
+			$copy = PriceRows::page_copy( $page );
+			if ( 0 === $copy ) {
+				$diff->warn( sprintf( 'Рядок %d: сторінка ціни %d не має російської копії — рядок копії лишиться без сторінки.', $i, $page ) );
+			}
+
+			$raw[ $i ][ $key ]                           = $copy > 0 ? (string) $copy : '';
+			$display[ $i ][ PricePageFields::ROW_FIELD ] = PriceRows::page_shown( $copy );
 		}
 
 		return [ $raw, $display ];
