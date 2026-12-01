@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 3, Step 1: The template and the row's field   (status: approved, in progress)
+## Plan — Sprint 3, Step 1: The template and the row's field   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-3-price-pages` ← `master`
 ### Tasks (ordered)
@@ -38,3 +38,8 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- A printed row has one shape, given by `SiteCity::shown()` → the results page and the price page share it.
+- The button's class is an argument with the results row's class as its default → `search.php` is unchanged.
+- A tall picture would stretch the first screen → at desktop width it is at most 560 px high and cropped.
+- An install without a services page in the language → the breadcrumb «Послуги» is left out instead of leading to the other language.
