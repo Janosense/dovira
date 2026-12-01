@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 3, Step 1: A filter query is recorded when the person leaves the field   (status: approved, in progress)
+## Plan — Sprint 3, Step 1: A filter query is recorded when the person leaves the field   (status: implemented, awaiting verification)
 ### Branch
 `search-stats/sprint-3-leave` ← `master`
 ### Tasks (ordered)
@@ -41,3 +41,9 @@
 ### Questions / ambiguities
 - Q1. A header text left after the suggestions answered «Нічого не знайшли»: **A (recommended)** — it is not recorded, as the step names a query "that showed suggestions": they do not look in pages and articles, so «контакти», which the results page finds, would be listed as found nothing. **B** — it is recorded with 0, as DOMAIN counts a query whose field was left. Resolved: A
 - Q2. A price list with two city tabs: **A (recommended)** — the count is of the open tab, what the visitor sees. **B** — of both tabs together, where a row offered in both cities counts twice. Resolved: A
+### Mid-step decisions
+- `results` is optional for the two filters, so that a page kept open across a deploy still records.
+- A hidden page records a filter only while its field has the focus: a field without it has been recorded already.
+- The focus a pressed link of the list does not take (Safari) is told by the press inside the form, so a chosen suggestion is not recorded twice.
+- A text under three letters or digits is not recorded, where the former gate counted characters.
+- `debouncedRecorder()` keeps its name, by which ARCHITECTURE and the sprint call it.
