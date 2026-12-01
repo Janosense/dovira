@@ -30,7 +30,7 @@ Say so if you want any of these changed.
 ## What I saw myself
 - In Chrome on the local site, at 1508 pixels, on «Ендоскопія»: the queries of items 2 and 3.
 - At 390 pixels, inside a frame, on the Russian «Эндоскопия»: the list for «прививки» without sideways scroll, and the link to the marked row.
-- The phone of a price without an amount broke into two lines there; I corrected it and measured that it now stands on one line inside the list.
+- The phone of a price without an amount first broke into two lines there, then stuck out of the list; I corrected both and measured it on one line inside the list at 390, 360 and 320 pixels.
 - I did not see a price list with two city tabs or a real phone.
 
 ## Items
