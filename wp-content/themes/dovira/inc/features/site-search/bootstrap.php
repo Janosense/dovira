@@ -16,3 +16,5 @@ require_once __DIR__ . '/PriceSearch.php';
 // adapter is active, and the search must not depend on that.
 require_once __DIR__ . '/../city-popup/Sites.php';
 require_once __DIR__ . '/../content-mcp/CityPrice.php';
+
+require_once __DIR__ . '/BookingForm.php';

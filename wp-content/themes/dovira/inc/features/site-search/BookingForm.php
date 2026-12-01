@@ -1,0 +1,52 @@
+<?php
+
+namespace dovira\SiteSearch;
+
+/**
+ * The Contact Form 7 form «Записатись» opens: the setting `booking_form`,
+ * named per language on the «Settings» options page.
+ */
+final class BookingForm {
+
+	public const SETTING = 'booking_form';
+
+	/** After the theme's own filter, which gives the language of the page (inc/polylang.php). */
+	private const PRIORITY = 20;
+
+	/**
+	 * The form of a language, 0 when its setting names none.
+	 *
+	 * The language is set for the read: a submission is a REST request, whose
+	 * current language is not that of the page the form was on.
+	 */
+	public static function in( string $lang ): int {
+		$language = static fn(): string => $lang;
+
+		add_filter( 'acf/settings/current_language', $language, self::PRIORITY );
+		$form_id = (int) dovira_get_acf_field( self::SETTING, 'option' );
+		remove_filter( 'acf/settings/current_language', $language, self::PRIORITY );
+
+		return $form_id;
+	}
+
+	/** Whether the form is the one named in any language. */
+	public static function is( int $form_id ): bool {
+		return $form_id > 0 && in_array( $form_id, [ self::in( PriceRows::SOURCE ), self::in( PriceRows::COPY ) ], true );
+	}
+
+	/**
+	 * The forms the setting offers.
+	 *
+	 * @return array<int, string> Titles by form id.
+	 */
+	public static function choices(): array {
+		$forms = get_posts(
+			[
+				'post_type'   => 'wpcf7_contact_form',
+				'numberposts' => -1,
+			]
+		);
+
+		return array_column( $forms, 'post_title', 'ID' );
+	}
+}

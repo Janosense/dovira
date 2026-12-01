@@ -120,6 +120,19 @@ function acf_add_options_page_fonts_fields(): void {
 		       ),
 	       ) );
 
+	// Feature site-search: the form «Записатись» opens, named per language.
+	$fields->addTab( 'booking_tab', [
+		'label' => __( 'Booking', 'dovira' ),
+	] );
+
+	$fields->addSelect( 'booking_form', array(
+		'label'         => __( 'Booking form', 'dovira' ),
+		'instructions'  => __( 'The contact form the booking dialog shows in this language. Without it no booking button is shown.', 'dovira' ),
+		'choices'       => \dovira\SiteSearch\BookingForm::choices(),
+		'allow_null'    => 1,
+		'return_format' => 'value',
+	) );
+
 	$fields->setLocation( 'options_page', '==', 'acf-options-settings' );
 	acf_add_local_field_group( $fields->build() );
 
