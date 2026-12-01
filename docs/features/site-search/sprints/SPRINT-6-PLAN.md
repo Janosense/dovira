@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 6, Step 1: Quick links   (status: approved, in progress)
+## Plan — Sprint 6, Step 1: Quick links   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-6-quick-links` ← `master`
 ### Tasks (ordered)
@@ -34,3 +34,8 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 - Does the statistics count the card as a found result? **A (recommended)** — yes, one: a query answered only by a card is not reported as «нічого не знайдено» and does not get the empty page of Step 3. **B** — no: task 2 leaves `ResultsCount` and its test as they are, and such a query is reported as not found. Resolved: A
+### Mid-step decisions
+- An entry may lead to a `page`, a `service` or a `post`; of two entries with one word, the first whose page is published in the language of the page is shown.
+- A query is compared whole and normalized, without the dictionary and without a tolerance for misspellings.
+- The button's Polylang string is `Go to page`, not «Go», so that the key says where it is used.
+- The heading «Services found in» stands empty when only child services are found; it did before this step and is left to Step 2, which orders the sections.
