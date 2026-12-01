@@ -44,7 +44,7 @@ connector.
 - **Verification (manual):** in wp-admin create a child of a service on the template «Сторінка ціни», name it in one row of the parent's price list and open it: `PricePage--price--desktop` (on a phone `PricePage--price--mobile`); name it in three more rows — `PricePage--several-prices`; name it only in a row without a price here — `PricePage--no-price`; change the row's price — the page shows the new one; «Записатись» opens `BookingDialog--form--desktop` with the row.
 - **Depends on:** — (Sprint 2 closed)
 
-### [ ] Step 2 — A row links to its price page
+### [x] Step 2 — A row links to its price page
 - **Tasks:**
   - A row that names a price page prints the link to it, in the service's price list (`single-service.php`) and in the results (`search.php`) — touches shared code.
   - The results find a price page by its own title and through the rows that name it; a found page is shown through its rows, never as a row of its own.
