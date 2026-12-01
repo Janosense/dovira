@@ -53,9 +53,10 @@ final class BookingForm {
 	}
 
 	/**
-	 * The forms the setting offers.
+	 * The forms the setting offers. Each is an array of its own: ACF Builder
+	 * takes a numeric key of a plain list for a position and stores the label.
 	 *
-	 * @return array<int, string> Titles by form id.
+	 * @return list<array<string, string>> The title by the form's id.
 	 */
 	public static function choices(): array {
 		$forms = get_posts(
@@ -65,6 +66,6 @@ final class BookingForm {
 			]
 		);
 
-		return array_column( $forms, 'post_title', 'ID' );
+		return array_map( static fn( object $form ): array => [ (string) $form->ID => $form->post_title ], $forms );
 	}
 }

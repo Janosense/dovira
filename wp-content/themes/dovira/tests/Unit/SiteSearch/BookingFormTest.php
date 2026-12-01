@@ -11,10 +11,15 @@ use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use dovira\SiteSearch\BookingForm;
 use dovira\Tests\TestCase;
+use StoutLogic\AcfBuilder\ChoiceFieldBuilder;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingForm.php';
+
+foreach ( [ 'Builder', 'NamedBuilder', 'ParentDelegationBuilder', 'FieldBuilder', 'ChoiceFieldBuilder' ] as $dovira_builder ) {
+	require_once dirname( __DIR__, 3 ) . '/vendor/stoutlogic/acf-builder/src/' . $dovira_builder . '.php';
+}
 
 /**
  * Which form the settings name.
@@ -86,5 +91,19 @@ final class BookingFormTest extends TestCase {
 
 		$current = 1430;
 		$this->assertSame( [ 'other' => '1' ], BookingForm::hidden_fields( [ 'other' => '1' ] ) );
+	}
+
+	public function test_the_setting_stores_the_id_of_the_chosen_form(): void {
+		Functions\when( 'get_posts' )->justReturn(
+			[
+				(object) [ 'ID' => 1692, 'post_title' => 'Контактна форма RU' ],
+				(object) [ 'ID' => 6, 'post_title' => 'Контактна форма' ],
+			]
+		);
+
+		// Through the builder that makes the field: the keys are what ACF stores.
+		$field = ( new ChoiceFieldBuilder( 'booking_form', 'select', [ 'choices' => BookingForm::choices() ] ) )->build();
+
+		$this->assertSame( [ 1692 => 'Контактна форма RU', 6 => 'Контактна форма' ], $field['choices'] );
 	}
 }

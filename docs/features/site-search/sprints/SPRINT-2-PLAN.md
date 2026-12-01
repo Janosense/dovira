@@ -42,3 +42,43 @@
 - The live site's reCAPTCHA key is active in the local database and may refuse every local form as spam → in DDEV every status but `validation_failed` and `acceptance_missing` makes a record, instead of only `mail_sent` and `mail_failed`.
 - A row's title and service are posted slashed and ACF stores what it is given → `BookingRow` unslashes them before they are sanitized.
 - `BookingForm` reads the setting with `acf/settings/current_language` set for that read → each language's value is read wherever the request runs.
+
+## Plan — Sprint 2, Step 2: The button and the dialog   (status: approved, in progress)
+### Branch
+`site-search/sprint-2-booking` ← `master`
+### Tasks (ordered)
+- [x] **1. The setting stores the form's id.** `BookingForm::choices()` gives ACF Builder each choice as `[ id => title ]`, the only shape in which it keeps a numeric key, so `booking_form` holds an id (Question 1) → `fix(site-search): store the id of the booking form, not its title`
+- [ ] **2. The button.** `BookingButton` in `inc/features/site-search/` prints «Записатись» (`Book an appointment`) for a row — its title, service and price or phone in escaped data attributes — when the setting of the page's language names an existing form, and nothing otherwise; `search.php` prints it in each price row. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): offer «Записатись» in a found price row`
+- [ ] **3. The dialog.** `BookingDialog` prints in `wp_footer`, once, on a page that printed a button, one closed `<dialog>`: the close button, the form view (heading, row, form of the page's language) and the thanks view. New strings `Booking an appointment`, `Thank you!`, `Your request has been received. The administrator will call you to agree on the time.`; «Закрити» is the key already shipped. **Touches shared code — may affect other features:** `inc/utils/polylang-string-translations.php` (every feature) → `feat(site-search): print the booking dialog`
+- [ ] **4. The browser module and the look.** `booking-logic.js` (pure: what the dialog shows and the form sends, for which row, in which view) and the thin glue `booking.js`, imported last in `app.js` in its own `try`/`catch`; `isOutside()` of `city-popup` for the backdrop; `booking.css` and the row's layout with the button; `npm run build`. **Touches shared code — may affect other features:** `source/scripts/app.js`, `source/styles/app.css`, `assets/` (every feature) → `feat(site-search): open the booking dialog from a price row`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/BookingButton.php`, `BookingDialog.php` (new), `BookingForm.php`, `bootstrap.php`
+- `wp-content/themes/dovira/search.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/scripts/features/site-search/booking-logic.js`, `booking.js` (new), `source/scripts/app.js`
+- `wp-content/themes/dovira/source/styles/features/site-search/booking.css` (new), `search-results.css`, `source/styles/app.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/BookingButtonTest.php`, `BookingDialogTest.php` (new), `BookingFormTest.php`; `tests/js/site-search/booking-logic.test.js` (new), `tests/js/site-search/.gitkeep` removed
+- `docs/features/site-search/FEATURE.md`, `docs/features/city-popup/FEATURE.md`, `docs/DESIGN.md`
+### Tests to write
+- `BookingFormTest` (Theme unit) — a choice of the setting is keyed by the form's id as the field builder reads it
+- `BookingButtonTest` (Theme unit) — a button carries its row, escaped; without a form named in the page's language, or with one that is gone, no button is printed
+- `BookingDialogTest` (Theme unit) — the dialog is printed once and only on a page that printed a button
+- `booking-logic.test.js` (Theme JS unit) — the row a button carries is the row the dialog shows and the form sends; opening for another row replaces the first; a sent form shows the thanks view with its row, and opening again shows the form. A click inside and a click outside are `isOutside()`'s rule, already held by `tests/js/city-popup/logic.test.js`
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Booking and the Browser modules rows (tasks 2–4)
+- `docs/features/site-search/FEATURE.md` → UI: the BookingDialog row (task 3)
+- `docs/features/site-search/FEATURE.md` → Fit → Depends on: `isOutside()` of `city-popup` (task 4)
+- `docs/features/city-popup/FEATURE.md` → Fit → Exposes: `isOutside()` (task 4)
+- `docs/DESIGN.md` → Components: the booking dialog row (task 4)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: `DATA-MODEL.md` says `booking_form` is a form's id, the code stores its title → task 1
+- Design: deviation: `BookingDialog--form` draws a form of its own (labels, two columns, a violet button) → the Contact Form 7 form as it is (brief → Strings)
+- Design: deviation: the artboards draw a row with an amount only → a row without a price shows the city's phone in its place (Domain invariant 6)
+- Design: deviation: the artboard labels the close button «×» → its accessible name is «Закрити»
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `search.php` — consuming features: `core`, `search-stats`; `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+1. The setting built in Step 1 stores the chosen form's title instead of its id, so no form counts as named and no button could ever appear; the step does not name the repair. **A (recommended):** task 1 of this step, after which the form is chosen again in «Settings» in both languages. **B:** `/fix-step` first, on a branch of its own; task 1 and its test rule leave this plan.
+   Resolved: as recommended — A
