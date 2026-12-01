@@ -152,6 +152,28 @@ function acf_add_options_page_fonts_fields(): void {
 		       'label' => __( 'Words that mean the same', 'dovira' ),
 	       ) );
 
+	// Feature site-search: the quick links, kept in Ukrainian for both languages.
+	$fields->addMessage( 'search_quick_links_note', __( 'A visitor who searches for exactly one of an entry’s words sees a card that leads to its page, above the results. The list is one for both languages and is kept in the Ukrainian «Settings»; a Russian page leads to the Russian copy.', 'dovira' ), array(
+		'label' => __( 'Quick links', 'dovira' ),
+	) );
+
+	$fields->addRepeater( \dovira\SiteSearch\QuickLink::SETTING, array(
+		'label'        => __( 'Entries', 'dovira' ),
+		'instructions' => __( 'One page per row, with its words or phrases separated by commas, in both languages together.', 'dovira' ),
+		'layout'       => 'table',
+		'button_label' => __( 'Add a quick link', 'dovira' ),
+	) )
+	       ->addText( \dovira\SiteSearch\QuickLink::WORDS_FIELD, array(
+		       'label' => __( 'Words', 'dovira' ),
+	       ) )
+	       ->addPostObject( \dovira\SiteSearch\QuickLink::PAGE_FIELD, array(
+		       'label'         => __( 'Page', 'dovira' ),
+		       'post_type'     => \dovira\SiteSearch\QuickLink::POST_TYPES,
+		       'return_format' => 'id',
+		       'allow_null'    => 1,
+		       'ui'            => 1,
+	       ) );
+
 	$fields->setLocation( 'options_page', '==', 'acf-options-settings' );
 	acf_add_local_field_group( $fields->build() );
 

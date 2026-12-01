@@ -7,6 +7,7 @@
 use dovira\SiteSearch\BookingDialog;
 use dovira\SiteSearch\BookingForm;
 use dovira\SiteSearch\PricePageFields;
+use dovira\SiteSearch\QuickLink;
 use dovira\SiteSearch\Settings;
 use dovira\SiteSearch\Synonyms;
 
@@ -20,6 +21,7 @@ require_once __DIR__ . '/PricePageFields.php';
 require_once __DIR__ . '/PricePageLink.php';
 require_once __DIR__ . '/PriceRow.php';
 require_once __DIR__ . '/PriceRows.php';
+require_once __DIR__ . '/QuickLink.php';
 require_once __DIR__ . '/PriceRowAddress.php';
 require_once __DIR__ . '/SiteCity.php';
 require_once __DIR__ . '/PriceSearch.php';
@@ -45,8 +47,10 @@ require_once __DIR__ . '/ElsewhereBox.php';
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );
 // The closed <dialog>, only on a page that printed «Записатись»; before the footer scripts (20).
 add_action( 'wp_footer', [ BookingDialog::class, 'print_if_needed' ] );
-// The dictionary is one list for both languages.
+// The dictionary and the quick links are one list each for both languages.
 add_filter( 'acf/prepare_field/name=' . Synonyms::SETTING, [ Settings::class, 'only_in_source' ] );
+add_filter( 'acf/prepare_field/name=' . QuickLink::SETTING, [ Settings::class, 'only_in_source' ] );
+add_filter( 'acf/fields/post_object/query/name=' . QuickLink::PAGE_FIELD, [ QuickLink::class, 'choice_args' ] );
 // The price page: its own fields, and the pages a price row may name.
 add_action( 'acf/init', [ PricePageFields::class, 'register' ] );
 add_filter( 'acf/fields/post_object/query/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_args' ], 10, 3 );

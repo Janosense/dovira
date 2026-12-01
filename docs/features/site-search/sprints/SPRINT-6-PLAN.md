@@ -1,0 +1,36 @@
+# Step plans — site-search, Sprint 6
+
+<!-- Written by /plan-step, one section per step. Approval of a section
+     authorizes that step only. -->
+
+## Plan — Sprint 6, Step 1: Quick links   (status: approved, in progress)
+### Branch
+`site-search/sprint-6-quick-links` ← `master`
+### Tasks (ordered)
+- [x] **1. The setting.** The tab «Search» of `option-page-settings.php` gets the repeater `search_quick_links`, one entry per row: its words and phrases in one text (`words`) separated by commas, and the target (`quick_link_page`, one published Ukrainian page, service or blog article); the list is kept, read and offered in Ukrainian only. `QuickLink` gives the target of a query that is, normalized, exactly one of an entry's words or phrases, in the language of the page, or nothing. **Touches shared code — may affect other features:** `inc/acf/fields/option-page-settings.php` (`core`) → `feat(site-search): keep quick links in the settings`
+- [ ] **2. The card.** `search.php` prints `QuickLink`'s card «Швидкий перехід» — the target's title and the button «Перейти» — above the results; `ResultsCount::shown()` counts it as one; its styles go to `search-results.css`; two new Polylang strings; `npm run build`. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`), `inc/features/search-stats/ResultsCount.php` (`search-stats`), `inc/utils/polylang-string-translations.php`, `assets/` (every feature) → `feat(site-search): show a quick link above the results`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/QuickLink.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/inc/acf/fields/option-page-settings.php`
+- `wp-content/themes/dovira/search.php`, `inc/features/search-stats/ResultsCount.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/styles/features/site-search/search-results.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/QuickLinkTest.php` (new), `tests/Unit/SearchStats/ResultsCountTest.php`
+- `docs/DATA-MODEL.md`, `docs/DOMAIN.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `QuickLinkTest` (Theme unit) — a query equal to a listed word or phrase, whatever its case and punctuation, gives its target, and one that only contains it or holds no word gives none; on a Russian page the target is the Russian copy; an entry whose page is gone, not published or without a copy in the page's language gives no card, and a later entry with the same word still does; the list is the Ukrainian one in either language; only published Ukrainian pages are offered; the card escapes the title
+- `ResultsCountTest` (Theme unit) — a quick link counts as one result
+### Docs to update
+- `docs/DATA-MODEL.md` → the block `options page acf-options-settings`; Relations: what `search_quick_links.quick_link_page` names (task 1)
+- `docs/features/site-search/FEATURE.md` → Structure: the Settings row (task 1)
+- `docs/DOMAIN.md` → Rules → Site search: the quick-link sentence (tasks 1 and 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the options are stored per language, the list is one for both → the Ukrainian options hold it, as the dictionary (task 1)
+- Docs vs reality: mismatch: the step names no target without a published Russian copy → no card on the Russian page, as a price row's link (task 1)
+- Design: matches the artboard `SearchResults--quick-link`
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/acf/fields/option-page-settings.php`, `search.php`, `inc/features/search-stats/ResultsCount.php`, `inc/utils/polylang-string-translations.php` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+- Does the statistics count the card as a found result? **A (recommended)** — yes, one: a query answered only by a card is not reported as «нічого не знайдено» and does not get the empty page of Step 3. **B** — no: task 2 leaves `ResultsCount` and its test as they are, and such a query is reported as not found. Resolved: A
