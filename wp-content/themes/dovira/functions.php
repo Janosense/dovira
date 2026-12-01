@@ -71,6 +71,11 @@ require_once TEMPLATE_DIR . '/inc/features/city-popup/bootstrap.php';
 require_once TEMPLATE_DIR . '/inc/features/content-mcp/bootstrap.php';
 
 /**
+ * Feature: site-search
+ */
+require_once TEMPLATE_DIR . '/inc/features/site-search/bootstrap.php';
+
+/**
  * WP-CLI commands
  */
 if ( defined( 'WP_CLI' ) && WP_CLI ) {

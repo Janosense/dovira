@@ -11,6 +11,12 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Site-search 1.3 looks a city's phone up by the translated city name, as `single-service.php` does: `search.php` compares the untranslated `service-city` name, so a Russian page may show no phone.
+- 2026-12-01 · Site-search 3.1 / 3.3 settle what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry a row's untranslated values over from the Ukrainian copy.
+- 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
+- 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
+- 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
+- 2026-12-01 · `ARCHITECTURE.md` → Flows and the ANTI-PATTERNS sentence on form ids do not name the Russian forms 1692 and 1695, which `inc/utils/conversation.php` knows.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -28,6 +34,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 1 Step 1 — Delta-audit of the search
+- **Changed:** The theme feature site-search exists with an empty `bootstrap.php`, its line in `functions.php` and its two test directories. The audit found no conflict between the six sprints and `core`, `search-stats`, `content-mcp` or `city-popup`; the touchpoints with their consumers are in `SPRINT-1-PLAN.md` → Step 1 → Checks → Shared code.
+- **Decisions:** —
+- **Shared code:** `functions.php` (one registration line) — `core`, `search-stats`, `city-popup`, `content-mcp`.
+- **Opened / closed:** opened the six items of this date in `## Open`.
 
 ## 2026-11-24 — [adhoc] [core] — Playbook v1.25 → v3.0.4
 - **Changed:** The playbook's commands (now with `/question`), the action-log hook with `.claude/settings.json`, and `docs/templates/` (moved from `templates/`) are v3.0.4; root `CLAUDE.md` takes the template's profile, Documentation, Core rules and Step protocol, and Domain invariants are a verbatim selection of `DOMAIN.md` → Rules; every state document and `FEATURE.md` is rewritten to its contract in the new `docs/CONTRACTS.md`, with `API.md`, `THIRD-PARTY-SERVICES.md` and `INCIDENTS.md` new; LEARNINGS is archived in `docs/archive/`; the verification guides moved to `verification/sprint-N/step-M.md`; the two production checklists moved to `docs/ops/`.

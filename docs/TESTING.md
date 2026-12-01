@@ -8,12 +8,12 @@
 ## Layers
 | Layer | Where | Proves | Cost of one test |
 |---|---|---|---|
-| Plugin unit | `wp-content/plugins/ga-telegram-bridge/tests/Unit/` | a rule of a plugin class — JWT, response parsing, report maths, message rendering, settings validation, scheduling — with WordPress functions and the network stubbed, no WordPress and no database | — |
-| Theme unit | `wp-content/themes/dovira/tests/Unit/{Feature}/` | a rule of a theme feature's class or of `core`'s shared code — normalization, REST validation, the SQL a class builds and the shaping of its rows, rendering, a connector tool's preview and write — with `$wpdb` a test double, no WordPress and no database | — |
-| Theme JS unit | `wp-content/themes/dovira/tests/js/{feature}/` | a rule of a pure JS module, in Vitest's `node` environment with no DOM | — |
+| Plugin unit | `wp-content/plugins/ga-telegram-bridge/tests/Unit/` | a rule of a plugin class — JWT, response parsing, report maths, message rendering, settings validation, scheduling — with WordPress functions and the network stubbed, no WordPress and no database | 2 ms |
+| Theme unit | `wp-content/themes/dovira/tests/Unit/{Feature}/` | a rule of a theme feature's class or of `core`'s shared code — normalization, REST validation, the SQL a class builds and the shaping of its rows, rendering, a connector tool's preview and write — with `$wpdb` a test double, no WordPress and no database | 3 ms |
+| Theme JS unit | `wp-content/themes/dovira/tests/js/{feature}/` | a rule of a pure JS module, in Vitest's `node` environment with no DOM | under 1 ms |
 | Page, DOM glue, real database, a live service | the step's verification guide | what only a browser, MariaDB or the service shows | a guide item |
 
-The full run's time on the development machine: —.
+The full run's time on the development machine: 22 seconds.
 
 ## Run
 - Everything: `bin/check.sh` from the repo root, on the host (`TECH-STACK.md` → Check command).

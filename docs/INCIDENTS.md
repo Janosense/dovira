@@ -8,3 +8,10 @@
      Log is the event's local time — the key into the action log
      `.claude/log/{date}.jsonl`, which hooks write and no agent reads.
      Shape and triggers: docs/CONTRACTS.md → `### docs/INCIDENTS.md`. -->
+
+## [new] 2026-12-01 · intervention — the user told the agent not to ask at a gate
+- **Where:** `/do-step`, site-search Sprint 1 Step 1
+- **Event:** `/plan-step` stopped at the shared-code gate and the user ran `/do-step` with no other word. The agent stopped again and asked for a "go"; the user answered "go go go. Do not ask me just do it your work".
+- **Cost:** one extra message from the user before the step started.
+- **Rule involved:** `.claude/commands/do-step.md` → Preconditions (a shared-code task without a word from the user is not runnable), beside its opening sentence that running `/do-step` is the approval and a confirmation is never asked for.
+- **Log:** 10:39
