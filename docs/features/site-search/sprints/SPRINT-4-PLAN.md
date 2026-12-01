@@ -38,3 +38,40 @@ none
 ### Mid-step decisions
 - A list for a query that is too short must not say «Нічого не знайшли» → `results` is null for a query that is not searched, and an address with no groups for one that found nothing.
 - A row has no id of its own → its address is its place in the price list of the copy shown, `#price-{n}` from 1 (`PriceRowAddress`).
+
+## Plan — Sprint 4, Step 2: The list under the header search   (status: approved, in progress)
+### Branch
+`site-search/sprint-4-list` ← `master`
+### Tasks (ordered)
+- [x] **1. «Записатись» without a row.** `BookingButton` prints a button that carries no row, under the same rule of the form setting, and the dialog hides its row when there is none (`booking-logic.js`, `booking.js`). → `feat(site-search): offer «Записатись» without a price row`
+- [ ] **2. The list's place and strings.** `SuggestionsBox` in `inc/features/site-search/` prints, under a search form, the closed list with its strings, the route's address, the language and the shortest query in `data-*` attributes, and the closed «nothing found» block: the message, this city's phone as a link, «Записатись»; `site-header.php` prints it in the desktop and in the mobile form and turns the browser's own completion of the two inputs off. New strings, keyed in English, in `inc/utils/polylang-string-translations.php`. **Touches shared code — may affect other features:** `template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php` (every feature) → `feat(site-search): print the place of the suggestions in the header`
+- [ ] **3. The list's logic.** `suggestions-logic.js`, pure: when a text is asked for, which answer is shown, the groups, the marked letters of a title, the words of a price and of a number of prices, the moves of the keys, what Enter opens, what a chosen item records. → `feat(site-search): decide what the suggestions list shows`
+- [ ] **4. The list on the page.** `suggestions.js`, the thin glue (pause, request, real links, keys, click outside, `recordSearch()` of `search-stats` on a chosen item), imported in `app.js` in its own `try`/`catch`; `suggestions.css` for the header and the mobile menu; `npm run build`. **Touches shared code — may affect other features:** `source/scripts/app.js`, `source/styles/app.css`, `assets/` (every feature) → `feat(site-search): suggest under the header search while typing`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/SuggestionsBox.php` (new), `BookingButton.php`, `bootstrap.php`
+- `wp-content/themes/dovira/template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/scripts/features/site-search/suggestions-logic.js`, `suggestions.js` (new), `booking-logic.js`, `booking.js`, `source/scripts/app.js`
+- `wp-content/themes/dovira/source/styles/features/site-search/suggestions.css` (new), `source/styles/app.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/BookingButtonTest.php`, `tests/js/site-search/booking-logic.test.js`, `tests/js/site-search/suggestions-logic.test.js` (new)
+- `docs/features/site-search/FEATURE.md`, `docs/DESIGN.md`
+### Tests to write
+- `BookingButtonTest` (Theme unit) — a button without a row carries none, and is not printed without a form
+- `booking-logic.test.js` (Theme JS unit) — opened without a row, the dialog hides the row and sends an empty one, also after one opened with a row
+- `suggestions-logic.test.js` (Theme JS unit) — a text shorter than the shortest query is not asked for and closes the list; an answer for an older text is never shown; the groups keep the order of the answer; an answer that was not searched opens nothing, one without groups opens «nothing found»; the keys move through the items and «Всі результати»; Enter with nothing marked goes to the results page, with an item marked opens it; Escape closes the list; a typed word is marked where a word of the title begins with it, whatever the letter case; a row without a price is «за телефоном», a lowest price has «від»; the number of prices takes the form of its language; a chosen item is recorded with the number of items shown, «Всі результати» is not
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Suggestions route row, the Booking row and the Browser modules row (tasks 1–4)
+- `docs/DESIGN.md` → Components: the suggestions list row; the booking dialog row if its files change (task 4)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: deviation: `Suggestions--found` draws the first item marked → nothing is marked until an arrow key or the pointer marks it (the step's Tests)
+- Design: deviation: `Suggestions--found` draws no price page without an amount → «за телефоном», as for a row (Domain invariant 6)
+- Design: deviation: a service found only by its title has no number of prices → its line has no second text
+- Design: deviation: no artboard draws the dialog without a row → the dialog without its grey row
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+1. Domain invariant 6 asks for the city's phone instead of a missing amount; the step, the brief and the artboard show the words «за телефоном» in the list. **A (recommended):** the words alone, as drawn — the phone is on the page the item opens and in the header (in the mobile menu, below the list). **B:** the words with the city's phone under them, which makes the line taller than drawn.
+   Resolved: A

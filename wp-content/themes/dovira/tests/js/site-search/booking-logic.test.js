@@ -8,6 +8,7 @@ const CAT_SHOWN = {
   view: 'form',
   title: 'Стерилізація кішки',
   price: '4000 грн',
+  hasRow: true,
   inputs: { 'price-row': 'Стерилізація кішки', 'price-row-service': 'Ендоскопія' },
 }
 
@@ -23,7 +24,18 @@ describe('the booking dialog', () => {
       view: 'form',
       title: 'Стерилізація суки',
       price: 'Дізнатись ціну: 068',
+      hasRow: true,
       inputs: { 'price-row': 'Стерилізація суки', 'price-row-service': 'Репродуктологія' },
+    })
+  })
+
+  it('opened without a row, hides the row and sends an empty one', () => {
+    opened(rowOf(CAT))
+
+    expect(shown(opened(rowOf({ booking: '' })))).toMatchObject({
+      view: 'form',
+      hasRow: false,
+      inputs: { 'price-row': '', 'price-row-service': '' },
     })
   })
 

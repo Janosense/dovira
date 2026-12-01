@@ -62,9 +62,17 @@ final class BookingButtonTest extends TestCase {
 		);
 	}
 
+	public function test_a_button_without_a_row_carries_none(): void {
+		$this->assertSame(
+			'<button type="button" class="button button--violet suggestions__booking" data-booking>Book an appointment</button>',
+			BookingButton::without_row( 'suggestions__booking' )
+		);
+	}
+
 	public function test_without_a_form_no_button_is_printed(): void {
 		Functions\when( 'dovira_get_acf_field' )->justReturn( null );
 		$this->assertSame( '', BookingButton::html( self::ROW ) );
+		$this->assertSame( '', BookingButton::without_row( 'suggestions__booking' ) );
 
 		Functions\when( 'dovira_get_acf_field' )->justReturn( '6' );
 		Functions\when( 'get_post_type' )->justReturn( false );
