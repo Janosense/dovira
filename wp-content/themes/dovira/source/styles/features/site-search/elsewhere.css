@@ -1,0 +1,74 @@
+/* Feature site-search: what the other services have, under a price list whose
+   filter found nothing (docs/features/site-search/FEATURE.md → UI, Service). */
+.elsewhere {
+  padding: 24px 20px;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border-radius: 0 0 12px 12px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    padding: 24px;
+  }
+}
+
+.elsewhere__text {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.elsewhere__list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.elsewhere__item {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 24px;
+  padding: 12px 0;
+  font-size: 17px;
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.elsewhere__link {
+  color: var(--color-black);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-violet-light);
+    }
+  }
+}
+
+.elsewhere__service {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--color-gray);
+}
+
+.elsewhere__price {
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-black);
+  white-space: nowrap;
+}
+
+.elsewhere__currency {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-gray);
+}
+
+.elsewhere__no-price {
+  flex-shrink: 0;
+  max-width: 45%;
+  font-size: 15px;
+  text-align: right;
+}

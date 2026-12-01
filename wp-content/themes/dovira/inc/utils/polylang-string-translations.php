@@ -67,6 +67,7 @@ $strings = [
 	'%d prices for your query (2–4)', // %d ціни за запитом (2, 3, 4, 22…)
 	'%d prices for your query', // %d цін за запитом (5, 6, 11…)
 	'Nothing found. Call us and we will help', // Нічого не знайшли. Зателефонуйте — підкажемо
+	'This service has nothing for “%s”. Found in other services:', // У цій послузі за запитом «%s» нічого немає. Знайдено в інших послугах:
 	'Contacts', // Контакти
 	'Send your CV', // Надіслати резюме
 	'This vacancy is no longer active. Back to %s', // Дана вакансія більше не активна. Повернутись до %s
