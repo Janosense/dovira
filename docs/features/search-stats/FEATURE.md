@@ -20,7 +20,7 @@ the owner sees what people look for and what they do not find.
 ## Structure
 | Module | Where | Responsibility |
 |---|---|---|
-| `Schema` | `inc/features/search-stats/Schema.php` | creates and upgrades the table with `dbDelta()` |
+| `Schema` | `inc/features/search-stats/Schema.php` | creates and upgrades the two tables with `dbDelta()` |
 | `Purge` | `inc/features/search-stats/Purge.php` | the daily deletion of old rows |
 | `Normalizer` | `inc/features/search-stats/Normalizer.php` | the one normalization of a query |
 | `RecordController`, `Repository` | `inc/features/search-stats/` | validation and the one insert; the report's reads |
@@ -31,6 +31,7 @@ the owner sees what people look for and what they do not find.
 
 ## Data
 - table `{prefix}dovira_search_queries`
+- table `{prefix}dovira_search_clicks`
 - option `dovira_search_stats_db_version`
 - cron event `dovira_search_stats_purge`
 

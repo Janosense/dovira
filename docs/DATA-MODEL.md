@@ -6,7 +6,7 @@
      `### docs/DATA-MODEL.md`. -->
 
 ## Conventions
-- Each install has its own MariaDB database with WordPress's standard tables (prefix `wp_`), the plugins' own (Polylang, Yoast `wp_yoast_indexable`, CF7), and one custom table, `{prefix}dovira_search_queries`; charset and collation are `$wpdb->get_charset_collate()` (`utf8mb4` / `utf8mb4_unicode_520_ci`).
+- Each install has its own MariaDB database with WordPress's standard tables (prefix `wp_`), the plugins' own (Polylang, Yoast `wp_yoast_indexable`, CF7), and two custom tables, `{prefix}dovira_search_queries` and `{prefix}dovira_search_clicks`; charset and collation are `$wpdb->get_charset_collate()` (`utf8mb4` / `utf8mb4_unicode_520_ci`).
 - The schema is code: post types in `inc/post-types/`, the taxonomy in `inc/taxonomies/`, ACF field groups in `inc/acf/`, the custom table in `Schema` with `dbDelta()` — a change to any of these is this document's "migration".
 - A domain entity is a post type, and its attributes are ACF fields in `wp_postmeta` (a `{name}` value row plus a `_{name}` field-key row; a repeater's rows are `{repeater}_{i}_{subfield}`).
 - A block below is headed by the post type, taxonomy, option, transient or table name, and its column table lists ACF field names, option keys or SQL columns.
@@ -14,7 +14,7 @@
 - Types in the column tables are ACF field types (`text`, `textarea`, `wysiwyg`, `number`, `true_false`, `select`, `radio`, `checkbox`, `image`, `file`, `link`, `repeater`, `group`, `post_object`), "postmeta" for a plain meta row, or SQL types for the custom table.
 - An enumeration is a `select` / `radio` field or a string key, its values listed in Notes.
 - Prices are ACF `number` fields in hryvnias, without a currency column.
-- Time is WordPress's (`post_date` in the site zone, `post_date_gmt` in UTC); the custom table stores UTC; `processing_date` is a Unix timestamp shifted by +10800 s in code.
+- Time is WordPress's (`post_date` in the site zone, `post_date_gmt` in UTC); the custom tables stores UTC; `processing_date` is a Unix timestamp shifted by +10800 s in code.
 - Records (`conversation`, `application`, `questionary`) are facts: they are processed by a status, and removed only to the WordPress trash by an administrator.
 - Options of the ACF options page are `options_{name}` for Ukrainian and `options_ru_{name}` for Russian.
 - Polylang links translations with its taxonomies `language` and `post_translations`; `service`, `vacancy`, `page`, `post` are translatable, `employee` and the three records are not.
@@ -217,13 +217,27 @@
 | `results` | int(10) unsigned | null for a filter row sent without a count; what the results page listed or the suggestions showed (`site`), what the filter left (`services`, `service`) |
 | `created_at` | datetime | not null; UTC; key `created_at` |
 
-### dovira_search_stats_db_version
-- **Purpose:** the schema version of `{prefix}dovira_search_queries` (option, autoloaded).
-- **Written by:** `Schema::install()` after a `dbDelta()` run with no error.
+### {prefix}dovira_search_clicks
+- **Purpose:** one row per found item a visitor opened, with the query that led to it.
+- **Written by:** `ClickRepository::insert()` behind `POST dovira/v1/search-stats/click`; deleted only by `Purge::run()`.
 
 | Column | Type | Notes |
 |---|---|---|
-| (value) | int | equals `Schema::VERSION` (1) |
+| `id` | bigint(20) unsigned | auto-increment, primary key |
+| `level` | varchar(16) | not null; `site` / `services` / `service`; key `level_created_at (level, created_at)` |
+| `query_text` | varchar(100) | not null; normalized as in `{prefix}dovira_search_queries` |
+| `kind` | varchar(16) | not null; `price_page` / `price` / `service` / `page` / `post` / `employee` / `quick_link` |
+| `post_id` | bigint(20) unsigned | not null |
+| `row_position` | smallint(5) unsigned | null; set for `price` only, from 1 |
+| `created_at` | datetime | not null; UTC; key `created_at` |
+
+### dovira_search_stats_db_version
+- **Purpose:** the schema version of `{prefix}dovira_search_queries` and `{prefix}dovira_search_clicks` (option, autoloaded).
+- **Written by:** `Schema::install()` after `dbDelta()` ran for both tables with no error.
+
+| Column | Type | Notes |
+|---|---|---|
+| (value) | int | equals `Schema::VERSION` (2) |
 
 ### dovira_mcp_confirm_{hash}
 - **Purpose:** one pending write confirmation of the connector (transient, 15 minutes).
@@ -253,6 +267,7 @@
 - An `application`'s `vacancy` names one `vacancy` post, and its `file` one attachment, many to one.
 - Polylang's `post_translations` links a Ukrainian post to at most one Russian post.
 - `{prefix}dovira_search_queries.context_id` names a `wp_posts.ID` (the page hosting the `services` block, or the `service`), 0 for level `site`, checked only when the row is written.
+- `{prefix}dovira_search_clicks.post_id` names the `wp_posts.ID` that was opened — for `price` the service's copy whose row it is, `row_position` its place in that copy's price list when it was opened — checked only when the row is written; a click is joined to a search only by level and query text.
 - A `dovira_mcp_dumped_{session}` value names a dump file in `DOVIRA_MCP_DUMP_DIR` (`dovira-{host}-{YYYY-MM-DD}-{HHMMSS}.sql.gz`, never overwritten).
 
 ## Invariants across tables

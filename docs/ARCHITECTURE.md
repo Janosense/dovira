@@ -154,7 +154,7 @@ translations. Constraints every step respects:
 |---|---|---|---|
 | `gatb_daily_report` | daily at the configured local send time, re-anchored after each run | builds and sends the daily GA report | plugin `ga-telegram-bridge` (`Scheduler`, `Runner`) |
 | `gatb_retry_report` | single, an hour after a failed scheduled run, carrying the day | retries that day's report | plugin `ga-telegram-bridge` |
-| `dovira_search_stats_purge` | daily | deletes search rows older than the retention | `inc/features/search-stats/` (`Purge`) |
+| `dovira_search_stats_purge` | daily | deletes search and click rows older than the retention | `inc/features/search-stats/` (`Purge`) |
 | `dovira_mcp_dump_retention` | daily | deletes dump files older than the retention | `inc/features/content-mcp/` (`Dump`) |
 
 ## Integrations
