@@ -34,8 +34,9 @@ final class SuggestionsController extends WP_REST_Controller {
 	 *                                   null when the query is too short to be searched; 400 before any read.
 	 */
 	public function suggest( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$query = $request->get_param( 'q' );
-		$lang  = $request->get_param( 'lang' );
+		$query   = $request->get_param( 'q' );
+		$lang    = $request->get_param( 'lang' );
+		$outside = $request->get_param( 'outside' );
 
 		if ( ! is_string( $query ) || ! mb_check_encoding( $query, 'UTF-8' ) || mb_strlen( $query ) > self::MAX_LENGTH ) {
 			return self::refusal(
@@ -49,7 +50,11 @@ final class SuggestionsController extends WP_REST_Controller {
 			return self::refusal( 'site_search_invalid_language', __( 'The language must be uk or ru.', 'dovira' ) );
 		}
 
-		$groups = Suggestions::find( $query, $lang );
+		if ( null !== $outside && ( ! is_string( $outside ) || 1 !== preg_match( '/^[1-9]\d{0,9}$/D', $outside ) ) ) {
+			return self::refusal( 'site_search_invalid_service', __( 'The service must be an id.', 'dovira' ) );
+		}
+
+		$groups = Suggestions::find( $query, $lang, (int) $outside );
 
 		return new WP_REST_Response(
 			[

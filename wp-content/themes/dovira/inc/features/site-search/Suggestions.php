@@ -50,11 +50,12 @@ final class Suggestions {
 	/**
 	 * The groups that have anything, in their order.
 	 *
-	 * @param string $query What the visitor typed.
-	 * @param string $lang  The language of the page, `uk` or `ru`.
+	 * @param string $query   What the visitor typed.
+	 * @param string $lang    The language of the page, `uk` or `ru`.
+	 * @param int    $outside A service's copy in that language: only the price rows of the other services, every one of them.
 	 * @return list<Group>|null Null when the query is not searched: it is too short, or holds only ignored words.
 	 */
-	public static function find( string $query, string $lang ): ?array {
+	public static function find( string $query, string $lang, int $outside = 0 ): ?array {
 		if ( mb_strlen( implode( '', Normalizer::words( $query ) ) ) < self::shortest_query() ) {
 			return null;
 		}
@@ -65,6 +66,17 @@ final class Suggestions {
 		}
 
 		$suggestions = new self( $matcher, $lang, SiteCity::current() );
+
+		if ( $outside > 0 ) {
+			$items = $suggestions->prices( $outside );
+
+			return [] === $items ? [] : [
+				[
+					'name'  => self::PRICES,
+					'items' => $items,
+				],
+			];
+		}
 
 		$groups = [];
 		foreach ( [
@@ -128,9 +140,10 @@ final class Suggestions {
 	}
 
 	/**
+	 * @param int $outside The service whose rows are left out; 0 for none.
 	 * @return list<array{title: string, service: string, price: int|float|null, url: string}>
 	 */
-	private function prices(): array {
+	private function prices( int $outside = 0 ): array {
 		return array_map(
 			function ( PriceRow $row ): array {
 				$shown = $this->city->shown( $row );
@@ -142,7 +155,7 @@ final class Suggestions {
 					'url'     => PriceRowAddress::of( $row ),
 				];
 			},
-			$this->found
+			array_values( array_filter( $this->found, static fn( PriceRow $row ): bool => $row->post_id !== $outside ) )
 		);
 	}
 
