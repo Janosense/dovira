@@ -83,6 +83,18 @@ function acf_add_post_type_service_fields(): void {
 		)
 	));
 
+	// Feature site-search: the page of this priced item, in the copy's own language.
+	$repeater->addPostObject( 'price_page', array(
+		'label'         => __( 'Price page', 'dovira' ),
+		'post_type'     => array( 'service' ),
+		'allow_null'    => 1,
+		'multiple'      => 0,
+		'return_format' => 'id',
+		'wrapper'       => array(
+			'width' => '11',
+		)
+	) );
+
 	$repeater->addCheckbox( 'cities', array(
 		'label'         => __( 'Cities', 'dovira' ),
 		'choices'       => $cities_choices,
@@ -113,7 +125,8 @@ function acf_add_post_type_service_fields(): void {
 	));
 
 	$fields->setLocation( 'post_type', '==', 'service' )
-	       ->and('page_template', '!=', 'templates/sub-service.php');
+	       ->and('page_template', '!=', 'templates/sub-service.php')
+	       ->and('page_template', '!=', 'templates/price-page.php');
 
 	acf_add_local_field_group( $fields->build() );
 }

@@ -22,7 +22,7 @@
 ## Tables
 
 ### service
-- **Purpose:** a clinic service with its price list (post type, public, hierarchical, slug `services/`; a child page on the template «Sub-Service» has no price group).
+- **Purpose:** a clinic service with its price list (post type, public, hierarchical, slug `services/`; a child page on the template «Sub-Service» or «Сторінка ціни» has no price group, and the latter has `lead` and `picture` instead).
 - **Written by:** wp-admin; `content-mcp` (`PostWriter`, `PriceRows`, `Translator`); `save_post_service` writes `key_words_services`.
 
 | Column | Type | Notes |
@@ -36,9 +36,12 @@
 | `prices_*_city_prices_price_city_{term_id}` | number (in group `city_prices`) | one subfield per `service-city` term, generated from the terms |
 | `prices_*_cities` | checkbox | values `city_{term_id}` |
 | `prices_*_linked_page` | link | |
+| `prices_*_price_page` | post_object | null; the id of a `service` on the template «Сторінка ціни», in the language of the copy |
 | `key_words` | textarea | |
 | `seo_description` | wysiwyg | |
 | `key_words_services` | postmeta | generated on save |
+| `lead` | textarea | null; only on the template «Сторінка ціни» |
+| `picture` | image | null; only on the template «Сторінка ціни» |
 | taxonomy `service-city` | — | |
 
 ### employee
@@ -240,6 +243,7 @@
 
 ## Relations without a foreign key
 - A `service` price row's `cities` values and its `city_prices.price_city_{term_id}` names point at `service-city` term ids, many to many.
+- A `service` price row's `price_page` names one `service` on the template «Сторінка ціни», many to one.
 - `service`, `employee` and `vacancy` belong to `service-city` terms through WordPress's term relationships, many to many.
 - An `application`'s `vacancy` names one `vacancy` post, and its `file` one attachment, many to one.
 - Polylang's `post_translations` links a Ukrainian post to at most one Russian post.

@@ -6,6 +6,7 @@
 
 use dovira\SiteSearch\BookingDialog;
 use dovira\SiteSearch\BookingForm;
+use dovira\SiteSearch\PricePageFields;
 
 require_once __DIR__ . '/Normalizer.php';
 require_once __DIR__ . '/Title.php';
@@ -25,7 +26,12 @@ require_once __DIR__ . '/BookingRow.php';
 require_once __DIR__ . '/BookingDialog.php';
 require_once __DIR__ . '/BookingButton.php';
 
+require_once __DIR__ . '/PricePageFields.php';
+
 // The inputs that carry a price row, without an edit of the form in Contact Form 7.
 add_filter( 'wpcf7_form_hidden_fields', [ BookingForm::class, 'hidden_fields' ] );
 // The closed <dialog>, only on a page that printed «Записатись»; before the footer scripts (20).
 add_action( 'wp_footer', [ BookingDialog::class, 'print_if_needed' ] );
+// The price page: its own fields, and the pages a price row may name.
+add_action( 'acf/init', [ PricePageFields::class, 'register' ] );
+add_filter( 'acf/fields/post_object/query/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_args' ], 10, 3 );

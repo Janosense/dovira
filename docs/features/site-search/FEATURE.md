@@ -28,12 +28,13 @@ Staff members are not part of this feature.
 | Search sources: `PriceRows`, `PriceRow`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; what a query finds in this city |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
-| Price page | `inc/features/site-search/`, page template «Сторінка ціни» of `service` | the page of a priced item and the rows that name it |
+| Price page: `PricePageFields` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item and the rows that name it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules: `booking.js`, `booking-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
 
 ## Data
 - the subfield `price_page` of a `service`'s `prices` rows
+- the fields `lead` and `picture` of a `service` on the template «Сторінка ціни»
 - the field `price_row` of a `conversation`
 - the settings `booking_form`, `search_synonyms`, `search_quick_links`, `search_popular_services`
 
@@ -43,7 +44,7 @@ Staff members are not part of this feature.
 | SearchResults | `/?s={query}` | `search.php` | `design/site-search-v1/SearchResults--*` |
 | Suggestions | the header search of every page | `template-parts/header/site-header.php` | `design/site-search-v1/Suggestions--*` |
 | BookingDialog | every page that prints «Записатись» | `inc/features/site-search/BookingDialog.php` | `design/site-search-v1/BookingDialog--*` |
-| PricePage | `/services/{service}/{slug}/` | — | `design/site-search-v1/PricePage--*` |
+| PricePage | `/services/{service}/{slug}/` | `templates/price-page.php` | `design/site-search-v1/PricePage--*` |
 | Service | `/services/{slug}/` | `single-service.php` | `design/site-search-v1/Service--*` |
 
 ## Roadmap
