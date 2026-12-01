@@ -41,7 +41,7 @@ none — the step adds no rule
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 1, Step 2: The matching rule   (status: approved, in progress)
+## Plan — Sprint 1, Step 2: The matching rule   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)
@@ -69,3 +69,7 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- Whether a query's words may be spread over the two language forms of a title is written nowhere exactly → all of them must be in one form.
+- Whether an apostrophe is unified or dropped is not fixed → dropped, so a word typed without it is the same word.
+- Digits are counted like letters when a word is passed over for its length → «5» and «10» are passed over.
