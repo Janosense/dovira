@@ -29,7 +29,7 @@ prices and links.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — The synonym dictionary
+### [x] Step 1 — The synonym dictionary
 - **Tasks:**
   - The setting `search_synonyms` on the «Settings» options page: a list of groups, each a list of words or phrases, one list for both languages — touches shared code.
   - The matching rule treats the words of one group as the same word, for the results page and the suggestions route.

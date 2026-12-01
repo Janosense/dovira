@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 5, Step 1: The synonym dictionary   (status: implemented, awaiting verification)
+## Plan — Sprint 5, Step 1: The synonym dictionary   (status: closed)
 ### Branch
 `site-search/sprint-5-dictionary` ← `master`
 ### Tasks (ordered)

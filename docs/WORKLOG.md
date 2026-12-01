@@ -26,7 +26,7 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
+- 2026-12-01 · Site-search 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
@@ -45,6 +45,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 5 Step 1 — The synonym dictionary
+- **Changed:** The setting `search_synonyms` on the «Settings» page (tab «Search») holds groups of words and phrases, kept in the Ukrainian options for both languages (`Synonyms`, `Settings`). `Matcher` finds a query word, or a whole phrase of a group, also by another entry of its group; the results page's price rows and the suggestions ask it through `Matcher::current()`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`).
+- **Opened / closed:** closed the 5.1 part of the item about the lists read from the Ukrainian options.
 
 ## 2026-12-01 — [site-search] Sprint 4 Step 3 — A suggestion opens the price list at its row
 - **Changed:** Every row of a price list carries an address that names this install's city (`PriceRowAddress`), in one tab only; `price-row.js` over `price-row-logic.js` opens the tab, clears the filter and closes the mobile menu for an addressed row, and `price-row.css` marks it by `:target`. A service tile of the results leads to the first found row of its service (`PriceSearch::first_addresses()`).
