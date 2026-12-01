@@ -71,7 +71,7 @@
 - «Begins with» compares the normalized words joined by a space, so a begun last word counts («узд сер»), as in the matching rule.
 - Services inside another service leave `$search_posts['service']` before the count, which never counted them.
 
-## Plan — Sprint 6, Step 3: The empty results page   (status: implemented, awaiting verification)
+## Plan — Sprint 6, Step 3: The empty results page   (status: closed)
 ### Branch
 `site-search/sprint-6-empty-page` ← `master`
 ### Tasks (ordered)

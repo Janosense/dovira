@@ -44,7 +44,7 @@ phone and the popular services staff chose.
 - **Verification (manual):** search a query that is exactly one row's title and also part of others: that row is first under «Ціни»; a query found in services and in articles shows the articles last.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The empty results page
+### [x] Step 3 — The empty results page
 - **Tasks:**
   - The setting `search_popular_services` on the «Settings» options page: the services staff choose, in their order; a Russian page shows their Russian copies — touches shared code.
   - A results page that lists nothing prints «Нічого не знайшли», the text beneath it, «Записатись» opening the booking dialog without a row, this city's first phone, and «Найпопулярніші послуги» as service tiles — touches shared code (`search.php`).
