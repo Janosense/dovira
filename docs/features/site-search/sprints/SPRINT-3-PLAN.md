@@ -44,7 +44,7 @@ none
 - A tall picture would stretch the first screen → at desktop width it is at most 560 px high and cropped.
 - An install without a services page in the language → the breadcrumb «Послуги» is left out instead of leading to the other language.
 
-## Plan — Sprint 3, Step 2: A row links to its price page   (status: approved, in progress)
+## Plan — Sprint 3, Step 2: A row links to its price page   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-3-price-pages` ← `master`
 ### Tasks (ordered)
