@@ -39,7 +39,7 @@ none
 - A list for a query that is too short must not say «Нічого не знайшли» → `results` is null for a query that is not searched, and an address with no groups for one that found nothing.
 - A row has no id of its own → its address is its place in the price list of the copy shown, `#price-{n}` from 1 (`PriceRowAddress`).
 
-## Plan — Sprint 4, Step 2: The list under the header search   (status: approved, in progress)
+## Plan — Sprint 4, Step 2: The list under the header search   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-4-list` ← `master`
 ### Tasks (ordered)
@@ -75,3 +75,8 @@ none
 ### Questions / ambiguities
 1. Domain invariant 6 asks for the city's phone instead of a missing amount; the step, the brief and the artboard show the words «за телефоном» in the list. **A (recommended):** the words alone, as drawn — the phone is on the page the item opens and in the header (in the mobile menu, below the list). **B:** the words with the city's phone under them, which makes the line taller than drawn.
    Resolved: A
+### Mid-step decisions
+- An answer for an older text is never shown → the list closes with every change of the text and opens with the new answer.
+- The list is one native element per search form, printed closed with every text by `SuggestionsBox`, so the booking dialog is printed on every page with the ordinary header while a booking form is named.
+- A suggestion may lead to the page already open, only at another row → choosing one closes the list; the opened mobile menu is left to 4.3.
+- The number of prices needs three plural forms → three Polylang strings, chosen by `Intl.PluralRules` of the page's language.
