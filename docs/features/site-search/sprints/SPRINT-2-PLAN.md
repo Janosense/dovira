@@ -43,7 +43,7 @@
 - A row's title and service are posted slashed and ACF stores what it is given → `BookingRow` unslashes them before they are sanitized.
 - `BookingForm` reads the setting with `acf/settings/current_language` set for that read → each language's value is read wherever the request runs.
 
-## Plan — Sprint 2, Step 2: The button and the dialog   (status: approved, in progress)
+## Plan — Sprint 2, Step 2: The button and the dialog   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-2-booking` ← `master`
 ### Tasks (ordered)
@@ -82,3 +82,8 @@
 ### Questions / ambiguities
 1. The setting built in Step 1 stores the chosen form's title instead of its id, so no form counts as named and no button could ever appear; the step does not name the repair. **A (recommended):** task 1 of this step, after which the form is chosen again in «Settings» in both languages. **B:** `/fix-step` first, on a branch of its own; task 1 and its test rule leave this plan.
    Resolved: as recommended — A
+### Mid-step decisions
+- The site hides reCAPTCHA's badge and the contact form block prints its notice instead → the dialog prints the notice under its form too.
+- ACF Builder takes a numeric key of a plain choices array for a position → every choice with a numeric value is given as an array of its own.
+- The dialog has no `position` of its own, unlike the city question's: an author's `position: relative` would make a modal dialog scroll with the page → the browser's `fixed` stays.
+- A row's price column is 160 px, not the artboard's 150 px, so that a phone stays on one line.
