@@ -175,3 +175,12 @@
     }
   }
 }
+
+/* The link from a price row to its page: in the results and in a service's price list. */
+.price-page-link {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--color-violet-light);
+}

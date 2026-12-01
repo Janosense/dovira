@@ -43,7 +43,7 @@ final class SiteCity {
 	/**
 	 * The row as this city shows it.
 	 *
-	 * @return array{service: string, title: string, description: string, linked_page: array<string, mixed>, city: string, price: int|float|null, phone: string}
+	 * @return array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string}
 	 *         `price` is null and `phone` is the city's first phone when the row has no price here.
 	 */
 	public function shown( PriceRow $row ): array {
@@ -54,6 +54,7 @@ final class SiteCity {
 			'title'       => $row->name,
 			'description' => $row->description,
 			'linked_page' => $row->linked_page,
+			'link'        => $row->link,
 			'city'        => $this->name,
 			'price'       => $price,
 			'phone'       => null === $price ? $this->phone() : '',

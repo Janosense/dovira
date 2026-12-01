@@ -53,13 +53,16 @@ final class PriceRows {
 
 		$rows = [];
 		foreach ( $shown as $index => $row ) {
+			$price_page = (int) ( $row[ PricePageFields::ROW_FIELD ] ?? 0 );
+
 			$rows[] = new PriceRow(
 				new Title( (string) ( $uk[ $index ]['title'] ?? '' ), (string) ( $ru[ $index ]['title'] ?? '' ) ),
 				(string) ( self::COPY === $lang ? $copy : $service )->post_title,
 				(string) ( $row['title'] ?? '' ),
 				(string) ( $row['description'] ?? '' ),
 				is_array( $row['linked_page'] ?? null ) ? $row['linked_page'] : [],
-				(int) ( $row[ PricePageFields::ROW_FIELD ] ?? 0 ),
+				$price_page,
+				PricePageLink::of( $price_page, $lang ),
 				$uk[ $index ] ?? $row,
 			);
 		}

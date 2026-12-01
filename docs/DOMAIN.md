@@ -96,6 +96,7 @@
 - A price page shows the price of the price rows that name it, taken from the price list and never typed a second time.
 - A price page named by several rows shows the lowest of their prices with «від» and lists every one of them.
 - A price row names at most one price page, and a row that names none stays a plain row.
+- A price row links to its price page while that page is published in the row's language.
 
 ### Forms and records
 - A form submission is saved as a record before any Telegram message is sent, and a Telegram failure never loses it.

@@ -43,3 +43,37 @@ none
 - The button's class is an argument with the results row's class as its default → `search.php` is unchanged.
 - A tall picture would stretch the first screen → at desktop width it is at most 560 px high and cropped.
 - An install without a services page in the language → the breadcrumb «Послуги» is left out instead of leading to the other language.
+
+## Plan — Sprint 3, Step 2: A row links to its price page   (status: closed)
+### Branch
+`site-search/sprint-3-price-pages` ← `master`
+### Tasks (ordered)
+- [x] **1. The page a row links to.** `PricePageLink` answers for a page id and a language the published price page in that language — its address, its title, its titles in both languages, its link as HTML — or nothing; `PriceRow` carries it for the copy shown and `SiteCity::shown()` gives its address and title → `feat(site-search): resolve the price page a row links to`
+- [x] **2. The results find a page through its rows.** `PriceSearch` takes a row whose own title or whose price page's title the query finds; `search.php` prints the link under the row and leaves price pages out of the service tiles and of the count given to `search-stats`. **Touches shared code — may affect other features:** `search.php`, consumed by `core`, `search-stats` → `feat(site-search): find and link price pages on the results page`
+- [x] **3. The service's price list.** `single-service.php` prints the same link under a row that names a page; its style in `price-page.css`, rebuilt `assets/`. **Touches shared code — may affect other features:** `single-service.php`, consumed by `core`, `search-stats`; the built `assets/`, consumed by `core`, `search-stats`, `city-popup`, `content-mcp` → `feat(site-search): link a price row to its page in the price list`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/PricePageLink.php` (new); `PriceRow.php`, `PriceRows.php`, `SiteCity.php`, `PriceSearch.php`, `bootstrap.php`
+- `wp-content/themes/dovira/search.php`, `wp-content/themes/dovira/single-service.php`
+- `wp-content/themes/dovira/source/styles/features/site-search/price-page.css`, `assets/`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/PricePageLinkTest.php` (new); `PriceRowsTest.php`, `PriceSearchTest.php`, `PricePageTest.php`
+- `docs/DOMAIN.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `PricePageLinkTest` (theme unit) — a row's link is the page its own copy names; none named, a page not published, of the other language or no longer on the template give no link; the link's title is escaped
+- `PriceSearchTest` (theme unit) — a query that finds only the page's title, in either language, finds the rows that name it in this city; the words of a query are not shared between the row's title and the page's; a found row carries its link
+- `PriceRowsTest` (theme unit) — on a Russian page a row has the page the Russian row names, none when that row names none
+### Docs to update
+- `docs/DOMAIN.md` → Rules → Prices: a price row links to its price page while that page is published in the row's language (task 1)
+- `docs/features/site-search/FEATURE.md` → Structure: the row Price page (`PricePageLink`) (task 1)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: a page on the template without a parent would be printed as a service tile with an empty picture → left out of the tiles, as the step wants a found page shown only through its rows
+- Docs vs reality: mismatch: a service copied into Russian carries the Ukrainian page's id → such a row links nowhere until the Russian page is named
+- Design: matches the link of `SearchResults--found--desktop`, `--mobile` and `Service--row-highlighted` («{title} →»); the highlighted row is Sprint 4's
+- Design: deviation: the artboard shortens the link's text → the page's own title
+- Design: deviation: a row with both a «Linked page» and a price page is not drawn → both links, the price page's second
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `search.php`, `single-service.php` — consuming features: `core`, `search-stats`; the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
