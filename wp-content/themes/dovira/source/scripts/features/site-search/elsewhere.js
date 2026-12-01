@@ -23,9 +23,13 @@ const element = (tag, className, text) => {
   return node;
 };
 
-const priceOf = ({amount, currency, noPrice}) => {
+const priceOf = ({amount, currency, noPrice, phone}) => {
   if (noPrice) {
-    return element('span', 'elsewhere__no-price', noPrice);
+    const text = element('span', 'elsewhere__no-price', noPrice);
+
+    text.append(element('span', 'elsewhere__phone', phone));
+
+    return text;
   }
 
   const price = element('span', 'elsewhere__price', `${amount} `);

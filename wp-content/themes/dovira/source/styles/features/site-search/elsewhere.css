@@ -72,3 +72,9 @@
   font-size: 15px;
   text-align: right;
 }
+
+.elsewhere__phone {
+  font-weight: 500;
+  color: var(--color-black);
+  white-space: nowrap;
+}

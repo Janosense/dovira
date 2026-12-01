@@ -30,7 +30,8 @@ const shownRows = ({rows}, texts) => rows.map(({title, service, url, price}) => 
   url,
   amount: price === null ? '' : String(price),
   currency: price === null ? '' : texts.currency,
-  noPrice: price === null ? `${texts.noPrice}: ${texts.phone}` : '',
+  noPrice: price === null ? `${texts.noPrice}: ` : '',
+  phone: price === null ? texts.phone : '',
 }));
 
 // The typed text stands in the sentence as it was typed.

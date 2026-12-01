@@ -41,9 +41,9 @@ describe('what the other services have', () => {
   it('carries the city\'s phone instead of a missing price', () => {
     const state = answered(typed(initial, 'чіпування'), 'чіпування', answer(CHIP, { ...CHIP, price: null }))
 
-    expect(shownRows(state, TEXTS).map(({ amount, currency, noPrice }) => [amount, currency, noPrice])).toEqual([
-      ['600', 'грн', ''],
-      ['', '', 'Дізнатись ціну: 068'],
+    expect(shownRows(state, TEXTS).map(({ amount, currency, noPrice, phone }) => [amount, currency, noPrice, phone])).toEqual([
+      ['600', 'грн', '', ''],
+      ['', '', 'Дізнатись ціну: ', '068'],
     ])
   })
 })
