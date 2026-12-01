@@ -32,3 +32,36 @@
     margin-top: 0;
   }
 }
+
+/* The quick link above the results. */
+.quick-link {
+  display: block;
+  padding: 24px;
+  background-color: var(--color-white);
+  border-left: 4px solid var(--color-violet-light);
+  border-radius: 10px;
+
+  @media (min-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+.quick-link__label {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--color-gray);
+}
+
+.quick-link__button {
+  width: 100%;
+  margin-top: 16px;
+
+  @media (min-width: 768px) {
+    flex-shrink: 0;
+    width: auto;
+    margin-top: 0;
+  }
+}

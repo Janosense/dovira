@@ -28,7 +28,7 @@ phone and the popular services staff chose.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — Quick links
+### [x] Step 1 — Quick links
 - **Tasks:**
   - The setting `search_quick_links` on the «Settings» options page: a list of entries, each with its words and the page it leads to; a Russian page gets the target's Russian copy — touches shared code.
   - A query that is one of an entry's words, by the matching rule's normalization, prints the card «Швидкий перехід» with the target's title above the results — touches shared code (`search.php`).

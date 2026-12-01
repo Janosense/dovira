@@ -29,7 +29,7 @@ Staff members are not part of this feature.
 | Suggestions: `SuggestionsController`, `Suggestions`, `SuggestionsBox`, `ElsewhereBox`, `PriceRowAddress` | `inc/features/site-search/` | the public read route the header search and the price-list filter ask, what it answers, the list's closed place and texts under a search form and under a price list, and the address of a price row on its service's page |
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
 | Price page: `PricePage`, `PricePageFields`, `PricePageLink` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item, the rows that name it and their link to it |
-| Settings: `Settings` | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
+| Settings: `Settings`, `QuickLink` | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules: `booking.js`, `booking-logic.js`, `suggestions.js`, `suggestions-logic.js`, `price-row.js`, `price-row-logic.js`, `filter-logic.js`, `elsewhere.js`, `elsewhere-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row, what the two filters keep, what the other services have |
 
 ## Data

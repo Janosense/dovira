@@ -536,6 +536,12 @@
 - **Alternatives rejected:** The introduction in the tile's search text — it names many things in passing, so a word such as «собака» would keep services that have no such price.
 - **Consequences:** A service is found in its list by its key words, its title and its price rows in both languages, and by the dictionary; a word that stands only in an introduction finds nothing unless staff add it to the key words.
 
+## 2026-12-01 — [site-search] A quick link counts as one found result
+- **Context:** A results page records with the query how many results it lists, and a page that lists nothing is reported as «нічого не знайдено» and gets the empty page; a query such as «запис» may find only the quick link staff tied to it.
+- **Decision:** A shown quick link adds one to the count, so a query answered only by it is found.
+- **Alternatives rejected:** Counting the results beneath the card alone — the report and the weekly list would name queries staff have already answered, and «Нічого не знайшли» would stand under the card.
+- **Consequences:** `ResultsCount::shown()` takes the quick link; whether a page lists nothing is asked of that count.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

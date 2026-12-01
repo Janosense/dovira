@@ -24,6 +24,9 @@
 			// Feature site-search: a service tile leads to the first found row of its service.
 			$row_addresses = \dovira\SiteSearch\PriceSearch::first_addresses( $sub_services );
 
+			// Feature site-search: the page staff tied to the searched word.
+			$quick_link = \dovira\SiteSearch\QuickLink::find( $search_query_var, pll_current_language( 'slug' ) );
+
 			$search_posts  = [];
 			$posts_by_meta = get_posts( [
 				'numberposts' => - 1,
@@ -63,7 +66,7 @@
 			);
 
 			// Feature search-stats: the browser module records the query with how many results are listed below.
-			$search_stats_results = \dovira\SearchStats\ResultsCount::shown( $sub_services, $search_posts ); ?>
+			$search_stats_results = \dovira\SearchStats\ResultsCount::shown( $sub_services, $search_posts, null !== $quick_link ); ?>
 
 			<div class="section section--mb-standard"
 			     data-search-stats-query="<?= esc_attr( $search_query_var ); ?>"
@@ -73,6 +76,9 @@
 						<h2 class="heading heading--h3 search-results__heading"><?= dovira_translate_string( 'Search results for' ); ?>:
 							<span><?= esc_html( $search_query_var ); ?></span></h2>
 					</div>
+					<?php if ( null !== $quick_link ) : ?>
+						<div class="search-results__holder"><?= $quick_link->html(); ?></div>
+					<?php endif; ?>
 					<?php if ( ! empty( $sub_services ) ) : ?>
 						<div class="search-results__holder">
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string( 'Prices' ); ?>:</h3>

@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Quick link` and `Go to page` («Швидкий перехід», «Перейти») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · Site-search 6.1 was closed while the local options held no `search_quick_links`: items 2–6 and 8 of `verification/sprint-6/step-1.md` (an entry saved with «Оновити» in wp-admin and its card) are still to be seen once, before the deploy.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `This service has nothing for “%s”. Found in other services:` are entered in Polylang → Strings on dev, Kharkiv and Kyiv, with `%s` kept.
 - 2026-12-01 · Item 8 of `verification/sprint-4/step-3.md`: after the next deploy to an install whose price lists have two city tabs, a suggested row of the service already open opens the tab of this site's city.
 - 2026-12-01 · Item 9.3 of `verification/sprint-4/step-3.md`: after the next deploy of both cities, a row suggested on a `dovira.vet` blog page with the answer «Київ» opens `kyiv.dovira.vet` with no row marked.
@@ -27,7 +29,7 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Site-search 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
+- 2026-12-01 · Site-search 6.3 reads its list from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Search-stats Sprint 3 changes the same two filter modules as site-search 5.2 and keeps its work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
@@ -46,6 +48,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 6 Step 1 — Quick links
+- **Changed:** The setting `search_quick_links` (tab «Search») ties words and phrases to a published Ukrainian page, service or article, one list for both languages. `QuickLink` gives the page of a query that is exactly one of them, in the language of the page, and `search.php` shows its card above the results; `ResultsCount::shown()` counts it as one.
+- **Decisions:** [site-search] A quick link counts as one found result
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`); `search.php` (`core`, `search-stats`); `inc/features/search-stats/ResultsCount.php` (`search-stats`); `inc/utils/polylang-string-translations.php`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of two Polylang strings and the items of this step's guide that left no trace; closed the 6.1 part of the item about the lists read from the Ukrainian options.
 
 ## 2026-12-01 — [site-search] Sprint 5 Step 3 — The price-list filter shows what other services have
 - **Changed:** When the filter of a price list keeps no row, `elsewhere.js` over `elsewhere-logic.js` lists, in the place `ElsewhereBox` prints, every found price row of this city's other services. `GET dovira/v1/site-search/suggestions` takes `outside` and then answers only those rows.

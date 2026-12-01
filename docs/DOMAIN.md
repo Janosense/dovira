@@ -143,7 +143,7 @@
 - A filter keeps what holds the typed text as it stands, also within a word or a phrase of the dictionary, and corrects no misspelling the dictionary does not list.
 - A suggested price row or service opens the service's price list at that row.
 - A service tile of the results opens the service's price list at its first found row; without one, the service's page.
-- A query that is a word of a quick link shows that link above the results.
+- A query that is exactly a word or a phrase of a quick link, whatever its letter case and punctuation, shows that link above the results, in the language of the page; a page that is not published in that language is not offered. The link counts as one found result.
 - In the results an exact match comes first and blog articles last.
 - A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose.
 - A price-list filter that finds nothing in its service lists what the other services have: every price row of this city the header search's rule finds, and never a row of the service itself.
