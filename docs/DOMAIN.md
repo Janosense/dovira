@@ -124,7 +124,8 @@
 - Spellings the database treats as one letter («ґ» and «г», «ё» and «е») are one query in the report.
 - The report shows, per level, the five most frequent queries of yesterday and of the last 28 days, and a level nobody searched adds no block.
 - Only the header search can show "nothing found", and one search in the period that found something clears it.
-- A filter query is recorded when the person leaves the field, never while they type.
+- A filter query is recorded when the person leaves the field, never while they type, with the number of items the filter left.
+- A header query left without a choice is one search with the number of suggestions shown, and none when no suggestion was shown.
 - A click on a found item is one row that keeps the query and what was opened, and no personal data.
 - A price row is found by a query whose every word is in the row's title in Ukrainian or in Russian, whatever the letter case, also when a word is only begun or has one letter mistyped.
 - A query word of one or two letters or digits is passed over, a query of only such words finds nothing, and a word shorter than five letters may not be mistyped.

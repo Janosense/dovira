@@ -17,7 +17,7 @@
     ]
   },
   "source/main.js": {
-    "file": "main.rkvRjyFn.js",
+    "file": "main.s1mr1VOS.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -89,7 +89,7 @@
     ]
   },
   "source/scripts/features/site-search/suggestions.js": {
-    "file": "_chunk.D9WUVrrZ.js",
+    "file": "_chunk.DhPwL8rM.js",
     "name": "suggestions",
     "src": "source/scripts/features/site-search/suggestions.js",
     "isDynamicEntry": true,
