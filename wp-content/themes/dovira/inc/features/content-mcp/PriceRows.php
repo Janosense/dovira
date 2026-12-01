@@ -2,6 +2,8 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\SiteSearch\PricePageFields;
+
 /**
  * The rows of a `service`'s `prices` repeater: found by text, and changed one
  * row at a time (DECISIONS 2026-11-05 — … prices have their own tools, and a
@@ -52,7 +54,7 @@ final class PriceRows {
 	/**
 	 * Every price row whose title or description contains the text, any case.
 	 *
-	 * @return list<array{service: array{id: int, title: string}, row_index: int, title: string, description: string, price: int|float|null, per_city: bool}>
+	 * @return list<array{service: array{id: int, title: string}, row_index: int, title: string, description: string, price: int|float|null, per_city: bool, price_page: array{id: int, title: string}|null}>
 	 */
 	public function find( string $text ): array {
 		$text  = trim( $text );
@@ -87,6 +89,7 @@ final class PriceRows {
 					'description' => $description,
 					'price'       => CityPrice::resolve( $row, $this->term() ),
 					'per_city'    => empty( $row['is_price_general'] ),
+					'price_page'  => self::page_shown( $row[ PricePageFields::ROW_FIELD ] ?? 0 ),
 				];
 			}
 		}
@@ -103,8 +106,11 @@ final class PriceRows {
 	 *   follows into the Russian copy's row of the same index when both have
 	 *   as many rows — otherwise a warning and the Ukrainian copy only. A price
 	 *   change on a Russian copy is refused.
+	 * - `price_page`: like the price, on the Ukrainian copy only; the Russian
+	 *   row follows with the page's Russian copy, and names none without one.
+	 *   0 clears it.
 	 *
-	 * @param array<string, mixed> $changes `title`, `description`, `price`.
+	 * @param array<string, mixed> $changes `title`, `description`, `price`, `price_page`.
 	 * @return array{diff: Diff, writes: array<int, array{key: string, rows: list<array<string, mixed>>}>}|\WP_Error
 	 */
 	public function update( int $service_id, int $row_index, array $changes ) {
@@ -116,9 +122,9 @@ final class PriceRows {
 			return new \WP_Error( 'dovira_not_a_service', sprintf( 'Запис %d — не послуга; ціни є лише в послуг.', $service_id ) );
 		}
 
-		$changes = array_intersect_key( $changes, array_flip( [ 'title', 'description', 'price' ] ) );
+		$changes = array_intersect_key( $changes, array_flip( [ 'title', 'description', 'price', 'price_page' ] ) );
 		if ( [] === $changes ) {
-			return new \WP_Error( 'dovira_nothing_to_change', 'Вкажіть title, description або price.' );
+			return new \WP_Error( 'dovira_nothing_to_change', 'Вкажіть title, description, price або price_page.' );
 		}
 		if ( array_key_exists( 'price', $changes ) && ( ! is_numeric( $changes['price'] ) || 0 >= $changes['price'] ) ) {
 			return new \WP_Error( 'dovira_price_invalid', 'Ціна — число, більше за 0.' );
@@ -127,6 +133,17 @@ final class PriceRows {
 		$lang = $this->lang( $service_id );
 		if ( array_key_exists( 'price', $changes ) && null !== $lang && self::SOURCE !== $lang ) {
 			return new \WP_Error( 'dovira_price_in_source', 'Ціну змінюють в українській копії послуги — у російську вона переноситься сама.' );
+		}
+
+		$page = array_key_exists( 'price_page', $changes ) ? (int) $changes['price_page'] : null;
+		if ( null !== $page ) {
+			if ( null !== $lang && self::SOURCE !== $lang ) {
+				return new \WP_Error( 'dovira_price_page_in_source', 'Сторінку ціни називають у рядку української копії послуги — російський рядок отримує її російську копію сам.' );
+			}
+			$valid = $this->price_page( $page, $lang );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
 		}
 
 		$copy = $this->repeater( $service_id );
@@ -159,10 +176,23 @@ final class PriceRows {
 			}
 			$diff->add( $service_id, $lang, "{$field}.price", $priced['from'], $priced['to'] );
 			$rows[ $row_index ] = $priced['row'];
+		}
 
-			if ( self::SOURCE === $lang ) {
-				$this->mirror( $service_id, $row_index, $changes['price'], count( $copy['rows'] ), $diff, $writes );
+		if ( null !== $page ) {
+			$named = $this->set_page( $copy, $rows[ $row_index ], $page );
+			if ( is_wp_error( $named ) ) {
+				return $named;
 			}
+			$diff->add( $service_id, $lang, "{$field}.price_page", $named['from'], $named['to'] );
+			$rows[ $row_index ] = $named['row'];
+
+			if ( $page > 0 && 'publish' !== get_post( $page )->post_status ) {
+				$diff->warn( sprintf( 'Сторінка %d не опублікована — рядок матиме посилання на неї лише після публікації.', $page ) );
+			}
+		}
+
+		if ( self::SOURCE === $lang && ( array_key_exists( 'price', $changes ) || null !== $page ) ) {
+			$this->mirror( $service_id, $row_index, $changes['price'] ?? null, $page, count( $copy['rows'] ), $diff, $writes );
 		}
 
 		if ( $rows !== $copy['rows'] ) {
@@ -195,19 +225,22 @@ final class PriceRows {
 	}
 
 	/**
-	 * The price into the Russian copy's row of the same index.
+	 * The price and the page's Russian copy into the Russian copy's row of the
+	 * same index; a null one is not changed.
 	 *
-	 * @param int|float|string                                                  $price
+	 * @param int|float|string|null                                             $price
 	 * @param array<int, array{key: string, rows: list<array<string, mixed>>}> $writes
 	 */
-	private function mirror( int $service_id, int $row_index, $price, int $source_rows, Diff $diff, array &$writes ): void {
+	private function mirror( int $service_id, int $row_index, $price, ?int $page, int $source_rows, Diff $diff, array &$writes ): void {
 		$copy_id = (int) pll_get_post( $service_id, self::COPY );
 		if ( $copy_id <= 0 || $copy_id === $service_id ) {
 			return;
 		}
 
+		$what = implode( ' і ', array_filter( [ null !== $price ? 'ціну' : '', null !== $page ? 'сторінку ціни' : '' ] ) );
+
 		if ( ! current_user_can( 'edit_post', $copy_id ) ) {
-			$diff->warn( sprintf( 'Російську копію (id %d) вам не можна редагувати — ціну змінено лише в українській.', $copy_id ) );
+			$diff->warn( sprintf( 'Російську копію (id %d) вам не можна редагувати — %s змінено лише в українській.', $copy_id, $what ) );
 			return;
 		}
 
@@ -215,31 +248,119 @@ final class PriceRows {
 		if ( is_wp_error( $copy ) || count( $copy['rows'] ) !== $source_rows ) {
 			$diff->warn(
 				sprintf(
-					'Російська копія (id %d) має %d рядків цін, українська — %d: ціну змінено лише в українській, російську перевірте вручну.',
+					'Російська копія (id %d) має %d рядків цін, українська — %d: %s змінено лише в українській, російську перевірте вручну.',
 					$copy_id,
 					is_wp_error( $copy ) ? 0 : count( $copy['rows'] ),
-					$source_rows
+					$source_rows,
+					$what
 				)
 			);
 			return;
 		}
 
-		$priced = $this->set_price( $copy, $copy['rows'][ $row_index ], $price );
-		if ( is_wp_error( $priced ) ) {
-			$diff->warn( sprintf( 'Російська копія (id %d): %s Ціну змінено лише в українській.', $copy_id, $priced->get_error_message() ) );
-			return;
+		$rows = $copy['rows'];
+
+		if ( null !== $price ) {
+			$priced = $this->set_price( $copy, $rows[ $row_index ], $price );
+			if ( is_wp_error( $priced ) ) {
+				$diff->warn( sprintf( 'Російська копія (id %d): %s Ціну змінено лише в українській.', $copy_id, $priced->get_error_message() ) );
+			} else {
+				$diff->add( $copy_id, self::COPY, sprintf( 'prices[%d].price', $row_index ), $priced['from'], $priced['to'] );
+				$rows[ $row_index ] = $priced['row'];
+			}
 		}
 
-		$diff->add( $copy_id, self::COPY, sprintf( 'prices[%d].price', $row_index ), $priced['from'], $priced['to'] );
+		if ( null !== $page ) {
+			$page_copy = $page > 0 ? self::page_copy( $page ) : 0;
+			if ( $page > 0 && 0 === $page_copy ) {
+				$diff->warn( sprintf( 'Сторінка %d не має російської копії — російський рядок лишиться без сторінки; після create-translation назвіть її в рядку ще раз.', $page ) );
+			}
 
-		$rows               = $copy['rows'];
-		$rows[ $row_index ] = $priced['row'];
+			$named = $this->set_page( $copy, $rows[ $row_index ], $page_copy );
+			if ( is_wp_error( $named ) ) {
+				$diff->warn( sprintf( 'Російська копія (id %d): %s', $copy_id, $named->get_error_message() ) );
+			} else {
+				$diff->add( $copy_id, self::COPY, sprintf( 'prices[%d].price_page', $row_index ), $named['from'], $named['to'] );
+				$rows[ $row_index ] = $named['row'];
+			}
+		}
+
 		if ( $rows !== $copy['rows'] ) {
 			$writes[ $copy_id ] = [
 				'key'  => $copy['key'],
 				'rows' => $rows,
 			];
 		}
+	}
+
+	/**
+	 * The Russian copy of a price page, 0 when it has none a row can name.
+	 */
+	public static function page_copy( int $page ): int {
+		$copy_id = (int) pll_get_post( $page, self::COPY );
+		$copy    = $copy_id > 0 ? get_post( $copy_id ) : null;
+
+		return is_object( $copy ) && 'trash' !== $copy->post_status && PricePageFields::TEMPLATE === get_page_template_slug( $copy ) ? $copy_id : 0;
+	}
+
+	/**
+	 * A price page as the connector shows it, null for none.
+	 *
+	 * @return array{id: int, title: string}|null
+	 */
+	public static function page_shown( mixed $id ): ?array {
+		$id = (int) $id;
+
+		return $id > 0 ? [
+			'id'    => $id,
+			'title' => (string) get_the_title( $id ),
+		] : null;
+	}
+
+	/**
+	 * Whether a Ukrainian row may name the post; 0 clears.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function price_page( int $id, ?string $lang ) {
+		if ( 0 === $id ) {
+			return true;
+		}
+
+		$page = get_post( $id );
+		if ( ! $page || 'service' !== $page->post_type || 'trash' === $page->post_status || PricePageFields::TEMPLATE !== get_page_template_slug( $page ) ) {
+			return new \WP_Error( 'dovira_not_a_price_page', sprintf( 'Запис %d — не сторінка ціни (template %s).', $id, PricePageFields::TEMPLATE ) );
+		}
+		if ( null !== $lang && $lang !== $this->lang( $id ) ) {
+			return new \WP_Error( 'dovira_price_page_language', sprintf( 'Сторінка %d — іншою мовою; називайте українську, російський рядок отримає її копію сам.', $id ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * The row with its price page set, 0 for none.
+	 *
+	 * @param array{key: string, keys: array<string, string>, columns: array<string, string>, rows: list<array<string, mixed>>} $copy
+	 * @param array<string, mixed>                                                                                                  $row
+	 * @return array{row: array<string, mixed>, from: array{id: int, title: string}|null, to: array{id: int, title: string}|null}|\WP_Error
+	 */
+	private function set_page( array $copy, array $row, int $page ) {
+		$key = $copy['keys'][ PricePageFields::ROW_FIELD ] ?? null;
+		if ( null === $key ) {
+			return new \WP_Error( 'dovira_price_page_field_missing', 'У рядка немає поля price_page.' );
+		}
+
+		$from = (int) ( $row[ $key ] ?? 0 );
+		if ( $from !== $page ) {
+			$row[ $key ] = $page > 0 ? (string) $page : '';
+		}
+
+		return [
+			'row'  => $row,
+			'from' => self::page_shown( $from ),
+			'to'   => self::page_shown( $page ),
+		];
 	}
 
 	/**

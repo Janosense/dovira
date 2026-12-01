@@ -11,6 +11,7 @@ use Brain\Monkey\Functions;
 use dovira\ContentMcp\Schema;
 use dovira\Tests\TestCase;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Scope.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Schema.php';
 
@@ -53,6 +54,14 @@ final class SchemaTest extends TestCase {
 		$this->assertFalse( $types[0]['read_only'] );
 		$this->assertSame( [ 'service-city' ], $types[0]['taxonomies'] );
 		$this->assertFalse( $types[0]['translated'] );
+	}
+
+	public function test_a_service_names_its_price_page_template_with_the_fields_of_its_own(): void {
+		[ $service, $page ] = ( new Schema( true, false ) )->post_types();
+
+		$this->assertSame( [ 'templates/price-page.php' ], array_column( $service['templates'], 'template' ) );
+		$this->assertSame( [ 'lead' ], array_column( $service['templates'][0]['fields'], 'name' ) );
+		$this->assertArrayNotHasKey( 'templates', $page );
 	}
 
 	public function test_ui_only_fields_are_dropped_and_choices_are_kept(): void {
@@ -163,6 +172,10 @@ final class SchemaTest extends TestCase {
 				],
 			],
 			[
+				'key'      => 'group_price_page',
+				'location' => [ [ [ 'param' => 'post_template', 'operator' => '==', 'value' => 'templates/price-page.php' ] ] ],
+			],
+			[
 				'key'      => 'group_page',
 				'location' => [ [ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'page' ] ] ],
 			],
@@ -200,6 +213,7 @@ final class SchemaTest extends TestCase {
 					],
 				],
 			],
+			'group_price_page' => [ [ 'name' => 'lead', 'label' => 'Lead text', 'type' => 'textarea' ] ],
 			'group_page'     => [ [ 'name' => 'subtitle', 'label' => 'Subtitle', 'type' => 'text' ] ],
 			'group_about'    => [
 				[ 'name' => 'block-name', 'label' => 'Block name', 'type' => 'message' ],

@@ -53,7 +53,7 @@ connector.
 - **Verification (manual):** the row named in Step 1 shows the link to its page on the service's price list and in the results of «стерилізація», as `SearchResults--found--desktop` and `Service--row-highlighted` draw the link; on `/ru/` the link opens the Russian page after it is named in the Russian copy's row; a search for a word that is only in the page's title shows its rows.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — Price pages through the connector
+### [x] Step 3 — Price pages through the connector
 - **Tasks:**
   - `create-post` and `update-post` accept the template «Сторінка ціни» for a `service` with a parent, and `get-post` and `describe-site` show it — touches `content-mcp`.
   - `update-price-row` sets or clears `price_page` on the Ukrainian copy and mirrors the page's Russian copy into the Russian row of the same position, with a warning when the copies differ in rows or the page has no Russian copy — touches `content-mcp`.

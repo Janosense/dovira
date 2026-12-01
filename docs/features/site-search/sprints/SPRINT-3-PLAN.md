@@ -77,3 +77,49 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+
+## Plan — Sprint 3, Step 3: Price pages through the connector   (status: closed)
+### Branch
+`site-search/sprint-3-price-pages` ← `master`
+### Tasks (ordered)
+- [x] **1. A price page is created, changed and shown.** `create-post` and `update-post` take `template` with the one value `templates/price-page.php`, for a `service` whose parent is a service and not a price page, and a price page never loses its parent; on such a post the writer knows the fields `lead` and `picture` instead of the service's own (`PostWriter`, `UpdatePost`, `CreatePost`); `get-post` gives `template` (`PostReader`, `GetPost`), `describe-site` the service's `templates` with their fields (`Schema`); `create-translation` translates a price page's fields and refuses one whose parent has no Russian copy (`Translator`). **Touches shared code — may affect other features:** `content-mcp` → `feat(content-mcp): create and edit price pages`
+- [x] **2. A row names its price page.** `update-price-row` takes `price_page` (a page's id, 0 clears) on the Ukrainian copy and mirrors the page's Russian copy into the Russian row of the same position, with warnings when the copies differ in rows, the page has no Russian copy (the Russian row is cleared) or the page is not published; `find-price-rows` returns `price_page` `{id, title}` (`PriceRows`, `UpdatePriceRow`, `FindPriceRows`). **Touches shared code — may affect other features:** `content-mcp` → `feat(content-mcp): name a row's price page`
+- [x] **3. A copied row names the Russian page.** `Translator` puts the page's Russian copy, or nothing with a warning, into the copied rows. **Touches shared code — may affect other features:** `content-mcp` → `feat(content-mcp): copy a row with the Russian copy of its price page`
+- [x] **4. The translation command does the same.** `PostCopier` maps `prices_*_price_page` to the page's translation, or empties it, also when it overwrites a copy. **Touches shared code — may affect other features:** `inc/cli/PostCopier.php`, consumed by `core` (`wp dovira translate`, `import`) → `fix(core): keep a copied price row's page in the copy's language`
+- [x] **5. The instructions.** `Server::INSTRUCTIONS` and the tool descriptions say how a price page is made (Ukrainian page, its Russian copy, then the row), named and cleared. **Touches shared code — may affect other features:** `content-mcp` → `feat(content-mcp): tell the agent how a price page is made`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/content-mcp/{PostWriter,PostReader,Schema,GetPost,CreatePost,UpdatePost,CreateTranslation,Translator,PriceRows,UpdatePriceRow,FindPriceRows,Server,bootstrap}.php`
+- `wp-content/themes/dovira/inc/cli/PostCopier.php`
+- `wp-content/themes/dovira/tests/Unit/ContentMcp/{PostWriterTest,PostReaderTest,SchemaTest,TranslatorTest,PriceRowsTest,CreatePostTest,PostAbilitiesTest,ServerTest}.php`; `tests/Unit/Cli/PostCopierTest.php` (new)
+- `docs/features/site-search/FEATURE.md`, `docs/features/content-mcp/FEATURE.md`, `docs/DOMAIN.md`, `docs/ARCHITECTURE.md`
+### Tests to write
+- `PostWriterTest` (theme unit) — a price page is created only as a child of a service: refused for another type, without a parent, under a price page; a price page's parent cannot be removed; its own fields are taken and the service's refused and not required; the template is written and previewed
+- `PostReaderTest`, `SchemaTest` (theme unit) — a post carries its template; a service's price-page template is described with its fields
+- `PriceRowsTest` (theme unit) — naming and clearing a page; a post that is not a price page, or a Russian page, is refused; `price_page` on a Russian copy is refused like a price; the Russian row follows with the page's Russian copy; a missing Russian copy gives a warning and no Russian link; differing rows give a warning and leave the Russian copy; a price and a page in one call are one write per copy; a found row gives its page
+- `TranslatorTest` (theme unit) — a copied row names the page's Russian copy, none with a warning without one; a price page without a Russian parent is refused, its lead is translated
+- `PostCopierTest` (theme unit) — a copied row's page is the translation's id, empty without one
+- `WriteAbilityTest` already holds that nothing is written without the preview's confirmation, for every write ability — no second test
+### Docs to update
+- `docs/features/content-mcp/FEATURE.md` → Fit → Depends on: `site-search`'s `PricePageFields::TEMPLATE` (task 1)
+- `docs/features/site-search/FEATURE.md` → Fit → Exposes: the same (task 1)
+- `docs/DOMAIN.md` → Rules → Content connector: a price row copied into Russian names the Russian copy of its price page or none (task 3)
+- `docs/ARCHITECTURE.md` → Flows → AI translation (CLI): a copied row's price page (task 4)
+- `docs/TESTING.md` → Rules: `WP_Post` among the classes of the test bootstrap (task 4)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the writer reads a post type's fields without its template, so a price page would require the service's picture and refuse `lead` → the template is taken into account for a price page only; Sub-Service posts stay as they are
+- Docs vs reality: mismatch: `get-post` already gives a row's `price_page` as `{id, title}` (`FieldValues`) → nothing built for it, a guide item
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/features/content-mcp/` — consuming features: `content-mcp`; `inc/cli/PostCopier.php` — consuming features: `core` — approved
+- Not locally verifiable: the tools called from claude.ai (the local dump folder is dev's path, and claude.ai reaches no local site) — verified on `dev.dovira.vet` after the user's own push to `dev`
+### Questions / ambiguities
+- **1. A service copied into Russian carries the Ukrainian page in its rows** (the open item of 3.1). **A** — the connector's `create-translation` and `wp dovira translate` / `import` both put the page's Russian copy into the row, or nothing (tasks 3 and 4). **B** — neither is changed: tasks 3 and 4 and `PostCopierTest` go; such a row links nowhere until staff choose the Russian page, and a repeated `wp dovira translate --overwrite` removes Russian links already chosen. **Recommended: A.**
+  Resolved: A
+
+### Mid-step decisions
+- A price page under another price page → refused, as a page of a service.
+- The connector puts a page on the template but does not take it off → wp-admin does.
+- A price page whose service has no Russian copy → its own Russian copy is refused instead of standing alone.
+- Naming a page without a Russian copy → the Russian row is cleared, also of a page it named before.
