@@ -37,7 +37,7 @@ prices and links.
 - **Verification (manual):** in «Settings» add the group «прививки, щеплення, вакцинація» and search «прививки»: the results and the suggestions show the vaccination rows; remove the group — they do not.
 - **Depends on:** — (Sprint 4 closed)
 
-### [ ] Step 2 — Both filters know the dictionary and the other language
+### [x] Step 2 — Both filters know the dictionary and the other language
 - **Tasks:**
   - The search text of a service tile (`inc/acf/blocks/services/template.php`) and of a price row (`single-service.php`) is prepared by the feature: the normalized title and description, the other language's title, and every word of the dictionary groups its words belong to — touches shared code.
   - The two filter modules normalize the typed text the way the server normalized the search text — touches shared code (`services-search.js`, `init-service-price-lists.js`), consumed by `search-stats`.

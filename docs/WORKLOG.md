@@ -27,7 +27,7 @@
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · Site-search 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
-- 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
+- 2026-12-01 · Site-search 5.3 and search-stats Sprint 3 change the same two filter modules as site-search 5.2; the later one keeps the earlier one's work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -45,6 +45,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 5 Step 2 — Both filters know the dictionary and the other language
+- **Changed:** `SearchText` prepares the `data-search` of a price row and of a service tile — normalized, with the other language's titles and the words of the dictionary groups — and both filter modules ask `filter-logic.js`, which normalizes what is typed as `Normalizer` does (one fixture proves both). `PriceRows::of()` gives the rows of one service.
+- **Decisions:** [site-search] The filter of the services list does not look in a service's introductory text
+- **Shared code:** `single-service.php`, `inc/acf/blocks/services/template.php`, `source/scripts/modules/services-search.js`, `init-service-price-lists.js` (`core`, `search-stats`); the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** narrowed the item about the two filter modules to 5.3 and search-stats Sprint 3.
 
 ## 2026-12-01 — [site-search] Sprint 5 Step 1 — The synonym dictionary
 - **Changed:** The setting `search_synonyms` on the «Settings» page (tab «Search») holds groups of words and phrases, kept in the Ukrainian options for both languages (`Synonyms`, `Settings`). `Matcher` finds a query word, or a whole phrase of a group, also by another entry of its group; the results page's price rows and the suggestions ask it through `Matcher::current()`.

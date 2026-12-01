@@ -530,6 +530,12 @@
 - **Alternatives rejected:** The words with the city's phone under them — every such line becomes taller than drawn, while the phone stands in the header and on the page the item opens.
 - **Consequences:** The invariant holds in full wherever a price is printed on a page; the suggestions list is its one shortened form, and it never shows a blank or an invented price.
 
+## 2026-12-01 — [site-search] The filter of the services list does not look in a service's introductory text
+- **Context:** Sprint 5 Step 2 prepares the search text of a price row and of a service tile in one sentence, "the normalized title and description"; a tile was filtered by its key words, its title and its price rows' titles, and 21 of 34 services have an introductory text.
+- **Decision:** Keep the introductory text out of a tile's search text; a row's own description stays in the row's.
+- **Alternatives rejected:** The introduction in the tile's search text — it names many things in passing, so a word such as «собака» would keep services that have no such price.
+- **Consequences:** A service is found in its list by its key words, its title and its price rows in both languages, and by the dictionary; a word that stands only in an introduction finds nothing unless staff add it to the key words.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

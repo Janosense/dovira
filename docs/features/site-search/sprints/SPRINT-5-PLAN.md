@@ -36,7 +36,7 @@ none
 - A group's entries are told apart by a comma, a semicolon or «=», the last being how the sprint writes them.
 - A query too short for the suggestions is refused before the dictionary is read.
 
-## Plan — Sprint 5, Step 2: Both filters know the dictionary and the other language   (status: implemented, awaiting verification)
+## Plan — Sprint 5, Step 2: Both filters know the dictionary and the other language   (status: closed)
 ### Branch
 `site-search/sprint-5-filters` ← `master`
 ### Tasks (ordered)
