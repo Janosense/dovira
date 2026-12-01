@@ -68,7 +68,7 @@
 
 .elsewhere__no-price {
   flex-shrink: 0;
-  max-width: 45%;
+  max-width: max(45%, 170px);
   font-size: 15px;
   text-align: right;
 }
