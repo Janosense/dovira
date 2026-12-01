@@ -80,3 +80,37 @@ none
 - The list is one native element per search form, printed closed with every text by `SuggestionsBox`, so the booking dialog is printed on every page with the ordinary header while a booking form is named.
 - A suggestion may lead to the page already open, only at another row → choosing one closes the list; the opened mobile menu is left to 4.3.
 - The number of prices needs three plural forms → three Polylang strings, chosen by `Intl.PluralRules` of the page's language.
+
+## Plan — Sprint 4, Step 3: A suggestion opens the price list at its row   (status: approved, in progress)
+### Branch
+`site-search/sprint-4-row-address` ← `master`
+### Tasks (ordered)
+- [x] **1. The row's address on the price list.** `PriceRowAddress` names this install's city in the fragment, so that an address carried to the other city's site by city-popup meets no row there, and gives the one tab that prints it: this city's, or the first that lists the row. `single-service.php` keeps each row's place and prints the address as the row's `id`. **Touches shared code — may affect other features:** `single-service.php` (`core`, `search-stats`, `city-popup`) → `feat(site-search): give every row of a price list its address`
+- [ ] **2. A page opened at a row.** `price-row-logic.js`, pure (whether an address is a row's, which tab it opens, whether the filter hides it), and `price-row.js`, the thin glue: at load, on a changed address and on a plain click on a row's address of the open page it opens the tab, clears a filter that hides the row, closes the opened mobile menu and scrolls; `price-row.css` marks the addressed row (`:target`) and keeps it clear of the fixed header. Imported in `app.js` in its own `try`/`catch`; `npm run build`. **Touches shared code — may affect other features:** `source/scripts/app.js`, `source/styles/app.css`, `assets/` (every feature) → `feat(site-search): open a price list at the addressed row`
+- [ ] **3. The service tiles of the results.** `PriceSearch` gives each found row its service and its address; a tile of `search.php` whose service has found rows leads to the first of them, any other tile to its service as before. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): lead a service tile to its first found row`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/PriceRowAddress.php`, `PriceSearch.php`
+- `wp-content/themes/dovira/single-service.php`, `search.php`
+- `wp-content/themes/dovira/source/scripts/features/site-search/price-row-logic.js`, `price-row.js` (new), `source/scripts/app.js`
+- `wp-content/themes/dovira/source/styles/features/site-search/price-row.css` (new), `source/styles/app.css`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/PriceRowAddressTest.php` (new), `PriceSearchTest.php`, `PriceRowsTest.php`, `SuggestionsTest.php`, `tests/js/site-search/price-row-logic.test.js` (new)
+- `docs/features/site-search/FEATURE.md`, `docs/features/city-popup/FEATURE.md`, `docs/DOMAIN.md`
+### Tests to write
+- `PriceRowAddressTest` (Theme unit) — the address of a row is the same in the route's answer and on the price list; a row listed in several tabs is addressed in one, this city's or else the first; the same row of the other city's site has another address
+- `PriceSearchTest` (Theme unit) — a found row carries its service and the address of its place in the copy shown; the first found row of a service gives the tile's address
+- `SuggestionsTest`, `PriceRowsTest` (Theme unit) — their expected addresses follow the new fragment; no new test
+- `price-row-logic.test.js` (Theme JS unit) — a page opened without a row's address, or at an address no row has, opens and marks nothing; a row in a tab that is not active opens that tab; a row in the active tab changes no tab; a row the filter hides clears the filter
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Browser modules row; Fit → Depends on: `toggle-mobile-nav.js`, `isPlainClick()` of `city-popup` (task 2)
+- `docs/features/city-popup/FEATURE.md` → Fit → Exposes: `isPlainClick()` of `logic.js` (task 2)
+- `docs/DOMAIN.md` → Rules → Site search: the sentence about a service tile of the results (task 3)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: `city-popup` carries an address's fragment to the other city's site, where the same place is another row → the fragment names the city (task 1)
+- Design: deviation: `Service--row-highlighted` draws the city above each amount → the shipped price list is kept, its tab names the city
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `single-service.php`, `search.php`, `source/scripts/app.js`, `source/styles/app.css` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
