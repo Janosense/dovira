@@ -28,7 +28,7 @@ Staff members are not part of this feature.
 | Search sources: `PriceRows`, `PriceRow`, `SiteCity`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; this install's city with its prices and contacts; what a query finds in it |
 | Suggestions route | `inc/features/site-search/` | the public read route the header search and the price-list filter ask |
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |
-| Price page: `PricePage`, `PricePageFields` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item and the rows that name it |
+| Price page: `PricePage`, `PricePageFields`, `PricePageLink` | `inc/features/site-search/`, page template «Сторінка ціни» of `service` (`templates/price-page.php`) | the page of a priced item, the rows that name it and their link to it |
 | Settings | `inc/features/site-search/` | the form of the dialog, the synonym dictionary, the quick links, the popular services |
 | Browser modules: `booking.js`, `booking-logic.js` | `source/scripts/features/site-search/` | the suggestions list, the dialog, the scroll to a row |
 

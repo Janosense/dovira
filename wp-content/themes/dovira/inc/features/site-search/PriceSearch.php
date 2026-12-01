@@ -10,7 +10,7 @@ final class PriceSearch {
 	/**
 	 * @param string $query What the visitor typed.
 	 * @param string $lang  The language of the page, `uk` or `ru`.
-	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, city: string, price: int|float|null, phone: string}>
+	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string}>
 	 *         As SiteCity::shown() gives them.
 	 */
 	public static function find( string $query, string $lang ): array {

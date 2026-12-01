@@ -15,6 +15,7 @@ use dovira\Tests\TestCase;
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
@@ -69,6 +70,7 @@ final class PricePageTest extends TestCase {
 		Functions\when( 'dovira_translate_string' )->justReturn( 'ru' === $lang ? 'Харьков' : 'Харків' );
 		Functions\when( 'get_posts' )->justReturn( [ (object) [ 'ID' => 60, 'post_title' => 'Репродуктологія' ] ] );
 		Functions\when( 'pll_get_post' )->justReturn( self::RU_ID );
+		Functions\when( 'get_page_template_slug' )->justReturn( '' );
 		Functions\when( 'get_post' )->justReturn( (object) [ 'ID' => self::RU_ID, 'post_title' => 'Репродуктология', 'post_status' => 'publish' ] );
 		Functions\when( 'dovira_get_acf_field' )->alias(
 			static fn( string $name, $id ): array => 'contacts_cities' === $name

@@ -6,7 +6,7 @@ namespace dovira\SiteSearch;
  * What a price page shows: the price rows that name it, in this install's
  * city, and that city's contacts.
  *
- * @phpstan-type Row array{service: string, title: string, description: string, linked_page: array<string, mixed>, city: string, price: int|float|null, phone: string}
+ * @phpstan-type Row array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string}
  */
 final class PricePage {
 

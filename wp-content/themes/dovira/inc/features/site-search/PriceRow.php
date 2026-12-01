@@ -14,6 +14,7 @@ final class PriceRow {
 	 * @param string               $description The row's description, in the language shown.
 	 * @param array<string, mixed> $linked_page The row's link; empty when it has none.
 	 * @param int                  $price_page  The price page the row names, in the language shown; 0 when it names none.
+	 * @param PricePageLink|null   $link        The link to that page; null when the row links nowhere.
 	 * @param array<string, mixed> $prices      The ACF row the cities and the price are read from.
 	 */
 	public function __construct(
@@ -23,6 +24,7 @@ final class PriceRow {
 		public readonly string $description,
 		public readonly array $linked_page,
 		public readonly int $price_page,
+		public readonly ?PricePageLink $link,
 		public readonly array $prices,
 	) {
 	}

@@ -16,6 +16,7 @@ use dovira\Tests\TestCase;
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 
@@ -46,6 +47,21 @@ final class PriceRowsTest extends TestCase {
 		Functions\when( 'dovira_get_acf_field' )->alias(
 			static fn( string $name, int $id ): array => self::RU_ID === $id ? $ru : $uk
 		);
+	}
+
+	public function test_a_row_links_to_the_page_its_own_copy_names(): void {
+		$this->service(
+			[ [ 'title' => 'Вакцинація', 'price_page' => 500 ], [ 'title' => 'Чіпування', 'price_page' => 500 ] ],
+			[ [ 'title' => 'Вакцинация', 'price_page' => 600 ], [ 'title' => 'Чипирование', 'price_page' => '' ] ]
+		);
+		Functions\when( 'get_page_template_slug' )->justReturn( 'templates/price-page.php' );
+		Functions\when( 'pll_get_post_language' )->alias( static fn( int $id ): string => 600 === $id ? 'ru' : 'uk' );
+		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/?p=$id" );
+
+		$links = static fn( string $lang ): array => array_map( static fn( PriceRow $row ): ?string => $row->link?->url, PriceRows::all( $lang ) );
+
+		$this->assertSame( [ 'https://dovira.vet/?p=500', 'https://dovira.vet/?p=500' ], $links( 'uk' ) );
+		$this->assertSame( [ 'https://dovira.vet/?p=600', null ], $links( 'ru' ) );
 	}
 
 	/**
