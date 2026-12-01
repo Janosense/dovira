@@ -63,7 +63,8 @@ of it and is run when a task changes `source/`.
 - Do not put runtime code into `temp-data/`, `reports/` or `_to_delete/` — they are ops artifacts the theme never loads.
 - Do not use `wp-content/mu-plugins/` — it is gitignored and would not deploy.
 - Do not put a per-city analytics id or any Kyiv-only change on `master` — `kyiv` carries them and only merges `master` in.
-- Do not add a Contact Form 7 form id to a hook without naming it in `ARCHITECTURE.md` → Flows — the three ids (6, 1430, 1399) are environment-specific.
+- Do not add a Contact Form 7 form id to a hook without naming it in `ARCHITECTURE.md` → Flows — the ids it lists are environment-specific, and a form staff choose is a setting (`BookingForm`).
+- Do not read an options field with a plain `get_field( …, 'option' )` where the request's language is not the one meant (a REST request, a list both languages share) — set `acf/settings/current_language` for that read (`BookingForm::in()`).
 - Do not add a dev or tooling package to the theme's own `composer.json`, whose committed `vendor/` loads on every request — it goes into `tests/composer.json` or the theme's `package.json` `devDependencies`.
 - Do not install a check, lint or test tool globally — it is a committed script or a dev dependency.
 

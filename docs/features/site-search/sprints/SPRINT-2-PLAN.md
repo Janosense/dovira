@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 2, Step 1: A request carries its price row   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 1: A request carries its price row   (status: closed)
 ### Branch
 `site-search/sprint-2-booking` ← `master`
 ### Tasks (ordered)

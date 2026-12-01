@@ -11,13 +11,14 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-01 · Before «Записатись» is deployed to an install, its «Settings» → «Booking» names the form in both languages (dev, Kharkiv, Kyiv); until then that install shows no button.
+- 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Site-search 3.1 / 3.3 settle what `create-translation` and `wp dovira translate` do with a row's `price_page`: both carry a row's untranslated values over from the Ukrainian copy.
 - 2026-12-01 · Site-search 4.2 renders a suggestion as a real link, also when Enter opens it, so that city-popup's click handler sees it on a blog page; 4.3 gives a row ticked for two cities, printed once per city tab, one working address.
 - 2026-12-01 · Site-search 5.1, 6.1 and 6.3 read their lists from the Ukrainian options: ACF options are stored per language (`inc/polylang.php`).
 - 2026-12-01 · Site-search 5.2 / 5.3 and search-stats Sprint 3 change the same two filter modules; the later one keeps the earlier one's work.
-- 2026-12-01 · `ARCHITECTURE.md` → Flows and the ANTI-PATTERNS sentence on form ids do not name the Russian forms 1692 and 1695, which `inc/utils/conversation.php` knows.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -35,6 +36,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-01 — [site-search] Sprint 2 Step 1 — A request carries its price row
+- **Changed:** The setting `booking_form` (per language) names the form of the booking dialog; `BookingForm` / `BookingRow` add its hidden inputs and read the row; the contact-form pipeline takes that form as a contact form, saves `price_row` before the notification and adds the Telegram line. In DDEV a submission refused for its answers no longer makes a record.
+- **Decisions:** —
+- **Shared code:** `inc/utils/conversation.php`, `inc/utils/telegram.php`, `inc/acf/fields/post-type-conversation.php`, `inc/acf/fields/option-page-settings.php` — `core`, `content-mcp`, the plugin `dovira-bridge-conversations`.
+- **Opened / closed:** opened the form to be named per install and the Telegram message after the deploy; closed the forms 1692 and 1695 missing from the documents.
 
 ## 2026-12-01 — [site-search] Sprint 1 Step 3 — Price rows on the results page
 - **Changed:** `search.php` lists the price rows `dovira\SiteSearch\PriceSearch` finds — by the matching rule over the paired uk / ru rows (`PriceRows`), only those of this install's city, in the language of the page, with the Ukrainian row's price or the city's phone — and escapes the query in the heading. Service tiles and the other sections are found as before.

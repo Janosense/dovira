@@ -30,7 +30,7 @@ deployable on its own once it is on `main`.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — A request carries its price row
+### [x] Step 1 — A request carries its price row
 - **Tasks:**
   - The setting `booking_form` on the «Settings» options page, per language: the Contact Form 7 form the dialog prints — touches shared code (`inc/acf/fields/option-page-settings.php`).
   - A submission of the form named in the setting is a contact-form submission for the pipeline, beside the forms it already knows — touches shared code (`inc/utils/conversation.php`), a test-critical zone.

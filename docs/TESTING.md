@@ -24,6 +24,7 @@ The full run's time on the development machine: 22 seconds.
 ## Rules
 - A theme test never uses a database: SQL is proven by asserting the query the class builds and by shaping fixed `$wpdb` rows, and what the query does in MariaDB is a guide item.
 - The code under test is loaded with `require_once` by its path in the theme, as the theme loads it; never by a PSR-4 entry in `tests/composer.json` and never through a feature's `bootstrap.php`, which registers hooks.
+- A file that adds its hooks when it is loaded (`inc/utils/conversation.php`) is required in `setUp()`, after Brain\Monkey is set up.
 - WordPress's own classes (`WP_Error`, `WP_HTTP_Response`, `WP_REST_Response`, `WP_REST_Request`, `WP_REST_Controller`) come from the committed `wp-includes/` through `tests/bootstrap.php`, never rewritten in `tests/`, so a REST test builds a real request.
 - A class whose file needs `ABSPATH` or loads a library (`WP_Http`) stays out of the suites, and what it does is a guide item (for example a malformed JSON body refused before the route runs).
 - Only WordPress globals, the network boundary and `$wpdb` are stubbed; the class under test, its parsers and its renderer always run for real.
