@@ -51,6 +51,7 @@ of it and is run when a task changes `source/`.
 - Do not write `https://dovira.vet` or `https://kyiv.dovira.vet` into new code — derive the other install's host from the own one (the Kharkiv host is the own host without `kyiv.`, the Kyiv host is `kyiv.` + it; `dovira\CityPopup\Sites`).
 - Do not keep the visitor's chosen city anywhere but the cookies `dovira_city` / `dovira_city_dismissed` on the Kharkiv host's domain, nor read them in PHP or vary a page, a redirect or a cache key by them (`source/scripts/features/city-popup/logic.js`).
 - Do not record a search from PHP — the browser module `source/scripts/features/search-stats/record.js` is the one recorder, so a crawler that runs no JavaScript leaves no row.
+- Do not decide whether a query finds a price row with a `LIKE` query, `similar_text()` or in JavaScript — the matching rule of `inc/features/site-search/` decides it for the results page and the suggestions (DECISIONS 2026-12-01 — A match is decided on the server by one rule).
 - Do not escape a value of a Telegram HTML message with `esc_html()`, which keeps named entities Telegram refuses — decode a stored title, then use `htmlspecialchars( $v, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', true )`.
 - Do not print a number in a Telegram message with `number_format_i18n()` — its Ukrainian thousands separator is the entity `&nbsp;`, so print plain digits.
 - Do not treat `event.target === dialog` as a click on a `<dialog>`'s backdrop — also test that the point lies outside `getBoundingClientRect()` (`isOutside()` in `logic.js`).

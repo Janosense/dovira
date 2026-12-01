@@ -37,8 +37,17 @@
 | Одержувач звіту (report recipient) | The one Telegram chat — a channel, a group topic or a person — a site's report goes to. | `telegram_chat_id` |
 | Пошук по сайту (site search) | The three ways a visitor searches a city site: the header search, the filter of the services list, and the filter of a service's price list. | `search-stats` |
 | Рівень пошуку (search level) | Which of the three searches a query came from: `site`, `services` or `service`. | `level` |
-| Пошуковий запит (search query) | What a visitor looked for once they stopped typing, normalized so that case and spacing do not make two queries. | `query_text` |
+| Пошуковий запит (search query) | What a visitor looked for once they finished — opened the results, chose a suggestion or left the field — normalized so that case and spacing do not make two queries. | `query_text` |
 | Нічого не знайдено (nothing found) | A header-search query whose results page showed no results every time it was searched in the period. | `TopQuery::$nothing_found` |
+| Рядок прайсу / ціна (price row) | One priced item of a service's price list — what a visitor actually searches for. | `service` → `prices` row |
+| Сторінка ціни (price page) | A page of the «Послуги» section about one priced item, with its price, a description, the city's address and «Записатись», added by an administrator for the rows they choose. | page template «Сторінка ціни» of `service` |
+| Запис (booking request) | A conversation a visitor sends through «Записатись», carrying the price row it was sent from. | `conversation` → `price_row` |
+| Підказки (suggestions) | The list shown under the header search while a visitor types. | `site-search` |
+| Словник синонімів (synonym dictionary) | Staff's list of groups of words the search treats as one word. | setting `search_synonyms` |
+| Прямий перехід (quick link) | A word staff tie to a page, offered above the results as «Швидкий перехід». | setting `search_quick_links` |
+| Найпопулярніші послуги (popular services) | The services staff choose to offer on a results page that found nothing. | setting `search_popular_services` |
+| Клік по результату (result click) | A found item a visitor opened, kept with the query that led to it. | `search-stats` |
+| «Шукали й не знайшли» (weekly not-found list) | The header-search queries of the last seven days that found nothing, sent with Monday's daily report. | `search-stats` |
 | Питання міста (city question) | The window «Яке місто вас цікавить?» with «Харків» and «Київ» that a blog reader sees when they tap a link to the services list, a service or the contacts page. | `city-popup` |
 | Обране місто (chosen city) | The city a visitor picked in the city question or in the header city switcher, remembered on their device for both city sites. | cookie `dovira_city` |
 | Конектор (content connector) | The way the owner, the content manager and the developer manage a city site's content from Claude in their own words, each as their own site user. | `content-mcp` |
@@ -84,6 +93,9 @@
 - A price row is shown only in the cities ticked for it.
 - A city without a price for an item shows that city's phone from the contacts instead of an amount, never a blank or an invented price.
 - Staff change prices in the admin and a change takes effect on publish.
+- A price page shows the price of the price rows that name it, taken from the price list and never typed a second time.
+- A price page named by several rows shows the lowest of their prices with «від» and lists every one of them.
+- A price row names at most one price page, and a row that names none stays a plain row.
 
 ### Forms and records
 - A form submission is saved as a record before any Telegram message is sent, and a Telegram failure never loses it.
@@ -91,6 +103,8 @@
 - Only an open vacancy accepts applications.
 - A blood-donor questionnaire requires the owner's name and phone, the animal, its sex, age and weight, the vaccination date and every yes/no health answer; e-mail and the pet's name are optional.
 - Records are created only by visitors' forms, never by staff or the connector.
+- A request sent through «Записатись» is a conversation that names the price row it was sent from.
+- «Записатись» is offered only where the site's settings name the form it opens.
 
 ### Daily report
 - A daily report covers one calendar day of the site's own GA4 property and is delivered at most once per day, except when an administrator sends it by hand.
@@ -100,6 +114,7 @@
 - The visitors block is always in the report; the others are switched on and off by the site's administrator.
 - A report never loses one of its own blocks to Telegram's length limit; blocks added by other parts of the site are dropped from the last one back instead.
 - The trend shows the shape of the four weeks, never a total, because daily visitors do not add up to the 28-day figure.
+- On Mondays the report also lists the header-search queries of the previous seven days that found nothing every time.
 
 ### Site search
 - A search counts only when a person made it in a browser; a crawler fetching a results page counts for nothing.
@@ -108,6 +123,18 @@
 - Spellings the database treats as one letter («ґ» and «г», «ё» and «е») are one query in the report.
 - The report shows, per level, the five most frequent queries of yesterday and of the last 28 days, and a level nobody searched adds no block.
 - Only the header search can show "nothing found", and one search in the period that found something clears it.
+- A filter query is recorded when the person leaves the field, never while they type.
+- A click on a found item is one row that keeps the query and what was opened, and no personal data.
+- A price row is found by a query whose every word is in the row's title in Ukrainian or in Russian, whatever the letter case, also when a word is only begun or has one letter mistyped.
+- A found price row is shown in the language of the page with the price of this site's city, and never when it is not offered in this city.
+- A price page is found by its own title and through the price rows that name it.
+- Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.
+- Suggestions come in the order price pages, price rows, services, and end with the link to all results; a staff member is never suggested.
+- A suggested price row or service opens the service's price list at that row.
+- A query that is a word of a quick link shows that link above the results.
+- In the results an exact match comes first and blog articles last.
+- A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose.
+- A price-list filter that finds nothing in its service lists what the other services have.
 
 ### City question
 - A blog reader is asked their city only when they tap a link to the services list, a service or the contacts page on a blog page — never when a page opens, never on another page.
@@ -125,13 +152,14 @@
 - A service created through the connector gets one price per row for this site's city; prices for the other city are added in the admin.
 - A Russian copy is made through the connector only from a Ukrainian post that has none, and whatever the agent leaves untranslated stays Ukrainian on the copy until it is translated.
 - Through the connector administrators and editors edit the same content, and only administrators delete, only to the trash.
+- Through the connector a price page is created as a child of a service and named in a price row of the Ukrainian copy, and the Russian row follows with the page's Russian copy.
 - Through the connector records are read, never changed, and site settings, users and city terms are not touched.
 
 ## Roles
 | Role | Can do |
 |---|---|
-| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
-| Editor / administrator (clinic staff) | build pages from blocks; edit services and prices, team, vacancies, contacts and translations |
+| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; search prices and leave a request from a found price; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
+| Editor / administrator (clinic staff) | build pages from blocks; edit services and prices, team, vacancies, contacts and translations; add price pages and name them in price rows; keep the synonym dictionary, the quick links and the popular services |
 | Customer support specialist | see and process conversations, applications and questionnaires, and nothing else in the admin |
 | Staff in the Telegram group | receive a message for every new record in the group topic the site is configured with |
 | Developer (Syndicode) | code, deploys, the translation commands |

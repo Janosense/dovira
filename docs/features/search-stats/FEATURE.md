@@ -67,3 +67,4 @@ Ukrainian source post of `context_id`, or `(видалено)`; a query longer t
 ## Roadmap
 - Sprint 1 — every search on both sites lands in the table, so rows accumulate on production before the first report (`sprints/SPRINT-1.md`)
 - Sprint 2 — the morning report on both installs carries the three search blocks (`sprints/SPRINT-2.md`)
+- Sprint 3 — a filter query is recorded once, a click on a result is recorded, and Monday's report lists what was searched and not found (`sprints/SPRINT-3.md`)

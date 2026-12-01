@@ -121,6 +121,7 @@ the file hierarchy.
 | search-stats | `docs/features/search-stats/` | `wp-content/themes/dovira/inc/features/search-stats/` (theme feature; JS in `source/scripts/features/search-stats/`, tests in `tests/Unit/SearchStats/`) |
 | city-popup | `docs/features/city-popup/` | `wp-content/themes/dovira/inc/features/city-popup/` (theme feature; JS in `source/scripts/features/city-popup/`, styles in `source/styles/features/city-popup/`, tests in `tests/Unit/CityPopup/` and `tests/js/city-popup/`) |
 | content-mcp | `docs/features/content-mcp/` | `wp-content/themes/dovira/inc/features/content-mcp/` (theme feature; tests in `tests/Unit/ContentMcp/`; transport = third-party plugin `wp-content/plugins/mcp-adapter/`) |
+| site-search | `docs/features/site-search/` | `wp-content/themes/dovira/inc/features/site-search/` (theme feature; JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`) |
 
 ## Commands
 ```bash

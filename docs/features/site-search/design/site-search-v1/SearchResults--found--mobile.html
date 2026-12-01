@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>SearchResults--found--mobile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--black:#1b1b1b;--gray-dark:#3c3c3c;--gray:#727270;--gray-light:#f5f5f5;--violet:#c06f94}
+*{box-sizing:border-box}
+html{background:#d9d9d9}
+body{margin:0 auto;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.3;color:var(--gray-dark);background:var(--gray-light);position:relative;min-height:900px;-webkit-font-smoothing:antialiased}
+body.desktop{width:1280px}
+body.mobile{width:390px;font-size:16px;min-height:780px}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.05}
+.wrapper{max-width:1360px;margin:0 auto;padding:0 24px}
+.mobile .wrapper{padding:0 20px}
+.tight{max-width:868px}
+.note{position:absolute;top:0;left:0;right:0;z-index:300;padding:4px 10px;font-size:11px;line-height:1.3;letter-spacing:.02em;color:#555;background:#ececec;border-bottom:1px dashed #bbb}
+
+/* header */
+.header{padding:44px 0 24px}
+.header .wrapper{display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;width:220px;font-size:16px;color:var(--black);text-decoration:none}
+.logo i{display:block;width:52px;height:48px;border:2px solid var(--black);border-radius:50% 50% 46% 46%}
+.phones{margin-left:40px;font-size:17px}
+.phones span{color:var(--gray);padding-right:8px}
+.phones b{font-weight:400;color:var(--black)}
+.city{margin-left:auto;display:flex;gap:14px;font-size:17px;color:var(--gray)}
+.city b{font-weight:400;color:var(--violet)}
+.lang{margin-left:40px;font-size:12px;color:var(--gray);display:flex;gap:6px}
+.lang b{font-weight:400;color:var(--violet)}
+.search{position:relative;width:300px;margin-left:20px}
+.search input,.search .input{display:block;width:100%;padding:11px 44px 11px 14px;font:inherit;font-size:16px;line-height:1;color:var(--black);background:var(--gray-light);border:1px solid var(--black);border-radius:10px;height:42px}
+.search .lens{position:absolute;top:10px;right:14px;width:16px;height:16px;border:1.5px solid var(--gray);border-radius:50%}
+.search .lens::after{content:"";position:absolute;right:-6px;bottom:-4px;width:7px;height:1.5px;background:var(--gray);transform:rotate(45deg)}
+.caret{display:inline-block;width:1px;height:18px;margin-left:1px;background:var(--black);vertical-align:-3px}
+.nav{padding:0 0 24px}
+.nav ul{list-style:none;display:flex;justify-content:space-between;margin:0;padding:26px 24px;background:var(--white);border-radius:12px;font-size:18px}
+.mhead{position:absolute;top:26px;left:20px;right:20px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--white);border-radius:12px}
+.mhead .logo{width:auto;font-size:14px}
+.mhead .logo i{width:40px;height:37px}
+.burger{width:26px;height:18px;border-top:2px solid var(--black);border-bottom:2px solid var(--black);position:relative}
+.burger::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--black)}
+.mobile main{padding-top:124px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 24px;padding:0;list-style:none;font-size:14px}
+.crumbs li:not(:last-child)::after{content:"›";padding-left:8px;color:var(--gray-dark)}
+.crumbs li:last-child{color:var(--violet)}
+
+/* headings */
+.h1{font-size:72px}.h2{font-size:61px}.h3{font-size:52px}.h4{font-size:36.8px}.h5{font-size:29.5px}.h6{font-size:23.6px}
+.mobile .h1{font-size:46px}.mobile .h2{font-size:39px}.mobile .h3{font-size:33px}.mobile .h4{font-size:23.6px}.mobile .h5{font-size:22px}.mobile .h6{font-size:20px}
+.h3 span{color:var(--violet)}
+.sub{margin:0 0 20px}
+.block{margin-bottom:60px}
+.mobile .block{margin-bottom:40px}
+.lead{margin:28px 0 0;max-width:820px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:152px;padding:14px 22px;font:inherit;font-size:18px;line-height:1;text-decoration:none;border:none;border-radius:5px;cursor:pointer;white-space:nowrap}
+.btn--black{background:var(--black);color:var(--white)}
+.btn--violet{background:var(--violet);color:var(--white)}
+.btn--border{background:transparent;color:var(--black);border:1px solid var(--black)}
+.btn--small{min-width:0;padding:11px 18px;font-size:16px}
+
+/* price rows */
+.rows{list-style:none;margin:0;padding:0;background:var(--white);border-radius:10px}
+.row{display:grid;grid-template-columns:1fr 150px 152px;align-items:center;column-gap:40px;padding:20px;border-bottom:4px solid var(--gray-light)}
+.row:last-child{border-bottom:none}
+.row p{margin:8px 0 0;font-size:16px;color:var(--gray)}
+.row .from{margin:0 0 6px;font-size:14px;color:var(--gray)}
+.row .pp{display:inline-block;margin-top:8px;font-size:16px;color:var(--violet)}
+.amount{font-size:22px;font-weight:500;color:var(--black);white-space:nowrap}
+.amount span{font-size:16px;font-weight:400;color:var(--gray)}
+.amount small{display:block;margin-bottom:4px;font-size:18px;font-weight:400;color:var(--gray-dark)}
+.empty-price{font-size:15px}
+.empty-price b{display:block;font-weight:500;color:var(--black)}
+.mobile .row{display:block}
+.mobile .row .amount,.mobile .row .empty-price{margin:16px 0 14px}
+.mobile .row .btn{width:100%}
+.row--hl{box-shadow:inset 4px 0 0 var(--violet);background:rgba(192,111,148,.08)}
+.row--plain{grid-template-columns:1fr 150px}
+
+/* tiles */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mobile .tiles{grid-template-columns:1fr}
+.tile{position:relative;height:300px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#d8c9bd,#a58c7b);color:var(--white)}
+.tile:nth-child(2){background:linear-gradient(160deg,#c9b39f,#8f5d43)}
+.tile:nth-child(3){background:linear-gradient(160deg,#c7ccd4,#7d8794)}
+.tile::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(27,27,27,.75))}
+.tile div{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
+.tile small{display:block;margin-bottom:6px;font-size:16px}
+.tile b{font-weight:400;font-size:23.6px;line-height:1.1}
+.mobile .tile{height:220px}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mobile .people{grid-template-columns:repeat(2,1fr)}
+.person i{display:block;height:230px;border-radius:12px;background:linear-gradient(170deg,#e4dcd6,#b9a99c)}
+.person b{display:block;margin-top:10px;font-weight:400;font-size:20px;color:var(--black)}
+.person span{font-size:15px;color:var(--gray)}
+.links{list-style:none;margin:0;padding:0}
+.links li{margin-bottom:8px;font-size:23.6px}
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news i{display:block;height:180px;border-radius:12px;background:#dedede}
+.news b{display:block;margin-top:10px;font-weight:400;font-size:20px}
+
+/* quick link + empty */
+.quick{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;background:var(--white);border-radius:10px;border-left:4px solid var(--violet)}
+.quick small{display:block;margin-bottom:6px;font-size:14px;color:var(--gray)}
+.mobile .quick{display:block}.mobile .quick .btn{margin-top:16px;width:100%}
+.empty{padding:32px;background:var(--white);border-radius:10px}
+.empty p{margin:12px 0 0;max-width:640px}
+.empty .act{display:flex;align-items:center;gap:28px;margin-top:24px}
+.empty .tel{font-size:23.6px;color:var(--black);text-decoration:none}
+.empty .tel small{display:block;font-size:14px;color:var(--gray)}
+
+/* suggestions */
+.sugg{position:absolute;top:50px;right:0;z-index:200;width:520px;background:var(--white);border:1px solid var(--black);border-radius:10px;overflow:hidden;box-shadow:0 12px 32px rgba(27,27,27,.14)}
+.sugg ul{list-style:none;margin:0;padding:0}
+.sugg .cap{padding:12px 16px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.sugg li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px;border-top:1px solid var(--gray-light)}
+.sugg li.on{background:rgba(192,111,148,.1)}
+.sugg b{display:block;font-weight:400;font-size:16px;line-height:1.25;color:var(--black)}
+.sugg mark{background:rgba(192,111,148,.22);color:inherit}
+.sugg small{display:block;margin-top:2px;font-size:13px;color:var(--gray)}
+.sugg .pr{flex-shrink:0;font-size:16px;font-weight:500;color:var(--black);white-space:nowrap}
+.sugg .pr span{font-size:13px;font-weight:400;color:var(--gray)}
+.sugg .all{display:block;padding:14px 16px;border-top:4px solid var(--gray-light);font-size:16px;color:var(--violet);text-decoration:none}
+.sugg .none{padding:18px 16px}
+.sugg .none p{margin:0 0 12px;font-size:16px}
+.mnav{position:relative;margin-top:-124px;min-height:780px;padding:110px 20px 24px;background:var(--gray-light)}
+.mnav .search{width:100%;margin:0 0 24px}
+.mnav .search input,.mnav .search .input{background:var(--white)}
+.mnav .sugg{position:static;width:100%;margin-top:8px;box-shadow:none}
+.mnav .menu{list-style:none;margin:0;padding:0;font-size:22px}
+.mnav .menu li{margin-bottom:14px}
+
+/* dialog */
+.dim{position:absolute;inset:0;z-index:400;background:rgba(27,27,27,.6);display:flex;align-items:flex-start;justify-content:center;padding-top:110px}
+.dialog{position:relative;width:520px;max-width:calc(100% - 32px);padding:48px 32px 32px;background:var(--white);border-radius:5px;color:var(--black)}
+.mobile .dialog{padding:48px 20px 24px}
+.dialog .x{position:absolute;top:8px;right:14px;font-size:28px;line-height:1;color:var(--gray-dark)}
+.dialog h2{font-size:29.5px;line-height:1.15}
+.mobile .dialog h2{font-size:23.6px}
+.what{margin:16px 0 24px;padding:14px 16px;background:var(--gray-light);border-radius:10px;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:16px}
+.what .amount{font-size:20px}
+.f label{display:block;margin-bottom:16px;font-size:16px}
+.f label span{display:block;margin-bottom:4px}
+.f .in{display:block;width:100%;min-height:46px;padding:12px 14px;font-family:"Raleway","Inter",sans-serif;font-size:18px;font-weight:500;color:var(--black);background:var(--white);border:1px solid #ccc;border-radius:7px}
+.f .ta{min-height:92px}
+.f .err .in{border-color:rgba(173,0,0,.35);background:rgba(255,0,0,.05)}
+.f .err em{display:block;margin-top:4px;font-style:normal;font-size:14px;color:#ad0000}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.mobile .f .two{display:block}
+.f .btn{width:100%;margin-top:8px}
+.resp{margin-top:20px;padding:12px 20px;border-radius:50px;background:rgba(192,111,148,.17);color:var(--violet);font-size:16px}
+.thanks{padding:8px 0 4px;text-align:center}
+.thanks p{margin:14px 0 24px;font-size:18px;color:var(--gray-dark)}
+
+/* price page */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:stretch;margin-bottom:60px}
+.mobile .hero{display:block;margin-bottom:40px}
+.hero .pic{min-height:420px;border-radius:12px;background:linear-gradient(150deg,#e9e2dc,#b7a79b);position:relative}
+.hero .pic::after{content:"фото сторінки";position:absolute;left:16px;bottom:14px;font-size:13px;color:rgba(27,27,27,.55)}
+.mobile .hero .pic{min-height:220px;margin-top:24px}
+.pricebox{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:28px 0 0;padding:20px 24px;background:var(--white);border-radius:10px}
+.pricebox .big{font-size:52px;line-height:1;color:var(--black);white-space:nowrap}
+.pricebox .big span{font-size:23.6px;color:var(--gray)}
+.pricebox .big small{font-size:23.6px;color:var(--gray-dark)}
+.pricebox p{margin:0;flex:1;min-width:220px;font-size:15px;color:var(--gray)}
+.mobile .pricebox .big{font-size:39px}
+.facts{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;font-size:17px}
+.mobile .facts{grid-template-columns:1fr}
+.facts small{display:block;font-size:14px;color:var(--gray)}
+.facts b{font-weight:500;color:var(--black)}
+.cta{display:flex;gap:12px;margin-top:28px}
+.mobile .cta{flex-direction:column}
+.ptable{margin-bottom:60px}
+.blocks{display:grid;gap:16px;margin-bottom:60px}
+.ph{padding:28px 24px;border:1.5px dashed #b9b9b9;border-radius:12px;color:var(--gray);font-size:16px}
+.ph b{display:block;margin-bottom:6px;font-weight:500;font-size:20px;color:var(--gray-dark)}
+
+/* service page */
+.svc-head{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:flex-start}
+.filter{position:relative}
+.filter .input{display:block;width:100%;padding:12px 36px 12px 14px;font-size:16px;color:var(--black);background:var(--white);border-radius:10px;min-height:44px}
+.tabs{display:flex;padding-top:24px}
+.tabs b{flex:1;padding:12px;text-align:center;font-weight:500;font-size:18px;color:var(--white);background:var(--violet);border-radius:10px 10px 0 0}
+.tabs + .rows{border-radius:0 0 12px 12px}
+.elsewhere{padding:24px;background:var(--white);border-radius:0 0 12px 12px}
+.elsewhere p{margin:0 0 16px}
+.elsewhere ul{list-style:none;margin:0;padding:0}
+.elsewhere li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--gray-light);font-size:17px}
+.elsewhere li a{color:var(--black)}
+.elsewhere li small{display:block;font-size:14px;color:var(--gray)}
+.dots{padding:14px 20px;text-align:center;color:var(--gray);font-size:14px;border-bottom:4px solid var(--gray-light)}
+</style></head>
+<body class="mobile">
+<div class="note">SearchResults--found--mobile — те саме на телефоні</div>
+<div class="mhead"><a class="logo"><i></i>ДОВІРА</a><i class="burger"></i></div>
+<main><div class="wrapper"><ul class="crumbs"><li>Головна</li><li>Пошук</li></ul><h1 class="h3" style="margin-bottom:40px">Результати пошуку для запиту: <span>Стерилизация</span></h1>
+<div class="block"><h2 class="h5 sub">Ціни:</h2><ul class="rows"><li class="row"><div><p class="from">Репродуктологія та допомога новонародженим</p><h3 class="h6">Стерилізація лапароскопічно кішки</h3><p>Додатково оплачуються витратні матеріали та анестезіологічний супровід. Також можлива необхідність проведення додаткової діагностики перед операцією.</p><a class="pp" href="#">Стерилізація кішки →</a></div><div class="amount"><small>Харків</small>4000 <span>грн</span></div><a class="btn btn--violet btn--small" href="#">Записатись</a></li><li class="row"><div><p class="from">Репродуктологія та допомога новонародженим</p><h3 class="h6">Стерилізація лапароскопічно: 1 категорія – собака до 5 кг</h3><p>Додатково оплачуються витратні матеріали та анестезіологічний супровід. Також можлива необхідність проведення додаткової діагностики перед операцією.</p><a class="pp" href="#">Стерилізація собаки →</a></div><div class="amount"><small>Харків</small>4000 <span>грн</span></div><a class="btn btn--violet btn--small" href="#">Записатись</a></li><li class="row"><div><p class="from">Репродуктологія та допомога новонародженим</p><h3 class="h6">Стерилізація суки: 1 категорія – собаки вагою до 5 кг</h3><p>У вартість операції входять усі необхідні витратні матеріали, анестезія та денне утримання у ВРІТ.</p><a class="pp" href="#">Стерилізація собаки →</a></div><div class="amount"><small>Харків</small>4200 <span>грн</span></div><a class="btn btn--violet btn--small" href="#">Записатись</a></li></ul></div>
+<div class="block"><h2 class="h5 sub">Послуги:</h2><ul class="tiles"><li class="tile"><div><small>Послуг: 59</small><b>Репродуктологія та допомога новонародженим</b></div></li><li class="tile"><div><small>Послуг: 27</small><b>Ендоскопія</b></div></li></ul></div>
+<div class="block"><h2 class="h5 sub">Статті блогу:</h2><ul class="news"><li><i></i><b>У якому віці стерилізувати кішку</b></li></ul></div>
+</div></main>
+
+</body></html>
