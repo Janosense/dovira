@@ -13,6 +13,7 @@ use dovira\SiteSearch\BookingDialog;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingForm.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingDialog.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingButton.php';

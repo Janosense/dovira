@@ -133,6 +133,25 @@ function acf_add_options_page_fonts_fields(): void {
 		'return_format' => 'value',
 	) );
 
+	// Feature site-search: the synonym dictionary, kept in Ukrainian for both languages.
+	$fields->addTab( 'search_tab', [
+		'label' => __( 'Search', 'dovira' ),
+	] );
+
+	$fields->addMessage( 'search_synonyms_note', __( 'Words that mean the same for the search: a visitor who types one of them also finds what is named by the others. The list is one for both languages and is kept in the Ukrainian «Settings».', 'dovira' ), array(
+		'label' => __( 'Synonym dictionary', 'dovira' ),
+	) );
+
+	$fields->addRepeater( 'search_synonyms', array(
+		'label'        => __( 'Groups', 'dovira' ),
+		'instructions' => __( 'One group per row, its words or phrases separated by commas, in both languages together. Words of one or two letters are passed over.', 'dovira' ),
+		'layout'       => 'table',
+		'button_label' => __( 'Add a group', 'dovira' ),
+	) )
+	       ->addText( 'words', array(
+		       'label' => __( 'Words that mean the same', 'dovira' ),
+	       ) );
+
 	$fields->setLocation( 'options_page', '==', 'acf-options-settings' );
 	acf_add_local_field_group( $fields->build() );
 
