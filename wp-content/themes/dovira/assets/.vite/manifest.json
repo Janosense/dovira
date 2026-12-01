@@ -3,6 +3,10 @@
     "file": "_chunk.Nu4SnBSe.js",
     "name": "logic"
   },
+  "__chunk.WtxLbcNE.js": {
+    "file": "_chunk.WtxLbcNE.js",
+    "name": "filter-logic"
+  },
   "source/admin.js": {
     "file": "admin.xIUNqCTQ.js",
     "name": "admin",
@@ -13,7 +17,7 @@
     ]
   },
   "source/main.js": {
-    "file": "main.DmDxefZ1.js",
+    "file": "main.BgBaRBKE.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -102,12 +106,13 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/init-service-price-lists.js": {
-    "file": "_chunk.DfKYQfX4.js",
+    "file": "_chunk.BZfTRE_d.js",
     "name": "init-service-price-lists",
     "src": "source/scripts/modules/init-service-price-lists.js",
     "isDynamicEntry": true,
     "imports": [
-      "source/scripts/features/search-stats/record.js"
+      "source/scripts/features/search-stats/record.js",
+      "__chunk.WtxLbcNE.js"
     ]
   },
   "source/scripts/modules/init-swiper.js": {
@@ -123,12 +128,13 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/services-search.js": {
-    "file": "_chunk.D-ARikd-.js",
+    "file": "_chunk.BlZSVkl-.js",
     "name": "services-search",
     "src": "source/scripts/modules/services-search.js",
     "isDynamicEntry": true,
     "imports": [
-      "source/scripts/features/search-stats/record.js"
+      "source/scripts/features/search-stats/record.js",
+      "__chunk.WtxLbcNE.js"
     ]
   },
   "source/scripts/modules/toggle-accordion.js": {

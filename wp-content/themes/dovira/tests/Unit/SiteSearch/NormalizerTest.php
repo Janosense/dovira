@@ -19,22 +19,14 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 final class NormalizerTest extends TestCase {
 
 	/**
+	 * The texts the browser's filters normalize too (tests/js/site-search/filter-logic.test.js).
+	 *
 	 * @return array<string, array{string, list<string>}>
 	 */
 	public static function texts(): array {
-		return [
-			'letter case, Cyrillic and Latin' => [ 'ЇЖАК Rabies', [ 'їжак', 'rabies' ] ],
-			'a straight apostrophe'           => [ "об'єм", [ 'обєм' ] ],
-			'a typographic apostrophe'        => [ 'об’єм', [ 'обєм' ] ],
-			'a letter apostrophe'             => [ 'обʼєм', [ 'обєм' ] ],
-			'a backtick'                      => [ 'об`єм', [ 'обєм' ] ],
-			'ґ is г'                          => [ 'Ґудзик', [ 'гудзик' ] ],
-			'ё is е'                          => [ 'Ёжик', [ 'ежик' ] ],
-			'punctuation'                     => [ 'Стерилізація: 1 категорія – «собака», до 5кг (+УЗД)/кіт', [ 'стерилізація', '1', 'категорія', 'собака', 'до', '5кг', 'узд', 'кіт' ] ],
-			'spaces of every kind'            => [ "  кіт \t\n\u{00A0} пес ", [ 'кіт', 'пес' ] ],
-			'nothing but punctuation'         => [ ' – / ! ', [] ],
-			'invalid UTF-8'                   => [ "a\xffb", [] ],
-		];
+		$json = (string) file_get_contents( dirname( __DIR__, 2 ) . '/fixtures/site-search/normalization.json' );
+
+		return json_decode( $json, true, flags: JSON_THROW_ON_ERROR ) + [ 'invalid UTF-8' => [ "a\xffb", [] ] ];
 	}
 
 	/**

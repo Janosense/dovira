@@ -161,7 +161,7 @@ final class Suggestions {
 			}
 
 			$rows = array_values( array_filter( $this->found, static fn( PriceRow $row ): bool => $row->post_id === (int) $service->ID ) );
-			if ( [] === $rows && ! $this->matcher->finds( $this->titles( $service ) ) ) {
+			if ( [] === $rows && ! $this->matcher->finds( PriceRows::titles( $service, $this->lang ) ) ) {
 				continue;
 			}
 
@@ -175,18 +175,5 @@ final class Suggestions {
 		usort( $items, static fn( array $a, array $b ): int => $b['count'] <=> $a['count'] );
 
 		return $items;
-	}
-
-	/** The service's titles in both languages; that of a copy that is not published is left out. */
-	private function titles( object $service ): Title {
-		$other = PriceRows::COPY === $this->lang ? PriceRows::SOURCE : PriceRows::COPY;
-		$id    = (int) pll_get_post( $service->ID, $other );
-		$copy  = $id > 0 ? get_post( $id ) : null;
-
-		$title = is_object( $copy ) && 'publish' === $copy->post_status ? (string) $copy->post_title : '';
-
-		return PriceRows::COPY === $this->lang
-			? new Title( $title, (string) $service->post_title )
-			: new Title( (string) $service->post_title, $title );
 	}
 }

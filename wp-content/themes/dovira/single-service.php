@@ -20,13 +20,17 @@
 		// Feature site-search: a row is known by its place in the price list, and has its address in one tab.
 		$site_city = \dovira\SiteSearch\SiteCity::current()?->term_id;
 
+		// Feature site-search: what the filter looks in.
+		$search_texts = \dovira\SiteSearch\SearchText::of_rows( get_the_ID(), $prices );
+
 		foreach ( $prices as $index => $price ) {
 			$price_tabs = array_values( array_intersect( array_keys( $prices_data ), (array) $price['cities'] ) );
 
 			foreach ( $price['cities'] as $city ) {
 				if ( isset( $prices_data[ $city ] ) ) {
 					$prices_data[ $city ]['services'][] = $price + array(
-						'address_id' => \dovira\SiteSearch\PriceRowAddress::id( $index, $city, $price_tabs, $site_city ),
+						'address_id'  => \dovira\SiteSearch\PriceRowAddress::id( $index, $city, $price_tabs, $site_city ),
+						'search_text' => $search_texts[ $index ],
 					);
 				}
 			}
@@ -111,7 +115,7 @@
 								id="<?= $city; ?>">
 								<?php foreach ( $city_price['services'] as $service ) : ?>
 									<li class="service__price-item" <?php if ( '' !== $service['address_id'] ) : ?>id="<?= esc_attr( $service['address_id'] ); ?>"<?php endif; ?>
-										data-search="<?= mb_strtolower( $service['title'] ); ?><?= mb_strtolower( $service['description'] ); ?>">
+										data-search="<?= esc_attr( $service['search_text'] ); ?>">
 										<div class="service__price-description">
 											<h3 class="heading heading--h5"><?= $service['title']; ?></h3>
 											<p class="text"><?= $service['description']; ?></p>

@@ -1,4 +1,5 @@
 import {debouncedRecorder} from '@scripts/features/search-stats/record';
+import {filterOf, isKept} from '@scripts/features/site-search/filter-logic';
 
 const STATE = {
   activeIndex: 0,
@@ -20,21 +21,12 @@ const serviceSearch = (priceLists) => {
           resetButton.classList.remove('active');
         }
 
-        if (input.value.length >= 3) {
-          services.forEach((service) => {
-            if (!service.dataset.search.includes(input.value.toLowerCase())) {
-              service.style.display = 'none';
-            } else {
-              service.style.display = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
-            }
-          });
-        }
+        const filter = filterOf(input.value);
+        const shown = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
 
-        if (input.value.length < 3) {
-          services.forEach((service) => {
-            service.style.display = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
-          });
-        }
+        services.forEach((service) => {
+          service.style.display = isKept(service.dataset.search, filter) ? shown : 'none';
+        });
       });
 
       resetButton.addEventListener('click', (evt) => {

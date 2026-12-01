@@ -35,3 +35,42 @@ none
 - A list both languages share is read with `Settings::in( PriceRows::SOURCE, … )` and hidden on the Russian «Settings» by `Settings::only_in_source` on `acf/prepare_field`, so that a Russian save writes nothing.
 - A group's entries are told apart by a comma, a semicolon or «=», the last being how the sprint writes them.
 - A query too short for the suggestions is refused before the dictionary is read.
+
+## Plan — Sprint 5, Step 2: Both filters know the dictionary and the other language   (status: closed)
+### Branch
+`site-search/sprint-5-filters` ← `master`
+### Tasks (ordered)
+- [x] **1. The search text.** `SearchText` in `inc/features/site-search/` gives the search text of a price row — its normalized title and description, the other language's title and the words of the dictionary groups these belong to — and of a service tile — its key words, its title and its rows' titles in both languages, and the same groups; `PriceRows` gives the rows of one service. → `feat(site-search): prepare the search text of rows and tiles`
+- [x] **2. The filters.** `single-service.php` and the block `services` print that text in `data-search`, and the two filter modules ask `filter-logic.js`, pure, which normalizes the typed text as the server does and tells whether a row stays; the inputs stay with the `search-stats` recorder; `npm run build`. **Touches shared code — may affect other features:** `single-service.php`, `inc/acf/blocks/services/template.php`, `source/scripts/modules/services-search.js`, `init-service-price-lists.js` (`core`, `search-stats`), `assets/` (every feature) → `feat(site-search): let both filters know the dictionary and the other language`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/SearchText.php` (new), `PriceRows.php`, `bootstrap.php`
+- `wp-content/themes/dovira/single-service.php`, `inc/acf/blocks/services/template.php`
+- `wp-content/themes/dovira/source/scripts/features/site-search/filter-logic.js` (new), `source/scripts/modules/services-search.js`, `init-service-price-lists.js`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/SearchTextTest.php` (new), `PriceRowsTest.php`, `NormalizerTest.php`, `tests/js/site-search/filter-logic.test.js` (new), `tests/fixtures/site-search/normalization.json` (new)
+- `docs/features/site-search/FEATURE.md`, `docs/DOMAIN.md`, `docs/TESTING.md`
+### Tests to write
+- `SearchTextTest` (Theme unit) — a row's search text holds the other language's title and every word of the groups its title or description belongs to, and no other group's; a tile's holds its key words, its title and its rows' titles in both languages with their groups; two texts of one search text never read as one
+- `PriceRowsTest` (Theme unit) — the rows of one service, asked by the copy of either language, carry both titles while the copies pair up, and only their own otherwise
+- `NormalizerTest` (Theme unit) — the normalization of the shared list of texts
+- `filter-logic.test.js` (Theme JS unit) — the normalization of the same list of texts; a typed text of fewer than three letters or digits keeps every row; a typed text keeps the rows whose search text holds it and hides the others
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Structure: the Search sources row (task 1), the Browser modules row (task 2)
+- `docs/DOMAIN.md` → Rules → Site search: the sentences about what each filter looks in (task 1)
+- `docs/TESTING.md` → Fakes & helpers: the bullet of `normalization.json` (task 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `single-service.php`, `inc/acf/blocks/services/template.php`, `source/scripts/modules/services-search.js`, `source/scripts/modules/init-service-price-lists.js` and the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+1. The step names "the normalized title and description" for a row and a tile alike; the filter of the services list looks today in a tile's key words, title and price titles, not in the service's introductory text. **A (recommended):** the tile keeps what it looks in, without the introduction — 21 of 34 services have one, and it names many things in passing, so «собака» would keep tiles that have no such price. **B:** the introduction is added to the tile's search text.
+   Resolved: A
+### Mid-step decisions
+- The texts of one search text are set apart by «|», which normalization never leaves, so a typed text matches within one of them only.
+- A filter looks for what is typed within the dictionary's words too, so a part of a phrase («УЗД» of «УЗД серця») keeps the rows of its group, unlike in the header search → the rule of whole phrases is written for the header search and the suggestions only.
+- The three letters a filter needs are counted after normalization, without spaces and punctuation, as the suggestions count them.
+- The server's and the browser's normalization answer one list of texts, `tests/fixtures/site-search/normalization.json`.
+- `Suggestions::titles()` became `PriceRows::titles()`, and `Matcher` compares two words' lengths before their letters, because the services list now asks it about every row.

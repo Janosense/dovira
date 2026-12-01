@@ -147,12 +147,12 @@ final class Matcher {
 	 * left between the words' common beginning and common end tells which.
 	 */
 	private static function is_one_letter_off( string $word, string $title_word ): bool {
-		$a = mb_str_split( $word );
-		$b = mb_str_split( $title_word );
-
-		if ( abs( count( $a ) - count( $b ) ) > 1 ) {
+		if ( abs( mb_strlen( $word ) - mb_strlen( $title_word ) ) > 1 ) {
 			return false;
 		}
+
+		$a = mb_str_split( $word );
+		$b = mb_str_split( $title_word );
 
 		while ( [] !== $a && [] !== $b && $a[0] === $b[0] ) {
 			array_shift( $a );

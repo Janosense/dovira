@@ -118,6 +118,35 @@ final class PriceRowsTest extends TestCase {
 		$this->assertSame( [ 'https://dovira.vet/?p=160#price-kharkiv-1' ], $addresses( 'ru' ), 'The place in its own copy.' );
 	}
 
+	public function test_the_rows_of_one_service_carry_both_titles_while_the_copies_pair_up(): void {
+		$both = new Title( 'Вакцинація', 'Вакцинация' );
+
+		$this->service( [ [ 'title' => 'Вакцинація' ] ], [ [ 'title' => 'Вакцинация' ] ] );
+		$this->copies( uk_status: 'publish' );
+		$this->assertEquals( [ $both ], array_column( PriceRows::of( self::UK_ID, 'uk' ), 'title' ) );
+		$this->assertEquals( [ $both ], array_column( PriceRows::of( self::RU_ID, 'ru' ), 'title' ) );
+
+		$this->service( [ [ 'title' => 'Вакцинація' ], [ 'title' => 'Чіпування' ] ], [ [ 'title' => 'Вакцинация' ] ] );
+		$this->copies( uk_status: 'publish' );
+		$this->assertEquals( [ new Title( 'Вакцинація' ), new Title( 'Чіпування' ) ], array_column( PriceRows::of( self::UK_ID, 'uk' ), 'title' ) );
+		$this->assertEquals( [ new Title( '', 'Вакцинация' ) ], array_column( PriceRows::of( self::RU_ID, 'ru' ), 'title' ) );
+
+		$this->copies( uk_status: 'draft' );
+		$this->assertSame( [], PriceRows::of( self::RU_ID, 'ru' ), 'The Ukrainian copy is not published.' );
+	}
+
+	/** The two copies as they name one another. */
+	private function copies( string $uk_status ): void {
+		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ): int => 'uk' === $lang ? self::UK_ID : self::RU_ID );
+		Functions\when( 'get_post' )->alias(
+			static fn( int $id ): object => (object) [
+				'ID'          => $id,
+				'post_title'  => 'Ендоскопія',
+				'post_status' => self::UK_ID === $id ? $uk_status : 'publish',
+			]
+		);
+	}
+
 	public function test_a_copy_that_is_not_published_gives_nothing(): void {
 		$this->service( [ [ 'title' => 'Вакцинація' ] ], [ [ 'title' => 'Вакцинация' ] ], 'draft' );
 

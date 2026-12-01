@@ -45,5 +45,6 @@ The full run's time on the development machine: 22 seconds.
 - `SitePosts` (plugin `tests/SitePosts.php`) — stubs `url_to_postid()`, `get_permalink()`, `get_post_field()` with what the Kharkiv site answered for the recorded paths.
 - `TestCase` (plugin and theme) — sets up and tears down Brain\Monkey.
 - `WpdbDouble` (theme `tests/WpdbDouble.php`) — `$GLOBALS['wpdb']` for a test: records `prepare()`, `query()`, `insert()`, `get_results()`, answers `get_results()` from a queue of rows and `insert()` from `$insert_result`; extended when a class needs another method.
+- `tests/fixtures/site-search/normalization.json` (theme) — texts and their normalized words, answered by `NormalizerTest` and by `filter-logic.test.js`, so that the server's and the browser's normalization stay one.
 - Theme fixtures, when one is captured, go into `tests/fixtures/{feature}/`; rows a test shapes are written inside the test, next to the query they answer.
 - There are no factories: a test builds its posts, rows and requests inline.
