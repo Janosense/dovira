@@ -133,6 +133,8 @@
 - The Ukrainian and the Russian row of one position are one price row while both copies of the service have as many rows; otherwise each is found by its own title and shown only in its own language.
 - A price page is found by its own title and through the price rows that name it.
 - Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.
+- A query word stands for its dictionary group also when it is only begun or has one letter mistyped, and a word of one or two letters or digits stands for none.
+- A phrase of a dictionary group counts only whole: all its words in a row in the query, or all of them in the title.
 - Suggestions come in the order price pages, price rows, services, and end with the link to all results; a staff member is never suggested.
 - A query of fewer than three letters or digits is not searched for suggestions.
 - A price page is suggested by its own title or through a found price row that names it, and a service by its title or one of its found price rows, with the number of them.

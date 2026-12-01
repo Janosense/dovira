@@ -19,6 +19,8 @@ use WP_REST_Response;
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Limits.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Synonyms.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Matcher.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
@@ -60,6 +62,7 @@ final class SuggestionsControllerTest extends TestCase {
 				return isset( $args['meta_value'] ) ? [] : [ (object) [ 'ID' => 60, 'post_title' => 'Ендоскопія', 'post_parent' => 0 ] ];
 			}
 		);
+		Functions\when( 'dovira_get_acf_field' )->justReturn( false );
 		Functions\when( 'get_page_template_slug' )->justReturn( '' );
 		Functions\when( 'pll_get_post' )->justReturn( 0 );
 		Functions\when( 'get_permalink' )->justReturn( 'https://dovira.vet/services/endoscopy/' );

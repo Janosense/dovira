@@ -9,6 +9,7 @@ namespace dovira\Tests\Unit\SiteSearch;
 
 use dovira\SiteSearch\Limits;
 use dovira\SiteSearch\Matcher;
+use dovira\SiteSearch\Synonyms;
 use dovira\SiteSearch\Title;
 use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -16,6 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Limits.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Synonyms.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Matcher.php';
 
 /**
@@ -106,6 +108,51 @@ final class MatcherTest extends TestCase {
 		$this->assertTrue( self::finds( 'Стерилізація', self::UK, self::RU ) );
 		$this->assertFalse( self::finds( 'Стерилизация весом', self::UK ), 'Without a Russian form only the Ukrainian one is looked in.' );
 		$this->assertFalse( self::finds( 'стерилизация вагою', 'Вагою', 'Стерилизация' ), 'The words of one query are looked for in one form.' );
+	}
+
+	private static function finds_with( string $group, string $query, string $uk, string $ru = '' ): bool {
+		return ( new Matcher( $query, new Limits(), Synonyms::of( [ 'ехо, луна', $group ] ) ) )->finds( new Title( $uk, $ru ) );
+	}
+
+	public function test_a_word_finds_what_the_other_words_of_its_group_name(): void {
+		$group = 'прививки, щеплення, Вакцинація';
+
+		$this->assertTrue( self::finds_with( $group, 'прививки', 'Вакцинація' ) );
+		$this->assertTrue( self::finds_with( $group, 'ЩЕПЛЕННЯ', 'Вакцинація в розпліднику' ) );
+		$this->assertTrue( self::finds_with( $group, 'приви', 'Вакцинація' ), 'Begun.' );
+		$this->assertTrue( self::finds_with( $group, 'прививка', 'Вакцинація' ), 'One letter off.' );
+		$this->assertTrue( self::finds_with( $group, 'прививки', 'Прививки' ), 'Itself too.' );
+		$this->assertFalse( self::finds_with( $group, 'прививки', 'Чіпування' ) );
+	}
+
+	public function test_a_word_in_no_group_finds_only_itself(): void {
+		$this->assertTrue( self::finds_with( 'прививки, вакцинація', 'чіпування', 'Чіпування' ) );
+		$this->assertFalse( self::finds_with( 'прививки, вакцинація', 'чіпування', 'Вакцинація' ) );
+		$this->assertFalse( self::finds_with( 'прививки, вакцинація', 'луна', 'Вакцинація' ), 'Another group.' );
+	}
+
+	public function test_a_phrase_of_a_group_counts_only_whole(): void {
+		$group = 'УЗД серця, ехокардіографія';
+
+		$this->assertTrue( self::finds_with( $group, 'узд серця', 'Ехокардіографія' ) );
+		$this->assertTrue( self::finds_with( $group, 'собака узд сер', 'Ехокардіографія собаки' ), 'Beside other words, its last one begun.' );
+		$this->assertTrue( self::finds_with( $group, 'ехокардіографія', 'Серця УЗД' ) );
+		$this->assertFalse( self::finds_with( $group, 'узд', 'Ехокардіографія' ), 'A part of it in the query.' );
+		$this->assertFalse( self::finds_with( $group, 'серця узд', 'Ехокардіографія' ), 'Not in a row.' );
+		$this->assertFalse( self::finds_with( $group, 'ехокардіографія', 'УЗД нирок' ), 'A part of it in the title.' );
+	}
+
+	public function test_the_other_words_of_the_query_are_still_looked_for(): void {
+		$group = 'прививки, вакцинація, вакцинация';
+
+		$this->assertTrue( self::finds_with( $group, 'прививки кішки', 'Вакцинація кішки' ) );
+		$this->assertFalse( self::finds_with( $group, 'прививки собаки', 'Вакцинація кішки' ) );
+		$this->assertFalse( self::finds_with( $group, 'прививки собаки', 'Вакцинація кішки', 'Чипирование собаки' ), 'In the same form of the title.' );
+	}
+
+	public function test_a_dictionary_word_that_is_passed_over_stands_for_nothing(): void {
+		$this->assertFalse( self::finds_with( 'кт, томографія', 'кт', 'Томографія' ) );
+		$this->assertFalse( self::finds_with( 'кт, томографія', 'томографія', 'Огляд КТ' ) );
 	}
 
 	public function test_the_given_limits_decide(): void {

@@ -24,7 +24,7 @@ Staff members are not part of this feature.
 ## Structure
 | Module | Where | Responsibility |
 |---|---|---|
-| Matching: `Matcher`, `Title`, `Normalizer`, `Limits` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
+| Matching: `Matcher`, `Title`, `Normalizer`, `Limits`, `Synonyms` | `inc/features/site-search/` (namespace `dovira\SiteSearch`) | the one rule that decides whether a query finds a title, and the order of what it finds |
 | Search sources: `PriceRows`, `PriceRow`, `SiteCity`, `PriceSearch` | `inc/features/site-search/` | the price rows, price pages and services of this install as the rule reads them, in both languages; this install's city with its prices and contacts; what a query finds in it |
 | Suggestions: `SuggestionsController`, `Suggestions`, `SuggestionsBox`, `PriceRowAddress` | `inc/features/site-search/` | the public read route the header search and the price-list filter ask, what it answers, the list's closed place and texts under a search form, and the address of a price row on its service's page |
 | Booking: `BookingButton`, `BookingDialog`, `BookingForm`, `BookingRow` | `inc/features/site-search/` | the dialog with the contact form and the price row a request carries |

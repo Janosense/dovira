@@ -16,6 +16,8 @@ use dovira\Tests\TestCase;
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Limits.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Settings.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Synonyms.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Matcher.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';

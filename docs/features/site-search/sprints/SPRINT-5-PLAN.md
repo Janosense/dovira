@@ -8,7 +8,7 @@
 `site-search/sprint-5-dictionary` ← `master`
 ### Tasks (ordered)
 - [x] **1. The setting.** `option-page-settings.php` gets the tab «Search» with the repeater `search_synonyms`, one group per row, its words and phrases in one text (`words`) separated by commas; the read of a setting in a given language moves from `BookingForm` to `Settings`, and the list is read, and offered in wp-admin, in Ukrainian only. **Touches shared code — may affect other features:** `inc/acf/fields/option-page-settings.php` (`core`) → `feat(site-search): keep a synonym dictionary in the settings`
-- [ ] **2. The rule.** `Synonyms` holds the groups as normalized words, and `Matcher` takes a query word, or a whole phrase of a group, as found also where another word or phrase of its group is in the title; `PriceSearch` and `Suggestions` ask with this install's dictionary. → `feat(site-search): find a price row by a synonym`
+- [x] **2. The rule.** `Synonyms` holds the groups as normalized words, and `Matcher` takes a query word, or a whole phrase of a group, as found also where another word or phrase of its group is in the title; `PriceSearch` and `Suggestions` ask with this install's dictionary. → `feat(site-search): find a price row by a synonym`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/site-search/Settings.php`, `Synonyms.php` (new), `BookingForm.php`, `Matcher.php`, `PriceSearch.php`, `Suggestions.php`, `bootstrap.php`
 - `wp-content/themes/dovira/inc/acf/fields/option-page-settings.php`
