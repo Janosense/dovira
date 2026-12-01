@@ -75,7 +75,7 @@ none
 - The server's and the browser's normalization answer one list of texts, `tests/fixtures/site-search/normalization.json`.
 - `Suggestions::titles()` became `PriceRows::titles()`, and `Matcher` compares two words' lengths before their letters, because the services list now asks it about every row.
 
-## Plan — Sprint 5, Step 3: The price-list filter shows what other services have   (status: approved, in progress)
+## Plan — Sprint 5, Step 3: The price-list filter shows what other services have   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-5-elsewhere` ← `master`
 ### Tasks (ordered)
@@ -107,3 +107,7 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The list has its own module on the filter's field, so `init-service-price-lists.js` stays as it is; whether a row is kept is asked of `filter-logic.js` again, not read from the page.
+- An answer belongs to the normalized text, so a space typed after a word neither asks again nor closes the list.
+- A row without a price has the phone of the price list, not the «за телефоном» of the suggestions: the list is printed on a page (DECISIONS 2026-12-01 — A suggestion without a price …).
