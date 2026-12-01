@@ -1,0 +1,1 @@
+const s=/['’‘ʼ`´′]/g,t={ґ:"г",ё:"е"},e=3,l=n=>n.toLowerCase().replace(/[ґё]/g,o=>t[o]).replace(s,"").split(/[^\p{L}\p{N}]+/u).filter(Boolean),c=n=>{const o=l(n);return o.join("").length<e?null:o.join(" ")},r=(n,o)=>o===null||n.includes(o);export{c as f,r as i};

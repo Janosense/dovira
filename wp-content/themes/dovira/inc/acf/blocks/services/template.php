@@ -98,18 +98,9 @@ endif;
 				<ul class="services__list services__list--<?= $grid_columns; ?>">
 					<?php foreach ( $services as $service ):
 						$cover = dovira_get_acf_field( 'image', $service->ID );
-						$prices = dovira_get_acf_field( 'prices', $service->ID );
-						if ( $is_search_visible ) :
-							$key_words = dovira_get_acf_field( 'key_words', $service->ID );
-							$key_words .= ',' . mb_strtolower( $service->post_title, 'UTF-8' );
-							if ( ! empty( $prices ) ) :
-								foreach ( $prices as $price ) :
-									$key_words .= ',' . mb_strtolower( $price['title'], 'UTF-8' );
-								endforeach;
-							endif;
-						endif; ?>
+						$prices = dovira_get_acf_field( 'prices', $service->ID ); ?>
 						<li class="services__item"
-						    <?php if ( $is_search_visible ) : ?>data-search="<?= $key_words; ?>"<?php endif; ?>>
+						    <?php if ( $is_search_visible ) : // Feature site-search: what the filter looks in. ?>data-search="<?= esc_attr( \dovira\SiteSearch\SearchText::of_tile( $service, $prices ) ); ?>"<?php endif; ?>>
 							<a href="<?= get_permalink( $service->ID ); ?>" class="services__link">
 								<?= wp_get_attachment_image( $cover['id'], 'full', false, array(
 									'class' => 'services__image',

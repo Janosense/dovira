@@ -1,0 +1,15 @@
+{
+  "letter case, Cyrillic and Latin": ["ЇЖАК Rabies", ["їжак", "rabies"]],
+  "a straight apostrophe": ["об'єм", ["обєм"]],
+  "a typographic apostrophe": ["об’єм", ["обєм"]],
+  "an opening quote as an apostrophe": ["об‘єм", ["обєм"]],
+  "a letter apostrophe": ["обʼєм", ["обєм"]],
+  "a backtick": ["об`єм", ["обєм"]],
+  "an acute accent": ["об´єм", ["обєм"]],
+  "a prime": ["об′єм", ["обєм"]],
+  "ґ is г": ["Ґудзик", ["гудзик"]],
+  "ё is е": ["Ёжик", ["ежик"]],
+  "punctuation": ["Стерилізація: 1 категорія – «собака», до 5кг (+УЗД)/кіт", ["стерилізація", "1", "категорія", "собака", "до", "5кг", "узд", "кіт"]],
+  "spaces of every kind": ["  кіт \t\n  пес ", ["кіт", "пес"]],
+  "nothing but punctuation": [" – / ! ", []]
+}
