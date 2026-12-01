@@ -35,6 +35,24 @@ final class BookingForm {
 	}
 
 	/**
+	 * The inputs of the price row, empty, in the form named in a setting; a
+	 * button fills them. Callback of `wpcf7_form_hidden_fields`.
+	 *
+	 * @param array<string, string> $fields
+	 * @return array<string, string>
+	 */
+	public static function hidden_fields( array $fields ): array {
+		$form = wpcf7_get_current_contact_form();
+
+		if ( is_object( $form ) && self::is( (int) $form->id() ) ) {
+			$fields[ BookingRow::TITLE ]   = '';
+			$fields[ BookingRow::SERVICE ] = '';
+		}
+
+		return $fields;
+	}
+
+	/**
 	 * The forms the setting offers.
 	 *
 	 * @return array<int, string> Titles by form id.

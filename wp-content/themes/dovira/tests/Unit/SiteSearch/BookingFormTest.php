@@ -13,6 +13,7 @@ use dovira\SiteSearch\BookingForm;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/BookingForm.php';
 
 /**
@@ -59,5 +60,31 @@ final class BookingFormTest extends TestCase {
 
 		$this->assertFalse( BookingForm::is( 6 ) );
 		$this->assertFalse( BookingForm::is( 0 ) );
+	}
+
+	public function test_only_the_named_form_carries_the_hidden_fields(): void {
+		$this->settings( [ 'uk' => '6', 'ru' => null ] );
+		$current = null;
+		Functions\when( 'wpcf7_get_current_contact_form' )->alias(
+			static function () use ( &$current ): object {
+				return new class( $current ) {
+					public function __construct( private readonly int $id ) {
+					}
+
+					public function id(): int {
+						return $this->id;
+					}
+				};
+			}
+		);
+
+		$current = 6;
+		$this->assertSame(
+			[ 'other' => '1', 'price-row' => '', 'price-row-service' => '' ],
+			BookingForm::hidden_fields( [ 'other' => '1' ] )
+		);
+
+		$current = 1430;
+		$this->assertSame( [ 'other' => '1' ], BookingForm::hidden_fields( [ 'other' => '1' ] ) );
 	}
 }
