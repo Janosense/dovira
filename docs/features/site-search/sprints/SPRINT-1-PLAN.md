@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step. Approval of a section
      authorizes that step only. -->
 
-## Plan — Sprint 1, Step 1: Delta-audit of the search   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 1: Delta-audit of the search   (status: closed)
 ### Branch
 `site-search/sprint-1-prices-in-search` ← `master`
 ### Tasks (ordered)

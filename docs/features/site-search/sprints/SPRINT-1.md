@@ -34,7 +34,7 @@ deployable on its own once it is on `main`.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — Delta-audit of the search
+### [x] Step 1 — Delta-audit of the search
 - **Tasks:**
   - Read `FEATURE.md` → Fit of `core`, `search-stats`, `content-mcp` and `city-popup`, and the shared code this feature will change: `search.php`, `template-parts/header/site-header.php`, `single-service.php`, `inc/acf/blocks/services/template.php`, `services-search.js`, `init-service-price-lists.js`, `inc/utils/conversation.php`, `inc/template-functions.php` (`key_words_services`).
   - Confirm that the plan of the six sprints conflicts with none of them and list every shared-code touchpoint with the features that consume it.
