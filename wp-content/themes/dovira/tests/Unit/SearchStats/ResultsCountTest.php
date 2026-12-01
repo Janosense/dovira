@@ -66,4 +66,9 @@ final class ResultsCountTest extends TestCase {
 	public function test_shown( array $sub_services, array $search_posts, int $expected ): void {
 		$this->assertSame( $expected, ResultsCount::shown( $sub_services, $search_posts ) );
 	}
+
+	public function test_a_quick_link_counts_as_one_result(): void {
+		$this->assertSame( 1, ResultsCount::shown( [], [], true ) );
+		$this->assertSame( 2, ResultsCount::shown( [], [ 'page' => [ 30 => self::post( 30 ) ] ], true ) );
+	}
 }
