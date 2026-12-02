@@ -102,7 +102,7 @@
 												<a href="<?= esc_url( $sub_service['linked_page']['url'] ); ?>"
 												   class="sub-service__linked-page"
 												   target="<?= esc_attr( $sub_service['linked_page']['target'] ); ?>">
-													<?= esc_html( $sub_service['linked_page']['title'] ); ?>
+													<?= pll__( 'More' ); ?>
 												</a>
 											<?php endif; ?>
 											<?= $sub_service['link']?->html(); ?>

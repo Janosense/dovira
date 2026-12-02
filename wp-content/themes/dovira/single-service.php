@@ -143,7 +143,7 @@
 												<a href="<?= $service['linked_page']['url']; ?>"
 												   class="service__linked-page"
 												   target="<?= $service['linked_page']['target']; ?>">
-													<?= $service['linked_page']['title']; ?>
+													<?= pll__( 'More' ); ?>
 												</a>
 											<?php endif; ?>
 											<?php // Feature site-search: the page of this row, in the language of the copy. ?>
