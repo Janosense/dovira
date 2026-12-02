@@ -187,12 +187,16 @@
     display: none;
   }
 
-  & span {
+  & span:not(.mobile-nav__phone-address) {
     display: inline-block;
     width: 60px;
     padding-right: 8px;
     color: var(--color-gray);
     text-align: right;
+  }
+
+  .mobile-nav__phone-address {
+    font-size: 14px;
   }
 
   & a {
