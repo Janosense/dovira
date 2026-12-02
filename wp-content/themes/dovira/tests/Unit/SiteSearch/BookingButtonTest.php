@@ -27,7 +27,6 @@ final class BookingButtonTest extends TestCase {
 		'service' => 'Хірургія "А"',
 		'title'   => 'Утворення <5 см',
 		'price'   => 4000,
-		'phone'   => '',
 	];
 
 	protected function setUp(): void {
@@ -58,8 +57,9 @@ final class BookingButtonTest extends TestCase {
 		$this->assertStringContainsString( ' data-booking-price="4000 UAH"', $html );
 
 		$this->assertStringContainsString(
-			' data-booking-price="Get a price: +38 (068) 079-39-82"',
-			BookingButton::html( [ 'price' => null, 'phone' => '+38 (068) 079-39-82' ] + self::ROW )
+			' data-booking-price=""',
+			BookingButton::html( [ 'price' => null, 'phone' => '+38 (068) 079-39-82' ] + self::ROW ),
+			'Without a price here the dialog repeats no amount and no phone.'
 		);
 	}
 

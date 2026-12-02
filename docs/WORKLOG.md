@@ -57,6 +57,12 @@
 
 ## Entries
 
+## 2026-12-02 — [adhoc] [site-search] The booking dialog repeats a price only when the row has one
+- **Changed:** `BookingButton` carries an empty price for a row without one here instead of «Get a price: {phone}», and no longer takes the phone; `.booking__price` is `--color-violet-light`. The dialog without a row, the rows on the pages and `BookingRow` are unchanged.
+- **Decisions:** —
+- **Shared code:** `single-service.php` — the unused `phone` key dropped from the button's row; search-stats and city-popup read nothing that changed.
+- **Opened / closed:** —
+
 ## 2026-12-02 — [adhoc] [site-search] «Записатись» buttons get back the classes 2c42ef2f left out
 - **Changed:** since `BookingButton` prints only the classes its caller gives, `EmptyResults` and `SuggestionsBox` pass `button button--violet` with their own class, and `search.php` and `single-service.php` pass `sub-service__booking` beside their colour, so the buttons without a row are styled and the rows' buttons keep their layout (`search-results.css`, `price-row.css`).
 - **Decisions:** —
