@@ -12,7 +12,7 @@ final class EmptyResults {
 	private const TEXT = 'Try another word or call us: the administrator will tell you the price and book an appointment.';
 	private const POPULAR = 'Popular services';
 
-	private const BOOKING_CLASS = 'empty-results__booking';
+	private const BOOKING_CLASS = 'button button--violet empty-results__booking';
 
 	/**
 	 * @param int    $count How many results the page lists.

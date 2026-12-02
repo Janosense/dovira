@@ -66,7 +66,7 @@ final class BookingButtonTest extends TestCase {
 	public function test_a_button_without_a_row_carries_none(): void {
 		$this->assertSame(
 			'<button type="button" class="button button--violet suggestions__booking" data-booking>Book an appointment</button>',
-			BookingButton::without_row( 'suggestions__booking' )
+			BookingButton::without_row( 'button button--violet suggestions__booking' )
 		);
 	}
 

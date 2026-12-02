@@ -57,6 +57,12 @@
 
 ## Entries
 
+## 2026-12-02 — [adhoc] [site-search] «Записатись» buttons get back the classes 2c42ef2f left out
+- **Changed:** since `BookingButton` prints only the classes its caller gives, `EmptyResults` and `SuggestionsBox` pass `button button--violet` with their own class, and `search.php` and `single-service.php` pass `sub-service__booking` beside their colour, so the buttons without a row are styled and the rows' buttons keep their layout (`search-results.css`, `price-row.css`).
+- **Decisions:** —
+- **Shared code:** `search.php` and `single-service.php` — one class argument each; their consumers search-stats and city-popup read nothing that changed.
+- **Opened / closed:** —
+
 ## 2026-12-02 — [adhoc] [site-search] «Записатись» beside every row of a service's price list
 - **Changed:** `single-service.php` prints `BookingButton::html()` after the price of every row in every city tab, with the tab's price or the city's phone, and marks the row `service__price-item--bookable`; `price-row.css` lays it out as `.sub-service--bookable` (three columns from 1024 px, the button under the price below). The dialog, `BookingRow` and the conversation pipeline are unchanged.
 - **Decisions:** —
