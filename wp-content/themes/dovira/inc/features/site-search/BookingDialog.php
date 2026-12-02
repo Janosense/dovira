@@ -50,9 +50,10 @@ final class BookingDialog {
 		<?php
 	}
 
+	/** The row's title, and its amount and currency, hidden by the module when the row has no price. */
 	private static function print_row(): void {
 		?>
-		<div class="booking__row"><span data-booking-row="title"></span><span class="booking__price" data-booking-row="price"></span></div>
+		<div class="booking__row"><span data-booking-row="title"></span><span class="booking__price" data-booking-price><span class="booking__amount" data-booking-row="price"></span> <span class="booking__currency"><?= esc_html( dovira_translate_string( 'UAH' ) ); ?></span></span></div>
 		<?php
 	}
 }

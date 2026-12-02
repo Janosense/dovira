@@ -55,7 +55,14 @@
   flex-shrink: 0;
   max-width: 60%;
   font-weight: 500;
+}
+
+.booking__amount {
   color: var(--color-violet-light);
+}
+
+.booking__currency {
+  color: var(--color-black);
 }
 
 .booking__row[hidden] + .booking__form {

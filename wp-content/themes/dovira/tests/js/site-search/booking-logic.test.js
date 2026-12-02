@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { rowOf, opened, sent, shown } from '@scripts/features/site-search/booking-logic.js'
 
-const CAT = { bookingTitle: 'Стерилізація кішки', bookingService: 'Ендоскопія', bookingPrice: '4000 грн' }
+const CAT = { bookingTitle: 'Стерилізація кішки', bookingService: 'Ендоскопія', bookingPrice: '4000' }
 const DOG = { bookingTitle: 'Стерилізація суки', bookingService: 'Репродуктологія', bookingPrice: '' }
 
 const CAT_SHOWN = {
   view: 'form',
   title: 'Стерилізація кішки',
-  price: '4000 грн',
+  price: '4000',
   hasRow: true,
+  hasPrice: true,
   inputs: { 'price-row': 'Стерилізація кішки', 'price-row-service': 'Ендоскопія' },
 }
 
@@ -25,6 +26,7 @@ describe('the booking dialog', () => {
       title: 'Стерилізація суки',
       price: '',
       hasRow: true,
+      hasPrice: false,
       inputs: { 'price-row': 'Стерилізація суки', 'price-row-service': 'Репродуктологія' },
     })
   })

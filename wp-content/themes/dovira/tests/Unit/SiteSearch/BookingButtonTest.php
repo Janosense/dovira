@@ -54,7 +54,7 @@ final class BookingButtonTest extends TestCase {
 
 		$this->assertStringContainsString( ' data-booking data-booking-title="Утворення &lt;5 см"', $html );
 		$this->assertStringContainsString( ' data-booking-service="Хірургія &quot;А&quot;"', $html );
-		$this->assertStringContainsString( ' data-booking-price="4000 UAH"', $html );
+		$this->assertStringContainsString( ' data-booking-price="4000"', $html );
 
 		$this->assertStringContainsString(
 			' data-booking-price=""',

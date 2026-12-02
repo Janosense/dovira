@@ -56,7 +56,7 @@ final class BookingButton {
 
 	/**
 	 * The amount the dialog repeats, '' when the row has no price here: the
-	 * dialog shows no phone.
+	 * dialog shows no phone. The dialog prints the currency itself.
 	 *
 	 * @param array{price: int|float|string|null} $row
 	 */
@@ -65,6 +65,6 @@ final class BookingButton {
 			return '';
 		}
 
-		return $row['price'] . ' ' . dovira_translate_string( 'UAH' );
+		return (string) $row['price'];
 	}
 }

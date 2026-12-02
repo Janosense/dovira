@@ -15,13 +15,16 @@ const initBooking = () => {
   let state = null;
 
   const render = () => {
-    const {view, title, price, hasRow, inputs} = shown(state);
+    const {view, title, price, hasRow, hasPrice, inputs} = shown(state);
 
     dialog.querySelectorAll('[data-booking-view]').forEach((element) => {
       element.hidden = element.dataset.bookingView !== view;
     });
     dialog.querySelectorAll('.booking__row').forEach((element) => {
       element.hidden = !hasRow;
+    });
+    dialog.querySelectorAll('[data-booking-price]').forEach((element) => {
+      element.hidden = !hasPrice;
     });
     dialog.querySelectorAll('[data-booking-row]').forEach((element) => {
       element.textContent = element.dataset.bookingRow === 'price' ? price : title;
