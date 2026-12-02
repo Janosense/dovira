@@ -92,6 +92,36 @@ final class RendererTest extends TestCase {
 		);
 	}
 
+	/**
+	 * The week comes last, with no «нічого не знайдено» of its own, a long
+	 * query cut and every value escaped as in the other blocks.
+	 */
+	public function test_the_weeks_block_comes_after_the_search_blocks(): void {
+		$stats = new SearchStats(
+			[ new TopQuery( 'вакцинація', 0, 3, false ) ],
+			[],
+			[],
+			[],
+			[],
+			[],
+			[ new TopQuery( 'груминг', 0, 4, true ), new TopQuery( str_repeat( 'ж', 41 ), 0, 2, true ), new TopQuery( 'кіт & пес', 0, 1, true ) ]
+		);
+
+		$this->assertSame(
+			[
+				"🔎 <b>Пошук по сайту</b>\nВчора:\n1. вакцинація — 3\nЗа 28 днів:\n—",
+				"🕳 <b>Шукали й не знайшли за тиждень</b>\n1. груминг — 4\n2. " . str_repeat( 'ж', 40 ) . "… — 2\n3. кіт &amp; пес — 1",
+			],
+			Renderer::blocks( $stats )
+		);
+	}
+
+	public function test_an_empty_week_adds_no_block(): void {
+		$stats = new SearchStats( [], [ new TopQuery( 'вакцинація', 0, 9, false ) ], [], [], [], [], [] );
+
+		$this->assertCount( 1, Renderer::blocks( $stats ) );
+	}
+
 	public function test_no_searches_give_no_blocks(): void {
 		$this->assertSame( [], Renderer::blocks( new SearchStats( [], [], [], [], [], [] ) ) );
 	}

@@ -51,7 +51,7 @@ words to add to the synonym dictionary.
 - **Verification (manual):** search «стерилізація» and open a service tile, then choose a price row among the suggestions of «стери»: two click rows with their queries in the table.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The weekly «шукали й не знайшли» block
+### [x] Step 3 — The weekly «шукали й не знайшли» block
 - **Tasks:**
   - `Periods` gains the seven days before today in the site's zone; `Repository` and `Stats` gain the header-search queries of that week whose every search found nothing, by count, then by the latest search.
   - On the weekday a filter names (Monday by default) `Renderer` adds, after the three search blocks, the block «🕳 Шукали й не знайшли за тиждень» with up to twenty rows `{n}. {query} — {count}`, the same cut of a long query, and no block when the list is empty.

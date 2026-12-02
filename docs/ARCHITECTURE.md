@@ -146,8 +146,8 @@ translations. Constraints every step respects:
 ### Daily report → search blocks
 - **Started by:** every run of the daily GA report — schedule, retry, *Preview* and *Send now* alike.
 1. `MessageRenderer::compose()` applies `gatb_extra_blocks`, which the theme hooks in `inc/features/search-stats/bootstrap.php` with `Renderer::add_to()`.
-2. `Stats::build()` runs six queries on the install's own table — each level, yesterday and the 28 days that end with it, in the site's zone, top five each.
-3. `Renderer::blocks()` turns them into up to three blocks, appended to the plugin's list; a day with no searches adds nothing.
+2. `Stats::build()` runs six queries on the install's own table — each level, yesterday and the 28 days that end with it, in the site's zone, top five each — and, on the weekday `dovira_search_stats_not_found_weekday` names (Monday), a seventh: the header queries of the seven days before that found nothing every time, up to twenty.
+3. `Renderer::blocks()` turns them into up to three blocks and the weekly «шукали й не знайшли» block, appended to the plugin's list; a day with no searches adds nothing.
 - **State kept in:** nothing; every report queries again.
 
 ### AI translation (CLI)

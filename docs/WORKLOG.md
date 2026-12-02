@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-02 · Search-stats 3.3 was closed while this computer showed no trace of a *Preview* after the guide was written: items 1–3 of `verification/sprint-3/step-3.md` (the weekly block in *Preview* with today as the weekly day, and its absence on another day) are still to be seen once, before the deploy.
+- 2026-12-02 · After the deploy, the first Monday report of each install ends with «🕳 Шукали й не знайшли за тиждень» in Telegram, or has no such block when every header search of the week found something.
 - 2026-12-02 · Search-stats 3.2 was closed while the local `wp_dovira_search_clicks` held no row after the build's own seven: items 2–5 of `verification/sprint-3/step-2.md` (the clicks of the results page, the suggestions, the filters and the quick-link card) are still to be seen once, before the deploy.
 - 2026-12-01 · Search-stats 3.1 was closed while the local table held no row after the build's own: items 2.5, 2.6, 6 and 7 of `verification/sprint-3/step-1.md` (another browser tab, the report's *Preview*) are still to be seen once, before the deploy.
 - 2026-12-01 · After the next deploy to an install whose price lists have two city tabs, a filter query of a price list is recorded with the number of rows of the open tab; and a suggestion chosen in Safari gives one row.
@@ -54,6 +56,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-02 — [search-stats] Sprint 3 Step 3 — The weekly «шукали й не знайшли» block
+- **Changed:** `Periods` gives the seven local days before the report's day and whether a moment is a given weekday in the site's zone; `Repository::not_found()` reads the header queries of a period whose every search found nothing, up to twenty; `Stats::build()` reads them only on the day of `dovira_search_stats_not_found_weekday` (Monday by default) as a seventh list of `SearchStats`, and `Renderer::blocks()` appends the block «🕳 Шукали й не знайшли за тиждень» after the three search blocks, none for an empty week.
+- **Decisions:** —
+- **Shared code:** —
+- **Opened / closed:** opened the items of this step's guide that left no trace and the first Monday report after the deploy.
+
+Sprint 3 complete — search-stats/sprint-3-weekly merged into main.
 
 ## 2026-12-02 — [search-stats] Sprint 3 Step 2 — A click on a result is recorded
 - **Changed:** `Schema` (version 2) creates `{prefix}dovira_search_clicks` — level, query, kind, post, row position, time, nothing about the visitor — and `Purge` deletes old rows of both tables. `POST dovira/v1/search-stats/click` (`ClickController`, `ClickRepository`) stores one opened result; `ResultLink` marks the items of the results page, the services list, the price lists, `ServiceTile`, `QuickLink` and `PricePageLink`, and `record.js` sends a followed link with the page's query or a filter's text. The suggestions route names each item's post and row, and a chosen suggestion and a row of the other services' list are recorded.
