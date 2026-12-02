@@ -112,12 +112,6 @@
     padding-right: 60px;
     box-sizing: border-box;
   }
-
-  @media (min-width: 1024px) {
-    & .text {
-      max-width: 60%;
-    }
-  }
 }
 
 .service__price-amount {

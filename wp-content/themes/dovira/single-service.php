@@ -39,7 +39,7 @@
 	endif; ?>
 	<!-- BREADCRUMBS start -->
 	<div class="breadcrumbs">
-		<div class="wrapper wrapper--tight">
+		<div class="wrapper wrapper--medium">
 			<ul class="breadcrumbs__list">
 				<li class="breadcrumbs__item">
 					<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
@@ -63,7 +63,7 @@
 	<!-- SERVICE start -->
 	<?php if ( ! empty( $prices_data ) ) : ?>
 	<div class="section section--mb-standard service">
-		<div class="wrapper wrapper--tight">
+		<div class="wrapper wrapper--medium">
 			<?php if ( ! $post->post_parent ) : ?>
 				<header class="section__header">
 					<h1 class="heading heading--h1"><?php the_title(); ?></h1>
