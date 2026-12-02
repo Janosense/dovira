@@ -63,6 +63,21 @@
     border: none!important;
     border-radius: 50px;
   }
+
+  & .wpcf7-not-valid-tip {
+    color: var(--color-violet-light) !important;
+    font-size: 14px;
+  }
+
+  sup {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-violet-light);
+    border-radius: 50%;
+    vertical-align: top;
+    font-size: 0!important;
+  }
 }
 
 .contacts-form7__google-disclaimer {
