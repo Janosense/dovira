@@ -62,7 +62,7 @@ final class PricePageLink {
 			'<a href="%s" class="price-page-link"%s>%s <span aria-hidden="true">→</span></a>',
 			esc_url( $this->url ),
 			ResultLink::attributes( ResultLink::PRICE_PAGE, $this->id ),
-			esc_html( $this->title )
+			esc_html( pll__( 'More' ) )
 		);
 	}
 
