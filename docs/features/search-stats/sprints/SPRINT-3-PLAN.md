@@ -94,7 +94,7 @@ none
 - Only a `click` event counts, as in the suggestions; a middle click does not.
 - `price_page` is checked as a `service`, not by its template: a page that left the template since the list was printed is still what was opened.
 
-## Plan — Sprint 3, Step 3: The weekly «шукали й не знайшли» block   (status: approved, in progress)
+## Plan — Sprint 3, Step 3: The weekly «шукали й не знайшли» block   (status: implemented, awaiting verification)
 ### Branch
 `search-stats/sprint-3-weekly` ← `master`
 ### Tasks (ordered)
