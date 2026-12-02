@@ -15,7 +15,7 @@ final class BookingButton {
 	/**
 	 * The button, or '' when the settings name no form in the page's language.
 	 *
-	 * @param array{service: string, title: string, price: int|float|null, phone: string} $row A row of SiteCity::shown().
+	 * @param array{service: string, title: string, price: int|float|string|null, phone: string} $row A row of SiteCity::shown(), or of a tab of a service's price list with its price as the page prints it.
 	 * @param string $class What the button is in the place it stands.
 	 */
 	public static function html( array $row, string $class = self::ROW_CLASS ): string {
@@ -57,7 +57,7 @@ final class BookingButton {
 	/**
 	 * The amount, or the city's phone when the row has no price here.
 	 *
-	 * @param array{price: int|float|null, phone: string} $row
+	 * @param array{price: int|float|string|null, phone: string} $row
 	 */
 	private static function price( array $row ): string {
 		if ( null === $row['price'] ) {
