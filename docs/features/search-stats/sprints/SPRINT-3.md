@@ -43,7 +43,7 @@ words to add to the synonym dictionary.
 - **Verification (manual):** type «стерилізація» slowly into a price-list filter and click elsewhere: one row «стерилізація» appears in the table, none for «стер» or «стерилі»; `ddev wp db query` shows its results count.
 - **Depends on:** — (`site-search` Sprint 4 closed)
 
-### [ ] Step 2 — A click on a result is recorded
+### [x] Step 2 — A click on a result is recorded
 - **Tasks:**
   - A second table for clicks, created the way `Schema` creates the first: the level, the normalized query, what was clicked (its kind and its post, and for a price row its position), the time; purged by the same retention.
   - One more public route under `dovira/v1/search-stats/` and one more function of `record.js`; the results page, the suggestions and the filters call it when a found item is opened.

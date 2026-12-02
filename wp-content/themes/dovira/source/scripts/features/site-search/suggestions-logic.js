@@ -7,6 +7,8 @@
 const SAME_LETTER = {ґ: 'г', ё: 'е'};
 const WORD = /[\p{L}\p{N}]+/gu;
 
+// The kinds of the recorder (ResultLink.php).
+const KINDS = {price_pages: 'price_page', prices: 'price', services: 'service'};
 const CAPTIONS = {price_pages: 'pricePages', prices: 'prices', services: 'services'};
 
 // What is typed, the answer of the route to exactly that text, the marked item
@@ -61,6 +63,15 @@ const recordOf = (state, place) => {
   const count = suggestionsOf(state).length;
 
   return place < count ? {query: state.text, results: count} : null;
+};
+
+// What a chosen item is recorded as; null for «Всі результати».
+const resultOf = ({answer}, place) => {
+  const results = answer ? answer.groups.flatMap(({name, items}) => (
+    items.map(({post, row}) => ({kind: KINDS[name], post, row}))
+  )) : [];
+
+  return results[place] || null;
 };
 
 // The text needs no other record: an item was chosen, or the form goes to the results page.
@@ -142,6 +153,7 @@ export {
   moved,
   openedByEnter,
   recordOf,
+  resultOf,
   finished,
   leftRecordOf,
   partsOf,

@@ -24,10 +24,12 @@ const answered = (state, filter, answer) => (
 const isOpen = ({rows}) => rows.length > 0;
 
 // A row as it is shown: without a price it carries the city's phone.
-const shownRows = ({rows}, texts) => rows.map(({title, service, url, price}) => ({
+const shownRows = ({rows}, texts) => rows.map(({title, service, url, price, post, row}) => ({
   title,
   service,
   url,
+  post,
+  row,
   amount: price === null ? '' : String(price),
   currency: price === null ? '' : texts.currency,
   noPrice: price === null ? `${texts.noPrice}: ` : '',

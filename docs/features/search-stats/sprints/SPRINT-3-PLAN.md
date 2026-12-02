@@ -47,3 +47,49 @@
 - The focus a pressed link of the list does not take (Safari) is told by the press inside the form, so a chosen suggestion is not recorded twice.
 - A text under three letters or digits is not recorded, where the former gate counted characters.
 - `debouncedRecorder()` keeps its name, by which ARCHITECTURE and the sprint call it.
+
+## Plan — Sprint 3, Step 2: A click on a result is recorded   (status: closed)
+### Branch
+`search-stats/sprint-3-clicks` ← `master`
+### Tasks (ordered)
+- [x] **1. The table.** `Schema` (version 2) creates `{prefix}dovira_search_clicks` beside the first table — level, query text, kind, post, row position (a price row only), time — and `Purge` deletes from both by the one retention. → `feat(search-stats): create a table of clicks on results`
+- [x] **2. The route.** `ClickController`, registered in `inc/rest-api.php`, takes `POST dovira/v1/search-stats/click`: the level and the query by the rules of the record route, one of the kinds `price_page`, `price`, `service`, `page`, `post`, `employee`, `quick_link`, a published post that fits the kind, and the row's position for a price and for nothing else; `ClickRepository` inserts the one row. **Touches shared code — may affect other features:** `inc/rest-api.php` (`core`, `site-search`) → `feat(search-stats): record a click through a public route`
+- [x] **3. The results page and the filters.** `ResultLink` prints what an item is as `data-result-*` attributes on the items of `search.php`, the tiles of the `services` block, the rows of `single-service.php`, `ServiceTile` (only where it is found), `QuickLink` and `PricePageLink`; `recordClicks()` of `record.js` records a followed link of such an item with the page's query, or with a filter's text while it filters; `npm run build`. **Touches shared code — may affect other features:** `search.php`, `single-service.php`, `inc/acf/blocks/services/template.php`, `services-search.js`, `init-service-price-lists.js`, `app.js` (`core`, `site-search`), the three classes (`site-search`), `assets/` (every feature) → `feat(search-stats): record an opened result of the results page and the filters`
+- [x] **4. The suggestions and the other services' list.** The items of the suggestions route name their post and, for a price, their row; `suggestions.js` records a chosen one, and `elsewhere.js` marks its rows so that the price list's listener records them; `npm run build`. **Touches shared code — may affect other features:** `Suggestions.php`, `suggestions.js`, `suggestions-logic.js`, `elsewhere.js`, `elsewhere-logic.js` (`site-search`), `assets/` (every feature) → `feat(search-stats): record a chosen suggestion`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/search-stats/Schema.php`, `Purge.php`, `RecordController.php`, `bootstrap.php`, `ClickController.php`, `ClickRepository.php`, `ResultLink.php` (new); `inc/rest-api.php`
+- `wp-content/themes/dovira/search.php`, `single-service.php`, `inc/acf/blocks/services/template.php`
+- `wp-content/themes/dovira/inc/features/site-search/ServiceTile.php`, `QuickLink.php`, `PricePageLink.php`, `PriceSearch.php`, `Suggestions.php`
+- `wp-content/themes/dovira/source/scripts/features/search-stats/record.js`, `record-logic.js`, `source/scripts/app.js`, `source/scripts/modules/services-search.js`, `init-service-price-lists.js`, `source/scripts/features/site-search/suggestions.js`, `suggestions-logic.js`, `elsewhere.js`, `elsewhere-logic.js`, `assets/**`
+- `wp-content/themes/dovira/tests/Unit/SearchStats/SchemaTest.php`, `PurgeTest.php`, `ClickControllerTest.php` (new), `ResultLinkTest.php` (new); `tests/Unit/SiteSearch/SuggestionsTest.php`, `PricePageLinkTest.php`, `QuickLinkTest.php`, `PriceSearchTest.php`, `EmptyResultsTest.php`; `tests/js/search-stats/record-logic.test.js`, `tests/js/site-search/suggestions-logic.test.js`, `elsewhere-logic.test.js`
+- `docs/DATA-MODEL.md`, `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/features/search-stats/FEATURE.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `SchemaTest` (Theme unit) — both tables are created with every column and key, the second with no column that names a visitor; the version is written once, after both, and not after a failure of either
+- `PurgeTest` (Theme unit) — rows of both tables older than the retention are deleted
+- `ClickControllerTest` (Theme unit) — a click is stored with its normalized query and what was opened, a price with its row; every malformed field, a post that is unpublished or of another kind, and a row where it does not belong are refused and store nothing; a failed insert answers 500
+- `ResultLinkTest` (Theme unit) — an item names its kind and post, and a price its row
+- `record-logic.test.js` (Theme JS unit) — what an item's attributes record; a filter that does not filter yet records no click
+- `suggestions-logic.test.js` (Theme JS unit) — what a chosen suggestion of each group records; «Всі результати» records none
+- `SuggestionsTest`, `PricePageLinkTest`, `QuickLinkTest`, `PriceSearchTest`, `EmptyResultsTest`, `elsewhere-logic.test.js` — their expectations carry the post and the row; a popular service of the empty page names none
+### Docs to update
+- `docs/DATA-MODEL.md` → `{prefix}dovira_search_clicks` (new block), `dovira_search_stats_db_version`; Relations: what `post_id` names (task 1)
+- `docs/features/search-stats/FEATURE.md` → Data, Structure (tasks 1–3), Fit → Depends on / Exposes (tasks 2–4)
+- `docs/ARCHITECTURE.md` → Jobs: the purge (task 1); Flows: a block «Opened result → click row» (task 3)
+- `docs/API.md` → Exposed: the new route (task 2), the suggestions row (task 4)
+- `docs/features/site-search/FEATURE.md` → Fit → Depends on: `search-stats` (task 3)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the suggestions route answers no id of what it suggests → its items get `post` and `row` (task 4)
+- Docs vs reality: mismatch: "a click keeps no address, device, cookie or user" is proven by the table's columns and the stored row, not by a test of its own (Core rule 7)
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/rest-api.php`, `search.php`, `single-service.php`, `inc/acf/blocks/services/template.php`, `services-search.js`, `init-service-price-lists.js`, `app.js`, six classes and modules of `site-search` and the built `assets/` — consuming features: `core`, `site-search`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- A row's position is counted from 1, as in its address, and the index of `PriceRow` stays from 0.
+- A price row is opened by a link inside it, the only ones being its own link and its price page; a plain row of a price list has none.
+- Only a `click` event counts, as in the suggestions; a middle click does not.
+- `price_page` is checked as a `service`, not by its template: a page that left the template since the list was printed is still what was opened.

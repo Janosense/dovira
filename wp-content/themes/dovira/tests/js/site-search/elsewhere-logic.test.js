@@ -6,7 +6,7 @@ const TEXTS = { currency: 'грн', noPrice: 'Дізнатись ціну', phon
 
 const answer = (...items) => ({ groups: items.length > 0 ? [{ name: 'prices', items }] : [], results: '/?s=x' })
 
-const CHIP = { title: 'Чіпування', service: 'Приймальне відділення', price: 600, url: '/services/x/#price-kharkiv-1' }
+const CHIP = { title: 'Чіпування', service: 'Приймальне відділення', price: 600, url: '/services/x/#price-kharkiv-1', post: 18, row: 1 }
 
 describe('what the other services have', () => {
   it('is not asked for while the filter keeps a row here or looks for nothing', () => {
@@ -36,6 +36,12 @@ describe('what the other services have', () => {
 
   it('shows nothing when the other services have nothing either', () => {
     expect(isOpen(answered(typed(initial, 'паспорт'), 'паспорт', answer()))).toBe(false)
+  })
+
+  it('names the row each item is', () => {
+    const [row] = shownRows(answered(typed(initial, 'чіпування'), 'чіпування', answer(CHIP)), TEXTS)
+
+    expect(row).toMatchObject({ url: '/services/x/#price-kharkiv-1', post: 18, row: 1 })
   })
 
   it('carries the city\'s phone instead of a missing price', () => {

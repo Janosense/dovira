@@ -12,11 +12,12 @@ import {
   moved,
   openedByEnter,
   recordOf,
+  resultOf,
   finished,
   leftRecordOf,
   groupsOf,
 } from '@scripts/features/site-search/suggestions-logic';
-import {recordSearch, onHidden} from '@scripts/features/search-stats/record';
+import {recordSearch, recordClick, onHidden} from '@scripts/features/search-stats/record';
 
 // The route is asked once the text has rested this long.
 const PAUSE_MS = 250;
@@ -237,10 +238,12 @@ const initBox = (box) => {
       return;
     }
 
-    const record = recordOf(state, Number(link.dataset.place));
+    const place = Number(link.dataset.place);
+    const record = recordOf(state, place);
 
     if (record) {
       recordSearch('site', record.query, undefined, record.results);
+      recordClick('site', record.query, resultOf(state, place));
     }
 
     // The link may lead to the page that is open.

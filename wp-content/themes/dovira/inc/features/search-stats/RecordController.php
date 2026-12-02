@@ -62,16 +62,10 @@ final class RecordController extends WP_REST_Controller {
 			return self::refusal( 'search_stats_invalid_level', __( 'The level must be site, services or service.', 'dovira' ) );
 		}
 
-		$query      = is_string( $params['query'] ?? null ) ? Normalizer::normalize( $params['query'] ) : '';
-		$min_length = self::LEVEL_SITE === $level ? self::MIN_LENGTH_SITE : self::MIN_LENGTH_FILTER;
-		$length     = mb_strlen( $query );
+		$query = self::query( $level, $params['query'] ?? null );
 
-		if ( $length < $min_length || $length > self::MAX_LENGTH ) {
-			return self::refusal(
-				'search_stats_invalid_query',
-				/* translators: 1: minimum length, 2: maximum length */
-				sprintf( __( 'The query must be a text of %1$d to %2$d characters.', 'dovira' ), $min_length, self::MAX_LENGTH )
-			);
+		if ( is_wp_error( $query ) ) {
+			return $query;
 		}
 
 		$context_id = 0;
@@ -100,6 +94,28 @@ final class RecordController extends WP_REST_Controller {
 	}
 
 	/**
+	 * What was searched, normalized and of a length its level allows, or the
+	 * refusal; a click is validated by the same rule.
+	 *
+	 * @param mixed $query As the JSON body carries it; only a string passes.
+	 */
+	public static function query( string $level, mixed $query ): string|WP_Error {
+		$query      = is_string( $query ) ? Normalizer::normalize( $query ) : '';
+		$min_length = self::LEVEL_SITE === $level ? self::MIN_LENGTH_SITE : self::MIN_LENGTH_FILTER;
+		$length     = mb_strlen( $query );
+
+		if ( $length < $min_length || $length > self::MAX_LENGTH ) {
+			return self::refusal(
+				'search_stats_invalid_query',
+				/* translators: 1: minimum length, 2: maximum length */
+				sprintf( __( 'The query must be a text of %1$d to %2$d characters.', 'dovira' ), $min_length, self::MAX_LENGTH )
+			);
+		}
+
+		return $query;
+	}
+
+	/**
 	 * @param mixed $context_id As the JSON body carries it; only an integer passes.
 	 */
 	private static function is_context( string $level, $context_id ): bool {
@@ -115,7 +131,7 @@ final class RecordController extends WP_REST_Controller {
 		return self::LEVEL_SERVICE !== $level || 'service' === get_post_type( $context_id );
 	}
 
-	private static function refusal( string $code, string $message ): WP_Error {
+	public static function refusal( string $code, string $message ): WP_Error {
 		return new WP_Error( $code, $message, [ 'status' => 400 ] );
 	}
 }

@@ -58,6 +58,7 @@ final class RecordControllerTest extends TestCase {
 		$GLOBALS['wpdb'] = $this->wpdb;
 
 		Functions\stubTranslationFunctions();
+		Functions\when( 'is_wp_error' )->alias( static fn ( $thing ): bool => $thing instanceof WP_Error );
 		Functions\when( 'wp_is_json_media_type' )->alias( static fn ( string $type ): bool => 'application/json' === $type );
 		Functions\when( 'get_post_status' )->alias( static fn ( $id ) => self::POSTS[ $id ][0] ?? false );
 		Functions\when( 'get_post_type' )->alias( static fn ( $id ) => self::POSTS[ $id ][1] ?? false );

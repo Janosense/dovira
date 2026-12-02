@@ -103,7 +103,7 @@ final class Suggestions {
 	/**
 	 * The pages found by their own title or through a found row that names them.
 	 *
-	 * @return list<array{title: string, service: string, price: int|float|null, is_from: bool, url: string}>
+	 * @return list<array{title: string, service: string, price: int|float|null, is_from: bool, url: string, post: int}>
 	 */
 	private function price_pages(): array {
 		$named = array_map( static fn( PriceRow $row ): int => $row->price_page, $this->found );
@@ -133,6 +133,7 @@ final class Suggestions {
 				'price'   => $price,
 				'is_from' => null !== $price && $price_page->has_several(),
 				'url'     => $link->url,
+				'post'    => $link->id,
 			];
 		}
 
@@ -141,7 +142,7 @@ final class Suggestions {
 
 	/**
 	 * @param int $outside The service whose rows are left out; 0 for none.
-	 * @return list<array{title: string, service: string, price: int|float|null, url: string}>
+	 * @return list<array{title: string, service: string, price: int|float|null, url: string, post: int, row: int}> `row` is the row's place in the price list of its service, from 1.
 	 */
 	private function prices( int $outside = 0 ): array {
 		return array_map(
@@ -153,6 +154,8 @@ final class Suggestions {
 					'service' => $shown['service'],
 					'price'   => $shown['price'],
 					'url'     => PriceRowAddress::of( $row ),
+					'post'    => $row->post_id,
+					'row'     => $row->index + 1,
 				];
 			},
 			array_values( array_filter( $this->found, static fn( PriceRow $row ): bool => $row->post_id !== $outside ) )
@@ -164,7 +167,7 @@ final class Suggestions {
 	 * found rows first. Only services without a parent: a page below one is
 	 * not a service of its own.
 	 *
-	 * @return list<array{title: string, count: int, url: string}> `url` is at the first found row, when there is one.
+	 * @return list<array{title: string, count: int, url: string, post: int}> `url` is at the first found row, when there is one.
 	 */
 	private function services(): array {
 		$items = [];
@@ -182,6 +185,7 @@ final class Suggestions {
 				'title' => (string) $service->post_title,
 				'count' => count( $rows ),
 				'url'   => [] === $rows ? (string) get_permalink( $service->ID ) : PriceRowAddress::of( $rows[0] ),
+				'post'  => (int) $service->ID,
 			];
 		}
 

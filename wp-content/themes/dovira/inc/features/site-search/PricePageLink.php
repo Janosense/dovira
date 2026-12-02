@@ -2,17 +2,21 @@
 
 namespace dovira\SiteSearch;
 
+use dovira\SearchStats\ResultLink;
+
 /**
  * The published price page a price row names, as the row links to it.
  */
 final class PricePageLink {
 
 	/**
+	 * @param int    $id     The page.
 	 * @param string $url    The page's address.
 	 * @param string $title  The page's title.
 	 * @param Title  $titles The page's titles in both languages, for the matching rule.
 	 */
 	private function __construct(
+		public readonly int $id,
 		public readonly string $url,
 		public readonly string $title,
 		public readonly Title $titles,
@@ -40,6 +44,7 @@ final class PricePageLink {
 		];
 
 		return new self(
+			$page_id,
 			(string) get_permalink( $page_id ),
 			$names[ $lang ],
 			new Title( $names[ PriceRows::SOURCE ], $names[ PriceRows::COPY ] )
@@ -54,8 +59,9 @@ final class PricePageLink {
 	/** The link under a row. */
 	public function html(): string {
 		return sprintf(
-			'<a href="%s" class="price-page-link">%s <span aria-hidden="true">→</span></a>',
+			'<a href="%s" class="price-page-link"%s>%s <span aria-hidden="true">→</span></a>',
 			esc_url( $this->url ),
+			ResultLink::attributes( ResultLink::PRICE_PAGE, $this->id ),
 			esc_html( $this->title )
 		);
 	}

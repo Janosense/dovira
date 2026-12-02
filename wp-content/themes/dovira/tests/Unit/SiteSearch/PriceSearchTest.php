@@ -30,6 +30,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceSearch.php'
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultsCount.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * A service of the Kharkiv (term 4) and Kyiv (term 3) installs, searched on each.
@@ -105,6 +106,7 @@ final class PriceSearchTest extends TestCase {
 			'price'       => 4000,
 			'phone'       => '',
 			'service_id'  => 60,
+			'index'       => 0,
 			'address'     => 'https://dovira.vet/p60/#price-kharkiv-1',
 		];
 

@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-02 · Search-stats 3.2 was closed while the local `wp_dovira_search_clicks` held no row after the build's own seven: items 2–5 of `verification/sprint-3/step-2.md` (the clicks of the results page, the suggestions, the filters and the quick-link card) are still to be seen once, before the deploy.
 - 2026-12-01 · Search-stats 3.1 was closed while the local table held no row after the build's own: items 2.5, 2.6, 6 and 7 of `verification/sprint-3/step-1.md` (another browser tab, the report's *Preview*) are still to be seen once, before the deploy.
 - 2026-12-01 · After the next deploy to an install whose price lists have two city tabs, a filter query of a price list is recorded with the number of rows of the open tab; and a suggestion chosen in Safari gives one row.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Nothing found`, `Try another word or call us: …` and `Popular services` («Нічого не знайшли», «Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.», «Найпопулярніші послуги») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
@@ -36,7 +37,6 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone`, `%d price for your query`, `%d prices for your query (2–4)`, `%d prices for your query` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
-- 2026-12-01 · Search-stats 3.2 changes the same two filter modules as site-search 5.2 and keeps its work.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
 - 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
@@ -54,6 +54,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-02 — [search-stats] Sprint 3 Step 2 — A click on a result is recorded
+- **Changed:** `Schema` (version 2) creates `{prefix}dovira_search_clicks` — level, query, kind, post, row position, time, nothing about the visitor — and `Purge` deletes old rows of both tables. `POST dovira/v1/search-stats/click` (`ClickController`, `ClickRepository`) stores one opened result; `ResultLink` marks the items of the results page, the services list, the price lists, `ServiceTile`, `QuickLink` and `PricePageLink`, and `record.js` sends a followed link with the page's query or a filter's text. The suggestions route names each item's post and row, and a chosen suggestion and a row of the other services' list are recorded.
+- **Decisions:** —
+- **Shared code:** `inc/rest-api.php`, `search.php`, `single-service.php`, `inc/acf/blocks/services/template.php`, `services-search.js`, `init-service-price-lists.js` (`core`, `site-search`); `ServiceTile.php`, `QuickLink.php`, `PricePageLink.php`, `PriceSearch.php`, `Suggestions.php`, `suggestions.js`, `suggestions-logic.js`, `elsewhere.js`, `elsewhere-logic.js` (`site-search`); the built `assets/` (`core`, `site-search`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the items of this step's guide that left no trace; closed the item about the two filter modules shared with site-search 5.2.
 
 ## 2026-12-01 — [search-stats] Sprint 3 Step 1 — A filter query is recorded when the person leaves the field
 - **Changed:** `debouncedRecorder()` sends a filter's text on blur or when the page is hidden, once per text, with the number of items the filter left (`record-logic.js` decides); the route stores `results` for all three levels, optionally for the filters. A header text whose suggestions were shown and left without a choice is recorded once with their number (`leftRecordOf()`), and `Repository::top()` marks "nothing found" for the header search only.

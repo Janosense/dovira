@@ -1,4 +1,4 @@
-import {debouncedRecorder} from '@scripts/features/search-stats/record';
+import {debouncedRecorder, recordFilterClicks} from '@scripts/features/search-stats/record';
 import {filterOf, isKept} from '@scripts/features/site-search/filter-logic';
 
 const servicesSearch = () => {
@@ -13,6 +13,9 @@ const servicesSearch = () => {
 
         return [...services].filter((service) => isKept(service.dataset.search, filter)).length;
       });
+
+      // And which of the services left is opened.
+      document.querySelectorAll('.services__list').forEach((list) => recordFilterClicks(list, 'services', input));
 
       input.addEventListener('input', (evt) => {
         if (input.value.length > 0) {

@@ -26,6 +26,7 @@ final class PurgeTest extends TestCase {
 	private const NOW = 1790164800;
 
 	private const DELETE = 'DELETE FROM wp_dovira_search_queries WHERE created_at < %s';
+	private const DELETE_CLICKS = 'DELETE FROM wp_dovira_search_clicks WHERE created_at < %s';
 
 	private WpdbDouble $wpdb;
 
@@ -44,9 +45,15 @@ final class PurgeTest extends TestCase {
 	public function test_the_default_retention_deletes_rows_older_than_90_days(): void {
 		Purge::run( self::NOW );
 
-		$this->assertSame( [ [ self::DELETE, [ '2026-06-25 12:00:00' ] ] ], $this->wpdb->prepared );
 		$this->assertSame(
-			[ "DELETE FROM wp_dovira_search_queries WHERE created_at < '2026-06-25 12:00:00'" ],
+			[ [ self::DELETE, [ '2026-06-25 12:00:00' ] ], [ self::DELETE_CLICKS, [ '2026-06-25 12:00:00' ] ] ],
+			$this->wpdb->prepared
+		);
+		$this->assertSame(
+			[
+				"DELETE FROM wp_dovira_search_queries WHERE created_at < '2026-06-25 12:00:00'",
+				"DELETE FROM wp_dovira_search_clicks WHERE created_at < '2026-06-25 12:00:00'",
+			],
 			$this->wpdb->queries
 		);
 	}
@@ -84,7 +91,7 @@ final class PurgeTest extends TestCase {
 
 		Purge::run( self::NOW );
 
-		$this->assertSame( [ [ self::DELETE, [ $cutoff ] ] ], $this->wpdb->prepared );
+		$this->assertSame( [ [ self::DELETE, [ $cutoff ] ], [ self::DELETE_CLICKS, [ $cutoff ] ] ], $this->wpdb->prepared );
 	}
 
 	public function test_schedule_registers_the_daily_event_when_absent(): void {

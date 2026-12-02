@@ -1,25 +1,27 @@
-// Feature search-stats: sends each search to the one route that records it
+// Feature search-stats: sends each search, and each click on what it found, to
+// the route that records it
 // (docs/features/search-stats/FEATURE.md). The text goes as typed; the server
 // normalizes and validates it.
-import {left} from '@scripts/features/search-stats/record-logic';
+import {left, resultOf, filteringText} from '@scripts/features/search-stats/record-logic';
 
-const ENDPOINT = '/wp-json/dovira/v1/search-stats/record';
+const SEARCHES = '/wp-json/dovira/v1/search-stats/record';
+const CLICKS = '/wp-json/dovira/v1/search-stats/click';
 
-// JSON.stringify drops undefined keys: the site search sends no `context_id`.
-// Nothing reads the answer, and a failure is silent — recording never disturbs
-// the page.
-const recordSearch = (level, query, contextId, results) => {
-  const body = JSON.stringify({level, query, context_id: contextId, results});
+// JSON.stringify drops undefined keys: the site search sends no `context_id`,
+// and only a price a `row`. Nothing reads the answer, and a failure is silent —
+// recording never disturbs the page.
+const post = (endpoint, data) => {
+  const body = JSON.stringify(data);
   let sent = false;
 
   try {
-    sent = navigator.sendBeacon(ENDPOINT, new Blob([body], {type: 'application/json'}));
+    sent = navigator.sendBeacon(endpoint, new Blob([body], {type: 'application/json'}));
   } catch (error) {
     sent = false;
   }
 
   if (!sent) {
-    fetch(ENDPOINT, {
+    fetch(endpoint, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body,
@@ -28,13 +30,45 @@ const recordSearch = (level, query, contextId, results) => {
   }
 };
 
+const recordSearch = (level, query, contextId, results) => {
+  post(SEARCHES, {level, query, context_id: contextId, results});
+};
+
+// What was opened: its kind, its post and, for a price, its row.
+const recordClick = (level, query, result) => {
+  post(CLICKS, {level, query, kind: result.kind, post_id: result.post, row: result.row});
+};
+
+// Records each followed link of a found item inside the element. `queryOf`
+// gives the text that led to it, or null when nothing is searched there.
+const recordClicks = (element, level, queryOf) => {
+  element.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    const item = link ? link.closest('[data-result-kind]') : null;
+    const query = item && element.contains(item) ? queryOf() : null;
+
+    if (query !== null) {
+      recordClick(level, query, resultOf(item.dataset));
+    }
+  });
+};
+
+// The same inside the list a filter narrows.
+const recordFilterClicks = (element, level, input) => {
+  recordClicks(element, level, () => filteringText(input.value));
+};
+
 // The header search: search.php prints the query and how many results it lists
-// on the results section; sent once per results page, never for an empty query.
+// on the results section; sent once per results page, never for an empty query,
+// and then what is opened there.
 const recordSiteSearch = () => {
   const section = document.querySelector('[data-search-stats-query]');
 
   if (section && section.dataset.searchStatsQuery.trim() !== '') {
-    recordSearch('site', section.dataset.searchStatsQuery, undefined, Number(section.dataset.searchStatsResults));
+    const query = section.dataset.searchStatsQuery;
+
+    recordSearch('site', query, undefined, Number(section.dataset.searchStatsResults));
+    recordClicks(section, 'site', () => query);
   }
 };
 
@@ -73,4 +107,4 @@ const debouncedRecorder = (input, level, contextId, countLeft) => {
   });
 };
 
-export {recordSearch, recordSiteSearch, onHidden, debouncedRecorder}
+export {recordSearch, recordClick, recordSiteSearch, recordFilterClicks, onHidden, debouncedRecorder}

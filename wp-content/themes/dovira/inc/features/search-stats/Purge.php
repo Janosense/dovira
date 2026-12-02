@@ -3,7 +3,7 @@
 namespace dovira\SearchStats;
 
 /**
- * Deletes recorded searches older than the retention period, once a day from
+ * Deletes recorded searches and clicks older than the retention period, once a day from
  * WP-Cron — the only delete the feature does, never from a public request.
  */
 final class Purge {
@@ -35,8 +35,9 @@ final class Purge {
 
 		$now    = $now ?? time();
 		$cutoff = gmdate( 'Y-m-d H:i:s', $now - self::retention_days() * DAY_IN_SECONDS );
-		$table  = Schema::table_name();
 
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $cutoff ) );
+		foreach ( [ Schema::table_name(), Schema::clicks_table_name() ] as $table ) {
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $cutoff ) );
+		}
 	}
 }

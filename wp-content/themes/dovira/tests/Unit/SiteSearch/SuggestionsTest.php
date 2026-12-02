@@ -31,6 +31,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Suggestions.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
  * The Kharkiv install (term 4). The services 60 and 70 have the Russian copies
@@ -151,20 +152,20 @@ final class SuggestionsTest extends TestCase {
 	public function test_a_price_page_is_suggested_by_its_title_or_a_found_row_with_its_price(): void {
 		self::no_limit();
 
-		$page = [ 'title' => 'Планова операція', 'service' => 'Репродуктологія', 'price' => 4000, 'is_from' => false, 'url' => 'https://dovira.vet/p500/' ];
+		$page = [ 'title' => 'Планова операція', 'service' => 'Репродуктологія', 'price' => 4000, 'is_from' => false, 'url' => 'https://dovira.vet/p500/', 'post' => 500 ];
 
 		$this->assertSame( [ $page ], self::find( 'планова' )['price_pages'], 'By its title.' );
 		$this->assertSame(
 			[
 				$page,
-				[ 'title' => 'Стерилізація собаки', 'service' => 'Репродуктологія', 'price' => 4200, 'is_from' => true, 'url' => 'https://dovira.vet/p501/' ],
-				[ 'title' => 'Стерилізація за записом', 'service' => 'Ендоскопія', 'price' => null, 'is_from' => false, 'url' => 'https://dovira.vet/p502/' ],
+				[ 'title' => 'Стерилізація собаки', 'service' => 'Репродуктологія', 'price' => 4200, 'is_from' => true, 'url' => 'https://dovira.vet/p501/', 'post' => 501 ],
+				[ 'title' => 'Стерилізація за записом', 'service' => 'Ендоскопія', 'price' => null, 'is_from' => false, 'url' => 'https://dovira.vet/p502/', 'post' => 502 ],
 			],
 			self::find( 'стерилізація' )['price_pages'],
 			'Through a row, with the lowest of several prices, and with none.'
 		);
 		$this->assertSame(
-			[ [ 'title' => 'Плановая операция', 'service' => 'Репродуктология', 'price' => 4000, 'is_from' => false, 'url' => 'https://dovira.vet/p600/' ] ],
+			[ [ 'title' => 'Плановая операция', 'service' => 'Репродуктология', 'price' => 4000, 'is_from' => false, 'url' => 'https://dovira.vet/p600/', 'post' => 600 ] ],
 			self::find( 'стерилізація', 'ru' )['price_pages'],
 			'In the language of the page, with the Ukrainian rows\' price.'
 		);
@@ -182,21 +183,21 @@ final class SuggestionsTest extends TestCase {
 
 	public function test_a_row_without_a_price_here_carries_no_amount(): void {
 		$this->assertSame(
-			[ [ 'title' => 'Стерилізація за оглядом', 'service' => 'Репродуктологія', 'price' => null, 'url' => 'https://dovira.vet/p70/#price-kharkiv-4' ] ],
+			[ [ 'title' => 'Стерилізація за оглядом', 'service' => 'Репродуктологія', 'price' => null, 'url' => 'https://dovira.vet/p70/#price-kharkiv-4', 'post' => 70, 'row' => 4 ] ],
 			self::find( 'за оглядом' )['prices']
 		);
 	}
 
 	public function test_a_service_is_suggested_by_its_title_or_its_rows_and_leads_to_the_first_of_them(): void {
 		$this->assertSame(
-			[ [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/p60/' ] ],
+			[ [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/p60/', 'post' => 60 ] ],
 			self::find( 'эндоскопия' )['services'],
 			'By its title in the other language, without a row.'
 		);
 		$this->assertSame(
 			[
-				[ 'title' => 'Репродуктологія', 'count' => 4, 'url' => 'https://dovira.vet/p70/#price-kharkiv-1' ],
-				[ 'title' => 'Ендоскопія', 'count' => 1, 'url' => 'https://dovira.vet/p60/#price-kharkiv-2' ],
+				[ 'title' => 'Репродуктологія', 'count' => 4, 'url' => 'https://dovira.vet/p70/#price-kharkiv-1', 'post' => 70 ],
+				[ 'title' => 'Ендоскопія', 'count' => 1, 'url' => 'https://dovira.vet/p60/#price-kharkiv-2', 'post' => 60 ],
 			],
 			self::find( 'стерилізація' )['services'],
 			'Those with more rows first; a page below a service is not one.'

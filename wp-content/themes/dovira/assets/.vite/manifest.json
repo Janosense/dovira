@@ -17,7 +17,7 @@
     ]
   },
   "source/main.js": {
-    "file": "main.s1mr1VOS.js",
+    "file": "main.8DrNZLSC.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -56,7 +56,7 @@
     ]
   },
   "source/scripts/features/search-stats/record.js": {
-    "file": "_chunk.Dpdk9gSU.js",
+    "file": "_chunk.HPWGVc0i.js",
     "name": "record",
     "src": "source/scripts/features/search-stats/record.js",
     "isDynamicEntry": true
@@ -71,7 +71,7 @@
     ]
   },
   "source/scripts/features/site-search/elsewhere.js": {
-    "file": "_chunk.CJjbVJU9.js",
+    "file": "_chunk.DnxOq9Ho.js",
     "name": "elsewhere",
     "src": "source/scripts/features/site-search/elsewhere.js",
     "isDynamicEntry": true,
@@ -89,7 +89,7 @@
     ]
   },
   "source/scripts/features/site-search/suggestions.js": {
-    "file": "_chunk.DhPwL8rM.js",
+    "file": "_chunk.DIm5wT2o.js",
     "name": "suggestions",
     "src": "source/scripts/features/site-search/suggestions.js",
     "isDynamicEntry": true,
@@ -116,7 +116,7 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/init-service-price-lists.js": {
-    "file": "_chunk.BnBFZ0GO.js",
+    "file": "_chunk.SQHTkp4P.js",
     "name": "init-service-price-lists",
     "src": "source/scripts/modules/init-service-price-lists.js",
     "isDynamicEntry": true,
@@ -138,7 +138,7 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/services-search.js": {
-    "file": "_chunk.C4f9Prz0.js",
+    "file": "_chunk.CWSEofXq.js",
     "name": "services-search",
     "src": "source/scripts/modules/services-search.js",
     "isDynamicEntry": true,

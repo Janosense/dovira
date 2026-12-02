@@ -94,7 +94,7 @@ final class SuggestionsControllerTest extends TestCase {
 	}
 
 	public function test_a_query_is_answered_with_the_groups_and_the_results_address(): void {
-		$service = [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/services/endoscopy/' ];
+		$service = [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/services/endoscopy/', 'post' => 60 ];
 
 		$this->assertSame(
 			[
