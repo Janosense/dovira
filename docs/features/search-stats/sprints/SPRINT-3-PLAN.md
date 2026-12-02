@@ -93,3 +93,32 @@ none
 - A price row is opened by a link inside it, the only ones being its own link and its price page; a plain row of a price list has none.
 - Only a `click` event counts, as in the suggestions; a middle click does not.
 - `price_page` is checked as a `service`, not by its template: a page that left the template since the list was printed is still what was opened.
+
+## Plan — Sprint 3, Step 3: The weekly «шукали й не знайшли» block   (status: approved, in progress)
+### Branch
+`search-stats/sprint-3-weekly` ← `master`
+### Tasks (ordered)
+- [x] **1. The week's list.** `Periods` gains the seven whole local days that end at today's midnight and whether a moment falls on a given ISO weekday in the site's zone; `Repository::not_found()` reads the header-search queries of a period whose every search found nothing (`MAX(results) = 0`), by count, then by the latest search, at most twenty; `Stats::build()` reads it only on the weekday of the filter `dovira_search_stats_not_found_weekday` (ISO 1–7, Monday by default, anything else Monday), and `SearchStats` carries it as a seventh list. → `feat(search-stats): read the week's queries that found nothing`
+- [ ] **2. The block.** `Renderer::blocks()` adds, after the three search blocks, «🕳 <b>Шукали й не знайшли за тиждень</b>» with the rows `{n}. {query} — {count}`, the same cut and escaping of a query, and no block for an empty list. → `feat(search-stats): add the weekly «шукали й не знайшли» block to the report`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/search-stats/Periods.php`, `Repository.php`, `Stats.php`, `SearchStats.php`, `Renderer.php`
+- `wp-content/themes/dovira/tests/Unit/SearchStats/PeriodsTest.php`, `RepositoryNotFoundTest.php` (new), `StatsTest.php`, `RendererTest.php`
+- `docs/features/search-stats/FEATURE.md`, `docs/ARCHITECTURE.md`
+### Tests to write
+- `PeriodsTest` (Theme unit) — the week is the seven local days before the report's day, across a clock change; the weekday is the site zone's, not UTC's
+- `RepositoryNotFoundTest` (Theme unit) — the query reads the header search of the period, keeps only queries whose every search found nothing, orders by count then the latest search and holds at most twenty; rows become the list in the order given
+- `StatsTest` (Theme unit) — the week's list is read only on the filter's weekday, Monday by default, and an invalid value means Monday; on another day it is empty and not queried
+- `RendererTest` (Theme unit) — the weekly block comes after the three search blocks in the template's shape, with a long query cut and values escaped; an empty list adds no block
+### Docs to update
+- `docs/features/search-stats/FEATURE.md` → Scope, UI (the template gains the weekly block), Fit → Exposes (the filter `dovira_search_stats_not_found_weekday`), Structure (`Periods` … row)
+- `docs/ARCHITECTURE.md` → Flows block «Daily report → search blocks»
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none

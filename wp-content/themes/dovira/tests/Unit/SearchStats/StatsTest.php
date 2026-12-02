@@ -29,8 +29,13 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/Stats.php';
  */
 final class StatsTest extends TestCase {
 
-	/** 2026-09-23 12:00:00 UTC, 15:00 in Kyiv. */
+	/** 2026-09-23 12:00:00 UTC, 15:00 in Kyiv, a Wednesday. */
 	private const NOW = 1790164800;
+
+	/** 2026-09-21 12:00:00 UTC, 15:00 in Kyiv, a Monday. */
+	private const MONDAY = 1789992000;
+
+	private const NOT_FOUND = "SELECT query_text, COUNT(*) AS n, MAX(created_at) AS last_at FROM wp_dovira_search_queries WHERE level = 'site' AND created_at >= '2026-09-13 21:00:00' AND created_at < '2026-09-20 21:00:00' GROUP BY query_text HAVING MAX(results) = 0 ORDER BY n DESC, last_at DESC LIMIT 20";
 
 	private WpdbDouble $wpdb;
 
@@ -101,8 +106,42 @@ final class StatsTest extends TestCase {
 	public function test_an_empty_table_gives_six_empty_lists(): void {
 		$stats = Stats::build( self::NOW );
 
-		$this->assertEquals( new SearchStats( [], [], [], [], [], [] ), $stats );
+		$this->assertEquals( new SearchStats( [], [], [], [], [], [], [] ), $stats );
 		$this->assertCount( 6, $this->wpdb->selected, 'six queries even when there is nothing to find' );
+	}
+
+	public function test_on_monday_the_weeks_queries_that_found_nothing_are_read_last(): void {
+		$this->wpdb->results = [ [], [], [], [], [], [], [ (object) [ 'query_text' => 'груминг', 'n' => '3', 'last_at' => '2026-09-19 09:00:00' ] ] ];
+
+		$stats = Stats::build( self::MONDAY );
+
+		$this->assertCount( 7, $this->wpdb->selected );
+		$this->assertSame( self::NOT_FOUND, $this->wpdb->selected[6] );
+		$this->assertEquals( [ new TopQuery( 'груминг', 0, 3, true ) ], $stats->not_found_week );
+	}
+
+	public function test_on_another_day_the_week_is_not_read(): void {
+		$stats = Stats::build( self::NOW );
+
+		$this->assertCount( 6, $this->wpdb->selected );
+		$this->assertSame( [], $stats->not_found_week );
+	}
+
+	public function test_the_filter_names_the_day(): void {
+		Functions\when( 'apply_filters' )->justReturn( 3 );
+
+		Stats::build( self::NOW );
+		$this->assertCount( 7, $this->wpdb->selected, 'Wednesday, as the filter names' );
+
+		Stats::build( self::MONDAY );
+		$this->assertCount( 13, $this->wpdb->selected, 'no week on Monday then' );
+	}
+
+	public function test_a_day_out_of_range_means_monday(): void {
+		foreach ( [ 0, 8, '3', null ] as $value ) {
+			Functions\when( 'apply_filters' )->justReturn( $value );
+			$this->assertSame( 1, Stats::weekday(), var_export( $value, true ) );
+		}
 	}
 
 	private function row( string $query_text, string $context_id = '0', string $n = '1', ?string $max_results = null ): \stdClass {
