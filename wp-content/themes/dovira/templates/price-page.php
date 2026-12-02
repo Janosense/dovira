@@ -18,11 +18,13 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		<div class="wrapper">
 			<ul class="breadcrumbs__list">
 				<li class="breadcrumbs__item">
-					<a href="<?= esc_url( pll_home_url( $language ) ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Home' ); ?></a>
+					<a href="<?= esc_url( pll_home_url( $language ) ); ?>"
+					   class="breadcrumbs__link"><?= dovira_translate_string( 'Home' ); ?></a>
 				</li>
 				<?php if ( $services_page_id > 0 ) : ?>
 					<li class="breadcrumbs__item">
-						<a href="<?= esc_url( get_permalink( $services_page_id ) ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
+						<a href="<?= esc_url( get_permalink( $services_page_id ) ); ?>"
+						   class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
 					</li>
 				<?php endif; ?>
 				<?php if ( ! empty( $post->post_parent ) ) : ?>
@@ -49,7 +51,8 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		$picture    = dovira_get_acf_field( 'picture' );
 		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'price-page__booking' ); ?>
 		<!-- PRICE PAGE start -->
-		<section class="price-page__hero <?php if ( empty( $picture ) ) : ?>price-page__hero--no-picture<?php endif; ?>">
+		<section
+			class="price-page__hero <?php if ( empty( $picture ) ) : ?>price-page__hero--no-picture<?php endif; ?>">
 			<div class="wrapper price-page__wrapper">
 				<div class="price-page__info">
 					<h1 class="heading heading--h3"><?php the_title(); ?></h1>
@@ -72,8 +75,10 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 					<?php elseif ( null !== $booked ) : ?>
 						<div class="price-page__price">
 							<div>
-								<p class="price-page__no-price"><?= esc_html( dovira_translate_string( 'Get a price' ) ); ?>:</p>
-								<div class="price-page__amount price-page__amount--phone"><?= esc_html( $booked['phone'] ); ?></div>
+								<p class="price-page__no-price"><?= esc_html( dovira_translate_string( 'Get a price' ) ); ?>
+									:</p>
+								<div
+									class="price-page__amount price-page__amount--phone"><?= esc_html( $booked['phone'] ); ?></div>
 							</div>
 						</div>
 					<?php endif; ?>
@@ -97,7 +102,8 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 						<div class="price-page__actions">
 							<?= $button; ?>
 							<?php if ( '' !== $phone ) : ?>
-								<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ); ?>" class="button button--black-border"><?= esc_html( $phone ); ?></a>
+								<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ); ?>"
+								   class="button button--black-border"><?= esc_html( $phone ); ?></a>
 							<?php endif; ?>
 						</div>
 					<?php endif; ?>
@@ -111,33 +117,40 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 			</div>
 		</section>
 		<?php if ( $price_page->has_several() ) : ?>
-			<section class="price-page__table">
-				<div class="wrapper">
-					<h2 class="heading heading--h5 price-page__subheading"><?= esc_html( dovira_translate_string( 'Prices' ) ); ?>:</h2>
-					<ul class="price-page__rows">
-						<?php foreach ( $price_page->rows as $row ) : ?>
-							<li class="sub-service price-page__row">
-								<h3 class="heading heading--h6"><?= esc_html( $row['title'] ); ?></h3>
-								<div class="sub-service__price">
-									<span class="sub-service__price-city"><?= esc_html( $row['city'] ); ?></span>
-									<?php if ( null === $row['price'] ) : ?>
-										<div class="sub-service__price-empty"><?= esc_html( dovira_translate_string( 'Get a price' ) ); ?>:
-											<span><?= esc_html( $row['phone'] ); ?></span></div>
-									<?php else : ?>
-										<div class="sub-service__price-amount">
-											<?= esc_html( $row['price'] ); ?>
-											<span><?= esc_html( dovira_translate_string( 'UAH' ) ); ?></span>
-										</div>
-									<?php endif; ?>
-								</div>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			</section>
-		<?php endif; ?>
+		<section class="price-page__table">
+			<div class="wrapper">
+				<h2 class="heading heading--h5 price-page__subheading"><?= esc_html( dovira_translate_string( 'Prices' ) ); ?>
+					:</h2>
+				<ul class="price-page__rows">
+					<?php foreach ( $price_page->rows as $row ) : ?>
+						<li class="sub-service price-page__row">
+							<h3 class="heading heading--h6"><?= esc_html( $row['title'] ); ?></h3>
+							<div class="sub-service__price">
+								<span class="sub-service__price-city"><?= esc_html( $row['city'] ); ?></span>
+								<?php if ( null === $row['price'] ) : ?>
+									<div
+										class="sub-service__price-empty"><?= esc_html( dovira_translate_string( 'Get a price' ) ); ?>
+										:
+										<span><?= esc_html( $row['phone'] ); ?></span></div>
+								<?php else : ?>
+									<div class="sub-service__price-amount">
+										<?= esc_html( $row['price'] ); ?>
+										<span><?= esc_html( dovira_translate_string( 'UAH' ) ); ?></span>
+									</div>
+								<?php endif; ?>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
 		<!-- PRICE PAGE end -->
-		<?php the_content(); ?>
+		<section class="article">
+			<div class="wrapper article__wrapper">
+				<?php the_content(); ?>
+			</div>
+		</section>
 	<?php endwhile; ?>
 </main>
 
