@@ -48,7 +48,7 @@
 - A text under three letters or digits is not recorded, where the former gate counted characters.
 - `debouncedRecorder()` keeps its name, by which ARCHITECTURE and the sprint call it.
 
-## Plan — Sprint 3, Step 2: A click on a result is recorded   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 2: A click on a result is recorded   (status: closed)
 ### Branch
 `search-stats/sprint-3-clicks` ← `master`
 ### Tasks (ordered)
