@@ -52,7 +52,7 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'price-page__booking' ); ?>
 		<!-- PRICE PAGE start -->
 		<section
-			class="price-page__hero <?php if ( empty( $picture ) ) : ?>price-page__hero--no-picture<?php endif; ?>">
+			class="price-page__hero">
 			<div class="wrapper price-page__wrapper">
 				<div class="price-page__info">
 					<h1 class="heading heading--h3"><?php the_title(); ?></h1>
@@ -65,8 +65,8 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 								<?php if ( $price_page->has_several() ) : ?>
 									<small><?= esc_html( dovira_translate_string( 'from' ) ); ?></small>
 								<?php endif; ?>
-								<?= esc_html( $priced['price'] ); ?>
-								<span><?= esc_html( dovira_translate_string( 'UAH' ) ); ?></span>
+								<span class="price-page__amount-number"><?= esc_html( $priced['price'] ); ?></span><span
+									class="price-page__amount-currency"><?= esc_html( dovira_translate_string( 'UAH' ) ); ?></span>
 							</div>
 							<?php if ( '' !== $priced['description'] ) : ?>
 								<p class="price-page__description"><?= esc_html( $priced['description'] ); ?></p>
@@ -87,13 +87,13 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 							<?php if ( ! empty( $contact['address'] ) ) : ?>
 								<li>
 									<small><?= esc_html( dovira_translate_string( 'Address' ) ); ?></small>
-									<b><?= wp_kses( $contact['address'], [ 'br' => [] ] ); ?></b>
+									<?= wp_kses( $contact['address'], [ 'br' => [] ] ); ?>
 								</li>
 							<?php endif; ?>
 							<?php if ( ! empty( $contact['schedule'] ) ) : ?>
 								<li>
 									<small><?= esc_html( dovira_translate_string( 'Schedule' ) ); ?></small>
-									<b><?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $contact['schedule'] ); ?></b>
+									<?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $contact['schedule'] ); ?>
 								</li>
 							<?php endif; ?>
 						</ul>
@@ -103,7 +103,7 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 							<?= $button; ?>
 							<?php if ( '' !== $phone ) : ?>
 								<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ); ?>"
-								   class="button button--black-border"><?= esc_html( $phone ); ?></a>
+								   class="price-page__actions-phone"><?= esc_html( $phone ); ?></a>
 							<?php endif; ?>
 						</div>
 					<?php endif; ?>
@@ -113,6 +113,11 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 						'class' => 'price-page__picture',
 						'alt'   => get_the_title(),
 					] ); ?>
+				<?php else : ?>
+					<img width="2381" height="1883" src="/wp-content/themes/dovira/source/images/price-page-cover.png"
+					     class="price-page__picture" alt="<?php the_title(); ?>" decoding="async"
+					     fetchpriority="high"
+					     sizes="(max-width: 2381px) 100vw, 2381px">
 				<?php endif; ?>
 			</div>
 		</section>
@@ -147,8 +152,10 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 	<?php endif; ?>
 		<!-- PRICE PAGE end -->
 		<section class="article">
-			<div class="wrapper article__wrapper">
-				<?php the_content(); ?>
+			<div class="wrapper wrapper--tight article__wrapper">
+				<div class="article__content">
+					<?php the_content(); ?>
+				</div>
 			</div>
 		</section>
 	<?php endwhile; ?>

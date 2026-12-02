@@ -59,8 +59,7 @@
     font-size: 52px;
   }
 
-  & small,
-  & span {
+  & small {
     font-size: 23.6px;
     color: var(--color-gray);
   }
@@ -68,6 +67,16 @@
   & small {
     color: var(--color-gray-dark);
   }
+}
+
+.price-page__amount-number {
+  color: var(--color-violet-light);
+}
+
+.price-page__amount-currency {
+  font-size: 23.6px;
+  color: var(--color-gray);
+  font-weight: 300;
 }
 
 .price-page__amount--phone {
@@ -103,6 +112,8 @@
   padding: 0;
   font-size: 17px;
   list-style-type: none;
+  font-weight: 400;
+  color: var(--color-gray-dark);
 
   @media (min-width: 768px) {
     grid-template-columns: 1fr 1fr;
@@ -129,6 +140,20 @@
   @media (min-width: 768px) {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+  }
+}
+
+.price-page__actions-phone {
+  color: var(--color-gray-dark);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .price-page__actions-phone:hover {
+    color: var(--color-violet-light);
   }
 }
 
