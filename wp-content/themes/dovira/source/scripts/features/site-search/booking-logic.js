@@ -22,6 +22,7 @@ const shown = ({view, row}) => ({
   title: row.title,
   price: row.price,
   hasRow: row.title !== '',
+  hasPrice: row.price !== '',
   inputs: {
     'price-row': row.title,
     'price-row-service': row.service,

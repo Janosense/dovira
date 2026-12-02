@@ -57,6 +57,12 @@
 
 ## Entries
 
+## 2026-12-02 — [adhoc] [site-search] Only the amount is violet in the booking dialog
+- **Changed:** `BookingButton` carries the amount alone; `BookingDialog` prints the row's price as the amount (`.booking__amount`, `--color-violet-light`) and the Polylang `UAH` (`.booking__currency`, `--color-black`), and `booking.js` hides both when `shown().hasPrice` is false.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
 ## 2026-12-02 — [adhoc] [site-search] The booking dialog repeats a price only when the row has one
 - **Changed:** `BookingButton` carries an empty price for a row without one here instead of «Get a price: {phone}», and no longer takes the phone; `.booking__price` is `--color-violet-light`. The dialog without a row, the rows on the pages and `BookingRow` are unchanged.
 - **Decisions:** —
