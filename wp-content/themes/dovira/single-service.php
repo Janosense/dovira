@@ -134,7 +134,7 @@
 										'service' => get_the_title(),
 										'price'   => empty( $price ) ? null : $price,
 										'phone'   => (string) $phone,
-									), 'button button--violet-border' ); ?>
+									), 'button button--violet-border sub-service__booking' ); ?>
 									<li class="service__price-item<?php if ( '' !== $booking_button ) : ?> service__price-item--bookable<?php endif; ?>" <?php if ( '' !== $service['address_id'] ) : ?>id="<?= esc_attr( $service['address_id'] ); ?>"<?php endif; ?>
 										data-search="<?= esc_attr( $service['search_text'] ); ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PRICE, get_the_ID(), $service['row_index'] ); ?>>
 										<div class="service__price-description">

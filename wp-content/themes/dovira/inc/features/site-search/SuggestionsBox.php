@@ -24,7 +24,7 @@ final class SuggestionsBox {
 	private const LABEL = 'Suggestions';
 	private const NOTHING = 'Nothing found. Call us and we will help';
 
-	private const BOOKING_CLASS = 'suggestions__booking';
+	private const BOOKING_CLASS = 'button button--violet suggestions__booking';
 
 	/**
 	 * @param string $id The id of the list, one for each form on the page.
