@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Dovira\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-09 14:21+0000\n"
-"PO-Revision-Date: 2025-12-10 11:38+0000\n"
+"PO-Revision-Date: 2025-12-10 10:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: Українська\n"
 "Language: uk\n"
@@ -80,10 +80,6 @@ msgstr ""
 msgid "Accordion"
 msgstr "Акордіон"
 
-#: inc/post-types/application.php:10
-msgid "Add Application"
-msgstr "Додати Заявку"
-
 #: inc/post-types/conversation.php:10
 msgid "Add Conversation"
 msgstr "Додати Звернення"
@@ -91,10 +87,6 @@ msgstr "Додати Звернення"
 #: inc/post-types/employee.php:10
 msgid "Add Employee"
 msgstr "Додати Працівника"
-
-#: inc/post-types/application.php:11
-msgid "Add new Application"
-msgstr "Додати нову Заявку"
 
 #: inc/taxonomies/city.php:17
 msgid "Add new City"
@@ -160,10 +152,6 @@ msgstr "Вирівнювання"
 msgid "All animals"
 msgstr "Всі тварини"
 
-#: inc/post-types/application.php:20
-msgid "All Applications"
-msgstr "Всі Заявки на Вакансії"
-
 #: inc/utils/questionary.php:203
 msgid "All blood groups"
 msgstr "Всі Групи крові"
@@ -190,68 +178,35 @@ msgstr "Всі Послуги"
 
 #: inc/utils/questionary.php:154
 msgid "All sexes"
-msgstr "Всі статі"
+msgstr ""
 
 #: inc/utils/application.php:294
 msgid "All statuses"
-msgstr "Всі Статуси"
+msgstr ""
 
 #: inc/post-types/vacancy.php:20
 msgid "All Vacancies"
-msgstr "Всі Вакансії"
+msgstr ""
 
 #: inc/utils/application.php:246
 msgid "All vacancies"
-msgstr "Всі Вакансії"
+msgstr ""
 
 #: inc/utils/questionary.php:12
 msgid "Animal"
-msgstr "Тварина"
+msgstr ""
 
 #: inc/acf/fields/post-type-questionary.php:35
 msgid "Animal type"
-msgstr "Вид Тварини"
-
-#: inc/post-types/application.php:6 inc/post-types/application.php:9
-#: inc/post-types/application.php:31
-msgid "Application"
-msgstr "Заявка на Вакансію"
-
-#: inc/post-types/application.php:21
-msgid "Application archives"
-msgstr "Архів Заявок"
-
-#: inc/post-types/application.php:24
-msgid "Application Featured image"
-msgstr "Зображення Заявки"
+msgstr ""
 
 #: inc/acf/fields/post-type-application.php:7
 msgid "Application information"
-msgstr "Інформація Заявки"
-
-#: inc/post-types/application.php:8 inc/post-types/application.php:19
-msgid "Applications"
-msgstr "Заявки на Вакансії"
-
-#: inc/post-types/application.php:30
-msgid "Applications list"
-msgstr "Список Заявок"
-
-#: inc/post-types/application.php:29
-msgid "Applications list navigation"
-msgstr "Список Заявок"
-
-#: inc/post-types/application.php:16
-msgid "Applications not found"
-msgstr "Заявки не знайдено"
-
-#: inc/post-types/application.php:17
-msgid "Applications not found in trash"
-msgstr "Заявки не знайдено в корзині"
+msgstr ""
 
 #: inc/post-types/conversation.php:33 inc/post-types/service.php:33
 #: inc/post-types/employee.php:33 inc/post-types/vacancy.php:33
-#: inc/post-types/questionary.php:33 inc/post-types/application.php:33
+#: inc/post-types/questionary.php:33
 msgid "Attributes"
 msgstr "Атрибути"
 
@@ -280,7 +235,7 @@ msgstr "Фоновий колір"
 
 #: inc/acf/blocks/numbers/fields.php:144
 msgid "background color"
-msgstr "Фоновий колір"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:148
 #: inc/acf/blocks/files/fields.php:175 inc/acf/blocks/news/fields.php:175
@@ -345,7 +300,7 @@ msgstr "Назва Блоку"
 
 #: inc/utils/questionary.php:14 inc/acf/fields/post-type-questionary.php:53
 msgid "Blood group"
-msgstr "Група крові"
+msgstr ""
 
 #: inc/acf/blocks/text-image/fields.php:165 inc/acf/blocks/hero/fields.php:114
 #: inc/acf/blocks/contacts/fields.php:159
@@ -409,12 +364,12 @@ msgstr "Колір підзаголовка"
 
 #: inc/acf/fields/post-type-questionary.php:108
 msgid "Castrated/Spayed"
-msgstr "Кастрований/Стерилізований"
+msgstr ""
 
 #: single-questionary.php:34 inc/utils/questionary.php:39
 #: inc/utils/questionary.php:104 inc/acf/fields/post-type-questionary.php:38
 msgid "Cat"
-msgstr "Кіт"
+msgstr ""
 
 #: single-questionary.php:44 inc/acf/fields/post-type-questionary.php:56
 msgid "Cat - A"
@@ -482,12 +437,12 @@ msgstr "Місто"
 
 #: inc/acf/fields/post-type-vacancy.php:14
 msgid "Close"
-msgstr "Закрити"
+msgstr ""
 
 #: inc/utils/application.php:136 inc/utils/application.php:282
 #: inc/acf/fields/post-type-application.php:17
 msgid "Closed"
-msgstr "Зачинено"
+msgstr ""
 
 #: inc/acf/blocks/contacts/fields.php:98
 #: inc/acf/blocks/text-form/fields.php:132
@@ -501,7 +456,7 @@ msgstr "Макс. ширина колонки"
 
 #: inc/acf/fields/post-type-questionary.php:100
 msgid "Contact with outdoor cats"
-msgstr "Контакт із котами, які виходять на вулицю"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:74
 #: inc/acf/fields/option-page-settings.php:19
@@ -513,7 +468,7 @@ msgstr "Контакти"
 
 #: inc/acf/blocks/rich-text/fields.php:29 inc/acf/blocks/numbers/fields.php:29
 msgid "Container max width"
-msgstr "Максимальна ширина контейнеру"
+msgstr ""
 
 #: inc/post-types/conversation.php:6 inc/post-types/conversation.php:8
 #: inc/post-types/conversation.php:9 inc/post-types/conversation.php:31
@@ -689,7 +644,7 @@ msgstr "Документ"
 #: single-questionary.php:33 inc/utils/questionary.php:37
 #: inc/utils/questionary.php:103 inc/acf/fields/post-type-questionary.php:37
 msgid "Dog"
-msgstr "Собака"
+msgstr ""
 
 #: single-questionary.php:47 inc/acf/fields/post-type-questionary.php:59
 msgid "Dog - DEA 1.1"
@@ -726,15 +681,11 @@ msgstr ""
 #: single-questionary.php:43 inc/utils/questionary.php:59
 #: inc/utils/questionary.php:181 inc/acf/fields/post-type-questionary.php:55
 msgid "Don't know"
-msgstr "Не знаю"
+msgstr ""
 
 #. Name of the theme
 msgid "Dovira"
 msgstr "Довіра"
-
-#: inc/post-types/application.php:12
-msgid "Edit Application"
-msgstr "Редагувати Заявку"
 
 #: inc/taxonomies/city.php:15
 msgid "Edit City"
@@ -750,7 +701,7 @@ msgstr "Редагувати Працівника"
 
 #: inc/post-types/questionary.php:12
 msgid "Edit Questionary"
-msgstr "Редагувати Анкету"
+msgstr ""
 
 #: inc/post-types/service.php:12
 msgid "Edit Service"
@@ -758,7 +709,7 @@ msgstr "Редагувати Послугу"
 
 #: inc/post-types/vacancy.php:12
 msgid "Edit Vacancy"
-msgstr "Редагувати Вакансію"
+msgstr ""
 
 #: inc/acf/fields/post-type-conversation.php:36
 #: inc/acf/fields/post-type-application.php:41
@@ -849,7 +800,7 @@ msgstr ""
 #: single-questionary.php:38 inc/utils/questionary.php:47
 #: inc/utils/questionary.php:142 inc/acf/fields/post-type-questionary.php:46
 msgid "Female"
-msgstr "Самка"
+msgstr ""
 
 #: inc/acf/fields/post-type-application.php:45
 #: inc/acf/blocks/files/fields.php:154
@@ -868,10 +819,6 @@ msgstr "Тип Файлу"
 msgid "Files"
 msgstr "Файли"
 
-#: inc/post-types/application.php:28
-msgid "Filter Applications list"
-msgstr ""
-
 #: inc/post-types/conversation.php:28
 msgid "Filter Conversations list"
 msgstr "Фільтрувати Звернення"
@@ -882,7 +829,7 @@ msgstr "Фільтрувати Працівників"
 
 #: inc/post-types/questionary.php:28
 msgid "Filter Questionaries list"
-msgstr "Фільтрувати"
+msgstr ""
 
 #: inc/post-types/service.php:28
 msgid "Filter Services list"
@@ -890,12 +837,12 @@ msgstr "Фільтрувати Послуги"
 
 #: inc/post-types/vacancy.php:28
 msgid "Filter Vacancies list"
-msgstr "Фільтрувати"
+msgstr ""
 
 #: inc/acf/fields/post-type-application.php:26
 #: inc/acf/fields/post-type-application.php:31
 msgid "First name"
-msgstr "Імʼя"
+msgstr ""
 
 #: inc/template-functions.php:106
 msgid "Footer menu Column 1"
@@ -919,7 +866,7 @@ msgstr "Форма/Текст"
 
 #: inc/acf/fields/post-type-vacancy.php:27
 msgid "From"
-msgstr "Від"
+msgstr ""
 
 #: inc/acf/blocks/hero/fields.php:88
 msgid "Full (100% screen height)"
@@ -948,7 +895,7 @@ msgstr "Загальні"
 
 #: inc/acf/fields/post-type-questionary.php:92
 msgid "Goes outside"
-msgstr "Вихід на вулицю"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:160
 #: inc/acf/blocks/entities-grid/fields.php:186
@@ -1157,7 +1104,7 @@ msgstr "H6"
 
 #: inc/acf/fields/post-type-questionary.php:132
 msgid "Has chronic diseases"
-msgstr "Наявність хронічних захворювань"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:83
 #: inc/acf/blocks/entities-grid/fields.php:83
@@ -1290,11 +1237,7 @@ msgstr "Зображення/Текст"
 #: inc/utils/application.php:127 inc/utils/application.php:279
 #: inc/acf/fields/post-type-application.php:14
 msgid "In processing"
-msgstr "В обробці"
-
-#: inc/post-types/application.php:22
-msgid "Insert into Application"
-msgstr "Додати в Заявку"
+msgstr ""
 
 #: inc/post-types/conversation.php:22
 msgid "Insert into Conversation"
@@ -1306,7 +1249,7 @@ msgstr "Вставити в Працівника"
 
 #: inc/post-types/questionary.php:22
 msgid "Insert into Questionary"
-msgstr "Додати до Заявки"
+msgstr ""
 
 #: inc/post-types/service.php:22
 msgid "Insert into Service"
@@ -1314,7 +1257,7 @@ msgstr "Вставити в Послугу"
 
 #: inc/post-types/vacancy.php:22
 msgid "Insert into Vacancy"
-msgstr "Додати до Вакансії"
+msgstr ""
 
 #: inc/acf/fields/post-type-employee.php:31
 msgid "Instagram"
@@ -1327,7 +1270,7 @@ msgstr "Посилання на Instagram"
 #: inc/utils/application.php:130 inc/utils/application.php:280
 #: inc/acf/fields/post-type-application.php:15
 msgid "Interview scheduled"
-msgstr "Заплановано інтервʼю"
+msgstr ""
 
 #: inc/acf/blocks/files/fields.php:122
 msgid "Is all Files visible?"
@@ -1347,7 +1290,7 @@ msgstr "Опрацьовано?"
 
 #: inc/acf/fields/post-type-vacancy.php:11
 msgid "Is Vacancy Open"
-msgstr "Вакансія актуальна?"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:21
 #: inc/acf/blocks/entities-grid/fields.php:21
@@ -1376,7 +1319,7 @@ msgstr "Велика (75% висоти екрану)"
 
 #: inc/acf/fields/post-type-questionary.php:86
 msgid "Last vaccination date"
-msgstr "Дата останньої вакцинації"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:85
 #: inc/acf/blocks/contacts-simple/fields.php:109
@@ -1433,7 +1376,7 @@ msgstr "Головний телефон"
 #: single-questionary.php:39 inc/utils/questionary.php:49
 #: inc/utils/questionary.php:143 inc/acf/fields/post-type-questionary.php:47
 msgid "Male"
-msgstr "Самець"
+msgstr ""
 
 #: inc/acf/fields/option-page-settings.php:69
 #: inc/acf/blocks/contacts/fields.php:70
@@ -1469,12 +1412,11 @@ msgstr "Назва"
 
 #: inc/utils/application.php:278 inc/acf/fields/post-type-application.php:13
 msgid "New"
-msgstr "Новий"
+msgstr ""
 
-#: inc/post-types/application.php:13 inc/utils/application.php:124
-#: inc/utils/application.php:139
+#: inc/utils/application.php:124 inc/utils/application.php:139
 msgid "New Application"
-msgstr "Нова Заявка"
+msgstr ""
 
 #: inc/taxonomies/city.php:18
 msgid "New City name"
@@ -1490,7 +1432,7 @@ msgstr "Новий Працівник"
 
 #: inc/post-types/questionary.php:13
 msgid "New Questionary"
-msgstr "Нова Анткета"
+msgstr ""
 
 #: inc/post-types/service.php:13
 msgid "New Service"
@@ -1498,7 +1440,7 @@ msgstr "Нова Послуга"
 
 #: inc/post-types/vacancy.php:13
 msgid "New Vacancy"
-msgstr "Нова Вакансія"
+msgstr ""
 
 #: inc/acf/blocks/news/fields.php:117 inc/acf/blocks/news/fields.php:153
 msgid "News"
@@ -1577,7 +1519,7 @@ msgstr "Примітка"
 
 #: inc/acf/blocks/numbers/fields.php:136 inc/acf/blocks/numbers/fields.php:140
 msgid "Number color"
-msgstr "Колір Цифри"
+msgstr ""
 
 #: inc/acf/blocks/entities-grid/fields.php:136
 #: inc/acf/blocks/news/fields.php:121 inc/acf/blocks/services/fields.php:121
@@ -1592,15 +1534,11 @@ msgstr "Кількість видимих Файлів"
 
 #: inc/acf/blocks/numbers/fields.php:122
 msgid "Numbers"
-msgstr "Цифри"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:13
 msgid "Open"
-msgstr "Відчинено"
-
-#: inc/post-types/application.php:18
-msgid "Parent Application:"
-msgstr "Батьківська Заявка"
+msgstr ""
 
 #: inc/taxonomies/city.php:13
 msgid "Parent City"
@@ -1620,7 +1558,7 @@ msgstr "Батьківський Працівник:"
 
 #: inc/post-types/questionary.php:18
 msgid "Parent Questionary:"
-msgstr "Батьківська Анкета:"
+msgstr ""
 
 #: inc/post-types/service.php:18
 msgid "Parent Service:"
@@ -1628,7 +1566,7 @@ msgstr "Батьківська Послуга:"
 
 #: inc/post-types/vacancy.php:18
 msgid "Parent Vacancy:"
-msgstr "Батьківська Вакансія:"
+msgstr ""
 
 #: inc/acf/blocks/about/fields.php:105
 msgid "Period"
@@ -1636,11 +1574,11 @@ msgstr "Період"
 
 #: inc/acf/fields/post-type-questionary.php:76
 msgid "Pet age"
-msgstr "Вік тварини"
+msgstr ""
 
 #: inc/acf/fields/post-type-questionary.php:72
 msgid "Pet breed"
-msgstr "Порода тварини"
+msgstr ""
 
 #: inc/acf/fields/post-type-conversation.php:27
 #: inc/acf/fields/post-type-questionary.php:148
@@ -1649,11 +1587,11 @@ msgstr "Імʼя домашнього улюбленця"
 
 #: inc/utils/questionary.php:13 inc/acf/fields/post-type-questionary.php:44
 msgid "Pet sex"
-msgstr "Стать тварини"
+msgstr ""
 
 #: inc/acf/fields/post-type-questionary.php:81
 msgid "Pet weight"
-msgstr "Вага тварини"
+msgstr ""
 
 #: inc/acf/fields/post-type-conversation.php:31
 #: inc/acf/fields/post-type-application.php:36
@@ -1710,7 +1648,7 @@ msgstr "Головне меню"
 
 #: inc/utils/application.php:103
 msgid "Processing Date"
-msgstr "Дата обробки"
+msgstr ""
 
 #: inc/utils/conversation.php:70
 msgid "Processing date"
@@ -1718,44 +1656,44 @@ msgstr "Дата обробки"
 
 #: inc/post-types/questionary.php:8 inc/post-types/questionary.php:19
 msgid "Questionaries"
-msgstr "Анкети"
+msgstr ""
 
 #: inc/post-types/questionary.php:30
 msgid "Questionaries list"
-msgstr "Список Анкет"
+msgstr ""
 
 #: inc/post-types/questionary.php:29
 msgid "Questionaries list navigation"
-msgstr "Список Анкет"
+msgstr ""
 
 #: inc/post-types/questionary.php:16
 msgid "Questionaries not found"
-msgstr "Анкети не знайдено"
+msgstr ""
 
 #: inc/post-types/questionary.php:17
 msgid "Questionaries not found in trash"
-msgstr "Анкети не знайдено в корзині"
+msgstr ""
 
 #: inc/post-types/questionary.php:6 inc/post-types/questionary.php:9
 #: inc/post-types/questionary.php:31
 msgid "Questionary"
-msgstr "Анкета"
+msgstr ""
 
 #: inc/post-types/questionary.php:21
 msgid "Questionary archives"
-msgstr "Архів Анкет"
+msgstr ""
 
 #: inc/post-types/questionary.php:24
 msgid "Questionary Featured image"
-msgstr "Зображення Анкети"
+msgstr ""
 
 #: inc/acf/fields/post-type-questionary.php:7
 msgid "Questionary information"
-msgstr "Інформація Анкети"
+msgstr ""
 
 #: inc/rest-api/QuestionaryController.php:148
 msgid "Questionary saved successfully"
-msgstr "Анкету успішно збережено"
+msgstr ""
 
 #: inc/acf/fields/post-type-employee.php:20
 msgid "Quote"
@@ -1763,19 +1701,15 @@ msgstr "Цитата"
 
 #: inc/acf/fields/post-type-vacancy.php:28
 msgid "Range"
-msgstr "Діапазон"
+msgstr ""
 
 #: inc/acf/fields/post-type-questionary.php:124
 msgid "Received blood transfusion"
-msgstr "Чи переливали Вашому улюбленцю будь-коли кров"
+msgstr ""
 
 #: inc/utils/application.php:133 inc/utils/application.php:281
 #: inc/acf/fields/post-type-application.php:16
 msgid "Rejected"
-msgstr "Відхилено"
-
-#: inc/post-types/application.php:26
-msgid "Remove Application Featured image"
 msgstr ""
 
 #: inc/post-types/conversation.php:26
@@ -1788,7 +1722,7 @@ msgstr "Видалити Зображення"
 
 #: inc/post-types/questionary.php:26
 msgid "Remove Questionary Featured image"
-msgstr "Видалити зображення Анкети"
+msgstr ""
 
 #: inc/post-types/service.php:26
 msgid "Remove Service Featured image"
@@ -1796,7 +1730,7 @@ msgstr "Видалити Зображення"
 
 #: inc/post-types/vacancy.php:26
 msgid "Remove Vacancy Featured image"
-msgstr "Видалити зображення Вакансії"
+msgstr ""
 
 #: inc/rest-api/QuestionaryController.php:61
 #, php-format
@@ -1844,19 +1778,19 @@ msgstr "Рядок"
 
 #: inc/acf/fields/post-type-vacancy.php:34
 msgid "Salary"
-msgstr "Зарплата"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:50
 msgid "Salary From"
-msgstr "Зарплата від"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:58
 msgid "Salary To"
-msgstr "Зарплата до"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:24
 msgid "Salary Type"
-msgstr "Тип Зарплати"
+msgstr ""
 
 #: inc/acf/fields/option-page-settings.php:63
 #: inc/acf/blocks/contacts-simple/fields.php:132
@@ -1865,11 +1799,7 @@ msgstr "Розклад"
 
 #: inc/acf/fields/option-page-settings.php:66
 msgid "Schedule Shop"
-msgstr "Розклад роботи магазину"
-
-#: inc/post-types/application.php:15
-msgid "Search Applications"
-msgstr "Пошук Заявок"
+msgstr ""
 
 #: inc/taxonomies/city.php:10
 msgid "Search Cities"
@@ -1885,7 +1815,7 @@ msgstr "Пошук Працівників"
 
 #: inc/post-types/questionary.php:15
 msgid "Search Questionaries"
-msgstr "Пошук Анкет"
+msgstr ""
 
 #: inc/post-types/service.php:15
 msgid "Search Services"
@@ -1893,7 +1823,7 @@ msgstr "Пошук Послуг"
 
 #: inc/post-types/vacancy.php:15
 msgid "Search Vacancies"
-msgstr "Пошук Вакансій"
+msgstr ""
 
 #: inc/acf/blocks/hero/fields.php:139
 msgid "Secondary CTA"
@@ -1945,10 +1875,6 @@ msgstr "Послуги не знайдено"
 msgid "Services not found in trash"
 msgstr "Послуги не знайдено в корзині"
 
-#: inc/post-types/application.php:25
-msgid "Set Application Featured image"
-msgstr "Встановити зображення Заявки"
-
 #: inc/post-types/conversation.php:25
 msgid "Set Conversation Featured image"
 msgstr "Встановити Зображення"
@@ -1959,7 +1885,7 @@ msgstr "Встановити Зображення"
 
 #: inc/post-types/questionary.php:25
 msgid "Set Questionary Featured image"
-msgstr "Встановити зображення Анкети"
+msgstr ""
 
 #: inc/post-types/service.php:25
 msgid "Set Service Featured image"
@@ -1967,7 +1893,7 @@ msgstr "Встановити Зображення"
 
 #: inc/post-types/vacancy.php:25
 msgid "Set Vacancy Featured image"
-msgstr "Встановити зображення Вакансії"
+msgstr ""
 
 #: inc/acf/blocks/employees/fields.php:131
 msgid "Show All Employees?"
@@ -2067,11 +1993,11 @@ msgstr "Стандарт"
 
 #: inc/acf/fields/post-type-vacancy.php:26
 msgid "Static"
-msgstr "Статична"
+msgstr ""
 
 #: inc/utils/application.php:99 inc/acf/fields/post-type-application.php:11
 msgid "Status"
-msgstr "Статус"
+msgstr ""
 
 #. Name of the template
 #: templates/sub-service.php:2
@@ -2084,7 +2010,7 @@ msgstr "SVG тег"
 
 #: inc/acf/fields/post-type-questionary.php:140
 msgid "Takes medication"
-msgstr "Чи приймає тварина якісь лікувальні засоби зараз"
+msgstr ""
 
 #: inc/acf/fields/option-page-settings.php:31
 msgid "Telegram"
@@ -2316,10 +2242,6 @@ msgstr "Верх"
 msgid "Update City"
 msgstr "Оновити місто"
 
-#: inc/post-types/application.php:23
-msgid "Uploaded to this Application"
-msgstr ""
-
 #: inc/post-types/conversation.php:23
 msgid "Uploaded to this Conversation"
 msgstr "Завантажено в Звернення"
@@ -2338,10 +2260,6 @@ msgstr "Завантажено в Послугу"
 
 #: inc/post-types/vacancy.php:23
 msgid "Uploaded to this Vacancy"
-msgstr ""
-
-#: inc/post-types/application.php:27
-msgid "Use Application Featured image"
 msgstr ""
 
 #: inc/post-types/conversation.php:27
@@ -2370,41 +2288,41 @@ msgstr ""
 
 #: inc/post-types/vacancy.php:19
 msgid "Vacancies"
-msgstr "Вакансії"
+msgstr ""
 
 #: inc/post-types/vacancy.php:30
 msgid "Vacancies list"
-msgstr "Список Вакансій"
+msgstr ""
 
 #: inc/post-types/vacancy.php:29
 msgid "Vacancies list navigation"
-msgstr "Список Вакансій"
+msgstr ""
 
 #: inc/post-types/vacancy.php:16
 msgid "Vacancies not found"
-msgstr "Вакансії не знайдено"
+msgstr ""
 
 #: inc/post-types/vacancy.php:17
 msgid "Vacancies not found in trash"
-msgstr "Вакансії не знайдено в корзині"
+msgstr ""
 
 #: inc/post-types/vacancy.php:6 inc/post-types/vacancy.php:8
 #: inc/post-types/vacancy.php:9 inc/post-types/vacancy.php:31
 #: inc/utils/application.php:100 inc/acf/fields/post-type-application.php:53
 msgid "Vacancy"
-msgstr "Вакансія"
+msgstr ""
 
 #: inc/post-types/vacancy.php:21
 msgid "Vacancy archives"
-msgstr "Архів Вакансій"
+msgstr ""
 
 #: inc/post-types/vacancy.php:24
 msgid "Vacancy Featured image"
-msgstr "Зображення Вакансії"
+msgstr ""
 
 #: inc/acf/fields/post-type-vacancy.php:7
 msgid "Vacancy information"
-msgstr "Інформація Вакансії"
+msgstr ""
 
 #: inc/acf/blocks/text-image/fields.php:161 inc/acf/blocks/hero/fields.php:110
 #: inc/acf/blocks/contacts/fields.php:155
@@ -2419,14 +2337,6 @@ msgstr "Viber"
 #: inc/acf/blocks/hero/fields.php:82
 msgid "View"
 msgstr "Вид"
-
-#: inc/post-types/application.php:14
-msgid "View Application"
-msgstr ""
-
-#: inc/post-types/application.php:32
-msgid "View Applications"
-msgstr ""
 
 #: inc/taxonomies/city.php:12
 msgid "View City"
@@ -2450,11 +2360,11 @@ msgstr "Переглянути Працівників"
 
 #: inc/post-types/questionary.php:32
 msgid "View Questionaries"
-msgstr "Подивитись Анкети"
+msgstr ""
 
 #: inc/post-types/questionary.php:14
 msgid "View Questionary"
-msgstr "Подивитись Анкету"
+msgstr ""
 
 #: inc/post-types/service.php:14
 msgid "View Service"
@@ -2466,11 +2376,11 @@ msgstr "Переглянути Послуги"
 
 #: inc/post-types/vacancy.php:32
 msgid "View Vacancies"
-msgstr "Подивитись Вакансії"
+msgstr ""
 
 #: inc/post-types/vacancy.php:14
 msgid "View Vacancy"
-msgstr "Подивитись Вакансію"
+msgstr ""
 
 #: inc/acf/blocks/contacts/fields.php:95
 #: inc/acf/blocks/text-form/fields.php:129
@@ -2486,7 +2396,7 @@ msgstr "Фіолетовий"
 
 #: inc/acf/fields/post-type-questionary.php:116
 msgid "Was donor before"
-msgstr "Чи доводилося тварині раніше бути донором"
+msgstr ""
 
 #: inc/acf/blocks/contacts-simple/fields.php:100
 #: inc/acf/blocks/entities-grid/fields.php:100

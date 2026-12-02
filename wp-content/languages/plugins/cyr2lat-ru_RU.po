@@ -89,18 +89,14 @@ msgstr "Системная информация"
 msgid "System info copied to clipboard."
 msgstr "Системная информация скопирована в буфер обмена."
 
+#: src/php/Settings/SystemInfo.php:41
+msgid "System Info"
+msgstr "Система"
+
 #. translators: 1: plugin version.
 #: src/php/Settings/PluginSettingsBase.php:232
 msgid "Version %s"
 msgstr "Версия %s"
-
-#: libs/wp-background-processing/wp-background-process.php:575
-msgid "Every Minute"
-msgstr "Каждую минуту"
-
-#: src/php/Settings/SystemInfo.php:41
-msgid "System Info"
-msgstr "Система"
 
 #. translators: 1: plugin name, 2: wp.org review link with stars, 3: wp.org
 #. review link with text.
@@ -112,33 +108,23 @@ msgstr "Пожалуйста, оцените %1$s %2$s на %3$s. Спасибо
 msgid "Post Types and Statuses"
 msgstr "Типы и статусы записей"
 
-#: src/php/Settings/Converter.php:257
-msgid "Upon conversion of attachments, please regenerate thumbnails."
-msgstr "После конвертации вложений, пожалуйста, пересоздайте миниатюры. "
-
-#: src/php/Settings/Converter.php:40
-msgid "Converter"
-msgstr "Конвертер"
+#: libs/wp-background-processing/wp-background-process.php:575
+msgid "Every Minute"
+msgstr "Каждую минуту"
 
 #: src/php/Settings/Tables.php:48
 msgid "Tables"
 msgstr "Таблицы"
 
-#: src/php/Settings/Converter.php:125
-msgid "Post Types"
-msgstr "Типы записей"
+#: src/php/Settings/Converter.php:257
+msgid "Upon conversion of attachments, please regenerate thumbnails."
+msgstr "После конвертации вложений, пожалуйста, пересоздайте миниатюры. "
 
-#: src/php/Settings/Converter.php:129
-msgid "Post types included in the conversion."
-msgstr "Типы записей, включаемые в конвертацию."
-
-#: src/php/Settings/Converter.php:69
-msgid "Post Statuses"
-msgstr "Статусы записей"
-
-#: src/php/Settings/Converter.php:73
-msgid "Post statuses included in the conversion."
-msgstr "Статусы записей, включаемых в конвертацию."
+#: src/php/Settings/Converter.php:248
+msgid ""
+"Also, you have to make a copy of your media files if the attachment post type is selected for\n"
+"\t\t\t\tconversion."
+msgstr "Также, вам необходимо сделать копию ваших медиафайлов, если для конвертации был выбран тип записи вложения."
 
 #: src/php/Settings/Converter.php:198
 msgid "Existing <strong>product attribute</strong> slugs will <strong>NOT</strong> be converted."
@@ -148,11 +134,25 @@ msgstr "Существующие ярлыки <strong>атрибутов тов�
 msgid "Existing Slugs Conversion Settings"
 msgstr "Опции конвертации существующих ярлыков"
 
-#: src/php/Settings/Converter.php:248
-msgid ""
-"Also, you have to make a copy of your media files if the attachment post type is selected for\n"
-"\t\t\t\tconversion."
-msgstr "Также, вам необходимо сделать копию ваших медиафайлов, если для конвертации был выбран тип записи вложения."
+#: src/php/Settings/Converter.php:73
+msgid "Post statuses included in the conversion."
+msgstr "Статусы записей, включаемых в конвертацию."
+
+#: src/php/Settings/Converter.php:69
+msgid "Post Statuses"
+msgstr "Статусы записей"
+
+#: src/php/Settings/Converter.php:129
+msgid "Post types included in the conversion."
+msgstr "Типы записей, включаемые в конвертацию."
+
+#: src/php/Settings/Converter.php:125
+msgid "Post Types"
+msgstr "Типы записей"
+
+#: src/php/Settings/Converter.php:40
+msgid "Converter"
+msgstr "Конвертер"
 
 #: src/php/Settings/Converter.php:270
 msgid "Cancel"
@@ -174,7 +174,7 @@ msgstr "Эта операция необратима. Пожалуйста, уб
 msgid "Important:"
 msgstr "Важно:"
 
-#: src/php/Settings/Tables.php:227
+#: src/php/Settings/Tables.php:219
 msgid "Options saved."
 msgstr "Настройки сохранены."
 
@@ -198,13 +198,13 @@ msgstr "Файл вложения сконвертирован:"
 msgid "(current)"
 msgstr "(текущая)"
 
-#: src/php/Requirements.php:242
-msgid "Please increase max input vars limit up to 1500."
-msgstr "Пожалуйста, увеличьте лимит max input vars до 1500."
-
 #: src/php/Requirements.php:245
 msgid "See: <a href=\"https://sevenspark.com/docs/ubermenu-3/faqs/menu-item-limit\" target=\"_blank\">Increasing max input vars limit.</a>"
 msgstr "См.: <a href=\"https://sevenspark.com/docs/ubermenu-3/faqs/menu-item-limit\" target=\"_blank\">Увеличение лимита max input vars.</a>"
+
+#: src/php/Requirements.php:242
+msgid "Please increase max input vars limit up to 1500."
+msgstr "Пожалуйста, увеличьте лимит max input vars до 1500."
 
 #. translators: 1: Wait time in seconds
 #: src/php/Requirements.php:177
@@ -240,61 +240,61 @@ msgstr "Каждые %d минут"
 msgid "Your server is running PHP version %1$s but Cyr To Lat %2$s requires at least %3$s."
 msgstr "На сервере установлен PHP версии %1$s, однако для Cyr To Lat %2$s требуется хотя бы %3$s."
 
-#: src/php/BackgroundProcesses/TermConversionProcess.php:85
-msgid "Term slug converted:"
-msgstr "Ярлык термина сконвертирован:"
+#: src/php/Converter.php:268
+msgid "Cyr To Lat has not found existing term slugs for conversion."
+msgstr "Cyr To Lat не нашёл существующих ярлыков терминов для конвертации."
 
-#: src/php/BackgroundProcesses/TermConversionProcess.php:101
-msgid "Term slugs conversion completed."
-msgstr "Конвертация ярлыков терминов завершена."
+#: src/php/Converter.php:281
+msgid "Cyr To Lat started conversion of existing term slugs."
+msgstr "Cyr To Lat начал конвертацию существующих ярлыков терминов."
 
-#: src/php/Converter.php:126
-msgid "Cyr To Lat converts existing term slugs in the background process."
-msgstr "Cyr To Lat конвертирует существующие ярлыки терминов в фоновом процессе."
+#: src/php/Converter.php:279
+msgid "Term slugs conversion started."
+msgstr "Начата конвертация ярлыков терминов."
+
+#: src/php/Converter.php:231
+msgid "Cyr To Lat has not found existing post slugs for conversion."
+msgstr "Cyr To Lat не нашёл существующих ярлыков записей для конвертации."
+
+#: src/php/Converter.php:244
+msgid "Cyr To Lat started conversion of existing post slugs."
+msgstr "Cyr To Lat начал конвертацию существующих ярлыков записей."
+
+#: src/php/Converter.php:242
+msgid "Post slugs conversion started."
+msgstr "Начата конвертация ярлыков записей."
 
 #: src/php/Converter.php:140
 msgid "Cyr To Lat completed conversion of existing term slugs."
 msgstr "Cyr To Lat завершил конвертацию существующих ярлыков терминов."
 
-#: src/php/Converter.php:289
-msgid "Term slugs conversion started."
-msgstr "Начата конвертация ярлыков терминов."
+#: src/php/Converter.php:133
+msgid "Cyr To Lat completed conversion of existing post slugs."
+msgstr "Cyr To Lat завершил конвертацию существующих ярлыков записей."
 
-#: src/php/Converter.php:291
-msgid "Cyr To Lat started conversion of existing term slugs."
-msgstr "Cyr To Lat начал конвертацию существующих ярлыков терминов."
-
-#: src/php/Converter.php:278
-msgid "Cyr To Lat has not found existing term slugs for conversion."
-msgstr "Cyr To Lat не нашёл существующих ярлыков терминов для конвертации."
-
-#: src/php/BackgroundProcesses/PostConversionProcess.php:93
-msgid "Post slug converted:"
-msgstr "Ярлык записи сконвертирован:"
-
-#: src/php/BackgroundProcesses/PostConversionProcess.php:229
-msgid "Post slugs conversion completed."
-msgstr "Конвертация ярлыков записей завершена."
+#: src/php/Converter.php:126
+msgid "Cyr To Lat converts existing term slugs in the background process."
+msgstr "Cyr To Lat конвертирует существующие ярлыки терминов в фоновом процессе."
 
 #: src/php/Converter.php:119
 msgid "Cyr To Lat converts existing post slugs in the background process."
 msgstr "Cyr To Lat конвертирует существующие ярлыки записей в фоновом процессе."
 
-#: src/php/Converter.php:133
-msgid "Cyr To Lat completed conversion of existing post slugs."
-msgstr "Cyr To Lat завершил конвертацию существующих ярлыков записей."
+#: src/php/BackgroundProcesses/PostConversionProcess.php:223
+msgid "Post slugs conversion completed."
+msgstr "Конвертация ярлыков записей завершена."
 
-#: src/php/Converter.php:252
-msgid "Post slugs conversion started."
-msgstr "Начата конвертация ярлыков записей."
+#: src/php/BackgroundProcesses/PostConversionProcess.php:93
+msgid "Post slug converted:"
+msgstr "Ярлык записи сконвертирован:"
 
-#: src/php/Converter.php:254
-msgid "Cyr To Lat started conversion of existing post slugs."
-msgstr "Cyr To Lat начал конвертацию существующих ярлыков записей."
+#: src/php/BackgroundProcesses/TermConversionProcess.php:101
+msgid "Term slugs conversion completed."
+msgstr "Конвертация ярлыков терминов завершена."
 
-#: src/php/Converter.php:241
-msgid "Cyr To Lat has not found existing post slugs for conversion."
-msgstr "Cyr To Lat не нашёл существующих ярлыков записей для конвертации."
+#: src/php/BackgroundProcesses/TermConversionProcess.php:85
+msgid "Term slug converted:"
+msgstr "Ярлык термина сконвертирован:"
 
 #: src/php/Settings/PluginSettingsBase.php:37
 #: src/php/Settings/PluginSettingsBase.php:158
@@ -309,26 +309,26 @@ msgstr "Конвертировать существующие ярлыки"
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/php/Settings/PluginSettingsBase.php:109
+msgid "View Cyr To Lat settings"
+msgstr "Посмотреть настройки Cyr To Lat"
+
 #. Author URI of the plugin
 #: cyr-to-lat.php
 msgid "https://profiles.wordpress.org/sergeybiryukov/"
 msgstr "https://profiles.wordpress.org/sergeybiryukov/"
-
-#. Plugin Name of the plugin
-#: cyr-to-lat.php
-msgid "Cyr-To-Lat"
-msgstr "Cyr-To-Lat"
 
 #. Author of the plugin
 #: cyr-to-lat.php
 msgid "Sergey Biryukov, Mikhail Kobzarev, Igor Gergel"
 msgstr "Сергей Бирюков, Михаил Кобзарёв, Игорь Гергель"
 
-#: src/php/Settings/PluginSettingsBase.php:109
-msgid "View Cyr To Lat settings"
-msgstr "Посмотреть настройки Cyr To Lat"
-
 #. Description of the plugin
 #: cyr-to-lat.php
 msgid "Convert Non-Latin characters in post and term slugs to Latin characters. Useful for creating human-readable URLs. Based on the original plugin by Anton Skorobogatov."
 msgstr "Преобразует не-латинские символы в ярлыках записей, страниц и рубрик в латинские. Полезно для создания человекопонятных URL (ЧПУ). Основано на оригинальном плагине Rus-To-Lat от Антона Скоробогатова."
+
+#. Plugin Name of the plugin
+#: cyr-to-lat.php
+msgid "Cyr-To-Lat"
+msgstr "Cyr-To-Lat"

@@ -970,11 +970,11 @@ msgid "Content"
 msgstr "Содержимое"
 
 #: src/modules/wizard/view-wizard-step-home-page.php:22
-#: src/modules/wizard/wizard.php:743 src/modules/wizard/wizard.php:799
+#: src/modules/wizard/wizard.php:743 src/modules/wizard/wizard.php:794
 msgid "Homepage"
 msgstr "Главная страница"
 
-#: src/modules/wizard/wizard.php:859
+#: src/modules/wizard/wizard.php:854
 msgid "Ready!"
 msgstr "Готово!"
 

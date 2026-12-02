@@ -133,48 +133,48 @@ msgid "On this screen, you can manage contact forms your team has created with C
 msgstr "На этом экране вы можете управлять контактными формами, созданными вашей командой с помощью плагина Contact Form 7. Контактные формы можно встраивать в содержимое записей или шаблон блочной темы с помощью блока Contact Form 7. Для использования в классическом редакторе также предусмотрены традиционные шорткоды."
 
 #. translators: %s: URL to the Brevo integration doc page
-#: admin/includes/dashboard.php:322
+#: admin/includes/dashboard.php:308
 msgid "If you use contact forms for customer relationship management, consider activating the <a href=\"%s\"><strong>Brevo</strong></a> integration. With the integration, Contact Form 7 can safely connect to the leading CRM platform in Europe, while protecting user privacy."
 msgstr "Если вы используете контактные формы для управления взаимоотношениями с клиентами, рекомендуем активировать интеграцию с <a href=\"%s\"><strong>Brevo</strong></a>. Благодаря этой интеграции Contact Form 7 может безопасно подключаться к ведущей CRM-платформе в Европе, обеспечивая при этом защиту конфиденциальности пользователей."
 
 #. translators: %s: URL to the Flamingo doc page
-#: admin/includes/dashboard.php:312
+#: admin/includes/dashboard.php:298
 msgid "Contact Form 7 itself doesn&#8217;t have a feature to store submitted messages; therefore, there is always a risk of losing important messages. Contact Form 7 recommends installing a separate plugin called <a href=\"%s\"><strong>Flamingo</strong></a>, which is dedicated to storing messages in the database."
 msgstr "Сам по себе плагин Contact Form 7 не имеет функции хранения отправленных сообщений; поэтому всегда существует риск потери важных сообщений. Разработчики Contact Form 7 рекомендуют установить отдельный плагин под названием <a href=\"%s\"><strong>Flamingo</strong></a>, предназначенный для хранения сообщений в базе данных."
 
 #. translators: %s: URL to the Disallowed list doc page
-#: admin/includes/dashboard.php:292
+#: admin/includes/dashboard.php:278
 msgid "You can also block submissions that contain specific keywords or come from specific IP addresses (<a href=\"%s\"><strong>Disallowed list</strong></a>)."
 msgstr "Вы также можете блокировать отправку данных, содержащих определённые ключевые слова или поступающих с определённых IP-адресов (<a href=\"%s\"><strong>Список запрещённых значений</strong></a>)."
 
 #. translators: 1: URL to the Turnstile doc page, 2: URL to the Akismet doc
 #. page
-#: admin/includes/dashboard.php:281
+#: admin/includes/dashboard.php:267
 msgid "To provide effective protection, Contact Form 7 recommends using <a href=\"%1$s\"><strong>Turnstile</strong></a> (good at blocking bots) and <a href=\"%2$s\"><strong>Akismet</strong></a> (good at blocking human spammers) together."
 msgstr "Для обеспечения эффективной защиты Contact Form 7 рекомендует использовать <a href=\"%1$s\"><strong>Turnstile</strong></a> (хорошо блокирует ботов) и <a href=\"%2$s\"><strong>Akismet</strong></a> (хорошо блокирует спамеров-людей) в комплексе."
 
-#: admin/includes/dashboard.php:273
+#: admin/includes/dashboard.php:259
 msgid "Spammers target everything. Your contact forms are not an exception."
 msgstr "Спамеры нацелены на всё. Ваши контактные формы — не исключение."
 
 #. translators: 1: URL to the docs page, 2: URL to the FAQ page
-#: admin/includes/dashboard.php:254
+#: admin/includes/dashboard.php:240
 msgid "Or, consult the <a href=\"%1$s\">docs</a> and <a href=\"%2$s\">FAQ</a>."
 msgstr "Или ознакомьтесь с <a href=\"%1$s\">документацией</a> и <a href=\"%2$s\">FAQ</a>."
 
-#: admin/includes/dashboard.php:244
+#: admin/includes/dashboard.php:230
 msgid "Private support by Codeable experts"
 msgstr "Индивидуальная поддержка от экспертов Codeable"
 
-#: admin/includes/dashboard.php:232
+#: admin/includes/dashboard.php:218
 msgid "Public support forum on WordPress.org"
 msgstr "Форум поддержки на WordPress.org"
 
-#: admin/includes/dashboard.php:218
+#: admin/includes/dashboard.php:204
 msgid "Do you need help? These support channels are available:"
 msgstr "Вам нужна помощь? К вашим услугам следующие каналы поддержки:"
 
-#: admin/includes/dashboard.php:198
+#: admin/includes/dashboard.php:184
 msgid "Contact Form 7 official site"
 msgstr "Официальный сайт Contact Form 7"
 
@@ -360,7 +360,7 @@ msgstr "<strong>Вниманию пользователей reCAPTCHA:</strong> 
 msgid "Add Contact Form"
 msgstr "Добавить контактную форму"
 
-#: modules/stripe/stripe.php:202
+#: modules/stripe/stripe.php:183
 msgid "Invalid Stripe Payment Intent ID detected."
 msgstr "Обнаружен неверный идентификатор намерения платежа Stripe."
 
@@ -773,15 +773,15 @@ msgstr ""
 msgid "Opt-in confirmation from %s"
 msgstr "Подтверждение подписки от %s"
 
-#: modules/stripe/stripe.php:459
+#: modules/stripe/stripe.php:382
 msgid "Complete payment"
 msgstr "Завершить платеж"
 
-#: modules/stripe/stripe.php:444
+#: modules/stripe/stripe.php:367
 msgid "Proceed to checkout"
 msgstr "Приступить к оформлению заказа"
 
-#: modules/stripe/stripe.php:273
+#: modules/stripe/stripe.php:251
 msgid "Payment is required. Please pay by credit card."
 msgstr "Оплата обязательна. Пожалуйста, оплатите кредитной картой."
 
@@ -940,7 +940,7 @@ msgid "(This message was added in Contact Form 7 version %s.)"
 msgstr "(Это сообщение было добавлено в Contact Form 7 версии %s.)"
 
 #: includes/special-mail-tags.php:25 includes/special-mail-tags.php:107
-#: includes/special-mail-tags.php:180 includes/special-mail-tags.php:249
+#: includes/special-mail-tags.php:173 includes/special-mail-tags.php:242
 #: modules/flamingo.php:313
 msgid "The fourth parameter ($mail_tag) must be an instance of the WPCF7_MailTag class."
 msgstr "Четвертый параметр ($mail_tag) должен быть экземпляром класса WPCF7_MailTag."

@@ -7977,7 +7977,7 @@ msgid "Go Back"
 msgstr "Повернутися назад"
 
 #: wp-admin/comment.php:296 wp-admin/edit-comments.php:300
-#: wp-admin/includes/comment.php:57
+#: wp-admin/includes/comment.php:55
 msgid "Sorry, you are not allowed to edit comments on this post."
 msgstr "На жаль, вам не дозволено редагувати коментарі до цього запису."
 
@@ -8970,7 +8970,7 @@ msgstr[0] "Вкраплення <span class=\"count\">(%s)</span>"
 msgstr[1] "Вкраплення <span class=\"count\">(%s)</span>"
 msgstr[2] "Вкраплення <span class=\"count\">(%s)</span>"
 
-#: wp-admin/about.php:469
+#: wp-admin/about.php:449
 msgid "Go to Dashboard"
 msgstr "Перейти до майстерні"
 
@@ -9701,15 +9701,15 @@ msgstr "Коректних додатків не знайдено."
 msgid "Core Developer"
 msgstr "Розробник ядра"
 
-#: wp-admin/about.php:462
+#: wp-admin/about.php:442
 msgid "Go to Dashboard &rarr; Updates"
 msgstr "Повернутися до &laquo;Майстерня&raquo; &rarr; &laquo;Оновлення&raquo;"
 
-#: wp-admin/about.php:469
+#: wp-admin/about.php:449
 msgid "Go to Dashboard &rarr; Home"
 msgstr "Перейти до &laquo;Майстерня&raquo; &rarr; &laquo;Головна&raquo;"
 
-#: wp-admin/about.php:256
+#: wp-admin/about.php:236
 msgid "Welcome to WordPress 7.0"
 msgstr "Ласкаво просимо до WordPress 7.0"
 
@@ -9803,28 +9803,28 @@ msgstr "Додавання позначок"
 msgid "What&#8217;s New"
 msgstr "Що нового"
 
-#: wp-admin/about.php:482
+#: wp-admin/about.php:462
 msgid "Maintenance Release"
 msgstr "Випуск обслуговування"
 
-#: wp-admin/about.php:485
+#: wp-admin/about.php:465
 msgid "Security Release"
 msgstr "Випуск безпеки"
 
-#: wp-admin/about.php:488
+#: wp-admin/about.php:468
 msgid "Maintenance and Security Release"
 msgstr "Випуск обслуговування та безпеки"
 
 #. translators: %s: WordPress version.
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:70 wp-admin/about.php:90 wp-admin/about.php:110
+#: wp-admin/about.php:70 wp-admin/about.php:90 wp-admin/about.php:130
 #: wp-admin/about.php:150 wp-admin/about.php:170 wp-admin/about.php:190
-#: wp-admin/about.php:210 wp-admin/about.php:494
+#: wp-admin/about.php:474
 msgid "<strong>Version %s</strong> addressed some security issues."
 msgstr "У <strong>версії %s</strong> виправлено декілька проблем безпеки."
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs.
-#: wp-admin/about.php:230 wp-admin/about.php:497
+#: wp-admin/about.php:210 wp-admin/about.php:477
 msgid "<strong>Version %1$s</strong> addressed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed %2$s bugs."
 msgstr[0] "У <strong>версії %1$s</strong> виправлено %2$s помилку."
@@ -9833,7 +9833,7 @@ msgstr[2] "У <strong>версії %1$s</strong> виправлено %2$s по�
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs. Singular
 #. security issue.
-#: wp-admin/about.php:503
+#: wp-admin/about.php:483
 msgid "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bugs."
 msgstr[0] "У <strong>версії %1$s</strong> виправлено проблему безпеки та %2$s помилку."
@@ -9844,14 +9844,13 @@ msgstr[2] "У <strong>версії %1$s</strong> виправлено пробл
 #. translators: %s: Documentation URL.
 #: wp-admin/about.php:77 wp-admin/about.php:97 wp-admin/about.php:117
 #: wp-admin/about.php:137 wp-admin/about.php:157 wp-admin/about.php:177
-#: wp-admin/about.php:197 wp-admin/about.php:217 wp-admin/about.php:242
-#: wp-admin/about.php:515
+#: wp-admin/about.php:197 wp-admin/about.php:222 wp-admin/about.php:495
 msgid "For more information, see <a href=\"%s\">the release notes</a>."
 msgstr "Більше інформації можна отримати з <a href=\"%s\">деталей випуску</a>."
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs. More
 #. than one security issue.
-#: wp-admin/about.php:509
+#: wp-admin/about.php:489
 msgid "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bugs."
 msgstr[0] "У <strong>версії %1$s</strong> вирішені кілька проблем з безпекою і виправлена %2$s помилка."
@@ -11142,21 +11141,21 @@ msgstr "В таблиці стилів %s немає коректного заг
 msgid "The language pack is missing either the %1$s, %2$s, or %3$s files."
 msgstr "У мовному пакеті відсутні файли %1$s, %2$s або %3$s."
 
-#: wp-admin/about.php:483
+#: wp-admin/about.php:463
 msgid "Maintenance Releases"
 msgstr "Технічні оновлення"
 
-#: wp-admin/about.php:486
+#: wp-admin/about.php:466
 msgid "Security Releases"
 msgstr "Оновлення безпеки"
 
-#: wp-admin/about.php:65 wp-admin/about.php:489
+#: wp-admin/about.php:65 wp-admin/about.php:469
 msgid "Maintenance and Security Releases"
 msgstr "Технічні оновлення безпеки"
 
 #. translators: %s: WordPress version.
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:130 wp-admin/about.php:492
+#: wp-admin/about.php:110 wp-admin/about.php:472
 msgid "<strong>Version %s</strong> addressed one security issue."
 msgstr "У <strong>версії %s</strong> виправлено одну проблему безпеки."
 
@@ -12182,10 +12181,9 @@ msgstr "Продовжити виконання"
 #. translators: %s: WordPress version.
 #: wp-admin/about.php:21 wp-admin/about.php:80 wp-admin/about.php:100
 #: wp-admin/about.php:120 wp-admin/about.php:140 wp-admin/about.php:160
-#: wp-admin/about.php:180 wp-admin/about.php:200 wp-admin/about.php:220
-#: wp-admin/about.php:245 wp-admin/includes/update.php:321
-#: wp-admin/index.php:119 wp-admin/install.php:242 wp-admin/update-core.php:94
-#: wp-admin/upgrade.php:96
+#: wp-admin/about.php:180 wp-admin/about.php:200 wp-admin/about.php:225
+#: wp-admin/includes/update.php:321 wp-admin/index.php:119
+#: wp-admin/install.php:242 wp-admin/update-core.php:94 wp-admin/upgrade.php:96
 msgid "https://wordpress.org/documentation/wordpress-version/version-%s/"
 msgstr "https://wordpress.org/documentation/wordpress-version/version-%s/"
 
@@ -13220,7 +13218,7 @@ msgstr[0] "На вашому сайті %1$d неактивна тема, крі
 msgstr[1] "На вашому сайті %1$d неактивні теми, крім теми WordPress за замовчуванням %2$s, і активної теми сайту %3$s."
 msgstr[2] "На вашому сайті %1$d неактивних тем, крім теми WordPress за замовчуванням %2$s, і активної теми сайту %3$s."
 
-#: wp-admin/about.php:331 wp-admin/includes/class-wp-site-health.php:259
+#: wp-admin/about.php:311 wp-admin/includes/class-wp-site-health.php:259
 #: wp-admin/includes/class-wp-site-health.php:737
 #: wp-admin/includes/class-wp-site-health.php:908
 #: wp-admin/includes/class-wp-site-health.php:1147
@@ -14385,7 +14383,7 @@ msgstr "Перейти до імпорту"
 msgid "Go to Plugin Installer"
 msgstr "Перейти до встановлення плагінів"
 
-#: wp-admin/about.php:462
+#: wp-admin/about.php:442
 msgid "Go to Updates"
 msgstr "Перейти до оновлень"
 
@@ -14701,7 +14699,7 @@ msgid "Please type your comment text."
 msgstr "Будь ласка, введіть текст вашого коментаря."
 
 #. translators: %s: Version number.
-#: wp-admin/about.php:378
+#: wp-admin/about.php:358
 msgid "Learn more about WordPress %s"
 msgstr "Дізнайтесь більше про WordPress %s"
 
@@ -14844,12 +14842,12 @@ msgid "The minimum recommended version of PHP is %s."
 msgstr "Мінімально рекомендована версія PHP: %s."
 
 #. translators: %s: The major version of WordPress for this branch.
-#: wp-admin/about.php:524
+#: wp-admin/about.php:504
 msgid "This is the final release of WordPress %s"
 msgstr "Це останній випуск WordPress %s"
 
 #. translators: The localized WordPress download URL.
-#: wp-admin/about.php:527
+#: wp-admin/about.php:507
 msgid "https://wordpress.org/download/"
 msgstr "https://uk.wordpress.org/download/"
 
@@ -15134,12 +15132,12 @@ msgid "The PHP version on your server is %1$s, however the new plugin version re
 msgstr "Версія PHP на вашому сервері - %1$s, але нова версія плагіна вимагає %2$s."
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:446
+#: wp-admin/about.php:426
 msgid "Explore the WordPress %s Field Guide. Learn about the changes in this release with detailed developer notes to help you build with WordPress."
 msgstr "Ознайомтеся з польовим посібником по %s. Дізнайтеся про зміни у цьому випуску з детальними нотатками для розробників, які допоможуть вам працювати з WordPress."
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:419
+#: wp-admin/about.php:399
 msgid "Read the WordPress %s Release Notes for information on installation, enhancements, fixed issues, release contributors, learning resources, and the list of file changes."
 msgstr "Прочитайте нотатки до випуску WordPress %s, щоб отримати інформацію про встановлення, покращення, виправлені проблеми, учасників випуску, освітні ресурси та список змінених файлів."
 
@@ -15275,7 +15273,7 @@ msgctxt "theme"
 msgid "Install Now"
 msgstr "Встановити зараз"
 
-#: wp-admin/about.php:348
+#: wp-admin/about.php:328
 msgid "And much more"
 msgstr "І багато іншого"
 
@@ -15284,7 +15282,7 @@ msgstr "І багато іншого"
 msgid "https://wordpress.org/download/releases/%s/"
 msgstr "https://uk.wordpress.org/download/releases/%s/"
 
-#: wp-admin/about.php:362
+#: wp-admin/about.php:342
 msgid "See everything new"
 msgstr "Побачити все нове"
 
@@ -15346,12 +15344,12 @@ msgid "The directory does not exist."
 msgstr "Цієї директорії не існує."
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:409
+#: wp-admin/about.php:389
 msgid "WordPress %s Release Notes"
 msgstr "Нотатки до випуску WordPress %s"
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:436
+#: wp-admin/about.php:416
 msgid "WordPress %s Field Guide"
 msgstr "Посібник WordPress %s"
 
@@ -15650,42 +15648,42 @@ msgctxt "noun"
 msgid "Preview"
 msgstr "Попередній перегляд"
 
-#: wp-admin/about.php:263
+#: wp-admin/about.php:243
 msgid "Design your navigation overlay"
 msgstr "Створюйте накладки для навігації"
 
-#: wp-admin/about.php:265
+#: wp-admin/about.php:245
 msgid "A dedicated canvas for your menu."
 msgstr "Спеціальне полотно для вашого меню."
 
-#: wp-admin/about.php:283
+#: wp-admin/about.php:263
 msgid "AI foundations"
 msgstr "Основи ШІ"
 
-#: wp-admin/about.php:285
+#: wp-admin/about.php:265
 msgid "A centralized hub for your connections."
 msgstr "Центр для підключень."
 
-#: wp-admin/about.php:293
+#: wp-admin/about.php:273
 msgid "Visual revisions"
 msgstr "Візуальні редакції"
 
-#: wp-admin/about.php:295
+#: wp-admin/about.php:275
 msgid "Scrub through every version of your page."
 msgstr "Перегляньте кожну версію сторінки."
 
-#: wp-admin/about.php:313
+#: wp-admin/about.php:293
 msgid "A simpler way to build with patterns"
 msgstr "Створювати простіше за допомогою патернів"
 
-#: wp-admin/about.php:315
+#: wp-admin/about.php:295
 msgid "Patterns as single blocks."
 msgstr "Патерни як єдиний блок."
 
-#: wp-admin/about.php:332
+#: wp-admin/about.php:312
 msgid "WordPress 7.0 improves the accuracy of image loading prioritization, preventing hidden images in navigation overlays or interactive blocks from degrading the loading of critical resources. On-demand block stylesheet loading in classic themes is more reliable, and the ability is added for scripts to depend on script modules to reduce render-blocking."
 msgstr "WordPress 7.0 підвищує точність визначення пріоритетів завантаження зображень, не дозволяючи прихованим зображенням у накладках навігації або інтерактивних блоках погіршувати завантаження критично важливих ресурсів. Завантаження таблиці стилів блоків на вимогу в класичних темах є більш надійним, а для сценаріїв додана можливість залежати від модулів сценаріїв, щоб зменшити блокування рендерингу."
 
-#: wp-admin/about.php:341
+#: wp-admin/about.php:321
 msgid "WordPress continues to polish accessibility across WordPress Core and Gutenberg, advancing the goals to meet accessibility standards. WordPress 7.0 includes fixes across the platform, improving media management, usability for voice control, and improvements to color contrast with the new admin color scheme. The editor ships with new blocks and improvements to editor navigation and interaction."
 msgstr "WordPress продовжує вдосконалювати доступність у WordPress Core та Gutenberg, добиваючись відповідності стандартам доступності. WordPress 7.0  включає виправлення для всієї платформи, що покращують керування мультимедіа, зручність голосового керування та покращення кольорового контрасту завдяки новій кольоровій схемі адміністратора. Редактор постачається з новими блоками та покращеннями навігації і взаємодії з редактором."
