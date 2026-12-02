@@ -63,9 +63,6 @@ $strings = [
 	'Service pages', // Сторінки послуг
 	'All results', // Всі результати
 	'by phone', // за телефоном
-	'%d price for your query', // %d ціна за запитом (1, 21, 31…)
-	'%d prices for your query (2–4)', // %d ціни за запитом (2, 3, 4, 22…)
-	'%d prices for your query', // %d цін за запитом (5, 6, 11…)
 	'Nothing found. Call us and we will help', // Нічого не знайшли. Зателефонуйте — підкажемо
 	'This service has nothing for “%s”. Found in other services:', // У цій послузі за запитом «%s» нічого немає. Знайдено в інших послугах:
 	'Quick link', // Швидкий перехід

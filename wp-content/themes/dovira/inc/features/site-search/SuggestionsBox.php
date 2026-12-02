@@ -11,18 +11,14 @@ final class SuggestionsBox {
 
 	public const ROUTE = 'dovira/v1/site-search/suggestions';
 
-	/** The texts by the name the module reads them under; those of a number of prices by its plural form. */
+	/** The texts by the name the module reads them under. */
 	private const TEXTS = [
 		'price-pages' => 'Service pages',
 		'prices'      => 'Prices',
-		'services'    => 'Services',
 		'all'         => 'All results',
 		'from'        => 'from',
 		'currency'    => 'UAH',
 		'by-phone'    => 'by phone',
-		'count-one'   => '%d price for your query',
-		'count-few'   => '%d prices for your query (2–4)',
-		'count-many'  => '%d prices for your query',
 	];
 
 	private const LABEL = 'Suggestions';

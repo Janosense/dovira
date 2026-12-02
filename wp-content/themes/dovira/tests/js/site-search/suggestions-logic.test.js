@@ -20,13 +20,9 @@ import {
 const TEXTS = {
   pricePages: 'Сторінки послуг',
   prices: 'Ціни',
-  services: 'Послуги',
   from: 'від',
   currency: 'грн',
   byPhone: 'за телефоном',
-  countOne: '%d ціна за запитом',
-  countFew: '%d ціни за запитом',
-  countMany: '%d цін за запитом',
 }
 
 const ANSWER = {
@@ -38,10 +34,8 @@ const ANSWER = {
     { name: 'prices', items: [
       { title: 'Стерилізація лапароскопічно', service: 'Ендоскопія', price: 3500, url: '/endo/#price-1', post: 60, row: 1 },
       { title: 'Стерилізація суки', service: 'Ендоскопія', price: null, url: '/endo/#price-2', post: 60, row: 2 },
-    ] },
-    { name: 'services', items: [
-      { title: 'Ендоскопія', count: 6, url: '/endo/#price-1', post: 60 },
-      { title: 'Стерилізація', count: 0, url: '/ster/', post: 70 },
+      { title: 'Стерилізація кота', service: 'Репродуктологія', price: 1200, url: '/repro/#price-1', post: 70, row: 1 },
+      { title: 'Стерилізація кішки', service: 'Репродуктологія', price: 1500, url: '/repro/#price-2', post: 70, row: 2 },
     ] },
   ],
   results: '/?s=стери',
@@ -81,11 +75,11 @@ describe('what is asked for and shown', () => {
 })
 
 describe('the keys', () => {
-  it('move through the items and «Всі результати», with nothing marked between the ends', () => {
+  it('move through «Всі результати» first, then the items, with nothing marked between the ends', () => {
     const state = shownFor('стери')
     const places = addressesOf(state)
 
-    expect(places).toEqual(['/page/', '/other/', '/endo/#price-1', '/endo/#price-2', '/endo/#price-1', '/ster/', '/?s=стери'])
+    expect(places).toEqual(['/?s=стери', '/page/', '/other/', '/endo/#price-1', '/endo/#price-2', '/repro/#price-1', '/repro/#price-2'])
     expect(moved(state, 1).marked).toBe(0)
     expect(moved(state, -1).marked).toBe(places.length - 1)
     expect(moved(moved(state, -1), 1).marked).toBe(-1)
@@ -97,6 +91,7 @@ describe('the keys', () => {
     const state = shownFor('стери')
 
     expect(openedByEnter(state)).toBe(null)
+    expect(openedByEnter(moved(state, 1))).toBe(0)
     expect(openedByEnter(moved(moved(state, 1), 1))).toBe(1)
   })
 
@@ -104,7 +99,8 @@ describe('the keys', () => {
     const state = shownFor(' Стери')
 
     expect(recordOf(state, 2)).toEqual({ query: ' Стери', results: 6 })
-    expect(recordOf(state, 6)).toBe(null)
+    expect(recordOf(state, 6)).toEqual({ query: ' Стери', results: 6 })
+    expect(recordOf(state, 0)).toBe(null)
   })
 })
 
@@ -112,10 +108,10 @@ describe('a chosen item', () => {
   it('is recorded as what it is, a price with its row, and «Всі результати» as nothing', () => {
     const state = shownFor('стери')
 
-    expect(resultOf(state, 0)).toEqual({ kind: 'price_page', post: 500 })
-    expect(resultOf(state, 3)).toEqual({ kind: 'price', post: 60, row: 2 })
-    expect(resultOf(state, 5)).toEqual({ kind: 'service', post: 70 })
-    expect(resultOf(state, 6)).toBe(null)
+    expect(resultOf(state, 1)).toEqual({ kind: 'price_page', post: 500 })
+    expect(resultOf(state, 4)).toEqual({ kind: 'price', post: 60, row: 2 })
+    expect(resultOf(state, 6)).toEqual({ kind: 'price', post: 70, row: 2 })
+    expect(resultOf(state, 0)).toBe(null)
   })
 })
 
@@ -144,36 +140,24 @@ describe('a field left without a choice', () => {
 
 describe('what an item shows', () => {
   it('keeps the order of the answer', () => {
-    const groups = groupsOf(shownFor('стери'), 'uk', TEXTS)
+    const groups = groupsOf(shownFor('стери'), TEXTS)
 
-    expect(groups.map((group) => group.caption)).toEqual(['Сторінки послуг', 'Ціни', 'Послуги'])
-    expect(groups.flatMap((group) => group.items.map((item) => item.place))).toEqual([0, 1, 2, 3, 4, 5])
-    expect(groups[2].items[0]).toMatchObject({ url: '/endo/#price-1', note: '6 цін за запитом', price: null })
-    expect(groups[2].items[1].note).toBe('')
+    expect(groups.map((group) => group.caption)).toEqual(['Сторінки послуг', 'Ціни'])
+    expect(groups.flatMap((group) => group.items.map((item) => item.place))).toEqual([1, 2, 3, 4, 5, 6])
+    expect(groups[1].items[0]).toMatchObject({ url: '/endo/#price-1', note: 'Ендоскопія' })
   })
 
   it('shows «від» for a lowest price and «за телефоном» without one', () => {
-    const [pages, prices] = groupsOf(shownFor('стери'), 'uk', TEXTS)
+    const [pages, prices] = groupsOf(shownFor('стери'), TEXTS)
 
     expect(pages.items.map((item) => item.price)).toEqual([
       { amount: 'від 4000', currency: 'грн' },
       { amount: 'за телефоном', currency: '' },
     ])
-    expect(prices.items.map((item) => item.price)).toEqual([
+    expect(prices.items.map((item) => item.price).slice(0, 2)).toEqual([
       { amount: '3500', currency: 'грн' },
       { amount: 'за телефоном', currency: '' },
     ])
-  })
-
-  it('gives the number of prices the form of its language', () => {
-    const noteOf = (count, lang) => groupsOf(
-      shownFor('стери', { groups: [{ name: 'services', items: [{ title: 'А', count, url: '/' }] }], results: '/' }), lang, TEXTS,
-    )[0].items[0].note
-
-    expect([1, 3, 11, 21].map((count) => noteOf(count, 'uk'))).toEqual([
-      '1 ціна за запитом', '3 ціни за запитом', '11 цін за запитом', '21 ціна за запитом',
-    ])
-    expect(noteOf(2, 'ru')).toBe('2 ціни за запитом')
   })
 
   it('marks a typed word where a word of the title begins with it, whatever the letter case', () => {

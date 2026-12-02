@@ -13,7 +13,7 @@
 | Theme JS unit | `wp-content/themes/dovira/tests/js/{feature}/` | a rule of a pure JS module, in Vitest's `node` environment with no DOM | under 1 ms |
 | Page, DOM glue, real database, a live service | the step's verification guide | what only a browser, MariaDB or the service shows | a guide item |
 
-The full run's time on the development machine: 22 seconds.
+The full run's time on the development machine: 25 seconds.
 
 ## Run
 - Everything: `bin/check.sh` from the repo root, on the host (`TECH-STACK.md` → Check command).
