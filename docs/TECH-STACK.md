@@ -65,6 +65,7 @@ of it and is run when a task changes `source/`.
 - Do not put runtime code into `temp-data/`, `reports/` or `_to_delete/` — they are ops artifacts the theme never loads.
 - Do not use `wp-content/mu-plugins/` — it is gitignored and would not deploy.
 - Do not put a per-city analytics id or any Kyiv-only change on `master` — `kyiv` carries them and only merges `master` in.
+- Do not hide a radio drawn by CSS with `display: none`, which takes it out of the keyboard order — hide it visually and mark `:focus-visible` on its drawn box (`questionary-form.css`).
 - Do not swap the values of every Contact Form 7 choice tag for the parts after its pipes — a recipient's e-mail may sit there and would reach the page; name the field (`dovira_pet_type_form_tag()`).
 - Do not add a Contact Form 7 form id to a hook without naming it in `ARCHITECTURE.md` → Flows — the ids it lists are environment-specific, and a form staff choose is a setting (`BookingForm`).
 - Do not read an options field with a plain `get_field( …, 'option' )` where the request's language is not the one meant (a REST request, a list both languages share) — set `acf/settings/current_language` for that read (`Settings::in()`).

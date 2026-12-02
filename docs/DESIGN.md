@@ -30,6 +30,7 @@
 | Breadcrumbs | `breadcrumbs.css` | — |
 | Employee card and page | `single-employee.php`; `employee.css` | — |
 | Vacancy card and page with the application form | `single-vacancy.php`; `vacancy.css`, `application.css`, `contact-form7.css` | — |
+| Radio group with the paw mark | the blood-donor form's `.questionary-form__radio-group` / `.questionary-form__radio-field` and the contact form's `[data-name="pet-type"]` — one set of rules in `questionary-form.css`; `contact-form7.css` only undoes that form's spacing | — |
 | Blood-donor form | block `questionary`; `questionary-form.css`, `questionary.css`, `questionary-form-handler.js` | — |
 | Record status badge (admin) | `.entity-status--{status}` in `admin.css` | — |
 | Carousel, gallery, animations | `init-swiper.js`, `init-fancybox.js`, `init-animations.js` | — |
