@@ -8,8 +8,9 @@
 Records what visitors search for on each city site — the header search, the
 filter of the services list and the filter of a service's price list — and
 adds up to three blocks with the five most frequent queries of yesterday and
-of the last 28 days to the daily Telegram report of `ga-telegram-bridge`, so
-the owner sees what people look for and what they do not find.
+of the last 28 days to the daily Telegram report of `ga-telegram-bridge`, and
+on Mondays one more with the header-search queries of the week that found
+nothing, so the owner sees what people look for and what they do not find.
 
 ## Fit
 - **Code path:** `wp-content/themes/dovira/inc/features/search-stats/` (JS in `source/scripts/features/search-stats/`, tests in `tests/Unit/SearchStats/`)
@@ -60,9 +61,16 @@ The template, one blank line between blocks:
 1. {query} — {service title} — {count}
 За 28 днів:
 1. {query} — {service title} — {count}
+
+🕳 <b>Шукали й не знайшли за тиждень</b>
+1. {query} — {count}
 ```
 Up to five rows per list, by count, then by the latest search; an empty list
-prints `—`, and a level with two empty lists adds no block; a title is the
+prints `—`, and a level with two empty lists adds no block; the last block
+comes only on the day `dovira_search_stats_not_found_weekday` names (Monday),
+lists the header queries of the seven days before whose every search found
+nothing — up to twenty, in the same order — and is left out when there are
+none; a title is the
 Ukrainian source post of `context_id`, or `(видалено)`; a query longer than
 40 characters keeps its first 40 and gets `…`; `{count}` is plain digits.
 

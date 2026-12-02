@@ -99,7 +99,7 @@ none
 `search-stats/sprint-3-weekly` ← `master`
 ### Tasks (ordered)
 - [x] **1. The week's list.** `Periods` gains the seven whole local days that end at today's midnight and whether a moment falls on a given ISO weekday in the site's zone; `Repository::not_found()` reads the header-search queries of a period whose every search found nothing (`MAX(results) = 0`), by count, then by the latest search, at most twenty; `Stats::build()` reads it only on the weekday of the filter `dovira_search_stats_not_found_weekday` (ISO 1–7, Monday by default, anything else Monday), and `SearchStats` carries it as a seventh list. → `feat(search-stats): read the week's queries that found nothing`
-- [ ] **2. The block.** `Renderer::blocks()` adds, after the three search blocks, «🕳 <b>Шукали й не знайшли за тиждень</b>» with the rows `{n}. {query} — {count}`, the same cut and escaping of a query, and no block for an empty list. → `feat(search-stats): add the weekly «шукали й не знайшли» block to the report`
+- [x] **2. The block.** `Renderer::blocks()` adds, after the three search blocks, «🕳 <b>Шукали й не знайшли за тиждень</b>» with the rows `{n}. {query} — {count}`, the same cut and escaping of a query, and no block for an empty list. → `feat(search-stats): add the weekly «шукали й не знайшли» block to the report`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/search-stats/Periods.php`, `Repository.php`, `Stats.php`, `SearchStats.php`, `Renderer.php`
 - `wp-content/themes/dovira/tests/Unit/SearchStats/PeriodsTest.php`, `RepositoryNotFoundTest.php` (new), `StatsTest.php`, `RendererTest.php`
