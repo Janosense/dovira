@@ -8,7 +8,7 @@
   color: var(--color-black);
   background-color: var(--color-white);
   border: none;
-  border-radius: 5px;
+  border-radius: 12px;
 
   @media (min-width: 768px) {
     padding: 48px 32px 32px;

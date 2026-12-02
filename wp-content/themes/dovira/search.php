@@ -90,7 +90,7 @@
 							<h3 class="heading heading--h5 search-results__subheading"><?= dovira_translate_string( 'Prices' ); ?>:</h3>
 							<ul class="search-results__sub-services">
 								<?php foreach ( $sub_services as $sub_service ) :
-									$booking_button = \dovira\SiteSearch\BookingButton::html( $sub_service ); ?>
+									$booking_button = \dovira\SiteSearch\BookingButton::html( $sub_service, 'button button--violet' ); ?>
 									<li class="search-results__sub-service sub-service <?php if ( '' !== $booking_button ) : ?>sub-service--bookable<?php endif; ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PRICE, $sub_service['service_id'], $sub_service['index'] ); ?>>
 										<div class="sub-service__description">
 											<p class="sub-service__service"><?= esc_html( $sub_service['service'] ); ?></p>

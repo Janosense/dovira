@@ -49,7 +49,7 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		$phone      = $price_page->city?->phone() ?? '';
 		$lead       = (string) dovira_get_acf_field( 'lead' );
 		$picture    = dovira_get_acf_field( 'picture' );
-		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'price-page__booking' ); ?>
+		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'button button--violet price-page__booking' ); ?>
 		<!-- PRICE PAGE start -->
 		<section
 			class="price-page__hero">

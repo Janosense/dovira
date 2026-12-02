@@ -47,7 +47,7 @@ final class BookingButton {
 		BookingDialog::need();
 
 		return sprintf(
-			'<button type="button" class="button button--violet %s" data-booking%s>%s</button>',
+			'<button type="button" class="%s" data-booking%s>%s</button>',
 			esc_attr( $class ),
 			$row,
 			esc_html( dovira_translate_string( self::LABEL ) )
