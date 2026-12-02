@@ -4,8 +4,7 @@
   overflow: auto;
   box-sizing: border-box;
   background-color: var(--color-white);
-  border: 1px solid var(--color-black);
-  border-radius: 10px;
+  border-radius: 16px;
 }
 
 .suggestions[hidden],
@@ -53,6 +52,8 @@
   }
 
   @media (hover: hover) {
+    transition: all 0.4s ease;
+
     &:hover {
       background-color: rgba(192, 111, 148, 0.1);
     }
@@ -94,17 +95,19 @@
   display: block;
   padding: 14px 16px;
   font-size: 16px;
-  color: var(--color-violet-light);
+  color: var(--color-white);
+  background-color: var(--color-violet-light);
   text-decoration: none;
-  border-bottom: 4px solid var(--color-gray-light);
 
   &.is-marked {
     background-color: rgba(192, 111, 148, 0.1);
   }
 
   @media (hover: hover) {
+    transition: all 0.4s ease;
     &:hover {
-      background-color: rgba(192, 111, 148, 0.1);
+      color: var(--color-violet-light);
+      background-color: var(--color-white);;
     }
   }
 }
