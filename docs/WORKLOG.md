@@ -57,6 +57,12 @@
 
 ## Entries
 
+## 2026-12-02 — [adhoc] [site-search] «Записатись» beside every row of a service's price list
+- **Changed:** `single-service.php` prints `BookingButton::html()` after the price of every row in every city tab, with the tab's price or the city's phone, and marks the row `service__price-item--bookable`; `price-row.css` lays it out as `.sub-service--bookable` (three columns from 1024 px, the button under the price below). The dialog, `BookingRow` and the conversation pipeline are unchanged.
+- **Decisions:** —
+- **Shared code:** `single-service.php` — markup only (the row's price and phone worked out before its `<li>`); its consumers search-stats (`data-search-stats-context`, the rows' `ResultLink` attributes) and city-popup (links) read nothing that changed.
+- **Opened / closed:** —
+
 ## 2026-12-02 — [adhoc] [site-search] Suggestions list every price row, no services, «Всі результати» first
 - **Changed:** `Suggestions::find()` answers only `price_pages` and `prices`; the size filter defaults to 3 for `price_pages` and -1 (no limit) for `prices`, a negative value meaning no limit; `suggestions-logic.js` makes «Всі результати» place 0 above the groups and `suggestions.js` prints it first; the mobile list scrolls within `100dvh − 200px`. The `outside` answer of the price-list filter is unchanged.
 - **Decisions:** —

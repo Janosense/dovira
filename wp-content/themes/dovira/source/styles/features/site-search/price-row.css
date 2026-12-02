@@ -12,3 +12,25 @@
     border-radius: 0 0 12px 12px;
   }
 }
+
+/* A row with «Записатись» (.sub-service__booking, as on the results page): the text, the price, the button. */
+.service__price-item--bookable {
+  & .service__price-empty span {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    & .sub-service__booking {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 160px 152px;
+    column-gap: 40px;
+
+    & .sub-service__booking {
+      grid-column: auto;
+    }
+  }
+}

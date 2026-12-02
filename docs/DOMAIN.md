@@ -106,6 +106,7 @@
 - Records are created only by visitors' forms, never by staff or the connector.
 - A request sent through «Записатись» is a conversation that names the price row it was sent from.
 - «Записатись» is offered only where the site's settings name the form it opens.
+- «Записатись» stands beside every found price row of the results page and every row of a service's price list, in each city tab, with that tab's price or, without one, its city's phone.
 
 ### Daily report
 - A daily report covers one calendar day of the site's own GA4 property and is delivered at most once per day, except when an administrator sends it by hand.

@@ -8,8 +8,8 @@
 ## Scope
 Makes the search of each city site find what a pet owner actually looks for —
 a price — and lets them act on it: a price row is found whatever the letter
-case, in Ukrainian or Russian and with a misspelling; a found row has
-«Записатись», which opens the contact form in a dialog; an administrator adds
+case, in Ukrainian or Russian and with a misspelling; a found row and every
+row of a service's price list have «Записатись», which opens the contact form in a dialog; an administrator adds
 price pages for the rows they choose; the header search suggests price pages
 and prices while the visitor types. Staff keep a synonym dictionary,
 quick links and the popular services of the empty results page in the admin.
