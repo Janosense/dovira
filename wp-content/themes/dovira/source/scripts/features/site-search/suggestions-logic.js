@@ -8,8 +8,11 @@ const SAME_LETTER = {ґ: 'г', ё: 'е'};
 const WORD = /[\p{L}\p{N}]+/gu;
 
 // The kinds of the recorder (ResultLink.php).
-const KINDS = {price_pages: 'price_page', prices: 'price', services: 'service'};
-const CAPTIONS = {price_pages: 'pricePages', prices: 'prices', services: 'services'};
+const KINDS = {price_pages: 'price_page', prices: 'price'};
+const CAPTIONS = {price_pages: 'pricePages', prices: 'prices'};
+
+// «Всі результати» is the first place; the items follow it.
+const ALL = 0;
 
 // What is typed, the answer of the route to exactly that text, the marked item
 // (-1 is none), and the last text that has been recorded or is recorded elsewhere.
@@ -41,8 +44,8 @@ const viewOf = ({answer, isOpen}) => {
 
 const suggestionsOf = ({answer}) => (answer ? answer.groups.flatMap((group) => group.items) : []);
 
-// What the keys move through: the items, then «Всі результати».
-const addressesOf = (state) => [...suggestionsOf(state).map((item) => item.url), state.answer.results];
+// What the keys move through: «Всі результати», then the items.
+const addressesOf = (state) => [state.answer.results, ...suggestionsOf(state).map((item) => item.url)];
 
 // Past the last item and before the first one nothing is marked.
 const moved = (state, step) => {
@@ -62,7 +65,7 @@ const openedByEnter = (state) => (viewOf(state) === 'list' && state.marked >= 0 
 const recordOf = (state, place) => {
   const count = suggestionsOf(state).length;
 
-  return place < count ? {query: state.text, results: count} : null;
+  return place !== ALL && place <= count ? {query: state.text, results: count} : null;
 };
 
 // What a chosen item is recorded as; null for «Всі результати».
@@ -71,7 +74,7 @@ const resultOf = ({answer}, place) => {
     items.map(({post, row}) => ({kind: KINDS[name], post, row}))
   )) : [];
 
-  return results[place] || null;
+  return (place !== ALL && results[place - 1]) || null;
 };
 
 // The text needs no other record: an item was chosen, or the form goes to the results page.
@@ -115,20 +118,9 @@ const priceOf = (item, texts) => {
   return {amount: item.is_from ? `${texts.from} ${item.price}` : String(item.price), currency: texts.currency};
 };
 
-// The languages of the site count in three forms: one, few, many.
-const countOf = (count, lang, texts) => {
-  if (count === 0) {
-    return '';
-  }
-
-  const form = {one: texts.countOne, few: texts.countFew}[new Intl.PluralRules(lang).select(count)];
-
-  return (form || texts.countMany).replace('%d', count);
-};
-
 // The groups as they are shown, each item with its place among the addresses.
-const groupsOf = (state, lang, texts) => {
-  let place = 0;
+const groupsOf = (state, texts) => {
+  let place = ALL + 1;
 
   return state.answer.groups.map(({name, items}) => ({
     caption: texts[CAPTIONS[name]],
@@ -136,8 +128,8 @@ const groupsOf = (state, lang, texts) => {
       place: place++,
       url: item.url,
       parts: partsOf(item.title, state.text),
-      note: name === 'services' ? countOf(item.count, lang, texts) : item.service,
-      price: name === 'services' ? null : priceOf(item, texts),
+      note: item.service,
+      price: priceOf(item, texts),
     })),
   }));
 };

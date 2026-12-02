@@ -24,6 +24,9 @@
 
 .search-form--mobile .suggestions {
   margin-top: 8px;
+  /* Below the menu's top padding and the field, the list scrolls inside the window. */
+  max-height: calc(100vh - 200px);
+  max-height: calc(100dvh - 200px);
 }
 
 .suggestions__caption {
@@ -93,7 +96,7 @@
   font-size: 16px;
   color: var(--color-violet-light);
   text-decoration: none;
-  border-top: 4px solid var(--color-gray-light);
+  border-bottom: 4px solid var(--color-gray-light);
 
   &.is-marked {
     background-color: rgba(192, 111, 148, 0.1);

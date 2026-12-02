@@ -10,8 +10,8 @@ Makes the search of each city site find what a pet owner actually looks for —
 a price — and lets them act on it: a price row is found whatever the letter
 case, in Ukrainian or Russian and with a misspelling; a found row has
 «Записатись», which opens the contact form in a dialog; an administrator adds
-price pages for the rows they choose; the header search suggests price pages,
-prices and services while the visitor types. Staff keep a synonym dictionary,
+price pages for the rows they choose; the header search suggests price pages
+and prices while the visitor types. Staff keep a synonym dictionary,
 quick links and the popular services of the empty results page in the admin.
 Staff members are not part of this feature.
 
@@ -19,7 +19,7 @@ Staff members are not part of this feature.
 - **Code path:** `wp-content/themes/dovira/inc/features/site-search/` (JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`)
 - **Entry point:** `inc/features/site-search/bootstrap.php`, required by one line in `functions.php`
 - **Depends on:** `search.php` (the results page and what `search-stats` counts on it); `template-parts/header/site-header.php` (the header and mobile search forms); `single-service.php`, `inc/acf/blocks/services/template.php` and the modules `services-search.js`, `init-service-price-lists.js` (the price list, the two filters and their `data-search` text); `inc/acf/fields/post-type-service.php` (the `prices` repeater), `inc/acf/fields/post-type-conversation.php` and `inc/acf/fields/option-page-settings.php`; `inc/utils/conversation.php` and `inc/utils/telegram.php` (the contact-form pipeline); `inc/template-functions.php` (the meta `key_words_services`, by which `search.php` finds service tiles); `inc/rest-api.php`; `source/scripts/modules/toggle-mobile-nav.js` (the opened mobile menu); `source/scripts/app.js` and `source/styles/app.css`; `inc/utils/polylang-string-translations.php`; Polylang (`pll_get_post()`, `pll_current_language()`); Contact Form 7; `search-stats` (`ResultsCount::shown()`, `ResultLink::attributes()`, `recordSearch()`, `recordClick()`, `onHidden()`); `content-mcp` (`CityPrice::resolve()`, `PostWriter`, `PriceRows`, `UpdatePriceRow`, `CreatePost`, `Catalogue`); `city-popup` (`Sites::city()`, `isOutside()` and `isPlainClick()` of `logic.js`)
-- **Exposes:** the filters `dovira_site_search_typo_length` (int letters, default 5, at least 1), `dovira_site_search_ignored_length` (int letters, default 2, at least 0), `dovira_site_search_suggestions_length` (int letters, default 3, at least 1) and `dovira_site_search_suggestions_size` (int items, default 3, at least 0; the group `price_pages`, `prices` or `services` as the second argument); `PricePageFields::TEMPLATE`, the template of a price page
+- **Exposes:** the filters `dovira_site_search_typo_length` (int letters, default 5, at least 1), `dovira_site_search_ignored_length` (int letters, default 2, at least 0), `dovira_site_search_suggestions_length` (int letters, default 3, at least 1) and `dovira_site_search_suggestions_size` (int items, default 3 for `price_pages` and -1 for `prices`, a negative value meaning no limit; the group `price_pages` or `prices` as the second argument); `PricePageFields::TEMPLATE`, the template of a price page
 
 ## Structure
 | Module | Where | Responsibility |

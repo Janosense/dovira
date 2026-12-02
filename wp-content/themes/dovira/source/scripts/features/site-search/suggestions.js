@@ -44,13 +44,9 @@ const titleOf = (parts) => {
 const textsOf = (dataset) => ({
   pricePages: dataset.textPricePages,
   prices: dataset.textPrices,
-  services: dataset.textServices,
   from: dataset.textFrom,
   currency: dataset.textCurrency,
   byPhone: dataset.textByPhone,
-  countOne: dataset.textCountOne,
-  countFew: dataset.textCountFew,
-  countMany: dataset.textCountMany,
 });
 
 const initBox = (box) => {
@@ -89,7 +85,15 @@ const initBox = (box) => {
       return;
     }
 
-    groupsOf(state, lang, texts).forEach(({caption, items}) => {
+    const [results] = addressesOf(state);
+    const all = linkTo(results, 0, 'suggestions__all');
+    const arrow = element('span', '', ' →');
+
+    arrow.setAttribute('aria-hidden', 'true');
+    all.append(textAll, arrow);
+    list.append(all);
+
+    groupsOf(state, texts).forEach(({caption, items}) => {
       const group = element('div', 'suggestions__group');
 
       group.setAttribute('role', 'group');
@@ -120,14 +124,6 @@ const initBox = (box) => {
 
       list.append(group);
     });
-
-    const addresses = addressesOf(state);
-    const all = linkTo(addresses[addresses.length - 1], addresses.length - 1, 'suggestions__all');
-    const arrow = element('span', '', ' →');
-
-    arrow.setAttribute('aria-hidden', 'true');
-    all.append(textAll, arrow);
-    list.append(all);
   };
 
   const mark = () => {

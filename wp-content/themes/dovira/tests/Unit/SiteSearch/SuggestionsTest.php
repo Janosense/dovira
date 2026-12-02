@@ -133,7 +133,7 @@ final class SuggestionsTest extends TestCase {
 
 	/** Every group as large as it can be, so that a test sees what is found. */
 	private static function no_limit(): void {
-		Filters\expectApplied( 'dovira_site_search_suggestions_size' )->andReturn( 100 );
+		Filters\expectApplied( 'dovira_site_search_suggestions_size' )->andReturn( -1 );
 	}
 
 	/**
@@ -144,8 +144,9 @@ final class SuggestionsTest extends TestCase {
 	}
 
 	public function test_the_groups_come_in_their_order_and_only_those_with_anything(): void {
-		$this->assertSame( [ 'price_pages', 'prices', 'services' ], array_column( (array) Suggestions::find( 'стери', 'uk' ), 'name' ) );
-		$this->assertSame( [ 'prices', 'services' ], array_keys( self::find( 'гастроскопія' ) ) );
+		$this->assertSame( [ 'price_pages', 'prices' ], array_column( (array) Suggestions::find( 'стери', 'uk' ), 'name' ) );
+		$this->assertSame( [ 'prices' ], array_keys( self::find( 'гастроскопія' ) ), 'A service found by its title is not suggested.' );
+		$this->assertSame( [], Suggestions::find( 'эндоскопия', 'uk' ), 'Nor is one found only by its title.' );
 		$this->assertSame( [], Suggestions::find( 'паспорт', 'uk' ), 'Searched, and nothing found.' );
 	}
 
@@ -178,29 +179,12 @@ final class SuggestionsTest extends TestCase {
 		$groups = self::find( 'стерилізація' );
 
 		$this->assertNotContains( 'Стерилізація у Києві', array_column( $groups['prices'], 'title' ) );
-		$this->assertSame( [ 'Репродуктологія' => 4, 'Ендоскопія' => 1 ], array_column( $groups['services'], 'count', 'title' ) );
 	}
 
 	public function test_a_row_without_a_price_here_carries_no_amount(): void {
 		$this->assertSame(
 			[ [ 'title' => 'Стерилізація за оглядом', 'service' => 'Репродуктологія', 'price' => null, 'url' => 'https://dovira.vet/p70/#price-kharkiv-4', 'post' => 70, 'row' => 4 ] ],
 			self::find( 'за оглядом' )['prices']
-		);
-	}
-
-	public function test_a_service_is_suggested_by_its_title_or_its_rows_and_leads_to_the_first_of_them(): void {
-		$this->assertSame(
-			[ [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/p60/', 'post' => 60 ] ],
-			self::find( 'эндоскопия' )['services'],
-			'By its title in the other language, without a row.'
-		);
-		$this->assertSame(
-			[
-				[ 'title' => 'Репродуктологія', 'count' => 4, 'url' => 'https://dovira.vet/p70/#price-kharkiv-1', 'post' => 70 ],
-				[ 'title' => 'Ендоскопія', 'count' => 1, 'url' => 'https://dovira.vet/p60/#price-kharkiv-2', 'post' => 60 ],
-			],
-			self::find( 'стерилізація' )['services'],
-			'Those with more rows first; a page below a service is not one.'
 		);
 	}
 
@@ -222,12 +206,23 @@ final class SuggestionsTest extends TestCase {
 	}
 
 	public function test_the_filters_give_the_sizes_and_the_shortest_query(): void {
-		$this->assertCount( 3, self::find( 'стерилізація' )['prices'] );
-
+		$defaults = [];
+		$sizes    = [];
 		Filters\expectApplied( 'dovira_site_search_suggestions_size' )->andReturnUsing(
-			static fn( int $size, string $group ): int => [ 'price_pages' => 0, 'prices' => 2, 'services' => 1 ][ $group ]
+			static function ( int $size, string $group ) use ( &$defaults, &$sizes ): int {
+				$defaults[ $group ] = $size;
+
+				return $sizes[ $group ] ?? $size;
+			}
 		);
-		$this->assertSame( [ 'prices' => 2, 'services' => 1 ], array_map( 'count', self::find( 'стерилізація' ) ) );
+		$this->assertSame( [ 'price_pages' => 3, 'prices' => 5 ], array_map( 'count', self::find( 'стерилізація' ) ), 'Every price row, more than three.' );
+		$this->assertSame( [ 'price_pages' => 3, 'prices' => -1 ], $defaults, 'Three price pages, every price row.' );
+
+		$sizes = [ 'price_pages' => 0, 'prices' => 2 ];
+		$this->assertSame( [ 'prices' => 2 ], array_map( 'count', self::find( 'стерилізація' ) ) );
+
+		$sizes = [ 'price_pages' => 1, 'prices' => -7 ];
+		$this->assertSame( [ 'price_pages' => 1, 'prices' => 5 ], array_map( 'count', self::find( 'стерилізація' ) ), 'A negative size is no limit.' );
 
 		Filters\expectApplied( 'dovira_site_search_suggestions_length' )->andReturn( 6 );
 		$this->assertNull( Suggestions::find( 'стери', 'uk' ) );

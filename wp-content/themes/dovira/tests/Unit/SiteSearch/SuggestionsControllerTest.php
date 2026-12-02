@@ -55,17 +55,20 @@ final class SuggestionsControllerTest extends TestCase {
 				return false;
 			}
 		);
+		$page = (object) [ 'ID' => 500, 'post_title' => 'Ендоскопія шлунка', 'post_parent' => 0, 'post_status' => 'publish' ];
 		Functions\when( 'get_posts' )->alias(
-			function ( array $args ): array {
+			function () use ( $page ): array {
 				$this->read = true;
 
-				return isset( $args['meta_value'] ) ? [] : [ (object) [ 'ID' => 60, 'post_title' => 'Ендоскопія', 'post_parent' => 0 ] ];
+				return [ $page ];
 			}
 		);
+		Functions\when( 'get_post' )->justReturn( $page );
 		Functions\when( 'dovira_get_acf_field' )->justReturn( false );
-		Functions\when( 'get_page_template_slug' )->justReturn( '' );
+		Functions\when( 'get_page_template_slug' )->justReturn( 'templates/price-page.php' );
 		Functions\when( 'pll_get_post' )->justReturn( 0 );
-		Functions\when( 'get_permalink' )->justReturn( 'https://dovira.vet/services/endoscopy/' );
+		Functions\when( 'pll_get_post_language' )->justReturn( 'uk' );
+		Functions\when( 'get_permalink' )->justReturn( 'https://dovira.vet/services/endoscopy/stomach/' );
 		Functions\when( 'pll_home_url' )->alias( static fn( string $lang ): string => 'https://dovira.vet/' . ( 'ru' === $lang ? 'ru/' : '' ) );
 		Functions\when( 'add_query_arg' )->alias( static fn( string $key, string $value, string $url ): string => "$url?$key=$value" );
 	}
@@ -94,11 +97,11 @@ final class SuggestionsControllerTest extends TestCase {
 	}
 
 	public function test_a_query_is_answered_with_the_groups_and_the_results_address(): void {
-		$service = [ 'title' => 'Ендоскопія', 'count' => 0, 'url' => 'https://dovira.vet/services/endoscopy/', 'post' => 60 ];
+		$page = [ 'title' => 'Ендоскопія шлунка', 'service' => '', 'price' => null, 'is_from' => false, 'url' => 'https://dovira.vet/services/endoscopy/stomach/', 'post' => 500 ];
 
 		$this->assertSame(
 			[
-				'groups'  => [ [ 'name' => 'services', 'items' => [ $service ] ] ],
+				'groups'  => [ [ 'name' => 'price_pages', 'items' => [ $page ] ] ],
 				'results' => 'https://dovira.vet/?s=%D0%B5%D0%BD%D0%B4%D0%BE%26',
 			],
 			$this->suggest( [ 'q' => 'ендо&', 'lang' => 'uk' ] )->get_data()

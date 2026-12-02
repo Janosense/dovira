@@ -4,7 +4,7 @@ namespace dovira\SiteSearch;
 
 /**
  * What the header search suggests while a visitor types: price pages, then
- * price rows, then services, of this install's city.
+ * price rows, of this install's city.
  *
  * @phpstan-type Group array{name: string, items: list<array<string, mixed>>}
  */
@@ -14,11 +14,15 @@ final class Suggestions {
 	public const SIZE_FILTER = 'dovira_site_search_suggestions_size';
 
 	public const DEFAULT_LENGTH = 3;
-	public const DEFAULT_SIZE = 3;
 
 	public const PRICE_PAGES = 'price_pages';
 	public const PRICES = 'prices';
-	public const SERVICES = 'services';
+
+	/** The size of each group by its name; a negative size is no limit. */
+	public const DEFAULT_SIZES = [
+		self::PRICE_PAGES => 3,
+		self::PRICES      => -1,
+	];
 
 	/** Where a published service is looked for. */
 	private const QUERY = [
@@ -82,7 +86,6 @@ final class Suggestions {
 		foreach ( [
 			self::PRICE_PAGES => $suggestions->price_pages(),
 			self::PRICES      => $suggestions->prices(),
-			self::SERVICES    => $suggestions->services(),
 		] as $name => $items ) {
 			$items = array_slice( $items, 0, self::size( $name ) );
 			if ( [] !== $items ) {
@@ -96,8 +99,11 @@ final class Suggestions {
 		return $groups;
 	}
 
-	private static function size( string $group ): int {
-		return max( 0, (int) apply_filters( self::SIZE_FILTER, self::DEFAULT_SIZE, $group ) );
+	/** The most items of a group; null when a negative size leaves it unlimited. */
+	private static function size( string $group ): ?int {
+		$size = (int) apply_filters( self::SIZE_FILTER, self::DEFAULT_SIZES[ $group ], $group );
+
+		return $size < 0 ? null : $size;
 	}
 
 	/**
@@ -160,37 +166,5 @@ final class Suggestions {
 			},
 			array_values( array_filter( $this->found, static fn( PriceRow $row ): bool => $row->post_id !== $outside ) )
 		);
-	}
-
-	/**
-	 * The services found by their title or one of their rows, those with more
-	 * found rows first. Only services without a parent: a page below one is
-	 * not a service of its own.
-	 *
-	 * @return list<array{title: string, count: int, url: string, post: int}> `url` is at the first found row, when there is one.
-	 */
-	private function services(): array {
-		$items = [];
-		foreach ( get_posts( self::QUERY + [ 'lang' => $this->lang ] ) as $service ) {
-			if ( $service->post_parent > 0 || PricePageLink::is_price_page( (int) $service->ID ) ) {
-				continue;
-			}
-
-			$rows = array_values( array_filter( $this->found, static fn( PriceRow $row ): bool => $row->post_id === (int) $service->ID ) );
-			if ( [] === $rows && ! $this->matcher->finds( PriceRows::titles( $service, $this->lang ) ) ) {
-				continue;
-			}
-
-			$items[] = [
-				'title' => (string) $service->post_title,
-				'count' => count( $rows ),
-				'url'   => [] === $rows ? (string) get_permalink( $service->ID ) : PriceRowAddress::of( $rows[0] ),
-				'post'  => (int) $service->ID,
-			];
-		}
-
-		usort( $items, static fn( array $a, array $b ): int => $b['count'] <=> $a['count'] );
-
-		return $items;
 	}
 }
