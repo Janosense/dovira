@@ -58,11 +58,13 @@
 }
 
 .booking__amount {
+  font-size: 20px;
   color: var(--color-violet-light);
 }
 
 .booking__currency {
   color: var(--color-black);
+  font-weight: 300;
 }
 
 .booking__row[hidden] + .booking__form {
