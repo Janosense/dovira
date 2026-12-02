@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { rowOf, opened, sent, shown } from '@scripts/features/site-search/booking-logic.js'
 
 const CAT = { bookingTitle: 'Стерилізація кішки', bookingService: 'Ендоскопія', bookingPrice: '4000 грн' }
-const DOG = { bookingTitle: 'Стерилізація суки', bookingService: 'Репродуктологія', bookingPrice: 'Дізнатись ціну: 068' }
+const DOG = { bookingTitle: 'Стерилізація суки', bookingService: 'Репродуктологія', bookingPrice: '' }
 
 const CAT_SHOWN = {
   view: 'form',
@@ -23,7 +23,7 @@ describe('the booking dialog', () => {
     expect(shown(opened(rowOf(DOG)))).toEqual({
       view: 'form',
       title: 'Стерилізація суки',
-      price: 'Дізнатись ціну: 068',
+      price: '',
       hasRow: true,
       inputs: { 'price-row': 'Стерилізація суки', 'price-row-service': 'Репродуктологія' },
     })

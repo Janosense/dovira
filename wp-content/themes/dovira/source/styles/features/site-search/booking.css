@@ -55,6 +55,7 @@
   flex-shrink: 0;
   max-width: 60%;
   font-weight: 500;
+  color: var(--color-violet-light);
 }
 
 .booking__row[hidden] + .booking__form {
