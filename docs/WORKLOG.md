@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-02 · Before the deploy, each install's contact forms 6 and 1692 carry the `pet-type` radio («Кіт|cat» «Собака|dog» «Хтось інший|other», ru «Кошка|cat» «Собака|dog» «Кто-то другой|other»); the local form 6 still asks for an e-mail.
 - 2026-12-02 · Search-stats 3.3 was closed while this computer showed no trace of a *Preview* after the guide was written: items 1–3 of `verification/sprint-3/step-3.md` (the weekly block in *Preview* with today as the weekly day, and its absence on another day) are still to be seen once, before the deploy.
 - 2026-12-02 · After the deploy, the first Monday report of each install ends with «🕳 Шукали й не знайшли за тиждень» in Telegram, or has no such block when every header search of the week found something.
 - 2026-12-02 · Search-stats 3.2 was closed while the local `wp_dovira_search_clicks` held no row after the build's own seven: items 2–5 of `verification/sprint-3/step-2.md` (the clicks of the results page, the suggestions, the filters and the quick-link card) are still to be seen once, before the deploy.
@@ -56,6 +57,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-02 — [adhoc] [core] Pet type saved again, its radio styled like the blood-donor form
+- **Changed:** after `master` was reset to a2c047ed, dropping the icon-tiles ad-hoc, 747a1bdc is re-applied unchanged: `dovira_pet_type_form_tag()` makes only `pet-type` post the part after its pipes, `dovira_wpcf7_submit_action()` saves `pet_type` (`cat`, `dog`, `other` or empty) for the contact forms 6 and 1692, and the conversation card shows it beside the pet name. The pet-type group takes the rules of the blood-donor form's radios in `questionary-form.css`, whose input is now hidden visually with a `:focus-visible` outline on its box instead of `display: none`; `contact-form7.css` only undoes that form's spacing; the six `form-icon-*.svg` files are removed.
+- **Decisions:** —
+- **Shared code:** `inc/utils/conversation.php`, `inc/acf/fields/post-type-conversation.php`, `source/styles/components/questionary-form.css` (the blood-donor block, `core`), `contact-form7.css` (`core`); site-search's booking dialog opens the same form and `BookingRequestTest` counts the new field; the built `assets/` (`core`, `site-search`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the `pet-type` radio of each install's contact forms before the deploy.
 
 ## 2026-12-02 — [adhoc] [site-search] Only the amount is violet in the booking dialog
 - **Changed:** `BookingButton` carries the amount alone; `BookingDialog` prints the row's price as the amount (`.booking__amount`, `--color-violet-light`) and the Polylang `UAH` (`.booking__currency`, `--color-black`), and `booking.js` hides both when `shown().hasPrice` is false.

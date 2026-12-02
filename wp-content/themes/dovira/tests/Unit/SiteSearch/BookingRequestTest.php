@@ -137,9 +137,9 @@ final class BookingRequestTest extends TestCase {
 	public function test_a_submission_of_the_ordinary_contact_form_has_no_price_row(): void {
 		self::submit( self::CONTACT );
 
-		$this->assertSame( [ 'name', 'pet_name', 'phone', 'email', 'message' ], array_keys( $this->fields ) );
+		$this->assertSame( [ 'name', 'pet_name', 'pet_type', 'phone', 'email', 'message' ], array_keys( $this->fields ) );
 		$this->assertStringNotContainsString( 'Запис на', implode( "\n", $this->log ) );
-		$this->assertCount( 7, $this->log, 'One record, its five fields and one message.' );
+		$this->assertCount( 8, $this->log, 'One record, its six fields and one message.' );
 	}
 
 	public function test_a_refused_submission_leaves_no_record(): void {

@@ -21,6 +21,62 @@ function dovira_is_submission_accepted( string $status ): bool {
 }
 
 /**
+ * The pet types the contact form asks about: the value it posts and the name
+ * staff see in the conversation card.
+ *
+ * @return array<string, string>
+ */
+function dovira_pet_types(): array {
+	return [
+		'cat'   => 'Кіт',
+		'dog'   => 'Собака',
+		'other' => 'Хтось інший',
+	];
+}
+
+/**
+ * The pet type of a submission: one of dovira_pet_types(), or '' for no
+ * choice and for any other value.
+ *
+ * @param mixed $posted The posted value.
+ *
+ * @return string
+ */
+function dovira_pet_type( $posted ): string {
+	return is_string( $posted ) && array_key_exists( $posted, dovira_pet_types() ) ? $posted : '';
+}
+
+/**
+ * The `pet-type` field of a form posts the part after the pipe of each option
+ * ("Кіт|cat" → cat) while it shows the part before it. Only this field: in
+ * another field the part after the pipe may be a recipient's e-mail, which
+ * must never reach the page. Callback of `wpcf7_form_tag`.
+ *
+ * @param mixed $tag The scanned form-tag, an array in Contact Form 7 6.
+ *
+ * @return mixed
+ */
+function dovira_pet_type_form_tag( $tag ) {
+	if ( ! is_array( $tag ) || 'pet-type' !== ( $tag['name'] ?? '' ) ) {
+		return $tag;
+	}
+
+	$tag['values'] = array_map(
+		static function ( $value ): string {
+			$value = (string) $value;
+			$pipe  = strpos( $value, '|' );
+
+			return trim( false === $pipe ? $value : substr( $value, $pipe + 1 ) );
+		},
+		(array) ( $tag['raw_values'] ?? [] )
+	);
+
+	return $tag;
+}
+
+add_filter( 'wpcf7_form_tag', 'dovira_pet_type_form_tag' );
+
+/**
  * Function for `wpcf7_submit` action-hook.
  *
  * @param  $that
@@ -59,6 +115,10 @@ function dovira_wpcf7_submit_action( $that, $result ) {
 
 		if ( ! $is_franchise ) {
 			update_field( 'pet_name', sanitize_text_field( $_POST['pet-name'] ?? '' ), $post_id );
+		}
+
+		if ( $is_contact ) {
+			update_field( 'pet_type', dovira_pet_type( $_POST['pet-type'] ?? '' ), $post_id );
 		}
 
 		update_field( 'phone', sanitize_text_field( $_POST['your-phone'] ?? '' ), $post_id );

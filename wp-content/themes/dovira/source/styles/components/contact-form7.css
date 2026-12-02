@@ -74,3 +74,22 @@
     color: inherit;
   }
 }
+
+/* The pet type takes its look from the blood-donor form's radios
+   (questionary-form.css); here only this form's own spacing is undone. */
+.contacts-form7 form [data-name="pet-type"] {
+  display: block;
+  margin: 12px 0 20px;
+
+  & .wpcf7-list-item {
+    margin: 0;
+  }
+
+  & label {
+    margin-bottom: 0;
+
+    & span:not(.wpcf7-form-control-wrap) {
+      margin-bottom: 0;
+    }
+  }
+}

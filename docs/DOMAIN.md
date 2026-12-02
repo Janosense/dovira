@@ -101,6 +101,7 @@
 ### Forms and records
 - A form submission is saved as a record before any Telegram message is sent, and a Telegram failure never loses it.
 - A form submission missing a required answer is refused and leaves no record.
+- A contact-form submission saves the pet type as cat, dog or other, and as none for no choice or any other value; the question is optional.
 - Only an open vacancy accepts applications.
 - A blood-donor questionnaire requires the owner's name and phone, the animal, its sex, age and weight, the vaccination date and every yes/no health answer; e-mail and the pet's name are optional.
 - Records are created only by visitors' forms, never by staff or the connector.

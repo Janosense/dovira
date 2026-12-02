@@ -82,7 +82,8 @@
 | `post_title` | — | `{name} \| {phone}`, prefix `Франшиза: ` for forms 1430 and 1695 |
 | `is_processed` | true_false | |
 | `note` | textarea | |
-| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from every form but the franchise ones |
+| `name`, `pet_name`, `phone`, `email`, `message` | text / email / textarea | `pet_name` from every form but the franchise ones; `email` empty for contact forms sent after 2026-12-02, which no longer ask for it |
+| `pet_type` | select | `cat`, `dog`, `other` or empty; written only for the contact forms 6 and 1692, from their `pet-type` field, any other posted value saved as empty |
 | `price_row` | text | `{row title} — {service title}`; empty unless the booking form named a row |
 | `processing_date` | postmeta, int | set when processed, 0 otherwise |
 | `responsible_persons` | postmeta, array `{user_id: {name, email}}` | |
