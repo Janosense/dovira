@@ -58,6 +58,12 @@
 
 ## Entries
 
+## 2026-12-03 — [adhoc] [site-search] The price page lists every clinic address of the city
+- **Changed:** `SiteCity` keeps every «Settings» → contacts row of its city in their order (`contacts`, formerly `contact`) and gives them as `addresses()` — address, schedule and the address's first phone; `phone()` is the first address's first phone, as before. `templates/price-page.php` prints the one address as before, and several as `.price-page__address` blocks with a tel: link each (`price-page.css`, two columns from 768 px). `DOMAIN.md`: the glossary rows of the city, the contacts and the price page, and two Prices rules.
+- **Decisions:** —
+- **Shared code:** the built `assets/` (`core`, `site-search`, `search-stats`, `city-popup`, `content-mcp`); `SiteCity::phone()`'s other callers (`EmptyResults`, `SuggestionsBox`, `ElsewhereBox`, the price rows) get the same phone.
+- **Opened / closed:** —
+
 ## 2026-12-03 — [adhoc] [site-search] The price page link reads «More» through the theme's string helper
 - **Changed:** `PricePageLink::html()` prints `dovira_translate_string( 'More' )` instead of a bare `pll__()`, and `PricePageLinkTest` expects the translated «Детальніше» in place of the page's title, which 71b9943d left behind — the theme suite was red on `master` since then.
 - **Decisions:** —

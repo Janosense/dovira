@@ -131,6 +131,29 @@
   }
 }
 
+.price-page__address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  & small:not(:first-child) {
+    margin-top: 8px;
+  }
+}
+
+.price-page__address-phone {
+  margin-top: 8px;
+  color: var(--color-gray-dark);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .price-page__address-phone:hover {
+    color: var(--color-violet-light);
+  }
+}
+
 .price-page__actions {
   display: flex;
   flex-direction: column;

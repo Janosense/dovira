@@ -10,6 +10,7 @@ namespace dovira\Tests\Unit\SiteSearch;
 
 use Brain\Monkey\Functions;
 use dovira\SiteSearch\PricePage;
+use dovira\SiteSearch\SiteCity;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Normalizer.php';
@@ -133,7 +134,7 @@ final class PricePageTest extends TestCase {
 
 		$this->assertNull( $page->priced() );
 		$this->assertNull( $page->booked() );
-		$this->assertSame( 'вул. Клочківська', $page->city->contact['address'], 'The city is still shown.' );
+		$this->assertSame( 'вул. Клочківська', $page->city->addresses()[0]['address'], 'The city is still shown.' );
 		$this->assertSame( '068', $page->city->phone() );
 	}
 
@@ -145,6 +146,25 @@ final class PricePageTest extends TestCase {
 
 		$this->assertSame( [ 'Стерилизация кошки' ], array_column( $page->rows, 'title' ), 'A row that still names the Ukrainian page does not count.' );
 		$this->assertSame( 4000, $page->priced()['price'] );
-		$this->assertSame( 'ул. Клочковская', $page->city->contact['address'] );
+		$this->assertSame( [ 'ул. Клочковская' ], array_column( $page->city->addresses(), 'address' ) );
+	}
+
+	public function test_a_city_with_several_addresses_lists_them_all_and_its_phone_is_the_first_addresses_first(): void {
+		Functions\when( 'get_site_url' )->justReturn( 'https://dovira.vet' );
+		Functions\when( 'get_term_by' )->justReturn( (object) [ 'term_id' => 4, 'name' => 'Харків' ] );
+		Functions\when( 'dovira_translate_string' )->justReturn( 'Харків' );
+		Functions\when( 'dovira_get_acf_field' )->justReturn( [
+			[ 'city' => 'Харків', 'phones' => [ [ 'number' => '068' ], [ 'number' => '050' ] ], 'address' => 'вул. Клочківська', 'schedule' => '24/7' ],
+			[ 'city' => 'Київ', 'phones' => [ [ 'number' => '097' ] ], 'address' => 'вул. Здановської', 'schedule' => '9–21' ],
+			[ 'city' => 'Харків', 'phones' => [ [ 'number' => '073' ] ], 'address' => 'просп. Науки', 'schedule' => '9–20' ],
+		] );
+
+		$city = SiteCity::current();
+
+		$this->assertSame( [
+			[ 'address' => 'вул. Клочківська', 'schedule' => '24/7', 'phone' => '068' ],
+			[ 'address' => 'просп. Науки', 'schedule' => '9–20', 'phone' => '073' ],
+		], $city->addresses() );
+		$this->assertSame( '068', $city->phone() );
 	}
 }

@@ -45,7 +45,7 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		$price_page = \dovira\SiteSearch\PricePage::of( get_the_ID(), $language );
 		$priced     = $price_page->priced();
 		$booked     = $price_page->booked();
-		$contact    = $price_page->city->contact ?? [];
+		$addresses  = $price_page->city?->addresses() ?? [];
 		$phone      = $price_page->city?->phone() ?? '';
 		$lead       = (string) dovira_get_acf_field( 'lead' );
 		$picture    = dovira_get_acf_field( 'picture' );
@@ -82,18 +82,37 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 							</div>
 						</div>
 					<?php endif; ?>
-					<?php if ( ! empty( $contact['address'] ) || ! empty( $contact['schedule'] ) ) : ?>
+					<?php if ( count( $addresses ) > 1 ) : ?>
 						<ul class="price-page__facts">
-							<?php if ( ! empty( $contact['address'] ) ) : ?>
+							<?php foreach ( $addresses as $address ) : ?>
+								<li class="price-page__address">
+									<?php if ( '' !== $address['address'] ) : ?>
+										<small><?= esc_html( dovira_translate_string( 'Address' ) ); ?></small>
+										<span><?= wp_kses( $address['address'], [ 'br' => [] ] ); ?></span>
+									<?php endif; ?>
+									<?php if ( '' !== $address['schedule'] ) : ?>
+										<small><?= esc_html( dovira_translate_string( 'Schedule' ) ); ?></small>
+										<span><?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $address['schedule'] ); ?></span>
+									<?php endif; ?>
+									<?php if ( '' !== $address['phone'] ) : ?>
+										<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $address['phone'] ) ); ?>"
+										   class="price-page__address-phone"><?= esc_html( $address['phone'] ); ?></a>
+									<?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php elseif ( '' !== ( $addresses[0]['address'] ?? '' ) || '' !== ( $addresses[0]['schedule'] ?? '' ) ) : ?>
+						<ul class="price-page__facts">
+							<?php if ( '' !== $addresses[0]['address'] ) : ?>
 								<li>
 									<small><?= esc_html( dovira_translate_string( 'Address' ) ); ?></small>
-									<?= wp_kses( $contact['address'], [ 'br' => [] ] ); ?>
+									<?= wp_kses( $addresses[0]['address'], [ 'br' => [] ] ); ?>
 								</li>
 							<?php endif; ?>
-							<?php if ( ! empty( $contact['schedule'] ) ) : ?>
+							<?php if ( '' !== $addresses[0]['schedule'] ) : ?>
 								<li>
 									<small><?= esc_html( dovira_translate_string( 'Schedule' ) ); ?></small>
-									<?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $contact['schedule'] ); ?>
+									<?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $addresses[0]['schedule'] ); ?>
 								</li>
 							<?php endif; ?>
 						</ul>
