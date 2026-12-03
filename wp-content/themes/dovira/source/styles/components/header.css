@@ -119,10 +119,10 @@
     margin-right: 24px;
     column-gap: 24px;
   }
+}
 
-  .header__phone-city {
-    display: none;
-  }
+.header__phone-city {
+  display: none;
 }
 
 .header__hamburger {
