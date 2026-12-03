@@ -34,6 +34,7 @@ final class PricePageLinkTest extends TestCase {
 		$this->page( 'publish', 'templates/price-page.php' );
 		Functions\when( 'pll_get_post_language' )->alias( static fn( int $id ): string => 600 === $id ? 'ru' : 'uk' );
 		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ): int => 'ru' === $lang ? 600 : 500 );
+		Functions\when( 'dovira_translate_string' )->alias( static fn( string $text ): string => 'More' === $text ? 'Детальніше' : $text );
 		Functions\when( 'get_permalink' )->alias( static fn( int $id ): string => "https://dovira.vet/p$id/" );
 	}
 
@@ -46,7 +47,7 @@ final class PricePageLinkTest extends TestCase {
 
 	public function test_a_row_links_to_the_page_in_its_language(): void {
 		$this->assertSame(
-			'<a href="https://dovira.vet/p500/" class="price-page-link" data-result-kind="price_page" data-result-post="500">Стерилізація &lt;кішки&gt; <span aria-hidden="true">→</span></a>',
+			'<a href="https://dovira.vet/p500/" class="price-page-link" data-result-kind="price_page" data-result-post="500">Детальніше <span aria-hidden="true">→</span></a>',
 			PricePageLink::of( 500, 'uk' )->html()
 		);
 
