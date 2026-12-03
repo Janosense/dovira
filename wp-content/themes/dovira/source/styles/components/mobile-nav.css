@@ -187,7 +187,7 @@
     display: none;
   }
 
-  & span:not(.mobile-nav__phone-address) {
+  .mobile-nav__phone-city {
     display: inline-block;
     width: 60px;
     padding-right: 8px;
@@ -199,7 +199,8 @@
     font-size: 14px;
     text-decoration: none;
     transition: all 0.4s ease;
-    border-bottom: 1px dashed var(--color-gray)
+    color: var(--color-gray);
+    border-bottom: 1px dashed #a6a6a4;
   }
 
   & a {
@@ -213,10 +214,16 @@
   }
 
   .mobile-nav__phone {
-    margin-bottom: 4px;
+    margin-bottom: 12px;
 
     &:last-child {
       margin-bottom: 0;
     }
+  }
+}
+
+.mobile-nav__phones--count-2 {
+  .mobile-nav__phone-city {
+    display: none;
   }
 }

@@ -14,16 +14,17 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 		</a>
 		<?php $contacts = dovira_get_acf_field( 'contacts_cities', 'option' );
 		if ( ! empty( $contacts ) ) :?>
-			<ul class="header__phones">
+			<ul class="header__phones header__phones--count-<?= count( $contacts ); ?>">
 				<?php foreach ( $contacts as $contact ) : ?>
 					<li class="header__phone">
-						<span><?= $contact['city']; ?></span> <a href="tel:<?= str_replace( [
+						<span class="header__phone-city"><?= $contact['city']; ?></span> <a href="tel:<?= str_replace( [
 							' ',
 							'-',
 							'(',
 							')'
 						], '', $contact['phones'][0]['number'] ); ?>"><?= $contact['phones'][0]['number']; ?></a><br>
-						<a class="header__phone-address" href="<?= $contact['map_link']; ?>"  target="_blank"><?= $contact['address']; ?></a>
+						<a class="header__phone-address" href="<?= $contact['map_link']; ?>"
+						   target="_blank"><?= $contact['address']; ?></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -78,7 +79,8 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 		<div class="header__search-form search-form search-form--desktop">
 			<form role="search" method="get" id="searchform" class="searchform"
 				  action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<input type="text" name="s" id="s" class="search-form__input" autocomplete="off" placeholder="<?= pll__( 'Search...' ); ?>"
+				<input type="text" name="s" id="s" class="search-form__input" autocomplete="off"
+				       placeholder="<?= pll__( 'Search...' ); ?>"
 					   value="<?php echo get_search_query(); ?>">
 				<button class="search-form__submit">
 					<svg width="36px" height="36px" viewBox="0 -0.5 25 25" fill="none">
@@ -116,7 +118,8 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 		<div class="search-form search-form--mobile">
 			<form role="search" method="get" id="searchformmobile" class="searchform"
 				  action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<input type="text" name="s" id="s-mobile" class="search-form__input" autocomplete="off" placeholder="<?= esc_attr( dovira_translate_string( 'Search...' ) ); ?>"
+				<input type="text" name="s" id="s-mobile" class="search-form__input" autocomplete="off"
+				       placeholder="<?= esc_attr( dovira_translate_string( 'Search...' ) ); ?>"
 					   value="<?php echo get_search_query(); ?>">
 				<button class="search-form__submit">
 					<svg width="36px" height="36px" viewBox="0 -0.5 25 25" fill="none">
@@ -147,7 +150,8 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 			<?php if ( $current_site_id === 'kyiv' ) : ?>
 				<li class="location-switcher__item">
 					<div class="location-switcher__link location-switcher__link--active">
-						<svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<svg width="20px" height="20px" viewBox="0 0 24 24" fill="none"
+						     xmlns="http://www.w3.org/2000/svg">
 							<path
 								d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
 								stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -169,7 +173,8 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 				</li>
 				<li class="location-switcher__item">
 					<div class="location-switcher__link location-switcher__link--active">
-						<svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<svg width="20px" height="20px" viewBox="0 0 24 24" fill="none"
+						     xmlns="http://www.w3.org/2000/svg">
 							<path
 								d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
 								stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -183,16 +188,17 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 			<?php endif; ?>
 		</ul>
 		<?php if ( ! empty( $contacts ) ) : ?>
-			<ul class="mobile-nav__phones">
+			<ul class="mobile-nav__phones mobile-nav__phones--count-<?= count( $contacts ); ?>">
 				<?php foreach ( $contacts as $contact ) : ?>
 					<li class="mobile-nav__phone">
-						<span><?= $contact['city']; ?></span> <a href="tel:<?= str_replace( [
+						<span class="mobile-nav__phone-city"><?= $contact['city']; ?></span> <a href="tel:<?= str_replace( [
 							' ',
 							'-',
 							'(',
 							')'
 						], '', $contact['phones'][0]['number'] ); ?>"><?= $contact['phones'][0]['number']; ?></a><br>
-						<a class="mobile-nav__phone-address" href="<?= $contact['map_link']; ?>"  target="_blank"><?= $contact['address']; ?></a>
+						<a class="mobile-nav__phone-address" href="<?= $contact['map_link']; ?>"
+						   target="_blank"><?= $contact['address']; ?></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
