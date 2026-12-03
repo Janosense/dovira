@@ -75,7 +75,11 @@ endif;
 							<div class="contacts-simple__row">
 								<div class="contacts-simple__col">
 									<span class="contacts-simple__subtitle"><?= pll__( 'Address' ); ?></span>
-									<span class="contacts-simple__content"><?= $contact['address']; ?></span>
+									<?php if ( ! empty( $contact['map_link'] ) ) : ?>
+										<a class="contacts-simple__map-link" href="<?= $contact['map_link']; ?>" target="_blank"><?= $contact['address']; ?></a>
+									<?php else: ?>
+										<span class="contacts-simple__content"><?= $contact['address']; ?></span>
+									<?php endif; ?>
 									<?php if ( ! empty( $contact['instagram_link'] ) ) : ?>
 										<a href="<?= $contact['instagram_link']; ?>"
 										   class="contacts-simple__address-instagram" target="_blank">
