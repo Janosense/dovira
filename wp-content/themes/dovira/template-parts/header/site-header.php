@@ -23,7 +23,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 							'(',
 							')'
 						], '', $contact['phones'][0]['number'] ); ?>"><?= $contact['phones'][0]['number']; ?></a><br>
-						<span class="header__phone-address"><?= $contact['address']; ?></span>
+						<a class="header__phone-address" href="<?= $contact['map_link']; ?>"  target="_blank"><?= $contact['address']; ?></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -192,7 +192,7 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 							'(',
 							')'
 						], '', $contact['phones'][0]['number'] ); ?>"><?= $contact['phones'][0]['number']; ?></a><br>
-						<span class="mobile-nav__phone-address"><?= $contact['address']; ?></span>
+						<a class="mobile-nav__phone-address" href="<?= $contact['map_link']; ?>"  target="_blank"><?= $contact['address']; ?></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>

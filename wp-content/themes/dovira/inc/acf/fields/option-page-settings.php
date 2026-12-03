@@ -65,6 +65,9 @@ function acf_add_options_page_fonts_fields(): void {
 	       ->addText( 'schedule_shop', array(
 		       'label' => __( 'Schedule Shop', 'dovira' ),
 	       ) )
+	       ->addUrl( 'map_link', array(
+		       'label' => __( 'Map URL', 'dovira' ),
+	       ) )
 	       ->addTextarea( 'map_iframe', array(
 		       'label' => __( 'Map iframe', 'dovira' ),
 		       'rows'  => 3,
