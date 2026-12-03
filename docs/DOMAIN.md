@@ -11,7 +11,7 @@
 | Term | Meaning | In code |
 |---|---|---|
 | Клініка «Довіра» (Dovira) | The veterinary clinic: one brand, two independent locations. | — |
-| Філія / місто (city) | A clinic location with its own site, prices, team, vacancies and contacts: Харків (`dovira.vet`) and Київ (`kyiv.dovira.vet`). | `service-city` |
+| Філія / місто (city) | A clinic location with its own site, prices, team, vacancies and contacts, and one or more clinic addresses: Харків (`dovira.vet`) and Київ (`kyiv.dovira.vet`). | `service-city` |
 | Послуга (service) | A category of veterinary work shown as one page with a price list. | `service` |
 | Підпослуга (sub-service) | A service page without a price list, usually a child of a service. | template `templates/sub-service.php` |
 | Прайс / вартість (price list) | The priced items of a service, each priced for the cities it is offered in. | `service` → `prices` |
@@ -26,7 +26,7 @@
 | Опрацьовано (processed) | A conversation or application that support has handled, with the time it was processed. | `is_processed`, `processing_date` |
 | Відповідальні (responsible persons) | Every staff member who opened a record, collected automatically. | `responsible_persons` |
 | Спеціаліст підтримки (customer support specialist) | The staff role that works only with conversations, applications and questionnaires. | `customer_support_specialist` |
-| Налаштування → Контакти (contacts) | Each city's address, phones, clinic and pet-shop schedules, map, e-mail and Instagram, and the global social links. | options page `acf-options-settings` |
+| Налаштування → Контакти (contacts) | Each city's clinic addresses, each with its phones, clinic and pet-shop schedules, map, e-mail and Instagram, and the global social links. | options page `acf-options-settings` |
 | Мова (language) | Ukrainian is the original; Russian pages are its translations. | Polylang |
 | Блог (blog) | The clinic's articles, published only on the Kharkiv site at `/news/` (ru `/ru/blog/`), read from all of Ukraine. | `post`, page `news` |
 | Щоденний звіт (daily report) | One Telegram message per day per city site that tells the owner how many people visited, what they read, where they came from, from which cities, on which devices and what they searched for. | plugin `ga-telegram-bridge` |
@@ -40,7 +40,7 @@
 | Пошуковий запит (search query) | What a visitor looked for once they finished — opened the results, chose a suggestion or left the field — normalized so that case and spacing do not make two queries. | `query_text` |
 | Нічого не знайдено (nothing found) | A header-search query whose results page showed no results every time it was searched in the period. | `TopQuery::$nothing_found` |
 | Рядок прайсу / ціна (price row) | One priced item of a service's price list — what a visitor actually searches for. | `service` → `prices` row |
-| Сторінка ціни (price page) | A page of the «Послуги» section about one priced item, with its price, a description, the city's address and «Записатись», added by an administrator for the rows they choose. | page template «Сторінка ціни» of `service` |
+| Сторінка ціни (price page) | A page of the «Послуги» section about one priced item, with its price, a description, the city's addresses and «Записатись», added by an administrator for the rows they choose. | page template «Сторінка ціни» of `service` |
 | Запис (booking request) | A conversation a visitor sends through «Записатись», carrying the price row it was sent from. | `conversation` → `price_row` |
 | Підказки (suggestions) | The list shown under the header search while a visitor types. | `site-search` |
 | Словник синонімів (synonym dictionary) | Staff's list of groups of words the search treats as one word. | setting `search_synonyms` |
@@ -92,9 +92,11 @@
 - A priced item has either one general price or one price per city, never both.
 - A price row is shown only in the cities ticked for it.
 - A city without a price for an item shows that city's phone from the contacts instead of an amount, never a blank or an invented price.
+- Where one phone stands for the city, it is the first phone of the city's first address.
 - Staff change prices in the admin and a change takes effect on publish.
 - A price page shows the price of the price rows that name it, taken from the price list and never typed a second time.
 - A price page named by several rows shows the lowest of their prices with «від» and lists every one of them.
+- A price page lists every clinic address of this site's city, each with its schedule and its first phone.
 - A price row names at most one price page, and a row that names none stays a plain row.
 - A price row links to its price page while that page is published in the row's language.
 

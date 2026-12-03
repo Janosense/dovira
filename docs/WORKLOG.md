@@ -58,6 +58,18 @@
 
 ## Entries
 
+## 2026-12-03 — [adhoc] [site-search] The price page lists every clinic address of the city
+- **Changed:** `SiteCity` keeps every «Settings» → contacts row of its city in their order (`contacts`, formerly `contact`) and gives them as `addresses()` — address, schedule and the address's first phone; `phone()` is the first address's first phone, as before. `templates/price-page.php` prints the one address as before, and several as `.price-page__address` blocks with a tel: link each (`price-page.css`, two columns from 768 px). `DOMAIN.md`: the glossary rows of the city, the contacts and the price page, and two Prices rules.
+- **Decisions:** —
+- **Shared code:** the built `assets/` (`core`, `site-search`, `search-stats`, `city-popup`, `content-mcp`); `SiteCity::phone()`'s other callers (`EmptyResults`, `SuggestionsBox`, `ElsewhereBox`, the price rows) get the same phone.
+- **Opened / closed:** —
+
+## 2026-12-03 — [adhoc] [site-search] The price page link reads «More» through the theme's string helper
+- **Changed:** `PricePageLink::html()` prints `dovira_translate_string( 'More' )` instead of a bare `pll__()`, and `PricePageLinkTest` expects the translated «Детальніше» in place of the page's title, which 71b9943d left behind — the theme suite was red on `master` since then.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
 ## 2026-12-02 — [adhoc] [core] Pet type saved again, its radio styled like the blood-donor form
 - **Changed:** after `master` was reset to a2c047ed, dropping the icon-tiles ad-hoc, 747a1bdc is re-applied unchanged: `dovira_pet_type_form_tag()` makes only `pet-type` post the part after its pipes, `dovira_wpcf7_submit_action()` saves `pet_type` (`cat`, `dog`, `other` or empty) for the contact forms 6 and 1692, and the conversation card shows it beside the pet name. The pet-type group takes the rules of the blood-donor form's radios in `questionary-form.css`, whose input is now hidden visually with a `:focus-visible` outline on its box instead of `display: none`; `contact-form7.css` only undoes that form's spacing; the six `form-icon-*.svg` files are removed.
 - **Decisions:** —

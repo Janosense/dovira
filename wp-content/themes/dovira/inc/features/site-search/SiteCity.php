@@ -14,12 +14,12 @@ final class SiteCity {
 	/**
 	 * @param int                  $term_id The `service-city` term.
 	 * @param string               $name    The city's name, translated.
-	 * @param array<string, mixed> $contact The city's entry of «Settings» → contacts; empty when there is none.
+	 * @param list<array<string, mixed>> $contacts The city's entries of «Settings» → contacts, one per clinic address, in their order; empty when there is none.
 	 */
 	private function __construct(
 		public readonly int $term_id,
 		public readonly string $name,
-		public readonly array $contact,
+		public readonly array $contacts,
 	) {
 	}
 
@@ -32,12 +32,34 @@ final class SiteCity {
 
 		$name = dovira_translate_string( (string) $term->name );
 
-		return new self( (int) $term->term_id, $name, self::contact_of( [ $name, (string) $term->name ] ) );
+		return new self( (int) $term->term_id, $name, self::contacts_of( [ $name, (string) $term->name ] ) );
 	}
 
-	/** The city's first phone, '' when the contacts have none. */
+	/** The phone that stands for the city: the first phone of its first address, '' when it has none. */
 	public function phone(): string {
-		return (string) ( $this->contact['phones'][0]['number'] ?? '' );
+		return $this->addresses()[0]['phone'] ?? '';
+	}
+
+	/** The Map link that stands for the city, '' when it has none. */
+	public function map_link(): string {
+		return $this->addresses()[0]['map_link'] ?? '';
+	}
+
+	/**
+	 * The city's clinic addresses, in the order of the settings.
+	 *
+	 * @return list<array{address: string, schedule: string, phone: string}> `phone` is the address's first phone, '' when it has none.
+	 */
+	public function addresses(): array {
+		return array_map(
+			static fn( array $contact ): array => [
+				'address'  => (string) ( $contact['address'] ?? '' ),
+				'schedule' => (string) ( $contact['schedule'] ?? '' ),
+				'phone'    => (string) ( $contact['phones'][0]['number'] ?? '' ),
+				'map_link'    => (string) ( $contact['map_link'] ?? '' ),
+			],
+			$this->contacts
+		);
 	}
 
 	/**
@@ -62,18 +84,20 @@ final class SiteCity {
 	}
 
 	/**
-	 * The contacts of the page's language name the city in that language.
+	 * The contacts of the page's language name the city in that language, one
+	 * entry per clinic address.
 	 *
 	 * @param list<string> $names The city's names.
-	 * @return array<string, mixed>
+	 * @return list<array<string, mixed>>
 	 */
-	private static function contact_of( array $names ): array {
+	private static function contacts_of( array $names ): array {
+		$contacts = [];
 		foreach ( (array) dovira_get_acf_field( 'contacts_cities', 'option' ) as $contact ) {
 			if ( is_array( $contact ) && in_array( $contact['city'] ?? null, $names, true ) ) {
-				return $contact;
+				$contacts[] = $contact;
 			}
 		}
 
-		return [];
+		return $contacts;
 	}
 }
