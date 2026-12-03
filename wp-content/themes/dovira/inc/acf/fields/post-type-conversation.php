@@ -24,7 +24,15 @@ function acf_add_post_type_conversation_fields(): void {
 	) );
 
 	$fields->addText( 'pet_name', array(
-		'label' => __( 'Pet name', 'dovira' ),
+		'label'   => __( 'Pet name', 'dovira' ),
+		'wrapper' => array( 'width' => 50 ),
+	) );
+
+	$fields->addSelect( 'pet_type', array(
+		'label'      => 'Тип улюбленця',
+		'choices'    => dovira_pet_types(),
+		'allow_null' => 1,
+		'wrapper'    => array( 'width' => 50 ),
 	) );
 
 	$fields->addText( 'phone', array(
@@ -38,6 +46,10 @@ function acf_add_post_type_conversation_fields(): void {
 
 	$fields->addTextarea( 'message', array(
 		'label' => __( 'Message', 'dovira' ),
+	) );
+
+	$fields->addText( 'price_row', array(
+		'label' => __( 'Price row', 'dovira' ),
 	) );
 
 	$fields->setLocation( 'post_type', '==', 'conversation' );

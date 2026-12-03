@@ -147,13 +147,23 @@
   pointer-events: none;
 }
 
-.questionary-form__radio-group {
+/* One set of rules for the radio groups of the blood-donor form and the pet
+   type of the contact form. The input is hidden visually, never removed, so
+   Tab and the arrow keys still reach it. */
+.questionary-form__radio-group,
+[data-name="pet-type"] .wpcf7-radio {
   display: flex;
   column-gap: 32px;
 }
 
-.questionary-form__radio-field {
-  display: none;
+.questionary-form__radio-field,
+[data-name="pet-type"] input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  clip-path: inset(50%);
 
   & + span {
     position: relative;
@@ -203,6 +213,11 @@
         opacity: 1;
       }
     }
+  }
+
+  &:focus-visible + span::before {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
   }
 }
 

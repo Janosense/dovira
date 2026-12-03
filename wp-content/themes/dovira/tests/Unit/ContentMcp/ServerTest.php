@@ -16,6 +16,7 @@ use dovira\ContentMcp\Server;
 use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Catalogue.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Scope.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Schema.php';
@@ -103,6 +104,12 @@ final class ServerTest extends TestCase {
 		$this->assertStringContainsString( 'dovira-create-translation', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-upload-media', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-update-term', Server::INSTRUCTIONS );
+	}
+
+	public function test_the_instructions_say_how_a_price_page_is_made_and_named(): void {
+		foreach ( [ '"template": "templates/price-page.php"', '"price_page"', 'a parent service' ] as $named ) {
+			$this->assertStringContainsString( $named, Server::INSTRUCTIONS );
+		}
 	}
 
 	public function test_the_instructions_name_every_tool_of_the_catalogue(): void {

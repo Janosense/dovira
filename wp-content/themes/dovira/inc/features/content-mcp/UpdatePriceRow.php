@@ -4,8 +4,8 @@ namespace dovira\ContentMcp;
 
 /**
  * Ability `dovira/update-price-row`: one row of a service's price list —
- * its title, description or price in this city — behind the write protocol
- * (`WriteAbility`). The price follows into the Russian copy (`PriceRows`).
+ * its title, description, price in this city or price page — behind the write
+ * protocol (`WriteAbility`). The price and the page follow into the Russian copy (`PriceRows`).
  */
 final class UpdatePriceRow extends WriteAbility {
 
@@ -27,7 +27,7 @@ final class UpdatePriceRow extends WriteAbility {
 	public static function args(): array {
 		return [
 			'label'               => 'Зміна рядка цін',
-			'description'         => 'Змінює один рядок прайсу послуги (service_id і row_index з find-price-rows): price — ціна в місті цього сайту, title, description. Спершу викличте без confirmation: повернеться diff і токен; покажіть diff людині й після її згоди викличте з тими самими даними та confirmation. Ціна змінюється в українській копії й сама переноситься в російську (рядок з тим самим індексом); текст російського рядка — окремий виклик з id російської копії.',
+			'description'         => 'Змінює один рядок прайсу послуги (service_id і row_index з find-price-rows): price — ціна в місті цього сайту, title, description, price_page — id сторінки ціни (запис на шаблоні templates/price-page.php), 0 прибирає її. Спершу викличте без confirmation: повернеться diff і токен; покажіть diff людині й після її згоди викличте з тими самими даними та confirmation. Ціна змінюється в українській копії й сама переноситься в російську (рядок з тим самим індексом); так само price_page: називають українську сторінку, російський рядок отримує її російську копію, а якщо її немає — попередження і рядок без сторінки; текст російського рядка — окремий виклик з id російської копії.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',
@@ -46,6 +46,11 @@ final class UpdatePriceRow extends WriteAbility {
 					'price'       => [
 						'type'        => 'number',
 						'description' => 'Нова ціна в гривнях, більше за 0.',
+					],
+					'price_page'  => [
+						'type'        => 'integer',
+						'minimum'     => 0,
+						'description' => 'id української сторінки ціни; 0 — без сторінки.',
 					],
 				] + self::confirmation_schema(),
 				'required'             => [ 'service_id', 'row_index' ],

@@ -1,4 +1,81 @@
 <?php
+
+use dovira\SiteSearch\BookingForm;
+use dovira\SiteSearch\BookingRow;
+
+/**
+ * Whether a form's submission becomes a conversation: one that was accepted and
+ * sent. In DDEV, where the mail and reCAPTCHA of the live site do not work, any
+ * that was not refused for its answers.
+ *
+ * @param string $status The status of the submission.
+ *
+ * @return bool
+ */
+function dovira_is_submission_accepted( string $status ): bool {
+	if ( 'true' === getenv( 'IS_DDEV_PROJECT' ) ) {
+		return ! in_array( $status, [ 'validation_failed', 'acceptance_missing' ], true );
+	}
+
+	return 'mail_sent' === $status;
+}
+
+/**
+ * The pet types the contact form asks about: the value it posts and the name
+ * staff see in the conversation card.
+ *
+ * @return array<string, string>
+ */
+function dovira_pet_types(): array {
+	return [
+		'cat'   => 'Кіт',
+		'dog'   => 'Собака',
+		'other' => 'Хтось інший',
+	];
+}
+
+/**
+ * The pet type of a submission: one of dovira_pet_types(), or '' for no
+ * choice and for any other value.
+ *
+ * @param mixed $posted The posted value.
+ *
+ * @return string
+ */
+function dovira_pet_type( $posted ): string {
+	return is_string( $posted ) && array_key_exists( $posted, dovira_pet_types() ) ? $posted : '';
+}
+
+/**
+ * The `pet-type` field of a form posts the part after the pipe of each option
+ * ("Кіт|cat" → cat) while it shows the part before it. Only this field: in
+ * another field the part after the pipe may be a recipient's e-mail, which
+ * must never reach the page. Callback of `wpcf7_form_tag`.
+ *
+ * @param mixed $tag The scanned form-tag, an array in Contact Form 7 6.
+ *
+ * @return mixed
+ */
+function dovira_pet_type_form_tag( $tag ) {
+	if ( ! is_array( $tag ) || 'pet-type' !== ( $tag['name'] ?? '' ) ) {
+		return $tag;
+	}
+
+	$tag['values'] = array_map(
+		static function ( $value ): string {
+			$value = (string) $value;
+			$pipe  = strpos( $value, '|' );
+
+			return trim( false === $pipe ? $value : substr( $value, $pipe + 1 ) );
+		},
+		(array) ( $tag['raw_values'] ?? [] )
+	);
+
+	return $tag;
+}
+
+add_filter( 'wpcf7_form_tag', 'dovira_pet_type_form_tag' );
+
 /**
  * Function for `wpcf7_submit` action-hook.
  *
@@ -8,41 +85,52 @@
  * @return void
  */
 function dovira_wpcf7_submit_action( $that, $result ) {
-	if ( $result['status'] === 'mail_sent' || getenv( 'IS_DDEV_PROJECT' ) == 'true' ) {
-		switch ( $result['contact_form_id'] ) {
-			case 6: // Contact Form UA
-			case 1692: // Contact Form RU
-			case 1430: // Franchising Form UA
-			case 1695: // Franchising Form RU
-				$post_title = sanitize_text_field( $_POST['your-name'] ) . ' | ' . sanitize_text_field( $_POST['your-phone'] );
-				if ( $result['contact_form_id'] === 1430 || $result['contact_form_id'] === 1695 ) {
-					$post_title = 'Франшиза: ' . $post_title;
-				}
+	$form_id = (int) $result['contact_form_id'];
 
-				$post_data = array(
-					'post_title'  => $post_title,
-					'post_status' => 'publish',
-					'post_author' => 1,
-					'post_type'   => 'conversation',
-				);
+	$is_franchise = in_array( $form_id, [ 1430, 1695 ], true ); // Franchising Form UA, RU
+	$is_contact   = in_array( $form_id, [ 6, 1692 ], true ); // Contact Form UA, RU
+	// Feature site-search: the form «Записатись» opens, named in the settings.
+	$is_booking = BookingForm::is( $form_id );
 
-				$post_id = wp_insert_post( $post_data );
+	if ( ! ( $is_franchise || $is_contact || $is_booking ) || ! dovira_is_submission_accepted( (string) $result['status'] ) ) {
+		return;
+	}
 
-				if ( ! is_wp_error( $post_id ) ) {
-					update_field( 'name', sanitize_text_field( $_POST['your-name'] ), $post_id );
+	$post_title = sanitize_text_field( $_POST['your-name'] ?? '' ) . ' | ' . sanitize_text_field( $_POST['your-phone'] ?? '' );
+	if ( $is_franchise ) {
+		$post_title = 'Франшиза: ' . $post_title;
+	}
 
-					if ( $result['contact_form_id'] === 6 || $result['contact_form_id'] === 1692 ) {
-						update_field( 'pet_name', sanitize_text_field( $_POST['pet-name'] ), $post_id );
-					}
+	$post_data = array(
+		'post_title'  => $post_title,
+		'post_status' => 'publish',
+		'post_author' => 1,
+		'post_type'   => 'conversation',
+	);
 
-					update_field( 'phone', sanitize_text_field( $_POST['your-phone'] ), $post_id );
-					update_field( 'email', sanitize_text_field( $_POST['your-email'] ), $post_id );
-					update_field( 'message', sanitize_text_field( $_POST['your-message'] ), $post_id );
+	$post_id = wp_insert_post( $post_data );
 
-					dovira_telegram_notify( dovira_conversation_telegram_message( (int) $result['contact_form_id'] ) );
-				}
-				break;
+	if ( ! is_wp_error( $post_id ) ) {
+		update_field( 'name', sanitize_text_field( $_POST['your-name'] ?? '' ), $post_id );
+
+		if ( ! $is_franchise ) {
+			update_field( 'pet_name', sanitize_text_field( $_POST['pet-name'] ?? '' ), $post_id );
 		}
+
+		if ( $is_contact ) {
+			update_field( 'pet_type', dovira_pet_type( $_POST['pet-type'] ?? '' ), $post_id );
+		}
+
+		update_field( 'phone', sanitize_text_field( $_POST['your-phone'] ?? '' ), $post_id );
+		update_field( 'email', sanitize_text_field( $_POST['your-email'] ?? '' ), $post_id );
+		update_field( 'message', sanitize_text_field( $_POST['your-message'] ?? '' ), $post_id );
+
+		$price_row = $is_booking ? BookingRow::text( $_POST ) : '';
+		if ( '' !== $price_row ) {
+			update_field( 'price_row', $price_row, $post_id );
+		}
+
+		dovira_telegram_notify( dovira_conversation_telegram_message( $form_id, $price_row ) );
 	}
 }
 

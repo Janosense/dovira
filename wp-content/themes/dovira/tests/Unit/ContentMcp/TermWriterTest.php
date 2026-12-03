@@ -15,6 +15,8 @@ use dovira\ContentMcp\UpdateTerm;
 use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Catalogue', 'Server', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'PostWriter', 'WriteAbility', 'TermWriter', 'CreateTerm', 'UpdateTerm' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }

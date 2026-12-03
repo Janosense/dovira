@@ -36,7 +36,6 @@
   display: flex;
   align-items: center;
   column-gap: 10px;
-  width: 220px;
   font-size: 14px;
   color: var(--color-black);
   text-decoration: none;
@@ -74,22 +73,55 @@
     font-size: 17px;
   }
 
-  & span {
+  .header__phone-city {
     display: inline-block;
     width: 60px;
-    padding-right: 8px;
     color: var(--color-gray);
-    text-align: right;
+  }
+
+  .header__phone-address {
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    color: var(--color-gray);
+    border-bottom: 1px dashed #a6a6a4;
+  }
+
+  .header__phone-address:hover {
+    border-bottom: 1px dashed var(--color-violet-light);
   }
 
   & a {
+    font-size: 15px;
     text-decoration: none;
-    color:var(--color-black);
+    color: var(--color-black);
     transition: color 0.2s ease-in;
 
-    &:hover {
-      color:var(--color-violet-light);
+    @media (min-width: 1024px) {
+      font-size: 16px;
     }
+
+    &:hover {
+      color: var(--color-violet-light);
+    }
+  }
+}
+
+.header__phones--count-2 {
+  @media (min-width: 620px) {
+    display: flex;
+    margin-left: auto;
+    margin-right: 12px;
+    column-gap: 16px;
+  }
+
+  @media (min-width: 768px) {
+    margin-right: 24px;
+    column-gap: 24px;
+  }
+
+  .header__phone-city {
+    display: none;
   }
 }
 

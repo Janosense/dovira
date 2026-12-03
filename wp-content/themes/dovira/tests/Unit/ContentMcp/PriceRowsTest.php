@@ -14,6 +14,8 @@ use dovira\ContentMcp\FindPriceRows;
 use dovira\ContentMcp\PriceRows;
 use dovira\Tests\TestCase;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Catalogue', 'Scope', 'CityPrice', 'DescribeSite', 'Diff', 'ReadTools', 'PriceRows', 'FindPriceRows' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
@@ -34,7 +36,7 @@ final class PriceRowsTest extends TestCase {
 	private array $raw = [];
 
 	/** @var array<int, string> */
-	private array $langs = [ self::UK => 'uk', self::RU => 'ru' ];
+	private array $langs = [ self::UK => 'uk', self::RU => 'ru', 500 => 'uk', 501 => 'uk', 503 => 'uk', 600 => 'ru' ];
 
 	/** @var list<int> */
 	private array $editable = [ self::UK, self::RU ];
@@ -65,6 +67,7 @@ final class PriceRowsTest extends TestCase {
 		Functions\when( 'get_post' )->alias(
 			static fn( int $id ) => match ( $id ) {
 				self::UK, self::RU => (object) [ 'ID' => $id, 'post_type' => 'service', 'post_title' => 'Терапія' ],
+				500, 600, 501, 503 => (object) [ 'ID' => $id, 'post_type' => 'service', 'post_status' => 503 === $id ? 'draft' : 'publish', 'post_title' => "Сторінка $id" ],
 				3                  => (object) [ 'ID' => 3, 'post_type' => 'page', 'post_title' => 'Про нас' ],
 				default            => null,
 			}
@@ -79,7 +82,10 @@ final class PriceRowsTest extends TestCase {
 			}
 		);
 		Functions\when( 'pll_get_post_language' )->alias( fn( int $id ) => $this->langs[ $id ] ?? false );
-		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ) => self::UK === $id && 'ru' === $lang ? self::RU : 0 );
+		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ) => 'ru' === $lang ? ( [ self::UK => self::RU, 500 => 600 ][ $id ] ?? 0 ) : 0 );
+		// 500 (Russian copy 600), 501 and the draft 503 are price pages.
+		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => in_array( $post->ID, [ 500, 501, 503, 600 ], true ) ? 'templates/price-page.php' : '' );
+		Functions\when( 'get_the_title' )->alias( static fn( int $id ) => "Сторінка $id" );
 		Functions\when( 'current_user_can' )->alias( fn( string $cap, int $id ) => in_array( $id, $this->editable, true ) );
 		Functions\when( 'update_field' )->alias(
 			function ( string $key, $value, int $id ): bool {
@@ -101,6 +107,7 @@ final class PriceRowsTest extends TestCase {
 					'description' => 'Опис: Аналіз крові',
 					'price'       => 300,
 					'per_city'    => true,
+					'price_page'  => null,
 				],
 			],
 			$rows
@@ -216,6 +223,57 @@ final class PriceRowsTest extends TestCase {
 		$this->assertSame( 'dovira_price_in_source', $result->get_error_code() );
 	}
 
+	public function test_a_row_names_a_page_and_the_russian_row_its_russian_copy(): void {
+		$plan = $this->rows()->update( self::UK, 0, [ 'price_page' => 500 ] );
+
+		$this->assertSame(
+			[
+				[ 'target' => [ 'id' => self::UK, 'lang' => 'uk' ], 'field' => 'prices[0].price_page', 'from' => null, 'to' => [ 'id' => 500, 'title' => 'Сторінка 500' ] ],
+				[ 'target' => [ 'id' => self::RU, 'lang' => 'ru' ], 'field' => 'prices[0].price_page', 'from' => null, 'to' => [ 'id' => 600, 'title' => 'Сторінка 600' ] ],
+			],
+			$plan['diff']->lines()
+		);
+		$this->assertSame( [], $plan['diff']->warnings() );
+		$this->rows()->apply( $plan['writes'] );
+		$this->assertSame( [ '500', '600' ], [ $this->updated[0][1][0]['field_pp'], $this->updated[1][1][0]['field_pp'] ] );
+
+		$this->raw = [ self::UK => $this->updated[0][1], self::RU => $this->updated[1][1] ];
+		$this->assertSame( [ 'id' => 500, 'title' => 'Сторінка 500' ], $this->rows()->find( 'екстрений' )[0]['price_page'], 'A found row gives its page.' );
+
+		$plan = $this->rows()->update( self::UK, 0, [ 'price_page' => 0 ] );
+		$this->assertSame( [ '', '' ], [ $plan['writes'][ self::UK ]['rows'][0]['field_pp'], $plan['writes'][ self::RU ]['rows'][0]['field_pp'] ] );
+		$this->assertSame( [ null, null ], array_column( $plan['diff']->lines(), 'to' ) );
+	}
+
+	public function test_a_page_without_a_russian_copy_leaves_the_russian_row_without_one(): void {
+		$this->raw[ self::RU ][0]['field_pp'] = '600';
+
+		$plan = $this->rows()->update( self::UK, 0, [ 'price_page' => 501 ] );
+
+		$this->assertSame( '', $plan['writes'][ self::RU ]['rows'][0]['field_pp'] );
+		$this->assertStringContainsString( '501 не має російської копії', $plan['diff']->warnings()[0] );
+	}
+
+	public function test_a_page_is_not_mirrored_into_a_copy_with_other_rows(): void {
+		array_pop( $this->raw[ self::RU ] );
+
+		$plan = $this->rows()->update( self::UK, 0, [ 'price_page' => 500 ] );
+
+		$this->assertSame( [ self::UK ], array_keys( $plan['writes'] ) );
+		$this->assertStringContainsString( 'сторінку ціни змінено лише в українській', $plan['diff']->warnings()[0] );
+	}
+
+	public function test_a_price_and_a_page_are_one_write_per_copy(): void {
+		$plan = $this->rows()->update( self::UK, 0, [ 'price' => 550, 'price_page' => 500 ] );
+
+		$this->assertSame( [ '550', '500' ], [ $plan['writes'][ self::UK ]['rows'][0]['field_p'], $plan['writes'][ self::UK ]['rows'][0]['field_pp'] ] );
+		$this->assertSame( [ '550', '600' ], [ $plan['writes'][ self::RU ]['rows'][0]['field_p'], $plan['writes'][ self::RU ]['rows'][0]['field_pp'] ] );
+	}
+
+	public function test_a_page_that_is_not_published_is_named_with_a_warning(): void {
+		$this->assertStringContainsString( '503 не опублікована', $this->rows()->update( self::UK, 0, [ 'price_page' => 503 ] )['diff']->warnings()[0] );
+	}
+
 	public function test_a_per_city_row_on_an_install_without_its_city_term_is_refused_but_a_general_row_is_not(): void {
 		Functions\when( 'get_term_by' )->justReturn( false );
 
@@ -235,6 +293,10 @@ final class PriceRowsTest extends TestCase {
 			'not a service'    => [ 3, 0, [ 'price' => 1 ], 'dovira_not_a_service' ],
 			'missing post'     => [ 99, 0, [ 'price' => 1 ], 'dovira_post_not_found' ],
 			'nothing to change' => [ self::UK, 0, [ 'cities' => [] ], 'dovira_nothing_to_change' ],
+			'not a price page' => [ self::UK, 0, [ 'price_page' => 3 ], 'dovira_not_a_price_page' ],
+			'no such page'     => [ self::UK, 0, [ 'price_page' => 99 ], 'dovira_not_a_price_page' ],
+			'a Russian page'   => [ self::UK, 0, [ 'price_page' => 600 ], 'dovira_price_page_language' ],
+			'a page on a Russian copy' => [ self::RU, 0, [ 'price_page' => 600 ], 'dovira_price_page_in_source' ],
 			'zero price'       => [ self::UK, 0, [ 'price' => 0 ], 'dovira_price_invalid' ],
 			'text price'       => [ self::UK, 0, [ 'price' => 'договірна' ], 'dovira_price_invalid' ],
 		];
@@ -286,6 +348,7 @@ final class PriceRowsTest extends TestCase {
 			'field_l'      => '',
 			'field_cities' => [ 'city_4', 'city_7' ],
 			'field_g'      => $general,
+			'field_pp'     => '',
 		];
 	}
 
@@ -307,6 +370,7 @@ final class PriceRowsTest extends TestCase {
 			'linked_page'      => '',
 			'cities'           => $raw['field_cities'],
 			'is_price_general' => '1' === $raw['field_g'],
+			'price_page'       => (int) $raw['field_pp'] ?: false,
 		];
 	}
 
@@ -333,6 +397,7 @@ final class PriceRowsTest extends TestCase {
 				[ 'key' => 'field_l', 'name' => 'linked_page' ],
 				[ 'key' => 'field_cities', 'name' => 'cities' ],
 				[ 'key' => 'field_g', 'name' => 'is_price_general' ],
+				[ 'key' => 'field_pp', 'name' => 'price_page' ],
 			],
 		];
 	}

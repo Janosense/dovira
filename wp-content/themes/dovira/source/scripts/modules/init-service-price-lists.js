@@ -1,4 +1,5 @@
-import {debouncedRecorder} from '@scripts/features/search-stats/record';
+import {debouncedRecorder, recordFilterClicks} from '@scripts/features/search-stats/record';
+import {filterOf, isKept} from '@scripts/features/site-search/filter-logic';
 
 const STATE = {
   activeIndex: 0,
@@ -9,8 +10,16 @@ const serviceSearch = (priceLists) => {
     const resetButton = document.querySelector('#service-search-reset');
     const services = document.querySelectorAll('.service__price-item');
 
-    // Feature search-stats: records what is searched here (the service).
-    debouncedRecorder(input, 'service', Number(input.dataset.searchStatsContext));
+    // Feature search-stats: records what is searched here (the service) and how many rows it left in the open tab.
+    debouncedRecorder(input, 'service', Number(input.dataset.searchStatsContext), () => {
+      const filter = filterOf(input.value);
+
+      return [...document.querySelectorAll('.service__price-list--active .service__price-item')]
+        .filter((service) => isKept(service.dataset.search, filter)).length;
+    });
+
+    // And which of the rows left, or of those the other services have, is opened.
+    document.querySelectorAll('.service__prices-holder').forEach((holder) => recordFilterClicks(holder, 'service', input));
 
       input.addEventListener('input', (evt) => {
 
@@ -20,21 +29,12 @@ const serviceSearch = (priceLists) => {
           resetButton.classList.remove('active');
         }
 
-        if (input.value.length >= 3) {
-          services.forEach((service) => {
-            if (!service.dataset.search.includes(input.value.toLowerCase())) {
-              service.style.display = 'none';
-            } else {
-              service.style.display = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
-            }
-          });
-        }
+        const filter = filterOf(input.value);
+        const shown = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
 
-        if (input.value.length < 3) {
-          services.forEach((service) => {
-            service.style.display = document.documentElement.clientWidth >= 768 ? 'grid' : 'block';
-          });
-        }
+        services.forEach((service) => {
+          service.style.display = isKept(service.dataset.search, filter) ? shown : 'none';
+        });
       });
 
       resetButton.addEventListener('click', (evt) => {

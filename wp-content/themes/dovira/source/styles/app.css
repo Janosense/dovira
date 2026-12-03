@@ -71,3 +71,9 @@
 
 /* Features */
 @import "@styles/features/city-popup/city-popup.css";
+@import "@styles/features/site-search/search-results.css";
+@import "@styles/features/site-search/booking.css";
+@import "@styles/features/site-search/price-page.css";
+@import "@styles/features/site-search/suggestions.css";
+@import "@styles/features/site-search/price-row.css";
+@import "@styles/features/site-search/elsewhere.css";

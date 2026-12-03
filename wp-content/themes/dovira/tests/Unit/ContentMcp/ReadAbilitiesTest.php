@@ -28,6 +28,8 @@ use dovira\ContentMcp\UploadMedia;
 use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Catalogue', 'Scope', 'Schema', 'FieldValues', 'CityPrice', 'PostReader', 'ReadTools', 'DescribeSite', 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm', 'Abilities' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
@@ -132,6 +134,7 @@ final class ReadAbilitiesTest extends TestCase {
 		Functions\when( 'get_object_taxonomies' )->justReturn( [] );
 		Functions\when( 'is_post_type_viewable' )->justReturn( true );
 		Functions\when( 'get_permalink' )->justReturn( 'https://dovira.vet/services/t/' );
+		Functions\when( 'get_page_template_slug' )->justReturn( '' );
 
 		$read = ( new GetPost() )->execute( [ 'id' => 18 ], new PostReader( false, false ) );
 

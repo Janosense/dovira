@@ -364,7 +364,7 @@ msgstr "<strong>До уваги користувачів reCAPTCHA:</strong> Goo
 msgid "Add Contact Form"
 msgstr "Додати нову"
 
-#: modules/stripe/stripe.php:202
+#: modules/stripe/stripe.php:183
 msgid "Invalid Stripe Payment Intent ID detected."
 msgstr "Виявлено недійсний ідентифікатор Stripe Payment Intent."
 
@@ -777,15 +777,15 @@ msgstr ""
 msgid "Opt-in confirmation from %s"
 msgstr "Підтвердження від %s"
 
-#: modules/stripe/stripe.php:459
+#: modules/stripe/stripe.php:382
 msgid "Complete payment"
 msgstr "Завершити платіж"
 
-#: modules/stripe/stripe.php:444
+#: modules/stripe/stripe.php:367
 msgid "Proceed to checkout"
 msgstr "Приступити до оформлення замовлення"
 
-#: modules/stripe/stripe.php:273
+#: modules/stripe/stripe.php:251
 msgid "Payment is required. Please pay by credit card."
 msgstr "Оплата обов'язкова. Будь ласка, оплатіть кредитною карткою."
 
@@ -944,7 +944,7 @@ msgid "(This message was added in Contact Form 7 version %s.)"
 msgstr "(Це повідомлення було додано до Contact Form 7 версії %s.)"
 
 #: includes/special-mail-tags.php:25 includes/special-mail-tags.php:107
-#: includes/special-mail-tags.php:180 includes/special-mail-tags.php:249
+#: includes/special-mail-tags.php:173 includes/special-mail-tags.php:242
 #: modules/flamingo.php:313
 msgid "The fourth parameter ($mail_tag) must be an instance of the WPCF7_MailTag class."
 msgstr "Четвертий параметр ($mail_tag) повинен налажети до класу WPCF7_MailTag."

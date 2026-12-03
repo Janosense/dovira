@@ -1,26 +1,238 @@
 # Worklog — Dovira
 
-<!-- Add-only project memory for the agent: entries are never edited or
-     removed. Written ONLY by /close-step, /fix-step (a fix after a step's
-     close) and /adhoc (off-cycle tasks), newest entry at the TOP, directly
-     under the entry format. A fresh Claude Code session reads the latest 5
-     entries at start (CLAUDE.md core rule 6).
-     Keep entries 3–6 lines; this is a memory index, not a diary — details live
-     in commits and verification guides. -->
+<!-- playbook: v3.0.4. The agent's memory: `## Open` is state — replaced at
+     every close; the entries are a journal — newest first, never edited.
+     Written only by /close-step, /fix-step after a close and /adhoc. A
+     session reads `## Open` and the newest entry at start (CLAUDE.md core
+     rule 6). The report to the user is the chat reply, not this file.
+     Shape, triggers and what does not belong here: docs/CONTRACTS.md →
+     `### docs/WORKLOG.md`. Entries up to 2026-11-12 have the shape of
+     playbook v1.x; their open items were gathered into `## Open` on
+     2026-11-24. -->
 
-Entry format:
+## Open
+- 2026-12-02 · Before the deploy, each install's contact forms 6 and 1692 carry the `pet-type` radio («Кіт|cat» «Собака|dog» «Хтось інший|other», ru «Кошка|cat» «Собака|dog» «Кто-то другой|other»); the local form 6 still asks for an e-mail.
+- 2026-12-02 · Search-stats 3.3 was closed while this computer showed no trace of a *Preview* after the guide was written: items 1–3 of `verification/sprint-3/step-3.md` (the weekly block in *Preview* with today as the weekly day, and its absence on another day) are still to be seen once, before the deploy.
+- 2026-12-02 · After the deploy, the first Monday report of each install ends with «🕳 Шукали й не знайшли за тиждень» in Telegram, or has no such block when every header search of the week found something.
+- 2026-12-02 · Search-stats 3.2 was closed while the local `wp_dovira_search_clicks` held no row after the build's own seven: items 2–5 of `verification/sprint-3/step-2.md` (the clicks of the results page, the suggestions, the filters and the quick-link card) are still to be seen once, before the deploy.
+- 2026-12-01 · Search-stats 3.1 was closed while the local table held no row after the build's own: items 2.5, 2.6, 6 and 7 of `verification/sprint-3/step-1.md` (another browser tab, the report's *Preview*) are still to be seen once, before the deploy.
+- 2026-12-01 · After the next deploy to an install whose price lists have two city tabs, a filter query of a price list is recorded with the number of rows of the open tab; and a suggestion chosen in Safari gives one row.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Nothing found`, `Try another word or call us: …` and `Popular services` («Нічого не знайшли», «Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.», «Найпопулярніші послуги») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · Site-search 6.3 was closed while the local database held no chosen popular service and no new request: items 2, 3.2–3.3, 4.2–4.3 and 5 of `verification/sprint-6/step-3.md` (the list saved with «Оновити», a really sent form) are still to be seen once, before the deploy.
+- 2026-12-01 · After the deploy of site-search, staff fill each install's synonym dictionary, quick links and popular services in the Ukrainian «Settings» → «Search».
+- 2026-12-01 · Site-search 6.2 was closed while the local statistics held no search after the build's own: item 3.2 of `verification/sprint-6/step-2.md` (a service tile pressed) is still to be seen once, before the deploy.
+- 2026-12-01 · Before the next deploy, the uk and ru values of `Services found in`, `Pages found` and `News found` take the mockups' wording («Послуги», «Сторінки», «Статті блогу») in Polylang → Strings on dev, Kharkiv and Kyiv, if the owner wants it.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Quick link` and `Go to page` («Швидкий перехід», «Перейти») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · Site-search 6.1 was closed while the local options held no `search_quick_links`: items 2–6 and 8 of `verification/sprint-6/step-1.md` (an entry saved with «Оновити» in wp-admin and its card) are still to be seen once, before the deploy.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `This service has nothing for “%s”. Found in other services:` are entered in Polylang → Strings on dev, Kharkiv and Kyiv, with `%s` kept.
+- 2026-12-01 · Item 8 of `verification/sprint-4/step-3.md`: after the next deploy to an install whose price lists have two city tabs, a suggested row of the service already open opens the tab of this site's city.
+- 2026-12-01 · Item 9.3 of `verification/sprint-4/step-3.md`: after the next deploy of both cities, a row suggested on a `dovira.vet` blog page with the answer «Київ» opens `kyiv.dovira.vet` with no row marked.
+- 2026-12-01 · Site-search 3.3 was closed while `origin/dev` still stood at 72ba53e0 (2026-11-05): items 1–6 of `verification/sprint-3/step-3.md` (the connector's price-page tools called from claude.ai on `dev.dovira.vet`) are still to be seen once after a push to `dev`, before the production deploy; `dev`'s `wp-config.php` needs the dump folder and the Telegram constants first.
+- 2026-12-01 · Item 7 of `verification/sprint-3/step-3.md`: the next `wp dovira translate` of a service with named rows gives Russian rows that name the Russian pages.
+- 2026-12-01 · Site-search 3.1 and 3.2 were closed while the local database held no Russian price page (post 1791 has no `ru` copy, the Russian service 1646 is unchanged since June): item 5 of `verification/sprint-3/step-1.md` and item 3 of `step-2.md` are still to be seen once, before the deploy.
+- 2026-12-01 · Items 2.2–2.3 and 4 of `verification/sprint-3/step-2.md` (a second row found by the page's title, no link to a draft) left no trace in the local database — posts 60 and 1791 were not saved after 3.1 — and are still to be seen once, before the deploy.
+- 2026-12-01 · Items 4, 5 and 6 of `verification/sprint-2/step-2.md` (a really sent form with its row, no button without a form, the dialog's texts) left no trace in the local database and are still to be seen once, before the deploy; item 1 is done — `booking_form` holds 6 and 1692.
+- 2026-12-01 · The same holds for item 2 of `verification/sprint-2/step-1.md`: the local database has no conversation sent from the ordinary contact form since 2026-08-18.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Booking an appointment`, `Thank you!`, `Your request has been received. …` and `Book an appointment` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · After the deploy, a request sent through «Записатись» on an install with the bot's key gives a Telegram message with the line «Запис на: …».
+- 2026-12-01 · Before «Записатись» is deployed to an install, its «Settings» → «Booking» names the form in both languages (dev, Kharkiv, Kyiv); until then that install shows no button.
+- 2026-12-01 · After the next deploy, a contact form sent on an install with the bot's key gives the Telegram message as before, without a line «Запис на:» (no key on the development machine).
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang string `Prices` («Ціни», «Цены») are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-12-01 · The 12 price settings that differ between the Ukrainian and the Russian copies in the local data: the search shows the Ukrainian row's price on Russian pages, `single-service.php` the Russian row's own — the data is aligned in wp-admin, or the template changed by an `/adhoc`.
+- 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
+- 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
+- 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
+- 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
+- 2026-11-05 · The content-mcp hand-over values were never reported (the `curl` codes, the dump footers for `docs/ops/content-mcp-production-checklist.md` → B, Kyiv's term id and webroot path).
+- 2026-11-05 · One more hand deploy of `master` and `kyiv` brings content-mcp's final instructions and tool order to production.
+- 2026-11-05 · Local `master` is not pushed to `origin/main`.
+- 2026-11-05 · A pasted image cannot be uploaded from claude.ai because the model cannot pass its bytes; images go by URL.
+- 2026-11-05 · The local `wp-config.php` sets `DOVIRA_MCP_DUMP_DIR` to dev's path, so connector writes fail in DDEV.
+- 2026-11-05 · `_to_delete/content-mcp-dump-spike.php` can be removed (`/adhoc`).
+- 2026-11-04 · Every install needs Polylang ≥ 3.9 before the language-switcher change is deployed to it.
+- 2026-10-20 · The vacancy notification links to `dev.dovira.vet` and the blood-donor one to `dovira.vet`, unlike the conversation one, which links to its own install.
+- 2026-10-20 · Before each hand deploy, the install's `wp-config.php` defines `DOVIRA_TELEGRAM_BOT_TOKEN`, `DOVIRA_TELEGRAM_JOIN_PASSWORD`, `DOVIRA_TELEGRAM_CHAT_ID` and `DOVIRA_TELEGRAM_THREAD_ID`; then the token is rotated in BotFather and a new join password chosen, because the old ones are in the git history.
+- 2026-10-20 · The public routes `dovira/v1/telegram/send-test-message` and `reset-telegram-log` are still unauthenticated.
+- 2026-10-20 · After the hand deploy of plugin 0.4.1 to `dovira.vet`, the settings screen is saved once with thread id `172` and *Check Telegram* confirms the message lands in the thread.
+- 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
-## {{YYYY-MM-DD}} — [{{feature}}] Sprint {{N}} Step {{M}} — {{title}}
-(ad-hoc tasks: `## {{YYYY-MM-DD}} — [adhoc] [{{feature}}] — {{title}}`;
-a fix after a step's close:
-`## {{YYYY-MM-DD}} — [{{feature}}] Sprint {{N}} Step {{M}} — fix: {{what failed}}`;
-the last step of a sprint ends its entry with `Sprint {{N}} complete — all
-steps closed, {{sprint branch}} merged into main`)
-- Changed: {{what, at module/feature level}}
-- Decisions: {{key ones made or DECISIONS.md entries added, or "—"}}
-- Open: {{unresolved questions carried forward, or "—"}}
+## Entries
 
----
+## 2026-12-02 — [adhoc] [core] Pet type saved again, its radio styled like the blood-donor form
+- **Changed:** after `master` was reset to a2c047ed, dropping the icon-tiles ad-hoc, 747a1bdc is re-applied unchanged: `dovira_pet_type_form_tag()` makes only `pet-type` post the part after its pipes, `dovira_wpcf7_submit_action()` saves `pet_type` (`cat`, `dog`, `other` or empty) for the contact forms 6 and 1692, and the conversation card shows it beside the pet name. The pet-type group takes the rules of the blood-donor form's radios in `questionary-form.css`, whose input is now hidden visually with a `:focus-visible` outline on its box instead of `display: none`; `contact-form7.css` only undoes that form's spacing; the six `form-icon-*.svg` files are removed.
+- **Decisions:** —
+- **Shared code:** `inc/utils/conversation.php`, `inc/acf/fields/post-type-conversation.php`, `source/styles/components/questionary-form.css` (the blood-donor block, `core`), `contact-form7.css` (`core`); site-search's booking dialog opens the same form and `BookingRequestTest` counts the new field; the built `assets/` (`core`, `site-search`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the `pet-type` radio of each install's contact forms before the deploy.
+
+## 2026-12-02 — [adhoc] [site-search] Only the amount is violet in the booking dialog
+- **Changed:** `BookingButton` carries the amount alone; `BookingDialog` prints the row's price as the amount (`.booking__amount`, `--color-violet-light`) and the Polylang `UAH` (`.booking__currency`, `--color-black`), and `booking.js` hides both when `shown().hasPrice` is false.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
+## 2026-12-02 — [adhoc] [site-search] The booking dialog repeats a price only when the row has one
+- **Changed:** `BookingButton` carries an empty price for a row without one here instead of «Get a price: {phone}», and no longer takes the phone; `.booking__price` is `--color-violet-light`. The dialog without a row, the rows on the pages and `BookingRow` are unchanged.
+- **Decisions:** —
+- **Shared code:** `single-service.php` — the unused `phone` key dropped from the button's row; search-stats and city-popup read nothing that changed.
+- **Opened / closed:** —
+
+## 2026-12-02 — [adhoc] [site-search] «Записатись» buttons get back the classes 2c42ef2f left out
+- **Changed:** since `BookingButton` prints only the classes its caller gives, `EmptyResults` and `SuggestionsBox` pass `button button--violet` with their own class, and `search.php` and `single-service.php` pass `sub-service__booking` beside their colour, so the buttons without a row are styled and the rows' buttons keep their layout (`search-results.css`, `price-row.css`).
+- **Decisions:** —
+- **Shared code:** `search.php` and `single-service.php` — one class argument each; their consumers search-stats and city-popup read nothing that changed.
+- **Opened / closed:** —
+
+## 2026-12-02 — [adhoc] [site-search] «Записатись» beside every row of a service's price list
+- **Changed:** `single-service.php` prints `BookingButton::html()` after the price of every row in every city tab, with the tab's price or the city's phone, and marks the row `service__price-item--bookable`; `price-row.css` lays it out as `.sub-service--bookable` (three columns from 1024 px, the button under the price below). The dialog, `BookingRow` and the conversation pipeline are unchanged.
+- **Decisions:** —
+- **Shared code:** `single-service.php` — markup only (the row's price and phone worked out before its `<li>`); its consumers search-stats (`data-search-stats-context`, the rows' `ResultLink` attributes) and city-popup (links) read nothing that changed.
+- **Opened / closed:** —
+
+## 2026-12-02 — [adhoc] [site-search] Suggestions list every price row, no services, «Всі результати» first
+- **Changed:** `Suggestions::find()` answers only `price_pages` and `prices`; the size filter defaults to 3 for `price_pages` and -1 (no limit) for `prices`, a negative value meaning no limit; `suggestions-logic.js` makes «Всі результати» place 0 above the groups and `suggestions.js` prints it first; the mobile list scrolls within `100dvh − 200px`. The `outside` answer of the price-list filter is unchanged.
+- **Decisions:** —
+- **Shared code:** `inc/utils/polylang-string-translations.php` — the three `%d price(s) for your query` strings removed, which only site-search used.
+- **Opened / closed:** narrowed the 2026-12-01 Polylang-strings item of the suggestions: the three `%d price(s) for your query` strings are no longer owed.
+
+## 2026-12-02 — [search-stats] Sprint 3 Step 3 — The weekly «шукали й не знайшли» block
+- **Changed:** `Periods` gives the seven local days before the report's day and whether a moment is a given weekday in the site's zone; `Repository::not_found()` reads the header queries of a period whose every search found nothing, up to twenty; `Stats::build()` reads them only on the day of `dovira_search_stats_not_found_weekday` (Monday by default) as a seventh list of `SearchStats`, and `Renderer::blocks()` appends the block «🕳 Шукали й не знайшли за тиждень» after the three search blocks, none for an empty week.
+- **Decisions:** —
+- **Shared code:** —
+- **Opened / closed:** opened the items of this step's guide that left no trace and the first Monday report after the deploy.
+
+Sprint 3 complete — search-stats/sprint-3-weekly merged into main.
+
+## 2026-12-02 — [search-stats] Sprint 3 Step 2 — A click on a result is recorded
+- **Changed:** `Schema` (version 2) creates `{prefix}dovira_search_clicks` — level, query, kind, post, row position, time, nothing about the visitor — and `Purge` deletes old rows of both tables. `POST dovira/v1/search-stats/click` (`ClickController`, `ClickRepository`) stores one opened result; `ResultLink` marks the items of the results page, the services list, the price lists, `ServiceTile`, `QuickLink` and `PricePageLink`, and `record.js` sends a followed link with the page's query or a filter's text. The suggestions route names each item's post and row, and a chosen suggestion and a row of the other services' list are recorded.
+- **Decisions:** —
+- **Shared code:** `inc/rest-api.php`, `search.php`, `single-service.php`, `inc/acf/blocks/services/template.php`, `services-search.js`, `init-service-price-lists.js` (`core`, `site-search`); `ServiceTile.php`, `QuickLink.php`, `PricePageLink.php`, `PriceSearch.php`, `Suggestions.php`, `suggestions.js`, `suggestions-logic.js`, `elsewhere.js`, `elsewhere-logic.js` (`site-search`); the built `assets/` (`core`, `site-search`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the items of this step's guide that left no trace; closed the item about the two filter modules shared with site-search 5.2.
+
+## 2026-12-01 — [search-stats] Sprint 3 Step 1 — A filter query is recorded when the person leaves the field
+- **Changed:** `debouncedRecorder()` sends a filter's text on blur or when the page is hidden, once per text, with the number of items the filter left (`record-logic.js` decides); the route stores `results` for all three levels, optionally for the filters. A header text whose suggestions were shown and left without a choice is recorded once with their number (`leftRecordOf()`), and `Repository::top()` marks "nothing found" for the header search only.
+- **Decisions:** [search-stats] A header query left after «Нічого не знайшли» of the suggestions is not recorded
+- **Shared code:** `services-search.js`, `init-service-price-lists.js` (`core`, `site-search`); `suggestions.js`, `suggestions-logic.js` (`site-search`); the built `assets/` (`core`, `site-search`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the items of this step's guide that left no trace and the check on an install with two city tabs; narrowed the item about the two filter modules to 3.2.
+
+## 2026-12-01 — [site-search] Sprint 6 Step 3 — The empty results page
+- **Changed:** A results page whose count is 0 prints `EmptyResults`: the message, «Записатись» without a row, this city's first phone and the tiles of the services staff chose in `search_popular_services` (tab «Search», `PopularServices`, one list for both languages). The tile of `search.php` is `ServiceTile`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`); `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of three Polylang strings, the items of this step's guide that left no trace and the lists staff fill after the deploy; closed the item about the list read from the Ukrainian options.
+
+Sprint 6 complete — site-search/sprint-6-quick-links-order-empty merged into main.
+
+## 2026-12-01 — [site-search] Sprint 6 Step 2 — The order of results
+- **Changed:** `TitleOrder` puts the titles that are exactly the query first, then those that begin with it, then the rest; `PriceSearch::find()` and the service tiles of `search.php` are in it. The sections come in the order card, prices, services, pages, team, blog articles, and the services' heading is printed only with a tile under it.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`).
+- **Opened / closed:** opened the wording of three section headings in Polylang and the item of this step's guide that left no trace.
+
+## 2026-12-01 — [site-search] Sprint 6 Step 1 — Quick links
+- **Changed:** The setting `search_quick_links` (tab «Search») ties words and phrases to a published Ukrainian page, service or article, one list for both languages. `QuickLink` gives the page of a query that is exactly one of them, in the language of the page, and `search.php` shows its card above the results; `ResultsCount::shown()` counts it as one.
+- **Decisions:** [site-search] A quick link counts as one found result
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`); `search.php` (`core`, `search-stats`); `inc/features/search-stats/ResultsCount.php` (`search-stats`); `inc/utils/polylang-string-translations.php`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of two Polylang strings and the items of this step's guide that left no trace; closed the 6.1 part of the item about the lists read from the Ukrainian options.
+
+## 2026-12-01 — [site-search] Sprint 5 Step 3 — The price-list filter shows what other services have
+- **Changed:** When the filter of a price list keeps no row, `elsewhere.js` over `elsewhere-logic.js` lists, in the place `ElsewhereBox` prints, every found price row of this city's other services. `GET dovira/v1/site-search/suggestions` takes `outside` and then answers only those rows.
+- **Decisions:** —
+- **Shared code:** `single-service.php` (`core`, `search-stats`, `city-popup`); `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of the new Polylang string; narrowed the item about the two filter modules to search-stats Sprint 3.
+
+Sprint 5 complete — site-search/sprint-5-dictionary-filters merged into main.
+
+## 2026-12-01 — [site-search] Sprint 5 Step 2 — Both filters know the dictionary and the other language
+- **Changed:** `SearchText` prepares the `data-search` of a price row and of a service tile — normalized, with the other language's titles and the words of the dictionary groups — and both filter modules ask `filter-logic.js`, which normalizes what is typed as `Normalizer` does (one fixture proves both). `PriceRows::of()` gives the rows of one service.
+- **Decisions:** [site-search] The filter of the services list does not look in a service's introductory text
+- **Shared code:** `single-service.php`, `inc/acf/blocks/services/template.php`, `source/scripts/modules/services-search.js`, `init-service-price-lists.js` (`core`, `search-stats`); the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** narrowed the item about the two filter modules to 5.3 and search-stats Sprint 3.
+
+## 2026-12-01 — [site-search] Sprint 5 Step 1 — The synonym dictionary
+- **Changed:** The setting `search_synonyms` on the «Settings» page (tab «Search») holds groups of words and phrases, kept in the Ukrainian options for both languages (`Synonyms`, `Settings`). `Matcher` finds a query word, or a whole phrase of a group, also by another entry of its group; the results page's price rows and the suggestions ask it through `Matcher::current()`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php` (`core`).
+- **Opened / closed:** closed the 5.1 part of the item about the lists read from the Ukrainian options.
+
+## 2026-12-01 — [site-search] Sprint 4 Step 3 — A suggestion opens the price list at its row
+- **Changed:** Every row of a price list carries an address that names this install's city (`PriceRowAddress`), in one tab only; `price-row.js` over `price-row-logic.js` opens the tab, clears the filter and closes the mobile menu for an addressed row, and `price-row.css` marks it by `:target`. A service tile of the results leads to the first found row of its service (`PriceSearch::first_addresses()`).
+- **Decisions:** —
+- **Shared code:** `single-service.php` (`core`, `search-stats`, `city-popup`); `search.php` (`core`, `search-stats`); `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened items 8 and 9.3 of this step's guide; closed the item about a suggestion that leads to the page already open and the one about a row ticked for two cities.
+
+Sprint 4 complete — site-search/sprint-4-suggestions merged into main.
+
+## 2026-12-01 — [site-search] Sprint 4 Step 2 — The list under the header search
+- **Changed:** The header search suggests while typing, in the desktop and in the mobile form: `SuggestionsBox` prints the closed list, `suggestions.js` over `suggestions-logic.js` asks the route, fills it with real links and records a chosen item. `BookingButton` and the booking dialog work without a price row, and the dialog is printed on every page with the ordinary header while a booking form is named.
+- **Decisions:** [site-search] A suggestion without a price says «за телефоном» and prints no phone
+- **Shared code:** `template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the uk and ru values of the 8 Polylang strings and the suggestion that leads to the page already open (4.3); closed the 4.2 half of the item about real links.
+
+## 2026-12-01 — [site-search] Sprint 4 Step 1 — The suggestions route
+- **Changed:** `GET dovira/v1/site-search/suggestions` answers the price pages, the price rows and the services of this city that a query suggests, with the address of the results page. A price row has an address, its place in the price list of the copy shown (`PriceRowAddress`), which no page prints yet.
+- **Decisions:** —
+- **Shared code:** `inc/rest-api.php` (`core`, `search-stats`).
+- **Opened / closed:** —
+
+## 2026-12-01 — [site-search] Sprint 3 Step 3 — Price pages through the connector
+- **Changed:** The connector creates, edits and translates a price page (`template` of `create-post` / `update-post`, its own `lead` and `picture`, only under a service), and `update-price-row` names or clears a row's `price_page` with the Russian row following. `create-translation` and `PostCopier` (`wp dovira translate`, `import`) put the page's Russian copy, or nothing, into a copied row.
+- **Decisions:** —
+- **Shared code:** `inc/features/content-mcp/` (`content-mcp`); `inc/cli/PostCopier.php`, `tests/bootstrap.php` (`core`).
+- **Opened / closed:** opened items 1–6 and item 7 of this step's guide; closed the item about a copied row's `price_page`.
+
+Sprint 3 complete — site-search/sprint-3-price-pages merged into main.
+
+## 2026-12-01 — [site-search] Sprint 3 Step 2 — A row links to its price page
+- **Changed:** `PricePageLink` resolves the published price page of a row's own copy; its link stands under the row in `single-service.php` and `search.php`, and `PriceSearch` also finds a row by the title of that page in either language. A price page is left out of the service tiles of the results.
+- **Decisions:** —
+- **Shared code:** `search.php`, `single-service.php` (`core`, `search-stats`); the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened items 2.2–2.3 and 4 of this step's guide; widened the item about the Russian price page.
+
+## 2026-12-01 — [site-search] Sprint 3 Step 1 — The template and the row's field
+- **Changed:** A `service` can be a price page on the template `templates/price-page.php` with the fields `lead` and `picture` (`PricePageFields`), and a price row names it in `price_page`; `PricePage` gives the page its rows in this city, in the language of the copy that names it and with the Ukrainian rows' prices. `SiteCity` (this install's term, contacts and the one shape of a printed row) is taken out of `PriceSearch`.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/post-type-service.php` (`core`, `content-mcp`); `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the Russian price page not seen; narrowed the item about the guide of 2.2 (the form is chosen) and the one about a copied `price_page` (3.3 only).
+
+## 2026-12-01 — [site-search] Sprint 2 Step 2 — The button and the dialog
+- **Changed:** `search.php` prints «Записатись» (`BookingButton`) in every found price row while the settings name a form of the page's language; `BookingDialog` prints the native `<dialog>` with that form in `wp_footer` of such a page, and `booking.js` over `booking-logic.js` opens it, fills the row and the hidden inputs and shows the thanks. `booking_form` now stores the form's id — in Step 1 it stored the title, so no form was ever the booking form.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php`, `source/scripts/app.js`, `source/styles/app.css`, the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the four items of this date about the guides, the dialog's strings and its Telegram line.
+
+Sprint 2 complete — site-search/sprint-2-booking merged into main.
+
+## 2026-12-01 — [site-search] Sprint 2 Step 1 — A request carries its price row
+- **Changed:** The setting `booking_form` (per language) names the form of the booking dialog; `BookingForm` / `BookingRow` add its hidden inputs and read the row; the contact-form pipeline takes that form as a contact form, saves `price_row` before the notification and adds the Telegram line. In DDEV a submission refused for its answers no longer makes a record.
+- **Decisions:** —
+- **Shared code:** `inc/utils/conversation.php`, `inc/utils/telegram.php`, `inc/acf/fields/post-type-conversation.php`, `inc/acf/fields/option-page-settings.php` — `core`, `content-mcp`, the plugin `dovira-bridge-conversations`.
+- **Opened / closed:** opened the form to be named per install and the Telegram message after the deploy; closed the forms 1692 and 1695 missing from the documents.
+
+## 2026-12-01 — [site-search] Sprint 1 Step 3 — Price rows on the results page
+- **Changed:** `search.php` lists the price rows `dovira\SiteSearch\PriceSearch` finds — by the matching rule over the paired uk / ru rows (`PriceRows`), only those of this install's city, in the language of the page, with the Ukrainian row's price or the city's phone — and escapes the query in the heading. Service tiles and the other sections are found as before.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`); `inc/utils/polylang-string-translations.php` (`Prices` in, `Services found` out), `source/styles/app.css` and the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** opened the `Prices` string and the differing prices; closed the 1.3 phone lookup.
+
+Sprint 1 complete — site-search/sprint-1-prices-in-search merged into main.
+
+## 2026-12-01 — [site-search] Sprint 1 Step 2 — The matching rule
+- **Changed:** `dovira\SiteSearch` decides whether a query finds a title (`Matcher` over a `Title` of two forms, words by `Normalizer`, `Limits` from two filters); nothing calls it yet. On the local database every Ukrainian service with price rows has a Russian copy with as many rows (722 rows), so the verification guide's remark about one service with differing rows is mistaken: that service has no rows and no Russian copy.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
+## 2026-12-01 — [site-search] Sprint 1 Step 1 — Delta-audit of the search
+- **Changed:** The theme feature site-search exists with an empty `bootstrap.php`, its line in `functions.php` and its two test directories. The audit found no conflict between the six sprints and `core`, `search-stats`, `content-mcp` or `city-popup`; the touchpoints with their consumers are in `SPRINT-1-PLAN.md` → Step 1 → Checks → Shared code.
+- **Decisions:** —
+- **Shared code:** `functions.php` (one registration line) — `core`, `search-stats`, `city-popup`, `content-mcp`.
+- **Opened / closed:** opened the six items of this date in `## Open`.
+
+## 2026-11-24 — [adhoc] [core] — Playbook v1.25 → v3.0.4
+- **Changed:** The playbook's commands (now with `/question`), the action-log hook with `.claude/settings.json`, and `docs/templates/` (moved from `templates/`) are v3.0.4; root `CLAUDE.md` takes the template's profile, Documentation, Core rules and Step protocol, and Domain invariants are a verbatim selection of `DOMAIN.md` → Rules; every state document and `FEATURE.md` is rewritten to its contract in the new `docs/CONTRACTS.md`, with `API.md`, `THIRD-PARTY-SERVICES.md` and `INCIDENTS.md` new; LEARNINGS is archived in `docs/archive/`; the verification guides moved to `verification/sprint-N/step-M.md`; the two production checklists moved to `docs/ops/`.
+- **Decisions:** —
+- **Shared code:** none — no application code changed.
+- **Opened / closed:** the items of `## Open` above were gathered from the entries below.
 
 ## 2026-11-12 — [adhoc] [core] — Hardcoded Ukrainian UI strings moved into Polylang
 - Changed: page templates (404, service, search, post, employee, vacancy, sub-service), header city switcher, schema.org names, ACF blocks (questionary, contacts, text-form, news, files, services, employees, vacancies) and the donor form's JS (`data-message-*`) print Polylang strings via `dovira_translate_string()`; ~60 new strings; `dovira_recaptcha_disclaimer()`; `assets/` rebuilt.

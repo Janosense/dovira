@@ -1,15 +1,23 @@
 {
+  "__chunk.Nu4SnBSe.js": {
+    "file": "_chunk.Nu4SnBSe.js",
+    "name": "logic"
+  },
+  "__chunk.WtxLbcNE.js": {
+    "file": "_chunk.WtxLbcNE.js",
+    "name": "filter-logic"
+  },
   "source/admin.js": {
-    "file": "admin.xIUNqCTQ.js",
+    "file": "admin.uVBzpWn9.js",
     "name": "admin",
     "src": "source/admin.js",
     "isEntry": true,
     "css": [
-      "admin.DXZ8jC2_.css"
+      "admin.Bj8j4eok.css"
     ]
   },
   "source/main.js": {
-    "file": "main.ctkqaZCv.js",
+    "file": "main.CVe_N7ZK.js",
     "name": "main",
     "src": "source/main.js",
     "isEntry": true,
@@ -28,23 +36,66 @@
       "source/scripts/modules/questionary-form-handler.js",
       "source/scripts/modules/init-imask.js",
       "source/scripts/features/search-stats/record.js",
-      "source/scripts/features/city-popup/city-popup.js"
+      "source/scripts/features/city-popup/city-popup.js",
+      "source/scripts/features/site-search/booking.js",
+      "source/scripts/features/site-search/suggestions.js",
+      "source/scripts/features/site-search/price-row.js",
+      "source/scripts/features/site-search/elsewhere.js"
     ],
     "css": [
-      "main.B8DBGezb.css"
+      "main.DcS9gHPA.css"
     ]
   },
   "source/scripts/features/city-popup/city-popup.js": {
-    "file": "_chunk.0HqgbpWQ.js",
+    "file": "_chunk.DC91Fn8B.js",
     "name": "city-popup",
     "src": "source/scripts/features/city-popup/city-popup.js",
-    "isDynamicEntry": true
+    "isDynamicEntry": true,
+    "imports": [
+      "__chunk.Nu4SnBSe.js"
+    ]
   },
   "source/scripts/features/search-stats/record.js": {
-    "file": "_chunk.D905HoVL.js",
+    "file": "_chunk.HPWGVc0i.js",
     "name": "record",
     "src": "source/scripts/features/search-stats/record.js",
     "isDynamicEntry": true
+  },
+  "source/scripts/features/site-search/booking.js": {
+    "file": "_chunk.Dg3h54-r.js",
+    "name": "booking",
+    "src": "source/scripts/features/site-search/booking.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "__chunk.Nu4SnBSe.js"
+    ]
+  },
+  "source/scripts/features/site-search/elsewhere.js": {
+    "file": "_chunk.DnxOq9Ho.js",
+    "name": "elsewhere",
+    "src": "source/scripts/features/site-search/elsewhere.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "__chunk.WtxLbcNE.js"
+    ]
+  },
+  "source/scripts/features/site-search/price-row.js": {
+    "file": "_chunk.DSEyCTdy.js",
+    "name": "price-row",
+    "src": "source/scripts/features/site-search/price-row.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "__chunk.Nu4SnBSe.js"
+    ]
+  },
+  "source/scripts/features/site-search/suggestions.js": {
+    "file": "_chunk.a1YwVL-i.js",
+    "name": "suggestions",
+    "src": "source/scripts/features/site-search/suggestions.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "source/scripts/features/search-stats/record.js"
+    ]
   },
   "source/scripts/modules/init-animations.js": {
     "file": "_chunk.Delbh4B0.js",
@@ -65,12 +116,13 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/init-service-price-lists.js": {
-    "file": "_chunk.DfKYQfX4.js",
+    "file": "_chunk.SQHTkp4P.js",
     "name": "init-service-price-lists",
     "src": "source/scripts/modules/init-service-price-lists.js",
     "isDynamicEntry": true,
     "imports": [
-      "source/scripts/features/search-stats/record.js"
+      "source/scripts/features/search-stats/record.js",
+      "__chunk.WtxLbcNE.js"
     ]
   },
   "source/scripts/modules/init-swiper.js": {
@@ -86,12 +138,13 @@
     "isDynamicEntry": true
   },
   "source/scripts/modules/services-search.js": {
-    "file": "_chunk.D-ARikd-.js",
+    "file": "_chunk.CWSEofXq.js",
     "name": "services-search",
     "src": "source/scripts/modules/services-search.js",
     "isDynamicEntry": true,
     "imports": [
-      "source/scripts/features/search-stats/record.js"
+      "source/scripts/features/search-stats/record.js",
+      "__chunk.WtxLbcNE.js"
     ]
   },
   "source/scripts/modules/toggle-accordion.js": {

@@ -2,9 +2,11 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\SiteSearch\PricePageFields;
+
 /**
  * A partial change of one post, planned and then applied: `title`, `status`,
- * `slug`, `parent`, `menu_order`, `terms`, `acf`, `blocks` in the shape
+ * `slug`, `parent`, `template`, `menu_order`, `terms`, `acf`, `blocks` in the shape
  * `PostReader` gives. `plan()` validates and computes the diff and writes
  * nothing; the returned `apply` writes exactly what the diff shows, as the
  * connected user, through the functions the admin uses (`wp_update_post`,
@@ -13,7 +15,7 @@ namespace dovira\ContentMcp;
  */
 final class PostWriter {
 
-	public const FIELDS = [ 'title', 'status', 'slug', 'parent', 'menu_order', 'terms', 'acf', 'blocks' ];
+	public const FIELDS = [ 'title', 'status', 'slug', 'parent', 'template', 'menu_order', 'terms', 'acf', 'blocks' ];
 
 	/** Statuses a change may set: `trash` is `trash-post`, `future` needs a date the connector has no input for. */
 	public const STATUSES = [ 'publish', 'draft', 'pending', 'private' ];
@@ -83,7 +85,7 @@ final class PostWriter {
 
 		$acf     = (array) ( $input['acf'] ?? [] );
 		$missing = [];
-		foreach ( $this->acf ? self::definitions( $type ) : [] as $field ) {
+		foreach ( $this->acf ? self::definitions( $type, (string) ( $input['template'] ?? '' ) ) : [] as $field ) {
 			$name = (string) ( $field['name'] ?? '' );
 			if ( ! empty( $field['required'] ) && '' !== $name && ( ! array_key_exists( $name, $acf ) || in_array( $acf[ $name ], [ null, '', [] ], true ) ) ) {
 				$missing[] = $name;
@@ -178,7 +180,7 @@ final class PostWriter {
 			}
 
 			if ( [] !== (array) ( $changes['acf'] ?? [] ) ) {
-				$fields = $this->acf_fields( $stub, (array) $changes['acf'], $lang, $diff );
+				$fields = $this->acf_fields( $stub, (array) $changes['acf'], $lang, $diff, $this->template( $stub, $changes ) );
 				if ( is_wp_error( $fields ) ) {
 					return $fields;
 				}
@@ -224,13 +226,19 @@ final class PostWriter {
 	}
 
 	/**
-	 * The ACF field definitions of the groups located on a post type.
+	 * The ACF field definitions of the groups located on a post type; a price
+	 * page has its own instead of the service's.
 	 *
 	 * @return list<array<string, mixed>>
 	 */
-	private static function definitions( string $type ): array {
+	private static function definitions( string $type, string $template ): array {
+		$screen = [ 'post_type' => $type ];
+		if ( PricePageFields::TEMPLATE === $template ) {
+			$screen['page_template'] = $template;
+		}
+
 		$definitions = [];
-		foreach ( (array) acf_get_field_groups( [ 'post_type' => $type ] ) as $group ) {
+		foreach ( (array) acf_get_field_groups( $screen ) as $group ) {
 			foreach ( (array) acf_get_fields( $group ) as $field ) {
 				$definitions[] = $field;
 			}
@@ -285,6 +293,23 @@ final class PostWriter {
 			'stored' => $stored,
 			'shown'  => $shown,
 		];
+	}
+
+	/**
+	 * The template the post will have after the change; only a service's matters.
+	 *
+	 * @param object               $post    A `WP_Post`, or the stub of a new one with the `page_template` it starts from.
+	 * @param array<string, mixed> $changes
+	 */
+	private function template( object $post, array $changes ): string {
+		if ( array_key_exists( 'template', $changes ) ) {
+			return (string) $changes['template'];
+		}
+		if ( $this->creating ) {
+			return (string) ( $post->page_template ?? '' );
+		}
+
+		return 'service' === $post->post_type ? (string) get_page_template_slug( $post ) : '';
 	}
 
 	private function target( object $post ): ?int {
@@ -348,7 +373,7 @@ final class PostWriter {
 		}
 
 		if ( array_key_exists( 'acf', $changes ) ) {
-			$fields = $this->acf_fields( $post, (array) $changes['acf'], $lang, $diff );
+			$fields = $this->acf_fields( $post, (array) $changes['acf'], $lang, $diff, $this->template( $post, $changes ) );
 			if ( is_wp_error( $fields ) ) {
 				return $fields;
 			}
@@ -386,7 +411,7 @@ final class PostWriter {
 	}
 
 	/**
-	 * `title`, `status`, `slug`, `parent`, `menu_order` into `$postarr`.
+	 * `title`, `status`, `slug`, `parent`, `template`, `menu_order` into `$postarr`.
 	 *
 	 * @param array<string, mixed> $changes
 	 * @param array<string, mixed> $postarr
@@ -431,6 +456,22 @@ final class PostWriter {
 			$diff->add( $this->target( $post ), $lang, 'parent', $this->was( (int) $post->post_parent ), $parent );
 		}
 
+		if ( array_key_exists( 'template', $changes ) ) {
+			$template = (string) $changes['template'];
+			if ( PricePageFields::TEMPLATE !== $template || 'service' !== $type ) {
+				return new \WP_Error( 'dovira_template_invalid', sprintf( 'Шаблон через конектор — лише %s («Сторінка ціни») і лише для послуги (service).', PricePageFields::TEMPLATE ) );
+			}
+			$postarr['page_template'] = $template;
+			$diff->add( $this->target( $post ), $lang, 'template', $this->creating ? null : (string) get_page_template_slug( $post ), $template );
+		}
+
+		if ( $this->creating || array_key_exists( 'template', $changes ) || array_key_exists( 'parent', $changes ) ) {
+			$valid = $this->price_page_parent( $this->template( $post, $changes ), $parent );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
+		}
+
 		if ( array_key_exists( 'slug', $changes ) ) {
 			$slug = sanitize_title( (string) $changes['slug'] );
 			if ( '' === $slug ) {
@@ -466,6 +507,27 @@ final class PostWriter {
 		}
 		if ( $parent === (int) $post->ID || in_array( (int) $post->ID, array_map( 'intval', (array) get_post_ancestors( $parent ) ), true ) ) {
 			return new \WP_Error( 'dovira_parent_invalid', 'Запис не може бути батьківським сам собі чи своєму нащадку.' );
+		}
+
+		return true;
+	}
+
+	/**
+	 * A price page stands under a service, never alone or under another price page.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function price_page_parent( string $template, int $parent ) {
+		if ( PricePageFields::TEMPLATE !== $template ) {
+			return true;
+		}
+		if ( 0 === $parent ) {
+			return new \WP_Error( 'dovira_parent_required', 'Сторінка ціни — завжди дочірня сторінка послуги: вкажіть parent (id послуги).' );
+		}
+
+		$service = get_post( $parent );
+		if ( $service && PricePageFields::TEMPLATE === get_page_template_slug( $service ) ) {
+			return new \WP_Error( 'dovira_parent_invalid', sprintf( 'Запис %d сам є сторінкою ціни; parent — послуга.', $parent ) );
 		}
 
 		return true;
@@ -569,7 +631,7 @@ final class PostWriter {
 	 * @param array<string, mixed> $values
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	private function acf_fields( object $post, array $values, ?string $lang, Diff $diff ) {
+	private function acf_fields( object $post, array $values, ?string $lang, Diff $diff, string $template ) {
 		if ( ! $this->acf ) {
 			return new \WP_Error( 'dovira_acf_missing', 'ACF не активний.' );
 		}
@@ -589,7 +651,7 @@ final class PostWriter {
 			unset( $values['prices'] );
 		}
 
-		$definitions = self::definitions( $type );
+		$definitions = self::definitions( $type, $template );
 
 		$keyed = FieldInput::keyed( $definitions, $values );
 		if ( is_wp_error( $keyed ) ) {

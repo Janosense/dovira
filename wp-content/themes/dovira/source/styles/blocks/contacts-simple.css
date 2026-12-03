@@ -67,6 +67,24 @@
   }
 }
 
+.contacts-simple__map-link {
+  text-decoration: none;
+  color: var(--color-black);
+  border-bottom: 1px dashed var(--color-gray);
+}
+
+@media (hover: hover) {
+
+  .contacts-simple__map-link {
+    transition: all 0.3s ease;
+  }
+
+  .contacts-simple__map-link:hover {
+    color: var(--color-violet-light);
+    border-bottom-color: var(--color-violet-light);
+  }
+}
+
 .contacts-simple__content--schedule {
   margin-bottom: 8px;
 

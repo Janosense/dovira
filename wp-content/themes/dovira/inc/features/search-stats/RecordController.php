@@ -62,7 +62,45 @@ final class RecordController extends WP_REST_Controller {
 			return self::refusal( 'search_stats_invalid_level', __( 'The level must be site, services or service.', 'dovira' ) );
 		}
 
-		$query      = is_string( $params['query'] ?? null ) ? Normalizer::normalize( $params['query'] ) : '';
+		$query = self::query( $level, $params['query'] ?? null );
+
+		if ( is_wp_error( $query ) ) {
+			return $query;
+		}
+
+		$context_id = 0;
+
+		if ( self::LEVEL_SITE !== $level ) {
+			$context_id = $params['context_id'] ?? null;
+
+			if ( ! self::is_context( $level, $context_id ) ) {
+				return self::refusal( 'search_stats_invalid_context', __( 'The context must be a published post, and a service for the service level.', 'dovira' ) );
+			}
+		}
+
+		// A filter may send none: a cached page still runs the script that did not.
+		$has_results = self::LEVEL_SITE === $level || array_key_exists( 'results', $params );
+		$results     = $params['results'] ?? null;
+
+		if ( $has_results && ( ! is_int( $results ) || $results < 0 ) ) {
+			return self::refusal( 'search_stats_invalid_results', __( 'The results must be a whole number of zero or more, and a site search needs them.', 'dovira' ) );
+		}
+
+		if ( ! Repository::insert( $level, $query, $context_id, $results ) ) {
+			return new WP_Error( 'search_stats_not_recorded', __( 'The search could not be recorded.', 'dovira' ), [ 'status' => 500 ] );
+		}
+
+		return new WP_REST_Response( null, 204 );
+	}
+
+	/**
+	 * What was searched, normalized and of a length its level allows, or the
+	 * refusal; a click is validated by the same rule.
+	 *
+	 * @param mixed $query As the JSON body carries it; only a string passes.
+	 */
+	public static function query( string $level, mixed $query ): string|WP_Error {
+		$query      = is_string( $query ) ? Normalizer::normalize( $query ) : '';
 		$min_length = self::LEVEL_SITE === $level ? self::MIN_LENGTH_SITE : self::MIN_LENGTH_FILTER;
 		$length     = mb_strlen( $query );
 
@@ -74,32 +112,7 @@ final class RecordController extends WP_REST_Controller {
 			);
 		}
 
-		$context_id = 0;
-		$results    = null;
-
-		if ( self::LEVEL_SITE === $level ) {
-			$results = $params['results'] ?? null;
-
-			if ( ! is_int( $results ) || $results < 0 ) {
-				return self::refusal( 'search_stats_invalid_results', __( 'A site search needs results, a whole number of zero or more.', 'dovira' ) );
-			}
-		} else {
-			$context_id = $params['context_id'] ?? null;
-
-			if ( ! self::is_context( $level, $context_id ) ) {
-				return self::refusal( 'search_stats_invalid_context', __( 'The context must be a published post, and a service for the service level.', 'dovira' ) );
-			}
-
-			if ( array_key_exists( 'results', $params ) ) {
-				return self::refusal( 'search_stats_invalid_results', __( 'Only a site search carries results.', 'dovira' ) );
-			}
-		}
-
-		if ( ! Repository::insert( $level, $query, $context_id, $results ) ) {
-			return new WP_Error( 'search_stats_not_recorded', __( 'The search could not be recorded.', 'dovira' ), [ 'status' => 500 ] );
-		}
-
-		return new WP_REST_Response( null, 204 );
+		return $query;
 	}
 
 	/**
@@ -118,7 +131,7 @@ final class RecordController extends WP_REST_Controller {
 		return self::LEVEL_SERVICE !== $level || 'service' === get_post_type( $context_id );
 	}
 
-	private static function refusal( string $code, string $message ): WP_Error {
+	public static function refusal( string $code, string $message ): WP_Error {
 		return new WP_Error( $code, $message, [ 'status' => 400 ] );
 	}
 }

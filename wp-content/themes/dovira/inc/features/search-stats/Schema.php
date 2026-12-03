@@ -3,19 +3,27 @@
 namespace dovira\SearchStats;
 
 /**
- * The table every recorded search lands in, created and upgraded with dbDelta()
- * from a schema version kept in an option (docs/DATA-MODEL.md → Feature search-stats).
+ * The tables every recorded search and every recorded click land in, created
+ * and upgraded with dbDelta() from one schema version kept in an option
+ * (docs/DATA-MODEL.md → {prefix}dovira_search_queries, {prefix}dovira_search_clicks).
  */
 final class Schema {
 
-	public const VERSION = 1;
+	public const VERSION = 2;
 	public const OPTION = 'dovira_search_stats_db_version';
 	public const TABLE = 'dovira_search_queries';
+	public const CLICKS_TABLE = 'dovira_search_clicks';
 
 	public static function table_name(): string {
 		global $wpdb;
 
 		return $wpdb->prefix . self::TABLE;
+	}
+
+	public static function clicks_table_name(): string {
+		global $wpdb;
+
+		return $wpdb->prefix . self::CLICKS_TABLE;
 	}
 
 	/**
@@ -43,8 +51,29 @@ final class Schema {
 ) {$charset_collate}";
 	}
 
+	/** To the same rules. */
+	public static function create_clicks_table_sql(): string {
+		global $wpdb;
+
+		$table           = self::clicks_table_name();
+		$charset_collate = $wpdb->get_charset_collate();
+
+		return "CREATE TABLE {$table} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  level varchar(16) NOT NULL,
+  query_text varchar(100) NOT NULL,
+  kind varchar(16) NOT NULL,
+  post_id bigint(20) unsigned NOT NULL,
+  row_position smallint(5) unsigned NULL,
+  created_at datetime NOT NULL,
+  PRIMARY KEY  (id),
+  KEY level_created_at (level,created_at),
+  KEY created_at (created_at)
+) {$charset_collate}";
+	}
+
 	/**
-	 * Creates or upgrades the table, and records the version only when dbDelta
+	 * Creates or upgrades the tables, and records the version only when dbDelta
 	 * left no error behind — a failed run is retried on the next request.
 	 */
 	public static function install(): void {
@@ -54,11 +83,15 @@ final class Schema {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		dbDelta( self::create_table_sql() );
+		foreach ( [ self::create_table_sql(), self::create_clicks_table_sql() ] as $sql ) {
+			dbDelta( $sql );
 
-		if ( '' === $wpdb->last_error ) {
-			update_option( self::OPTION, self::VERSION, true );
+			if ( '' !== $wpdb->last_error ) {
+				return;
+			}
 		}
+
+		update_option( self::OPTION, self::VERSION, true );
 	}
 
 	/**

@@ -1,19 +1,20 @@
 # Decisions log — Dovira
 
-<!-- One decision log per project, across ALL features and code areas.
-     Append-only; a reversed decision gets a NEW entry that links the old one,
-     the old entry is never edited. Read this file before proposing any architecture or
-     tooling change — it may already be decided. -->
-
-Entry format:
-
-## {{YYYY-MM-DD}} — {{Short title}}
-- **Context:** {{what forced the decision}}
-- **Decision:** {{what was decided, one sentence, imperative}}
-- **Alternatives rejected:** {{and the one-line reason each lost}}
-- **Consequences:** {{what this commits us to}}
-
----
+<!-- playbook: v3.0.4. One log per project, across all features. Append-only,
+     in date order; the only edit ever made to an entry is the bullet
+     `Superseded by:`. An entry exists only when real alternatives were
+     weighed and the loser is one a future agent might reasonably propose —
+     how a decided thing was built is not a decision. The title is the index:
+     search titles before proposing a change. Shape, triggers and what does
+     not belong here: docs/CONTRACTS.md → `### docs/DECISIONS.md`.
+     Migration to v3.0.4 (2026-11-24): the entries up to 2026-11-12 have the
+     shape of playbook v1.x and are not edited. In them "LEARNINGS" is the
+     archived docs/archive/LEARNINGS-v1.25.md, "templates/" is
+     docs/templates/, "verification/sprint-N-step-M.md" is
+     verification/sprint-N/step-M.md, "Data flows" is ARCHITECTURE.md →
+     Flows, "Feature map" is the CLAUDE.md Features table, and a FEATURE.md
+     "Interfaces" / "Invariants" section is FEATURE.md → Fit, DOMAIN.md →
+     Rules and API.md. -->
 
 ## 2026-09-08 — Adopt the playbook (v1.14) into the existing codebase
 - **Context:** The site has been live and developed without a written record; new work should go through the playbook's discovery → step cycle.
@@ -177,6 +178,7 @@ Entry format:
 - **Decision:** One route `POST dovira/v1/search-stats/record` (`permission_callback` `__return_true`, JSON body `level` ∈ {`site`, `services`, `service`}, `query`, `context_id`, `results`) is the only writer of the table, and every level reaches it from the browser: the two JS filters call a shared module (`source/scripts/features/search-stats/record.js`, `navigator.sendBeacon` with a `fetch(keepalive)` fallback) once the value has not changed for a pause (a named constant, 1500 ms) or the field loses focus, only for a value of at least 3 characters that differs from the last value that input sent in this page view; `search.php` prints the query and its results count — computed the way the page computes them: fuzzy price rows + posts by `key_words`/`key_words_services` + the core query — as data attributes, and the module sends them once on load. The route validates before it writes (invariant 8): the level must be one of the three; the query is normalized in one place on the server (`mb_strtolower`, trimmed, whitespace collapsed) and must be 1–100 characters for `site` and 3–100 for the two JS levels; `context_id` must be a published post for `services` (the page hosting the block) and `service` (the service post) and is stored as 0 for `site`; `results` is a non-negative integer required for `site` and refused otherwise. A valid request gets `204` and no body; an invalid one `400` and no row. No nonce, no cookie, no IP.
 - **Alternatives rejected:** recording the global search server-side in `search.php` — counts crawlers and prefetches unless filtered by user agent, which is a second pipeline and a list that is never complete; sending on every keystroke from 3 characters — `вак`, `вакц`, `вакци` would crowd out real queries; a nonce on the route — an anonymous visitor's nonce is obtainable by anyone who can load the page, and a cached page would carry a stale one, so it costs a request and protects nothing; storing the raw text next to the normalized one — the report prints the normalized form and nothing reads the raw one.
 - **Consequences:** the feature touches shared code in five places, each a plan task marked as such: `search.php` (data attributes), `single-service.php` and the `services` block template (nothing — their input ids stay the hook), the two JS modules (call the recorder), `source/scripts/app.js` (import the module); the route is public and can be flooded — accepted for v1: the report prints five rows per list, the purge bounds the table, and a flood would be visible in the message the morning after; `docs/CONTRACTS.md` does not exist and is not created for one internal route — the request shape lives in `FEATURE.md` → Interfaces; the route is a test-critical zone and gets its tests in the same step; a visitor without JavaScript is not counted on any level.
+- **Superseded by:** in part — "[search-stats] A filter query is recorded when the person leaves the field, with the number of items the filter left" (2026-12-01).
 
 ## 2026-09-22 — [search-stats] Three blocks, each with a yesterday list and a 28-day list
 - **Context:** The client wants the three levels shown apart, each with the five most frequent queries of yesterday and of the last 28 days; the plugin's message already has eight blocks and the design question was answered "no design, fix the template".
@@ -436,6 +438,115 @@ Entry format:
 - **Decision:** Key every new UI string in English in `inc/utils/polylang-string-translations.php` (Ukrainian original as a comment) and print it with `dovira_translate_string()`; JS gets its strings through `data-*` attributes.
 - **Alternatives rejected:** Ukrainian keys — an untranslated install would still show Ukrainian, but the developer chose English keys to match the breadcrumbs work.
 - **Consequences:** Until both the uk and the ru value of a new string are entered in Polylang → Strings, both languages show English — the translations are filled on dev, Kharkiv and Kyiv before each deploy that adds strings. The city-popup strings stay keyed in Ukrainian (their ru values are shared with the city term names); this entry does not re-key them.
+
+## 2026-12-01 — [site-search] One theme feature carries the search fixes, the booking window and the price pages, and the statistics changes are a new sprint of search-stats
+- **Context:** The owner asked for price rows in the header search whatever the spelling, a «Записатись» button on a found price row, price pages, suggestions while typing, a synonym dictionary, better filters, quick links, result order and changes to the search statistics, with the first two deployable before the rest. The recorder, its table and the report blocks belong to `search-stats`.
+- **Decision:** Build everything but the statistics as one theme feature `site-search` in `inc/features/site-search/`, in sprints that each merge into `main`, and add the statistics changes to `search-stats` as its next sprint.
+- **Alternatives rejected:** Three features (search, booking, price pages) — the booking window is used by the results and by the price page, the price page is shown by the search, and the order is linear anyway. The statistics changes inside `site-search` — one feature would write another feature's table and recorder.
+- **Consequences:** `search.php`, the header search form, the two filter modules and the contact-form pipeline are `core` code this feature changes as plan tasks marked "touches shared code"; a `site-search` sprint is deployable once it is on `main`; `search-stats` gets a Sprint 3.
+
+## 2026-12-01 — [site-search] A match is decided on the server by one rule; suggestions ask the server and the two filters stay in the browser over text the server prepared
+- **Context:** The results page compared the query with price-row titles byte by byte, so «стерилізація», «Стерилизация» and a misspelt word found no price row while «Стерилізація» did. The same query must find the same rows on the results page and in the suggestions, and the dictionary must also act in the filter of the services list and of a service's price list. A city install has about 700 price rows.
+- **Decision:** Decide a match in PHP by one rule (letter case, both languages, words, misspellings, synonyms) used by the results page and by a suggestions route, and let the two filters keep filtering in the browser over a row's search text that the server fills with the synonyms and the other language's title.
+- **Alternatives rejected:** Matching in the browser over a downloaded list of rows — the rule would exist twice, in PHP for the results page and in JavaScript, and the two would drift. A search index table — 700 rows are compared within a request, and an index adds a rebuild on every content change. Filters that ask the server on every keystroke — they are instant today and would start to wait.
+- **Consequences:** The matching rule is a domain class tested once, without WordPress; suggestions are a public read route under `dovira/v1`; a filter tolerates a misspelling only when the dictionary lists it; a suggestion appears after a short pause in typing, not on every key.
+
+## 2026-12-01 — [site-search] The matching rule is the theme's own code, with no search plugin and no outside search service
+- **Context:** What a visitor looks for is a row of a service's `prices` repeater, not a post, and each city install shows its own city's price for it.
+- **Decision:** Write the matching in the feature and add no dependency for search.
+- **Alternatives rejected:** A search plugin (Relevanssi, SearchWP) — it indexes posts, so a price row would still need custom code to become a result with its price. A hosted search (Algolia, Meilisearch) — an account, a sync job and a cost for 700 rows per install.
+- **Consequences:** No new package or service; spelling tolerance is what the rule and the dictionary give, not a linguistic engine.
+
+## 2026-12-01 — [site-search] «Записатись» opens the existing contact form in a dialog, the price row's title travels with the submission, and the form shown is a setting
+- **Context:** A visitor who found a price row must be able to leave a request at once. The site has one contact-form pipeline (Contact Form 7 → `conversation` → Telegram), no dialog with a form, and form ids that differ per install and per language.
+- **Decision:** Print the contact form of the current language in one dialog per page, opened by the row's «Записатись» button, carry the row's title in a hidden field into the `conversation` and its Telegram message, and name the form in the «Settings» options page of each install and language.
+- **Alternatives rejected:** A short form of its own posting to a new route — a second form-to-record pipeline to keep beside the first. A form id written in the template — ids are environment-specific (`TECH-STACK.md` → ANTI-PATTERNS).
+- **Consequences:** `conversation` gains a field for the price row; a submission of the form named in the setting is a contact-form submission for the pipeline; before a deploy that adds the button, each install's «Settings» names its form in both languages, and without it no button is printed.
+
+## 2026-12-01 — [site-search] A price page is a child `service` on a new template, and a price row names its price page
+- **Context:** The owner wants pages for single priced items — price, description, address and «Записатись» at once — for the rows an administrator chooses, in the «Послуги» section, added from a template. `service` is hierarchical and already has the child template «Sub-Service»; a price row has a `linked_page` link stored as a URL and no id of its own.
+- **Decision:** Make a price page a child `service` post on a new page template «Сторінка ціни», and give the price row a new field in which the administrator picks that page from a list.
+- **Alternatives rejected:** Reusing `linked_page` — it stores the address as text, so a changed slug silently takes the price off the page. Picking the row on the page — a row is known only by its position, and a reordered price list would show another row's price. A new post type — its addresses would need rewrite rules of their own to sit under `/services/{service}/`.
+- **Consequences:** A price page shows the price of the rows that name it, read from the price list and never typed a second time; a row without a price page stays a plain row; `linked_page` stays for ordinary links; the search and the suggestions find a price page by its own title and through the rows that name it.
+
+## 2026-12-01 — [site-search] Price pages are created and linked through the connector as well as in wp-admin
+- **Context:** The owner and the content manager maintain services and prices from Claude through `content-mcp`, whose writer knows a post's parent but no page template, and whose `update-price-row` changes a row's title, description and price only.
+- **Decision:** Extend the connector so that it creates a `service` on the template «Сторінка ціни» and sets a price row's price page, under the same preview-and-confirm rule as every write.
+- **Alternatives rejected:** wp-admin only — every price page would take its author out of the chat in which the rest of the content is managed.
+- **Consequences:** `site-search` changes `content-mcp`'s write abilities and their result shapes as plan tasks that touch another feature's code; the connector's rules in `DOMAIN.md` gain the price page and its link.
+
+## 2026-12-01 — [site-search] The feature's screens are drafted in the discovery chat as HTML mockups in the site's own style, with no Claude Design artifact
+- **Context:** The feature adds screens the site does not have — the price page, the booking dialog, the suggestions under the header search — and changes the results page. `DESIGN.md` → Source names no design system: the client's Figma is outside the repository and the theme's styles are the source of truth.
+- **Decision:** Draft every screen state as a self-contained HTML mockup in `docs/features/site-search/design/site-search-v1/`, named `{Screen}--{state}[--{viewport}]`, built from the tokens and components of `source/styles/`, and have the owner correct them in the chat.
+- **Alternatives rejected:** Claude Design — it needs a design system created there first, which the site does not have. No design, a written template as for `city-popup` — the price page and the suggestions have too many states to fix in words.
+- **Consequences:** The mockups fix layout, order and strings of each screen state; a step builds a screen from its mockup with the theme's existing classes, and no mockup markup or CSS is copied into the theme.
+
+## 2026-12-01 — [search-stats] The weekly «шукали й не знайшли» list is a block of Monday's daily report, not a message of its own
+- **Context:** Staff need a weekly list of header-search queries that found nothing, to extend the synonym dictionary, in the chat the daily report goes to. The theme reaches that chat only through the plugin's filter `gatb_extra_blocks`; the plugin sends one message a day and never references the theme.
+- **Decision:** Add the list as one more search block that `search-stats` hands to `gatb_extra_blocks` on Mondays, covering the seven days before.
+- **Alternatives rejected:** A separate weekly message — the plugin would need a new way for the theme to send through its bot and chat, and a new version on both installs.
+- **Consequences:** No change in `ga-telegram-bridge`; the weekly block is subject to the report's length rule and is dropped with the other added blocks when the message would be too long; a Monday whose report is given up carries no weekly list.
+
+## 2026-12-01 — [site-search] The popular services of the empty results page, the synonym dictionary and the quick links are lists staff keep in the admin
+- **Context:** A results page that found nothing offers «Найпопулярніші послуги»; the search treats words of one dictionary group as the same word («стерилизация = стерилізація = стерелізація»); a quick link sends a word such as «контакти» to a page. Each of the three could be computed or shipped with the code instead.
+- **Decision:** Keep the three as lists that staff edit in the site's settings in wp-admin.
+- **Alternatives rejected:** Popular services computed from the search statistics — the list would change by itself and could show what the clinic does not choose to offer first. A dictionary in a file of the repository — staff could not extend it from the weekly «шукали й не знайшли» list without a deploy. Writing the lists through the connector — the connector does not touch site settings (`DOMAIN.md` → Content connector).
+- **Consequences:** The three lists are settings of each install; with an empty list the empty page shows no services block, the search has no synonyms and no quick link appears; a settings change takes effect on save.
+
+## 2026-12-01 — [site-search] A row's price page is stored in the row of each language copy, and the connector sets the Russian row from the Ukrainian one
+- **Context:** A service has a Ukrainian post and a Russian copy with its own rows, paired by position; a price page has a Russian copy too. Staff type prices in each copy in wp-admin, and the connector changes a price in the Ukrainian copy and mirrors it into the Russian row of the same position.
+- **Decision:** Store the price page in the row's own field in each copy — the Ukrainian row names the Ukrainian page, the Russian row its Russian copy — and have the connector set it on the Ukrainian copy and mirror the page's Russian copy into the Russian row by the rule prices follow.
+- **Alternatives rejected:** Resolving the Russian side at render from the Ukrainian post's row of the same position — a page would silently lose its price whenever the two copies' rows differ in number or order.
+- **Consequences:** In wp-admin the administrator names the price page in both copies; the connector's mirror gives a warning instead of a Russian link when the copies differ in rows or the page has no Russian copy.
+
+## 2026-12-01 — [site-search] The feature adds nothing for staff members and leaves the team section of the results page as it is
+- **Context:** An earlier list of search improvements asked for doctors found by speciality and by a misspelt surname, and for doctors among the suggestions. The owner says doctors are taken off the site, that a legal restriction forbids showing them, and that such a search could not be verified. Each install still has 51 published `employee` posts, and the results page lists those a query finds.
+- **Decision:** Build nothing for employees — no matching, no suggestion, no ordering — and leave what the results page's team section finds and shows untouched.
+- **Alternatives rejected:** Doctor search as listed — it may not be shown and cannot be verified. Removing the team section from the results within this feature — the owner keeps the search as it is; closing the `employee` pages is outside this feature.
+- **Consequences:** No employee is ever suggested; the mockups draw no staff member; a step that reorders the results page moves the team section without changing it.
+
+## 2026-12-01 — [site-search] The mockups are named in FEATURE.md → UI, and DESIGN.md stays as it is
+- **Context:** The discovery instructions write `docs/DESIGN.md` "only when the feature adds a design system, tokens or shared components", while the `DESIGN.md` Contract's Source record asks for "one bullet per design artifact", and Source says «Feature designs: none» and «Artboards: none». The two were put to the owner as a process contradiction.
+- **Decision:** Leave `DESIGN.md` unchanged and name the mockups only in `docs/features/site-search/FEATURE.md` → UI.
+- **Alternatives rejected:** Rewriting the two Source bullets to name the mockups — the owner chose not to touch the document.
+- **Consequences:** A step finds a `site-search` artboard through `FEATURE.md` → UI and the folder's `brief.md`; `DESIGN.md` → Source does not speak for this feature's screens.
+
+## 2026-12-01 — [search-stats] A click on a search result is a row of a second table
+- **Context:** Staff want to know which found item a visitor opened. A search is one row written through `navigator.sendBeacon`, and the browser never reads the route's answer, so it never learns the row's id.
+- **Decision:** Record a click as a row of its own in a second table that repeats the query, created and purged the way the first table is.
+- **Alternatives rejected:** Click columns on the search row — the browser would have to read the id of the row it wrote, which the one-way recorder does not do. A click as one more `level` of the first table — its columns (what was opened) fit no search row, and every report query would have to exclude it.
+- **Consequences:** `search-stats` owns two tables with one retention; a click is joined to a search only by its level and query text; the report's existing queries are untouched.
+
+## 2026-12-01 — [search-stats] A filter query is recorded when the person leaves the field, with the number of items the filter left
+- **Context:** The report's filter lists fill with fragments — «стер», «стерилі» beside «стерилізація» — because a filter's text is sent after every 1500 ms pause in typing, and a filter row carries no results count, so nothing shows whether the filter found anything.
+- **Decision:** Send a filter's text only when its field loses focus or the page is hidden, together with the number of items the filter left, and store that number in `results` for the levels `services` and `service`.
+- **Alternatives rejected:** A longer pause — any pause still records what a slow typist has typed so far. Dropping from the report every query that begins a longer one of the same visitor — a row keeps no visitor, by rule.
+- **Consequences:** `results` is accepted for all three levels; a visitor who types into a filter and reads the list without leaving the field is recorded when the page is hidden; only the header search still shows "nothing found" in the report.
+- **Supersedes:** in "[search-stats] Every search is recorded from the browser through one public REST route" (2026-09-22), the sending of a filter's value after a 1500 ms pause and the refusal of `results` for the two filter levels; the rest of that entry stands.
+
+## 2026-12-01 — [site-search] A suggestion without a price says «за телефоном» and prints no phone
+- **Context:** Domain invariant 6 gives the city's phone instead of a missing amount; the step, the brief and the mockup draw only the words in the suggestions list.
+- **Decision:** In the suggestions list show the words «за телефоном» alone, for a price row and for a price page without an amount.
+- **Alternatives rejected:** The words with the city's phone under them — every such line becomes taller than drawn, while the phone stands in the header and on the page the item opens.
+- **Consequences:** The invariant holds in full wherever a price is printed on a page; the suggestions list is its one shortened form, and it never shows a blank or an invented price.
+
+## 2026-12-01 — [site-search] The filter of the services list does not look in a service's introductory text
+- **Context:** Sprint 5 Step 2 prepares the search text of a price row and of a service tile in one sentence, "the normalized title and description"; a tile was filtered by its key words, its title and its price rows' titles, and 21 of 34 services have an introductory text.
+- **Decision:** Keep the introductory text out of a tile's search text; a row's own description stays in the row's.
+- **Alternatives rejected:** The introduction in the tile's search text — it names many things in passing, so a word such as «собака» would keep services that have no such price.
+- **Consequences:** A service is found in its list by its key words, its title and its price rows in both languages, and by the dictionary; a word that stands only in an introduction finds nothing unless staff add it to the key words.
+
+## 2026-12-01 — [site-search] A quick link counts as one found result
+- **Context:** A results page records with the query how many results it lists, and a page that lists nothing is reported as «нічого не знайдено» and gets the empty page; a query such as «запис» may find only the quick link staff tied to it.
+- **Decision:** A shown quick link adds one to the count, so a query answered only by it is found.
+- **Alternatives rejected:** Counting the results beneath the card alone — the report and the weekly list would name queries staff have already answered, and «Нічого не знайшли» would stand under the card.
+- **Consequences:** `ResultsCount::shown()` takes the quick link; whether a page lists nothing is asked of that count.
+
+## 2026-12-01 — [search-stats] A header query left after «Нічого не знайшли» of the suggestions is not recorded
+- **Context:** A header query whose suggestions were shown and left without a choice is recorded with their number; the suggestions may also answer that nothing was found, and the visitor may leave without a search.
+- **Decision:** Record nothing in that case; only a results page says that a header query found nothing.
+- **Alternatives rejected:** A row with 0 — the suggestions look in no page and no article, so a query such as «контакти», which the results page finds, would be reported and listed weekly as not found.
+- **Consequences:** Every header row with 0 comes from a results page; a visitor who reads «Нічого не знайшли» under the field and leaves is counted nowhere.
 
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**

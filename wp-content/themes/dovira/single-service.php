@@ -17,17 +17,29 @@
 			);
 		}
 
-		foreach ( $prices as $price ) {
+		// Feature site-search: a row is known by its place in the price list, and has its address in one tab.
+		$site_city = \dovira\SiteSearch\SiteCity::current()?->term_id;
+
+		// Feature site-search: what the filter looks in.
+		$search_texts = \dovira\SiteSearch\SearchText::of_rows( get_the_ID(), $prices );
+
+		foreach ( $prices as $index => $price ) {
+			$price_tabs = array_values( array_intersect( array_keys( $prices_data ), (array) $price['cities'] ) );
+
 			foreach ( $price['cities'] as $city ) {
 				if ( isset( $prices_data[ $city ] ) ) {
-					$prices_data[ $city ]['services'][] = $price;
+					$prices_data[ $city ]['services'][] = $price + array(
+						'address_id'  => \dovira\SiteSearch\PriceRowAddress::id( $index, $city, $price_tabs, $site_city ),
+						'search_text' => $search_texts[ $index ],
+						'row_index'   => $index,
+					);
 				}
 			}
 		}
 	endif; ?>
 	<!-- BREADCRUMBS start -->
 	<div class="breadcrumbs">
-		<div class="wrapper wrapper--tight">
+		<div class="wrapper wrapper--medium">
 			<ul class="breadcrumbs__list">
 				<li class="breadcrumbs__item">
 					<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
@@ -51,7 +63,7 @@
 	<!-- SERVICE start -->
 	<?php if ( ! empty( $prices_data ) ) : ?>
 	<div class="section section--mb-standard service">
-		<div class="wrapper wrapper--tight">
+		<div class="wrapper wrapper--medium">
 			<?php if ( ! $post->post_parent ) : ?>
 				<header class="section__header">
 					<h1 class="heading heading--h1"><?php the_title(); ?></h1>
@@ -102,9 +114,28 @@
 						<?php if ( ! empty( $city_price['services'] ) ) : ?>
 							<ul class="service__price-list <?php if ( $lists_index === 0 ): ?>service__price-list--active<?php endif; ?>"
 								id="<?= $city; ?>">
-								<?php foreach ( $city_price['services'] as $service ) : ?>
-									<li class="service__price-item"
-										data-search="<?= mb_strtolower( $service['title'] ); ?><?= mb_strtolower( $service['description'] ); ?>">
+								<?php foreach ( $city_price['services'] as $service ) :
+									$price = $service['is_price_general'] ? $service['price'] : $service['city_prices'][ 'price_' . $city ];
+									$phone = '';
+									if ( empty( $price ) ) :
+										$contacts = dovira_get_acf_field( 'contacts_cities', 'option' );
+										if ( ! empty( $contacts ) ) :
+											foreach ( $contacts as $contact ) :
+												if ( $contact['city'] === $city_price['city'] ) :
+													$phone = $contact['phones'][0]['number'];
+													break;
+												endif;
+											endforeach;
+										endif;
+									endif;
+									// Feature site-search: «Записатись» of this row in this tab, '' without a booking form.
+									$booking_button = \dovira\SiteSearch\BookingButton::html( array(
+										'title'   => (string) $service['title'],
+										'service' => get_the_title(),
+										'price'   => empty( $price ) ? null : $price,
+									), 'button button--violet-border sub-service__booking' ); ?>
+									<li class="service__price-item<?php if ( '' !== $booking_button ) : ?> service__price-item--bookable<?php endif; ?>" <?php if ( '' !== $service['address_id'] ) : ?>id="<?= esc_attr( $service['address_id'] ); ?>"<?php endif; ?>
+										data-search="<?= esc_attr( $service['search_text'] ); ?>"<?= \dovira\SearchStats\ResultLink::attributes( \dovira\SearchStats\ResultLink::PRICE, get_the_ID(), $service['row_index'] ); ?>>
 										<div class="service__price-description">
 											<h3 class="heading heading--h5"><?= $service['title']; ?></h3>
 											<p class="text"><?= $service['description']; ?></p>
@@ -112,23 +143,13 @@
 												<a href="<?= $service['linked_page']['url']; ?>"
 												   class="service__linked-page"
 												   target="<?= $service['linked_page']['target']; ?>">
-													<?= $service['linked_page']['title']; ?>
+													<?= pll__( 'More' ); ?>
 												</a>
 											<?php endif; ?>
+											<?php // Feature site-search: the page of this row, in the language of the copy. ?>
+											<?= \dovira\SiteSearch\PricePageLink::of( (int) ( $service['price_page'] ?? 0 ), (string) pll_current_language( 'slug' ) )?->html(); ?>
 										</div>
-										<?php $price = $service['is_price_general'] ? $service['price'] : $service['city_prices'][ 'price_' . $city ];
-										if ( empty( $price ) ) :
-											$contacts = dovira_get_acf_field( 'contacts_cities', 'option' );
-											$phone   = '';
-											if ( ! empty( $contacts ) ) :
-												foreach ( $contacts as $contact ) :
-													if ( $contact['city'] === $city_price['city'] ) :
-														$phone = $contact['phones'][0]['number'];
-														break;
-													endif;
-
-												endforeach;
-											endif; ?>
+										<?php if ( empty( $price ) ) : ?>
 											<div class="service__price-empty"><?= dovira_translate_string( 'Get a price' ); ?>:
 												<span><?= $phone; ?></span></div>
 										<?php else: ?>
@@ -137,12 +158,17 @@
 												<span><?= dovira_translate_string( 'UAH' ); ?></span>
 											</div>
 										<?php endif; ?>
+										<?= $booking_button; ?>
 									</li>
 								<?php endforeach; ?>
 							</ul>
 							<?php $lists_index ++;
 						endif; ?>
 					<?php endforeach; ?>
+					<?php // Feature site-search: what the other services have, when the filter finds nothing. ?>
+					<?php if ( ! $post->post_parent ) : ?>
+						<?= \dovira\SiteSearch\ElsewhereBox::html( get_the_ID() ); ?>
+					<?php endif; ?>
 					<div class="loader loader--light loader--absolute">
 						<span class="loader__component"></span>
 					</div>

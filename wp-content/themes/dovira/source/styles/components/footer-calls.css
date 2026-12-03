@@ -118,7 +118,7 @@
 .footer-calls__phones {
   position: fixed;
   right: 88px;
-  bottom: 74px;
+  bottom: 90px;
   width: calc(100% - 108px);
   max-width: 288px;
   padding: 4px 0;

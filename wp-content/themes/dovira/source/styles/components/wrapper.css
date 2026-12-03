@@ -19,3 +19,7 @@
 .wrapper--tight {
   max-width: 868px;
 }
+
+.wrapper--medium {
+  max-width: 1024px;
+}

@@ -1,0 +1,211 @@
+/* Feature site-search: screen «PricePage» (docs/features/site-search/FEATURE.md → UI). */
+.price-page {
+  display: block;
+  padding-top: 100px;
+
+  @media (min-width: 1024px) {
+    padding-top: 120px;
+  }
+
+  @media (min-width: 1280px) {
+    padding-top: 0;
+  }
+}
+
+.price-page__hero,
+.price-page__table {
+  margin-bottom: 40px;
+
+  @media (min-width: 1280px) {
+    margin-bottom: 60px;
+  }
+}
+
+.price-page__wrapper {
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 40px;
+    align-items: stretch;
+  }
+}
+
+.price-page__hero--no-picture .price-page__wrapper {
+  display: block;
+}
+
+.price-page__info {
+  min-width: 0;
+}
+
+.price-page__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  background-color: var(--color-white);
+  border-radius: 10px;
+}
+
+.price-page__amount {
+  font-size: 39.1px;
+  line-height: 1;
+  color: var(--color-black);
+  white-space: nowrap;
+
+  @media (min-width: 1280px) {
+    font-size: 52px;
+  }
+
+  & small {
+    font-size: 23.6px;
+    color: var(--color-gray);
+  }
+
+  & small {
+    color: var(--color-gray-dark);
+  }
+}
+
+.price-page__amount-number {
+  color: var(--color-violet-light);
+}
+
+.price-page__amount-currency {
+  font-size: 23.6px;
+  color: var(--color-gray);
+  font-weight: 300;
+}
+
+.price-page__amount--phone {
+  font-size: 23.6px;
+
+  @media (min-width: 768px) {
+    font-size: 29.5px;
+  }
+
+  @media (min-width: 1280px) {
+    font-size: 36.8px;
+  }
+}
+
+.price-page__description {
+  flex: 1;
+  min-width: 220px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-gray);
+}
+
+.price-page__no-price {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--color-gray);
+}
+
+.price-page__facts {
+  display: grid;
+  gap: 16px 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  font-size: 17px;
+  list-style-type: none;
+  font-weight: 400;
+  color: var(--color-gray-dark);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  & small {
+    display: block;
+    font-size: 14px;
+    color: var(--color-gray);
+  }
+
+  & b {
+    font-weight: 500;
+    color: var(--color-black);
+  }
+}
+
+.price-page__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+  }
+}
+
+.price-page__actions-phone {
+  color: var(--color-gray-dark);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .price-page__actions-phone:hover {
+    color: var(--color-violet-light);
+  }
+}
+
+.price-page__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  margin-top: 24px;
+  object-fit: cover;
+  border-radius: 12px;
+
+  @media (min-width: 1024px) {
+    height: 100%;
+    min-height: 420px;
+    max-height: 560px;
+    margin-top: 0;
+  }
+}
+
+.price-page__subheading {
+  margin-bottom: 20px;
+}
+
+.price-page__rows {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  background-color: var(--color-white);
+  border-radius: 10px;
+}
+
+.price-page__row {
+  & .sub-service__price {
+    margin-top: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 160px;
+    column-gap: 40px;
+
+    & .sub-service__price {
+      margin-top: 0;
+    }
+  }
+}
+
+/* The link from a price row to its page: in the results and in a service's price list. */
+.price-page-link {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--color-violet-light);
+}

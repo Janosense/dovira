@@ -37,4 +37,40 @@
   } catch (error) {
     console.error(error);
   }
+
+  // Feature site-search: the booking dialog, on its own for the same reason.
+  try {
+    const {initBooking} = await import('@scripts/features/site-search/booking');
+
+    initBooking();
+  } catch (error) {
+    console.error(error);
+  }
+
+  // Feature site-search: the suggestions of the header search, on their own for the same reason.
+  try {
+    const {initSuggestions} = await import('@scripts/features/site-search/suggestions');
+
+    initSuggestions();
+  } catch (error) {
+    console.error(error);
+  }
+
+  // Feature site-search: a price list opened at a row, on its own for the same reason.
+  try {
+    const {initPriceRow} = await import('@scripts/features/site-search/price-row');
+
+    initPriceRow();
+  } catch (error) {
+    console.error(error);
+  }
+
+  // Feature site-search: what the other services have, on its own for the same reason.
+  try {
+    const {initElsewhere} = await import('@scripts/features/site-search/elsewhere');
+
+    initElsewhere();
+  } catch (error) {
+    console.error(error);
+  }
 })();

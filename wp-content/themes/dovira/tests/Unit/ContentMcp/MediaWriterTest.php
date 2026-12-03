@@ -16,6 +16,8 @@ use dovira\ContentMcp\UploadMedia;
 use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'WriteAbility', 'UpdatePost', 'MediaWriter', 'UploadMedia' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }

@@ -18,6 +18,7 @@ final class Renderer {
 	private const HEADING_SITE = '🔎 <b>Пошук по сайту</b>';
 	private const HEADING_SERVICES = '🗂 <b>Пошук у переліку послуг</b>';
 	private const HEADING_SERVICE = '💊 <b>Пошук у послугах</b>';
+	private const HEADING_NOT_FOUND_WEEK = '🕳 <b>Шукали й не знайшли за тиждень</b>';
 	private const LABEL_YESTERDAY = 'Вчора:';
 	private const LABEL_28_DAYS = 'За 28 днів:';
 	private const EMPTY_LIST = '—';
@@ -49,7 +50,9 @@ final class Renderer {
 
 	/**
 	 * The blocks that have something in them, in the order site, services
-	 * list, service; a level whose two lists are both empty contributes none.
+	 * list, service, then the week's queries that found nothing; a level
+	 * whose two lists are both empty contributes none, and neither does an
+	 * empty week.
 	 *
 	 * @return list<string>
 	 */
@@ -78,7 +81,28 @@ final class Renderer {
 			);
 		}
 
+		if ( [] !== $stats->not_found_week ) {
+			$blocks[] = implode( "\n", array_merge( [ self::HEADING_NOT_FOUND_WEEK ], self::week_rows( $stats->not_found_week ) ) );
+		}
+
 		return $blocks;
+	}
+
+	/**
+	 * The lines of the week's list, `{n}. {query} — {count}`, numbered in the
+	 * order given: every query in it found nothing, so no row says so.
+	 *
+	 * @param list<TopQuery> $list
+	 * @return list<string>
+	 */
+	private static function week_rows( array $list ): array {
+		$rows = [];
+
+		foreach ( array_values( $list ) as $index => $top ) {
+			$rows[] = ( $index + 1 ) . '. ' . self::escape( self::cut( $top->query ) ) . ' — ' . $top->count;
+		}
+
+		return $rows;
 	}
 
 	/**

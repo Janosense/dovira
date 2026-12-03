@@ -1,4 +1,5 @@
-import {debouncedRecorder} from '@scripts/features/search-stats/record';
+import {debouncedRecorder, recordFilterClicks} from '@scripts/features/search-stats/record';
+import {filterOf, isKept} from '@scripts/features/site-search/filter-logic';
 
 const servicesSearch = () => {
   const input = document.querySelector('#services-search-input');
@@ -6,8 +7,15 @@ const servicesSearch = () => {
     const resetButton = document.querySelector('#services-search-reset');
     const services = document.querySelectorAll('.services__item');
     if (services.length) {
-      // Feature search-stats: records what is searched here (the page hosting the block).
-      debouncedRecorder(input, 'services', Number(input.dataset.searchStatsContext));
+      // Feature search-stats: records what is searched here (the page hosting the block) and how many services it left.
+      debouncedRecorder(input, 'services', Number(input.dataset.searchStatsContext), () => {
+        const filter = filterOf(input.value);
+
+        return [...services].filter((service) => isKept(service.dataset.search, filter)).length;
+      });
+
+      // And which of the services left is opened.
+      document.querySelectorAll('.services__list').forEach((list) => recordFilterClicks(list, 'services', input));
 
       input.addEventListener('input', (evt) => {
         if (input.value.length > 0) {
@@ -16,21 +24,11 @@ const servicesSearch = () => {
           resetButton.classList.remove('active');
         }
 
-        if (input.value.length >= 3) {
-          services.forEach((service) => {
-            if (!service.dataset.search.includes(input.value.toLowerCase())) {
-              service.style.display = 'none';
-            } else {
-              service.style.display = 'block';
-            }
-          });
-        }
+        const filter = filterOf(input.value);
 
-        if (input.value.length < 3) {
-          services.forEach((service) => {
-            service.style.display = 'block';
-          });
-        }
+        services.forEach((service) => {
+          service.style.display = isKept(service.dataset.search, filter) ? 'block' : 'none';
+        });
       });
 
       resetButton.addEventListener('click', (evt) => {

@@ -72,12 +72,24 @@
   text-decoration: none;
   color: var(--color-gray);
   line-height: 1;
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .location-switcher--desktop .location-switcher__link {
+    transition: opacity 0.3s ease;
+  }
+
+  .location-switcher--desktop .location-switcher__link:hover {
+    opacity: 1;
+  }
 }
 
 .location-switcher--desktop .location-switcher__link--active {
   position: relative;
   text-decoration: none;
   color: var(--color-violet-light);
+  opacity: 1;
 }
 
 .location-switcher--desktop .location-switcher__item {

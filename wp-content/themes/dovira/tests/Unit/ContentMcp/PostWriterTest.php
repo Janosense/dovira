@@ -14,6 +14,8 @@ use dovira\ContentMcp\PostReader;
 use dovira\ContentMcp\PostWriter;
 use dovira\Tests\TestCase;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+
 foreach ( [ 'Scope', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'Diff', 'PostWriter' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
@@ -86,7 +88,8 @@ final class PostWriterTest extends TestCase {
 		);
 
 		// ACF: field groups, values and its local block meta.
-		Functions\when( 'acf_get_field_groups' )->alias( static fn( array $filter ) => [ [ 'key' => 'group_' . $filter['post_type'] ] ] );
+		Functions\when( 'acf_get_field_groups' )->alias( static fn( array $filter ) => [ [ 'key' => 'group_' . ( isset( $filter['page_template'] ) ? 'price_page' : $filter['post_type'] ) ] ] );
+		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => 700 === $post->ID ? 'templates/price-page.php' : '' );
 		Functions\when( 'acf_get_fields' )->alias(
 			static fn( array $group ) => match ( $group['key'] ) {
 				'group_vacancy' => [ [ 'key' => 'field_vacancy_is_open', 'name' => 'is_open', 'type' => 'true_false' ] ],
@@ -94,6 +97,7 @@ final class PostWriterTest extends TestCase {
 					[ 'key' => 'field_service_image', 'name' => 'image', 'type' => 'image', 'required' => 1 ],
 					[ 'key' => 'field_service_prices', 'name' => 'prices', 'type' => 'repeater', 'sub_fields' => [] ],
 				],
+				'group_price_page' => [ [ 'key' => 'field_price_page_lead', 'name' => 'lead', 'type' => 'textarea' ] ],
 				'group_employee' => [ [ 'key' => 'field_employee_photo', 'name' => 'photo', 'type' => 'image', 'required' => true ] ],
 				default         => [
 					[ 'key' => 'field_page_image', 'name' => 'image', 'type' => 'image' ],
@@ -214,6 +218,64 @@ final class PostWriterTest extends TestCase {
 			$this->assertSame( 'dovira_parent_invalid', $this->writer()->plan( self::post( 'page' ), [ 'parent' => $parent ] )->get_error_code(), "parent {$parent}" );
 		}
 		$this->assertSame( 'dovira_parent_invalid', $this->writer()->plan( self::post( 'post' ), [ 'parent' => 5 ] )->get_error_code() );
+	}
+
+	/** The service 18, a page of it 700, on the template. */
+	private function price_page_stubs(): void {
+		Functions\when( 'is_post_type_hierarchical' )->alias( static fn( string $type ) => in_array( $type, [ 'page', 'service' ], true ) );
+		Functions\when( 'get_post' )->alias( static fn( int $id ) => in_array( $id, [ 18, 700 ], true ) ? self::post( 'service', 'publish', $id ) : null );
+		Functions\when( 'get_post_ancestors' )->justReturn( [] );
+	}
+
+	public function test_a_price_page_is_created_under_a_service_with_its_own_fields(): void {
+		$this->creation_stubs();
+		$this->price_page_stubs();
+		$input = [ 'post_type' => 'service', 'title' => 'Стерилізація собаки', 'status' => 'publish', 'parent' => 18, 'template' => 'templates/price-page.php', 'acf' => [ 'lead' => 'Планова операція' ] ];
+
+		$plan = $this->writer()->create( $input );
+		$this->assertContains( [ 'target' => [ 'id' => null, 'lang' => 'uk' ], 'field' => 'template', 'from' => null, 'to' => 'templates/price-page.php' ], $plan['diff']->lines() );
+
+		$plan['apply']();
+		$this->assertSame( [ 'templates/price-page.php', 18 ], [ $this->writes[0][1]['page_template'], $this->writes[0][1]['post_parent'] ] );
+		$this->assertContains( [ 'acf:field_price_page_lead', 'Планова операція' ], $this->writes );
+
+		$this->assertSame( 'dovira_unknown_field', $this->writer()->create( [ 'acf' => [ 'image' => 5 ] ] + $input )->get_error_code(), 'The service\'s fields are not a price page\'s.' );
+	}
+
+	/**
+	 * @return array<string, array{array<string, mixed>, string}>
+	 */
+	public static function misplaced_price_pages(): array {
+		return [
+			'without a parent'   => [ [ 'post_type' => 'service' ], 'dovira_parent_required' ],
+			'under a price page' => [ [ 'post_type' => 'service', 'parent' => 700 ], 'dovira_parent_invalid' ],
+			'of another type'    => [ [ 'post_type' => 'page' ], 'dovira_template_invalid' ],
+			'another template'   => [ [ 'post_type' => 'service', 'parent' => 18, 'template' => 'templates/sub-service.php', 'acf' => [ 'image' => 5 ] ], 'dovira_template_invalid' ],
+		];
+	}
+
+	/**
+	 * @param array<string, mixed> $input
+	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'misplaced_price_pages' )]
+	public function test_a_price_page_is_only_a_child_of_a_service( array $input, string $code ): void {
+		$this->creation_stubs();
+		$this->price_page_stubs();
+
+		$result = $this->writer()->create( $input + [ 'title' => 'x', 'status' => 'draft', 'template' => 'templates/price-page.php' ] );
+
+		$this->assertSame( $code, $result->get_error_code() );
+	}
+
+	public function test_an_existing_price_page_keeps_its_parent_and_takes_its_own_fields(): void {
+		$this->price_page_stubs();
+		$page = self::post( 'service', 'publish', 700 );
+
+		$this->assertSame( 'dovira_parent_required', $this->writer()->plan( $page, [ 'parent' => 0 ] )->get_error_code() );
+		$this->assertIsArray( $this->writer()->plan( $page, [ 'title' => 'Інша назва' ] ) );
+
+		$this->writer()->plan( $page, [ 'acf' => [ 'lead' => 'Текст' ] ] )['apply']();
+		$this->assertSame( [ [ 'acf:field_price_page_lead', 'Текст' ] ], $this->writes );
 	}
 
 	public function test_terms_by_name_in_the_posts_language_and_by_id_replace_the_taxonomys_set(): void {

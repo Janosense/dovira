@@ -29,7 +29,10 @@ $strings = [
 	'Team',
 	'Job Applying', // Заявка на вакансію
 	'Search', // Пошук
-	'Services found', // Знайдені сервіси
+	'Prices', // Ціни
+	'Booking an appointment', // Запис на прийом
+	'Thank you!', // Дякуємо!
+	'Your request has been received. The administrator will call you to agree on the time.', // Заявку отримано. Адміністратор зателефонує вам, щоб узгодити час.
 	'Get a price', // Дізнатись ціну
 	'Services found in', // Сервіси знайдено в
 	'More', // Детальніше
@@ -55,6 +58,19 @@ $strings = [
 	'Related news', // Схожі новини
 	'Book an appointment', // Записатись
 	'from', // від
+	// The suggestions under the header search.
+	'Suggestions', // Підказки
+	'Service pages', // Сторінки послуг
+	'All results', // Всі результати
+	'by phone', // за телефоном
+	'Nothing found. Call us and we will help', // Нічого не знайшли. Зателефонуйте — підкажемо
+	'This service has nothing for “%s”. Found in other services:', // У цій послузі за запитом «%s» нічого немає. Знайдено в інших послугах:
+	'Quick link', // Швидкий перехід
+	'Go to page', // Перейти
+	// The empty results page.
+	'Nothing found', // Нічого не знайшли
+	'Try another word or call us: the administrator will tell you the price and book an appointment.', // Спробуйте інше слово або зателефонуйте — адміністратор підкаже ціну й запише на прийом.
+	'Popular services', // Найпопулярніші послуги
 	'Contacts', // Контакти
 	'Send your CV', // Надіслати резюме
 	'This vacancy is no longer active. Back to %s', // Дана вакансія більше не активна. Повернутись до %s

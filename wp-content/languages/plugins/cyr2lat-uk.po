@@ -184,19 +184,19 @@ msgstr "Налаштування збережено."
 msgid "This operation is irreversible. Please make sure that you have made a backup copy of your database."
 msgstr "Ця операція необоротна. Будь ласка, переконайтеся, що ви зробили резервну копію вашої бази даних."
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:157
+#: src/php/BackgroundProcesses/PostConversionProcess.php:149
 msgid "Cannot rename thumbnail file:"
 msgstr "Не вдається перейменувати файл мініатюр:"
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:136
+#: src/php/BackgroundProcesses/PostConversionProcess.php:128
 msgid "Cannot convert attachment file for attachment id:"
 msgstr "Не вдається перетворити файл вкладення для ідентифікатора вкладення:"
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:130
+#: src/php/BackgroundProcesses/PostConversionProcess.php:122
 msgid "Attachment file converted:"
 msgstr "Перетворений файл вкладення:"
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:154
+#: src/php/BackgroundProcesses/PostConversionProcess.php:146
 msgid "Thumbnail file renamed:"
 msgstr "Файл мініатюри перейменовано:"
 
@@ -246,11 +246,11 @@ msgstr "Кожні %d хвилин"
 msgid "Your server is running PHP version %1$s but Cyr To Lat %2$s requires at least %3$s."
 msgstr "На вашому сервері встановлена версія PHP %1$s, але Cyr To Lat %2$s вимагає принаймні %3$s."
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:101
+#: src/php/BackgroundProcesses/PostConversionProcess.php:93
 msgid "Post slug converted:"
 msgstr "Посилання запису конвертовано:"
 
-#: src/php/BackgroundProcesses/PostConversionProcess.php:237
+#: src/php/BackgroundProcesses/PostConversionProcess.php:229
 msgid "Post slugs conversion completed."
 msgstr "Конвертація посилань записів завершена."
 
@@ -274,11 +274,11 @@ msgstr "Cyr To Lat не знайшов існуючих посилань тер�
 msgid "Post slugs conversion started."
 msgstr "Розпочато конвертація посилань записів."
 
-#: src/php/BackgroundProcesses/TermConversionProcess.php:109
+#: src/php/BackgroundProcesses/TermConversionProcess.php:101
 msgid "Term slugs conversion completed."
 msgstr "Конвертація посилань термінів завершена."
 
-#: src/php/BackgroundProcesses/TermConversionProcess.php:93
+#: src/php/BackgroundProcesses/TermConversionProcess.php:85
 msgid "Term slug converted:"
 msgstr "Посилання терміну конвертовано:"
 

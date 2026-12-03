@@ -95,4 +95,33 @@ final class PeriodsTest extends TestCase {
 			Periods::last_28_days( 1792998000 )
 		);
 	}
+
+	/**
+	 * The week is the seven local days before the report's day, so a week
+	 * that holds the autumn night is 169 hours.
+	 */
+	public function test_the_week_is_the_seven_days_before_the_reports_day(): void {
+		Functions\when( 'wp_timezone' )->justReturn( new DateTimeZone( 'Europe/Kyiv' ) );
+
+		$this->assertSame(
+			[ 'from' => '2026-09-13 21:00:00', 'to' => '2026-09-20 21:00:00' ],
+			Periods::last_7_days( 1789992000 ),
+			'Monday 2026-09-21, 15:00 in Kyiv'
+		);
+		$this->assertSame(
+			[ 'from' => '2026-10-18 21:00:00', 'to' => '2026-10-25 22:00:00' ],
+			Periods::last_7_days( 1793005200 ),
+			'Monday 2026-10-26, the morning after the autumn night'
+		);
+	}
+
+	/**
+	 * 2026-09-20 21:30 UTC is still Sunday in UTC and already Monday, 00:30, in Kyiv.
+	 */
+	public function test_the_weekday_is_the_site_zones(): void {
+		Functions\when( 'wp_timezone' )->justReturn( new DateTimeZone( 'Europe/Kyiv' ) );
+
+		$this->assertTrue( Periods::is_weekday( 1789939800, 1 ) );
+		$this->assertFalse( Periods::is_weekday( 1789939800, 7 ) );
+	}
 }

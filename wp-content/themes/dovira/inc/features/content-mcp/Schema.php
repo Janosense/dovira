@@ -2,6 +2,8 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\SiteSearch\PricePageFields;
+
 /**
  * What `describe-site` tells the agent about the content model: the post types
  * in scope with their ACF fields, the theme's ACF blocks with theirs, and the
@@ -64,10 +66,24 @@ final class Schema {
 				'read_only'    => Scope::is_record( $type ),
 				'taxonomies'   => array_values( array_intersect( Scope::TAXONOMIES, (array) get_object_taxonomies( $type ) ) ),
 				'fields'       => $this->fields_located( 'post_type', $type ),
-			];
+			] + ( 'service' === $type ? [ 'templates' => [ $this->price_page() ] ] : [] );
 		}
 
 		return $types;
+	}
+
+	/**
+	 * The template of a price page: its fields stand instead of the service's.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function price_page(): array {
+		return [
+			'template'    => PricePageFields::TEMPLATE,
+			'label'       => 'Сторінка ціни',
+			'description' => 'Сторінка одного рядка прайсу: дочірня до послуги (parent обов’язковий), з полями fields замість полів послуги; ціну показує з рядків, що її називають (update-price-row, price_page).',
+			'fields'      => $this->fields_located( 'post_template', PricePageFields::TEMPLATE ),
+		];
 	}
 
 	/**

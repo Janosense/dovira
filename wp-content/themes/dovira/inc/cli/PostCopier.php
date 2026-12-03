@@ -31,6 +31,11 @@ class PostCopier {
 	public const META_BASED_POST_TYPES = [ 'service', 'vacancy' ];
 
 	/**
+	 * The meta of a price row's price page.
+	 */
+	private const PRICE_PAGE_META = '/^prices_\d+_price_page$/';
+
+	/**
 	 * Meta keys never copied to the translation.
 	 */
 	private const META_BLACKLIST = [ '_edit_lock', '_edit_last', '_wp_old_slug' ];
@@ -82,7 +87,7 @@ class PostCopier {
 		}
 
 		if ( in_array( $source->post_type, self::META_BASED_POST_TYPES, true ) ) {
-			$this->copy_all_meta( $source->ID, $post_id, $translations );
+			$this->copy_all_meta( $source->ID, $post_id, $translations, $to );
 		} else {
 			foreach ( self::COPY_META as $key ) {
 				$value = get_post_meta( $source->ID, $key, true );
@@ -117,8 +122,9 @@ class PostCopier {
 	 * @param int                   $source_id
 	 * @param int                   $post_id
 	 * @param array<string, string> $translations
+	 * @param string                $to           Target language slug.
 	 */
-	private function copy_all_meta( int $source_id, int $post_id, array $translations ): void {
+	private function copy_all_meta( int $source_id, int $post_id, array $translations, string $to ): void {
 		foreach ( get_post_meta( $source_id ) as $key => $values ) {
 			if ( in_array( $key, self::META_BLACKLIST, true ) || str_starts_with( $key, '_pll_' ) ) {
 				continue;
@@ -126,7 +132,14 @@ class PostCopier {
 
 			// The all-meta form returns raw (still serialized) values;
 			// unserialize so update_post_meta() re-serializes exactly once.
-			update_post_meta( $post_id, $key, wp_slash( maybe_unserialize( $values[0] ?? '' ) ) );
+			$value = maybe_unserialize( $values[0] ?? '' );
+
+			// A price row names a price page of its own language (feature site-search).
+			if ( preg_match( self::PRICE_PAGE_META, $key ) && (int) $value > 0 ) {
+				$value = (string) ( (int) pll_get_post( (int) $value, $to ) ?: '' );
+			}
+
+			update_post_meta( $post_id, $key, wp_slash( $value ) );
 		}
 
 		foreach ( $translations as $path => $value ) {

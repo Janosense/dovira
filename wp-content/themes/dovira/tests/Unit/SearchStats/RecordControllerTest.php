@@ -58,6 +58,7 @@ final class RecordControllerTest extends TestCase {
 		$GLOBALS['wpdb'] = $this->wpdb;
 
 		Functions\stubTranslationFunctions();
+		Functions\when( 'is_wp_error' )->alias( static fn ( $thing ): bool => $thing instanceof WP_Error );
 		Functions\when( 'wp_is_json_media_type' )->alias( static fn ( string $type ): bool => 'application/json' === $type );
 		Functions\when( 'get_post_status' )->alias( static fn ( $id ) => self::POSTS[ $id ][0] ?? false );
 		Functions\when( 'get_post_type' )->alias( static fn ( $id ) => self::POSTS[ $id ][1] ?? false );
@@ -150,16 +151,25 @@ final class RecordControllerTest extends TestCase {
 		$this->assertSame( [ [ 'mysql', true ] ], $this->time_calls );
 	}
 
-	public function test_a_services_search_is_recorded_with_its_page_and_no_results(): void {
-		$response = $this->record( [ 'level' => 'services', 'query' => 'Вакц', 'context_id' => 101 ] );
+	public function test_a_services_search_is_recorded_with_its_page_and_what_the_filter_left(): void {
+		$response = $this->record( [ 'level' => 'services', 'query' => 'Вакц', 'context_id' => 101, 'results' => 4 ] );
 
 		$this->assertNoContent( $response );
 		$this->assertOneRow(
-			[ 'level' => 'services', 'query_text' => 'вакц', 'context_id' => 101, 'results' => null, 'created_at' => self::NOW ]
+			[ 'level' => 'services', 'query_text' => 'вакц', 'context_id' => 101, 'results' => 4, 'created_at' => self::NOW ]
 		);
 	}
 
-	public function test_a_service_search_is_recorded_with_its_service_and_no_results(): void {
+	public function test_a_service_search_is_recorded_with_its_service_and_what_the_filter_left(): void {
+		$response = $this->record( [ 'level' => 'service', 'query' => 'кіт', 'context_id' => 202, 'results' => 0 ] );
+
+		$this->assertNoContent( $response );
+		$this->assertOneRow(
+			[ 'level' => 'service', 'query_text' => 'кіт', 'context_id' => 202, 'results' => 0, 'created_at' => self::NOW ]
+		);
+	}
+
+	public function test_a_filter_search_without_a_count_is_recorded_with_none(): void {
 		$response = $this->record( [ 'level' => 'service', 'query' => 'кіт', 'context_id' => 202 ] );
 
 		$this->assertNoContent( $response );
@@ -235,7 +245,8 @@ final class RecordControllerTest extends TestCase {
 			'results negative'                    => [ [ 'level' => 'site', 'query' => 'кіт', 'results' => -1 ], $results ],
 			'results a string'                    => [ [ 'level' => 'site', 'query' => 'кіт', 'results' => '3' ], $results ],
 			'results a float'                     => [ [ 'level' => 'site', 'query' => 'кіт', 'results' => 3.5 ], $results ],
-			'results present for services'        => [ [ 'level' => 'services', 'query' => 'кіт', 'context_id' => 101, 'results' => 0 ], $results ],
+			'results negative for services'       => [ [ 'level' => 'services', 'query' => 'кіт', 'context_id' => 101, 'results' => -1 ], $results ],
+			'results a string for service'        => [ [ 'level' => 'service', 'query' => 'кіт', 'context_id' => 202, 'results' => '3' ], $results ],
 			'results null for service'            => [ [ 'level' => 'service', 'query' => 'кіт', 'context_id' => 202, 'results' => null ], $results ],
 		];
 	}
