@@ -79,10 +79,32 @@ endif;
 							<p class="caption contacts__address">
 								<?= $contact['address']; ?>
 							</p>
-							<?php if ( ! empty( $contact['note'] ) ) : ?>
-								<p class="contacts__note">
-									<?= $contact['note']; ?>
-								</p>
+							<?php if ( ! empty( $contact['phones'] ) ) :
+								if ( ! is_array( $contact['phones'] ) ) :
+									$phones = explode( "\r\n", $contact['phones'] ); ?>
+									<div class="contacts__phones">
+										<?php foreach ( $phones as $phone ) : ?>
+											<a href="tel:<?= str_replace( [
+												' ',
+												'-',
+												'(',
+												')'
+											], '', $phone ); ?>"><?= $phone; ?></a>
+										<?php endforeach; ?>
+									</div>
+								<?php else :
+									$phones = $contact['phones']; ?>
+									<div class="contacts__phones">
+										<?php foreach ( $phones as $phone ) : ?>
+											<a href="tel:<?= str_replace( [
+												' ',
+												'-',
+												'(',
+												')'
+											], '', $phone['number'] ); ?>"><?= $phone['number']; ?></a>
+										<?php endforeach; ?>
+									</div>
+								<?php endif; ?>
 							<?php endif; ?>
 						<div class="contacts__schedules">
 							<?php if ( ! empty( $contact['schedule'] ) ) : ?>
@@ -99,32 +121,10 @@ endif;
 							<?php endif; ?>
 						</div>
 						<?php endif; ?>
-						<?php if ( ! empty( $contact['phones'] ) ) :
-							if ( ! is_array( $contact['phones'] ) ) :
-								$phones = explode( "\r\n", $contact['phones'] ); ?>
-								<div class="contacts__phones">
-									<?php foreach ( $phones as $phone ) : ?>
-										<a href="tel:<?= str_replace( [
-											' ',
-											'-',
-											'(',
-											')'
-										], '', $phone ); ?>"><?= $phone; ?></a>
-									<?php endforeach; ?>
-								</div>
-							<?php else :
-								$phones = $contact['phones']; ?>
-								<div class="contacts__phones">
-									<?php foreach ( $phones as $phone ) : ?>
-										<a href="tel:<?= str_replace( [
-											' ',
-											'-',
-											'(',
-											')'
-										], '', $phone['number'] ); ?>"><?= $phone['number']; ?></a>
-									<?php endforeach; ?>
-								</div>
-							<?php endif; ?>
+						<?php if ( ! empty( $contact['note'] ) ) : ?>
+							<p class="contacts__note">
+								<?= $contact['note']; ?>
+							</p>
 						<?php endif; ?>
 						<?php if ( ! empty( $contact['email'] ) ) : ?>
 							<div class="contacts__email">
