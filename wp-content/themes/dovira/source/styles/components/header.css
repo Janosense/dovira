@@ -74,7 +74,7 @@
   }
 
   .header__phone-city {
-    display: inline-block;
+    display: none;
     width: 60px;
     color: var(--color-gray);
   }
