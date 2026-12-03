@@ -47,9 +47,12 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		$booked     = $price_page->booked();
 		$addresses  = $price_page->city?->addresses() ?? [];
 		$phone      = $price_page->city?->phone() ?? '';
+		$map_link      = $price_page->city?->map_link() ?? '';
 		$lead       = (string) dovira_get_acf_field( 'lead' );
 		$picture    = dovira_get_acf_field( 'picture' );
-		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'button button--violet price-page__booking' ); ?>
+		$button     = null === $booked ? '' : \dovira\SiteSearch\BookingButton::html( $booked, 'button button--violet price-page__booking' );
+		$contacts_main_phone     = dovira_get_acf_field( 'contacts_main_phone', 'option' );
+		?>
 		<!-- PRICE PAGE start -->
 		<section
 			class="price-page__hero">
@@ -86,18 +89,14 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 						<ul class="price-page__facts">
 							<?php foreach ( $addresses as $address ) : ?>
 								<li class="price-page__address">
-									<?php if ( '' !== $address['address'] ) : ?>
-										<small><?= esc_html( dovira_translate_string( 'Address' ) ); ?></small>
-										<span><?= wp_kses( $address['address'], [ 'br' => [] ] ); ?></span>
-									<?php endif; ?>
-									<?php if ( '' !== $address['schedule'] ) : ?>
-										<small><?= esc_html( dovira_translate_string( 'Schedule' ) ); ?></small>
-										<span><?= esc_html( dovira_translate_string( 'Vetclinic' ) . ' ' . $address['schedule'] ); ?></span>
-									<?php endif; ?>
-									<?php if ( '' !== $address['phone'] ) : ?>
-										<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $address['phone'] ) ); ?>"
-										   class="price-page__address-phone"><?= esc_html( $address['phone'] ); ?></a>
-									<?php endif; ?>
+									<div class="price-page__address-item"><a class="price-page__address-address-link" href="<?= $map_link; ?>" target="_blank"><?= wp_kses( $address['address'], [ 'br' => [] ] ); ?></a></div>
+									<div class="price-page__address-item"><?= esc_html( $address['schedule'] ); ?></div>
+									<div class="price-page__address-item"><a class="price-page__address-phone-link" href="tel:<?= str_replace( [
+											' ',
+											'-',
+											'(',
+											')'
+										], '', esc_html( $address['phone'] ) ); ?>"><?= esc_html( $address['phone'] ); ?></a></div>
 								</li>
 							<?php endforeach; ?>
 						</ul>
@@ -120,9 +119,9 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 					<?php if ( '' !== $button || '' !== $phone ) : ?>
 						<div class="price-page__actions">
 							<?= $button; ?>
-							<?php if ( '' !== $phone ) : ?>
-								<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ); ?>"
-								   class="price-page__actions-phone"><?= esc_html( $phone ); ?></a>
+							<?php if ( '' !== $contacts_main_phone ) : ?>
+								<a href="tel:<?= esc_attr( preg_replace( '/[^+\d]/', '', $contacts_main_phone ) ); ?>"
+								   class="price-page__actions-phone"><?= esc_html( $contacts_main_phone ); ?></a>
 							<?php endif; ?>
 						</div>
 					<?php endif; ?>

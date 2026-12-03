@@ -11,6 +11,7 @@ $strings = [
 	'Vetclinic', //Ветклініка
 	'Pet shop', //Зоомагазин
 	'Phones', //Номери телефону
+	'Phone', //Номери телефону
 	'Cookies message',
 	'Show more', //Показати більше
 	'Show less', //Згорнути

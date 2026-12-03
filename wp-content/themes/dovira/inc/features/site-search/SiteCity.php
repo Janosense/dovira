@@ -40,6 +40,11 @@ final class SiteCity {
 		return $this->addresses()[0]['phone'] ?? '';
 	}
 
+	/** The Map link that stands for the city, '' when it has none. */
+	public function map_link(): string {
+		return $this->addresses()[0]['map_link'] ?? '';
+	}
+
 	/**
 	 * The city's clinic addresses, in the order of the settings.
 	 *
@@ -51,6 +56,7 @@ final class SiteCity {
 				'address'  => (string) ( $contact['address'] ?? '' ),
 				'schedule' => (string) ( $contact['schedule'] ?? '' ),
 				'phone'    => (string) ( $contact['phones'][0]['number'] ?? '' ),
+				'map_link'    => (string) ( $contact['map_link'] ?? '' ),
 			],
 			$this->contacts
 		);
