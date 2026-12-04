@@ -1,0 +1,62 @@
+/*
+ * Admin city strip (docs/features/city-popup/FEATURE.md → UI): a thin bar
+ * fixed to the bottom of every wp-admin screen naming this install's city.
+ *
+ * Imported by admin.css, whose rules the build prefixes with
+ * .acf-block-preview unless a selector starts with `body`; every rule here
+ * starts with `body.wp-admin`, which also keeps them out of the block
+ * editor's inner frame.
+ */
+
+body.wp-admin {
+  /* The two city colours, changed here only. */
+  --city-strip-kharkiv: #1B6B3A;
+  --city-strip-kyiv: #1E5AA8;
+  --city-strip-height: 17px;
+}
+
+body.wp-admin .city-strip {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* Above the admin menu (9990), under the admin bar and every modal and popover. */
+  z-index: 99990;
+  height: var(--city-strip-height);
+  overflow: hidden;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: var(--city-strip-height);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+body.wp-admin .city-strip--kharkiv {
+  background-color: var(--city-strip-kharkiv);
+}
+
+body.wp-admin .city-strip--kyiv {
+  background-color: var(--city-strip-kyiv);
+}
+
+body.wp-admin .city-strip__name {
+  padding: 0 14px;
+}
+
+/* Classic screens: room under the content, the admin footer just above the strip. */
+body.wp-admin #wpwrap {
+  box-sizing: border-box;
+  padding-bottom: var(--city-strip-height);
+}
+
+body.wp-admin #wpfooter {
+  bottom: var(--city-strip-height);
+}
+
+/* The block editor's fixed frame ends above the strip. */
+body.wp-admin .interface-interface-skeleton {
+  bottom: var(--city-strip-height);
+}

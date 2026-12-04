@@ -26,8 +26,8 @@ final class Dialog {
 	private const TITLE = 'Яке місто вас цікавить?';
 	private const CLOSE = 'Закрити';
 
-	/** The buttons, in this order. */
-	private const CITIES = [
+	/** The buttons, in this order; also the names the admin city strip shows. */
+	public const CITIES = [
 		Sites::KHARKIV => 'Харків',
 		Sites::KYIV    => 'Київ',
 	];

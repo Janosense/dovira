@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-04 · After the next deploy of `kyiv`, every wp-admin screen of `kyiv.dovira.vet` shows the blue «Київ» strip at the bottom (locally only the Kharkiv strip can be seen; the Kyiv one is proven by `AdminStripTest`).
 - 2026-12-02 · Before the deploy, each install's contact forms 6 and 1692 carry the `pet-type` radio («Кіт|cat» «Собака|dog» «Хтось інший|other», ru «Кошка|cat» «Собака|dog» «Кто-то другой|other»); the local form 6 still asks for an e-mail.
 - 2026-12-02 · Search-stats 3.3 was closed while this computer showed no trace of a *Preview* after the guide was written: items 1–3 of `verification/sprint-3/step-3.md` (the weekly block in *Preview* with today as the weekly day, and its absence on another day) are still to be seen once, before the deploy.
 - 2026-12-02 · After the deploy, the first Monday report of each install ends with «🕳 Шукали й не знайшли за тиждень» in Telegram, or has no such block when every header search of the week found something.
@@ -57,6 +58,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-04 — [adhoc] [city-popup] A strip naming the site's city at the bottom of every admin screen
+- **Changed:** `AdminStrip` prints in `admin_footer` a fixed 17 px strip with the city of `Sites::city()` named from `Dialog::CITIES` (now public) a hundred times, hidden from screen readers; `admin-strip.css`, imported by `admin.css`, colours it (`--city-strip-kharkiv` #1B6B3A, `--city-strip-kyiv` #1E5AA8), lets the mouse through and lifts `#wpfooter` and the block editor's `.interface-interface-skeleton` above it, every rule anchored at `body.wp-admin` so the build does not prefix it. `PricePageTest` now expects each address's `map_link` and `SiteCity::map_link()`, which 61694fa1 added without a test and which had turned the gate red.
+- **Decisions:** —
+- **Shared code:** `source/styles/admin.css` (core's block previews and record status badges; the new rules reach only admin pages) and the built `assets/` admin bundle; site-search's `PricePageTest`.
+- **Opened / closed:** opened the Kyiv strip seen after the next deploy of `kyiv`.
 
 ## 2026-12-03 — [adhoc] [site-search] The price page lists every clinic address of the city
 - **Changed:** `SiteCity` keeps every «Settings» → contacts row of its city in their order (`contacts`, formerly `contact`) and gives them as `addresses()` — address, schedule and the address's first phone; `phone()` is the first address's first phone, as before. `templates/price-page.php` prints the one address as before, and several as `.price-page__address` blocks with a tel: link each (`price-page.css`, two columns from 768 px). `DOMAIN.md`: the glossary rows of the city, the contacts and the price page, and two Prices rules.
