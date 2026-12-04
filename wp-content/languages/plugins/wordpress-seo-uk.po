@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Yoast SEO &#8211; Advanced SEO with real-time guidance and built-in AI - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-22 20:12:07+0000\n"
+"PO-Revision-Date: 2026-12-02 06:40:59+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -11,20 +11,184 @@ msgstr ""
 "Language: uk_UA\n"
 "Project-Id-Version: Plugins - Yoast SEO &#8211; Advanced SEO with real-time guidance and built-in AI - Stable (latest release)\n"
 
+#. translators: %1$s expands to <p>, %2$s expands to </p>, %3$s expands to <p>,
+#. %4$s expands to </p>.
+#: src/task-list/application/tasks/improve-default-meta-descriptions.php:115
+msgid "%1$sDefault meta descriptions don't always highlight what makes your page unique. Write your own to improve clarity and drive more clicks.%2$s%3$sShort on time? Draft meta descriptions and titles for several items at once with AI in the Bulk Editor.%4$s"
+msgstr "%1$sТипові метаописи не завжди підкреслюють унікальність вашої сторінки. Напишіть власні, щоб зробити їх зрозумілішими й отримати більше кліків.%2$s%3$sБракує часу? Створіть чернетки метаописів і заголовків для кількох елементів одночасно за допомогою ШІ в редакторі масового редагування.%4$s"
+
+#: src/task-list/application/tasks/improve-default-meta-descriptions.php:96
+msgid "Edit in bulk"
+msgstr "Масове редагування"
+
+#: src/abilities/user-interface/seo-data-output-schema.php:86
+msgid "Whether search engines are actually told not to index this author archive, as output on the front end."
+msgstr "Чи дійсно пошуковим системам дається вказівка не індексувати цей архів автора, як це відображається на інтерфейсі користувача."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:82
+msgid "Whether search engines are told not to index this author archive. true means noindex (the archive is excluded from search results). When the site settings set all author archives to noindex, that setting applies regardless of this one. The rendered companion field carries whether the archive is actually noindexed."
+msgstr "Чи вказано пошуковим системам не індексувати цей архів автора. true означає noindex (архів виключено з результатів пошуку). Якщо в налаштуваннях сайту для всіх архівів авторів задано noindex, це налаштування застосовується незалежно від значення цього поля. Відповідне поле з фактичним значенням вказує, чи справді для архіву застосовано noindex."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:53
+msgid "Whether search engines are actually told not to index this term archive, as output on the front end."
+msgstr "Чи справді пошуковим системам вказано не індексувати цей архів терміна, згідно з даними, виведеними в зовнішній частині сайту."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:49
+msgid "Whether search engines are told not to index this term archive. true means noindex (the archive is excluded from search results); false means the archive is forced to be indexed; null means no setting is stored and the taxonomy default applies. The rendered companion field carries whether the archive is actually noindexed."
+msgstr "Чи вказано пошуковим системам не індексувати цей архів терміна. true означає noindex (архів виключено з результатів пошуку); false означає примусове ввімкнення індексації архіву; null означає, що налаштування не збережено й застосовується типове значення таксономії. Відповідне поле з фактичним значенням вказує, чи справді для архіву застосовано noindex."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:32
+msgid "The breadcrumb title of the term when a custom one is set, otherwise the term name."
+msgstr "Назва терміна в ланцюжку навігації, якщо встановлено власний варіант; в іншому випадку — назва терміна."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:132
+msgid "The full permalink (URL) of the term archive to update, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
+msgstr "Повне постійне посилання (URL) архіву термінів, який потрібно оновити — саме в тому вигляді, в якому його генерує сайт, включно з протоколом (http або https) і кінцевим слешем (якщо він є). Відносні URL-адреси не підтримуються."
+
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:122
+msgid "The full permalink (URL) of the post to update, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
+msgstr "Повне постійне посилання (URL) запису, який потрібно оновити, саме в тому вигляді, у якому його виводить сайт, включно з протоколом (http або https) і кінцевою скісною рискою, якщо вона є. Відносні URL не підтримуються."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:106
+msgid "Whether search engines should be told not to index this author archive. true sets noindex (the archive is excluded from search results); false removes it. When the site settings set all author archives to noindex, that setting applies regardless of this one."
+msgstr "Чи слід указувати пошуковим системам не індексувати цей архів автора. true встановлює noindex (архів виключено з результатів пошуку); false вилучає його. Якщо в налаштуваннях сайту для всіх архівів авторів задано noindex, це налаштування застосовується незалежно від значення цього поля."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:102
+msgid "The meta description for the author archive."
+msgstr "Метаопис архіву автора."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:98
+msgid "The SEO title for the author archive."
+msgstr "SEO-заголовок архіву автора."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:89
+msgid "The ID of the user whose author archive to update."
+msgstr "ID користувача, архів автора якого потрібно оновити."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:66
+msgid "Update the SEO data for the author archive of a single user. Identify the user by user_id or by the permalink (URL) of their author archive. Only the fields you provide are changed; a provided empty value clears that field. Only users who can edit other users can use this, and only on users they are allowed to edit."
+msgstr "Оновіть SEO-дані архіву автора окремого користувача. Визначте користувача за user_id або постійним посиланням (URL) на його архів автора. Змінюються лише надані поля; надане порожнє значення очищує відповідне поле. Цією можливістю можуть користуватися лише користувачі, які мають право редагувати інших користувачів, і лише щодо тих користувачів, яких їм дозволено редагувати."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:57
+msgid "Update Author SEO Data"
+msgstr "Оновити SEO-дані автора"
+
+#. translators: %s: the name of an ability.
+#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:86
+msgid "Update the SEO settings of the homepage when it shows the latest posts, an archive or a special page. Category, tag and other taxonomy archives are not included; use the %s ability for their individual terms. Only the settings you provide are changed. Snippet variables that do not apply to a page are replaced with nothing on it, so only use the ones that apply. Shared settings apply to many different pages at once, like every author's archive, so their text must hold for all of those pages; use snippet variables for the parts that differ."
+msgstr "Оновіть налаштування SEO головної сторінки, якщо на ній відображаються останні записи, архіву або спеціальної сторінки. Архіви категорій, позначок та інших таксономій не охоплено; для їхніх окремих термінів використовуйте можливість %s. Змінюються лише надані налаштування. Змінні фрагмента, які не застосовуються до певної сторінки, замінюються порожнім рядком, тому використовуйте лише відповідні змінні. Спільні налаштування застосовуються одразу до багатьох різних сторінок, наприклад до архівів усіх авторів, тому їхній текст має підходити для всіх цих сторінок; для частин, які відрізняються, використовуйте змінні фрагмента."
+
+#: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:107
+msgid "The full permalink (URL) of the term archive to retrieve, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
+msgstr "Повне постійне посилання (URL) архіву терміна, який потрібно отримати, саме в тому вигляді, у якому його виводить сайт, включно з протоколом (http або https) і кінцевою скісною рискою, якщо вона є. Відносні URL не підтримуються."
+
+#. translators: 1: the maximum number of phrases used per request, 2: the
+#. number of results per page.
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:106
+msgid "Keywords to search for in post titles. Every post type is searched. Provide a comma-separated list to search for several titles at once; each value is matched as a whole phrase against the breadcrumb title of the post when a custom one is set, otherwise the post title, and a post matching any value is returned. At most %1$d phrases are used per request; any beyond the first %1$d are ignored. Results are paginated to %2$d entities per page; see the page parameter."
+msgstr "Ключові слова для пошуку в заголовках записів. Пошук здійснюється за всіма типами записів. Надайте перелік, розділений комами, щоб шукати кілька заголовків одночасно; кожне значення зіставляється як ціла фраза із заголовком запису в навігаційній стежці, якщо задано власний заголовок, або із заголовком запису в іншому разі. Повертається запис, що відповідає будь-якому зі значень. За один запит використовується щонайбільше %1$d фраз; усі фрази після перших %1$d ігноруються. Результати розбиваються на сторінки по %2$d елементів; див. параметр page."
+
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:100
+msgid "The full permalink (URL) of the post to retrieve, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
+msgstr "Повне постійне посилання (URL) запису, який потрібно отримати, саме в тому вигляді, у якому його виводить сайт, включно з протоколом (http або https) і кінцевою скісною рискою, якщо вона є. Відносні URL не підтримуються."
+
+#: src/abilities/user-interface/abilities/get-author-seo-data-ability.php:89
+msgid "The ID of the user whose author archive to retrieve."
+msgstr "ID користувача, архів автора якого потрібно отримати."
+
+#: src/abilities/user-interface/abilities/get-author-seo-data-ability.php:57
+msgid "Get Author SEO Data"
+msgstr "Отримати SEO-дані автора"
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:124
+msgid "The Schema.org article types output on the front end for the post. Empty when no Article is output for the post."
+msgstr "Типи статей Schema.org, що виводяться для запису в зовнішній частині сайту. Поле порожнє, якщо для запису не виводиться Article."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:119
+msgid "The Schema.org article type stored for the post. Null means no override is set and the default for the post type applies. The rendered companion field carries the article types actually output."
+msgstr "Тип статті Schema.org, збережений для запису. Null означає, що перевизначення не задано й застосовується типове значення для типу запису. Відповідне поле з фактичним значенням містить типи статей, які справді виводяться."
+
+#: src/abilities/user-interface/abilities/get-author-seo-data-ability.php:66
+msgid "Get the SEO data for the author archive of a single user. Identify the user by user_id or by the permalink (URL) of their author archive. Only users who can edit other users can use this, and only on users they are allowed to edit."
+msgstr "Отримайте SEO-дані архіву автора окремого користувача. Визначте користувача за user_id або постійним посиланням (URL) на його архів автора. Цією можливістю можуть користуватися лише користувачі, які мають право редагувати інших користувачів, і лише щодо тих користувачів, яких їм дозволено редагувати."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:115
+msgid "The Schema.org page types output on the front end for the post. Empty when no WebPage is output for the post."
+msgstr "Типи сторінок Schema.org, що виводяться для запису в зовнішній частині сайту. Поле порожнє, якщо для запису не виводиться WebPage."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:110
+msgid "The Schema.org page type stored for the post. Null means no override is set and the default for the post type applies. The rendered companion field carries the page types actually output."
+msgstr "Тип сторінки Schema.org, збережений для запису. Null означає, що перевизначення не задано й застосовується типове значення для типу запису. Відповідне поле з фактичним значенням містить типи сторінок, які справді виводяться."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:94
+msgid "Whether search engines are actually told not to index this post, as output on the front end."
+msgstr "Чи справді пошуковим системам вказано не індексувати цей запис, згідно з даними, виведеними в зовнішній частині сайту."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:90
+msgid "Whether search engines are told not to index this post. true means noindex (the post is excluded from search results); false means the post is forced to be indexed; null means no setting is stored and the post-type default applies. The rendered companion field carries whether the post is actually noindexed."
+msgstr "Чи вказано пошуковим системам не індексувати цей запис. true означає noindex (запис виключено з результатів пошуку); false означає примусове ввімкнення індексації запису; null означає, що налаштування не збережено й застосовується типове значення для типу запису. Відповідне поле з фактичним значенням вказує, чи справді для запису застосовано noindex."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:71
+msgid "The post type of the post. Use it to tell apart posts that share a title."
+msgstr "Тип запису. Використовуйте його, щоб розрізняти записи з однаковим заголовком."
+
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:66
+#: src/abilities/user-interface/abilities/abstract-score-ability.php:198
+msgid "The breadcrumb title of the post when a custom one is set, otherwise the post title."
+msgstr "Заголовок запису в навігаційній стежці, якщо задано власний заголовок, інакше — заголовок запису."
+
+#. translators: %s expands to the name of the SEO field, e.g. "SEO title".
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:55
+msgid "The custom %s as stored for the post, which may contain unexpanded snippet variables. Null when no custom value is set; the rendered companion field carries what is actually output."
+msgstr "Власне значення %s, збережене для публікації, яке може містити нерозгорнуті змінні фрагментів. Має значення null, якщо власне значення не встановлено; у відтвореному супутньому полі міститься те, що фактично виводиться."
+
+#: src/abilities/infrastructure/author-identifier-resolver.php:86
+msgid "Provide a user_id or a permalink to identify the author."
+msgstr "Вкажіть user_id або постійне посилання, щоб ідентифікувати автора."
+
+#: src/abilities/infrastructure/author-identifier-resolver.php:71
+msgid "Author archives are disabled, so their SEO data has no effect. Enable the author archives in the Yoast SEO settings first."
+msgstr "Архіви авторів вимкнено, тому їхні SEO-дані не мають жодного впливу. Спочатку ввімкніть архіви авторів у налаштуваннях Yoast SEO."
+
+#: src/abilities/application/author-seo-data-updater.php:116
+msgid "The author SEO data was saved but the indexable could not be rebuilt."
+msgstr "SEO-дані автора було збережено, але відновити індексовані дані не вдалося."
+
+#: src/abilities/application/author-seo-data-updater.php:108
+msgid "The author SEO data could not be saved."
+msgstr "SEO-дані автора зберегти не вдалося."
+
+#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:120
+msgid "Whether these settings apply to many different pages at once, like every author's archive."
+msgstr "Чи застосовуються ці налаштування одразу до багатьох різних сторінок, наприклад до архівів усіх авторів."
+
+#: src/abilities/infrastructure/indexable-access-checker.php:69
+msgid "Sorry, you are not allowed to edit this user."
+msgstr "На жаль, вам не дозволено редагувати цього користувача."
+
+#: src/abilities/infrastructure/author-identifier-resolver.php:193
+msgid "No author could be found for the given identifier."
+msgstr "Не вдалося знайти автора за вказаним ідентифікатором."
+
+#: src/abilities/infrastructure/author-identifier-resolver.php:109
+msgid "The author archive of this user is not shown to search engines, for example because the user has no posts, so its SEO data has no effect."
+msgstr "Архів автора цього користувача не відображається пошуковим системам, наприклад, через відсутність записів у користувача, тому його SEO-дані не мають жодного впливу."
+
+#. translators: %s expands to the name of a setting.
+#: src/abilities/application/abstract-fields-updater.php:124
+msgid "The %s setting was saved after being cleaned up, so its saved value differs from the one provided."
+msgstr "Параметр %s було збережено після очищення, тому його збережене значення відрізняється від вказаного."
+
 #. translators: %s expands to the name of the analysis, e.g. "SEO analysis".
-#: src/abilities/user-interface/seo-data-output-schema.php:135
+#: src/abilities/user-interface/seo-data-output-schema.php:173
 msgid "The result of the %s as calculated at the last save in the editor."
 msgstr "Результат %s, обчислений під час останнього збереження в редакторі."
 
-#: src/abilities/user-interface/seo-data-output-schema.php:47
-msgid "Whether search engines are told not to index this term archive. true means noindex (the archive is excluded from search results); false means the archive is forced to be indexed; null means no setting is stored and the taxonomy default applies."
-msgstr "Чи отримують пошукові системи вказівку не індексувати архів цієї групи таксономії. Значення true означає noindex (архів виключається з результатів пошуку); false означає примусову індексацію архіву; null означає, що налаштування не збережено й застосовується початкове значення таксономії."
-
-#: src/abilities/user-interface/seo-data-output-schema.php:43
+#: src/abilities/user-interface/seo-data-output-schema.php:45
 msgid "The canonical URL as output on the front end: the custom value when set, otherwise the permalink of the term. Null when nothing is output."
 msgstr "Канонічна URL-адреса, що виводиться на сайті: власне значення, якщо його задано, або постійне посилання групи таксономії. Якщо нічого не виводиться, повертається null."
 
-#: src/abilities/user-interface/seo-data-output-schema.php:39
+#: src/abilities/user-interface/seo-data-output-schema.php:41
 msgid "The custom canonical URL as stored for the term. Null when no custom value is set; the rendered companion field carries what is actually output."
 msgstr "Збережена власна канонічна URL-адреса групи таксономії. Якщо власне значення не задано, повертається null; пов’язане поле зі сформованим значенням містить те, що фактично виводиться."
 
@@ -32,6 +196,10 @@ msgstr "Збережена власна канонічна URL-адреса гр
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:169
 msgid "The %s for the term."
 msgstr "%s для групи таксономії."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:146
+msgid "Whether search engines should be told not to index this term archive. true sets noindex (the archive is excluded from search results); false forces the archive to be indexed; null clears the setting and falls back to the taxonomy default."
+msgstr "Чи слід повідомляти пошуковим системам, що архів цієї групи таксономії не потрібно індексувати. Значення true встановлює noindex (архів виключається з результатів пошуку); false примусово вмикає індексацію архіву; null скидає налаштування до початкового значення таксономії."
 
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:142
 msgid "Whether the term is marked as cornerstone content."
@@ -41,21 +209,17 @@ msgstr "Чи позначено групу таксономії як ключо�
 msgid "The custom canonical URL for the term archive. Use null or an empty string to remove it and fall back to the default canonical."
 msgstr "Власна канонічна URL-адреса архіву групи таксономії. Укажіть null або порожній рядок, щоб видалити її та повернутися до початкової канонічної URL-адреси."
 
-#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:132
-msgid "The permalink (URL) of the term archive to update."
-msgstr "Постійне посилання (URL) архіву групи таксономії, який потрібно оновити."
-
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:127
 msgid "The ID of the term to update."
 msgstr "ID групи таксономії, яку потрібно оновити."
 
-#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:146
-msgid "Whether search engines should be told not to index this term archive. true sets noindex (the archive is excluded from search results); false forces the archive to be indexed; null clears the setting and falls back to the taxonomy default."
-msgstr "Чи слід повідомляти пошуковим системам, що архів цієї групи таксономії не потрібно індексувати. Значення true встановлює noindex (архів виключається з результатів пошуку); false примусово вмикає індексацію архіву; null скидає налаштування до початкового значення таксономії."
-
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:82
 msgid "Update the SEO data for a single taxonomy term, such as a category or a tag. Identify the term by term_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only terms the current user is allowed to edit can be updated."
 msgstr "Оновити SEO-дані окремої групи таксономії, наприклад категорії чи позначки. Укажіть групу за term_id або постійним посиланням (URL). Змінюються лише надані вами поля; передане порожнє значення очищує відповідне поле. Можна оновлювати лише групи таксономії, які поточний користувач має право редагувати."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:94
+msgid "The permalink (URL) of the author archive to update."
+msgstr "Постійне посилання (URL) архіву автора, який потрібно оновити."
 
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:81
 msgid "Update Term SEO Data"
@@ -79,11 +243,6 @@ msgstr "Тип запису типу вмісту, архів якого пот�
 msgid "The pages to update."
 msgstr "Сторінки, які потрібно оновити."
 
-#. translators: %s: the name of an ability.
-#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:86
-msgid "Update the SEO settings of the homepage when it shows the latest posts, an archive or a special page. Category, tag and other taxonomy archives are not included; use the %s ability for their individual terms. Only the settings you provide are changed. Only use snippet variables that apply to the pages you update, as the ones that do not are silently removed when the page is rendered."
-msgstr "Оновіть налаштування SEO домашньої сторінки, коли на ній відображаються останні публікації, архів або спеціальна сторінка. Архіви категорій, тегів та інших таксономій не враховуються; для окремих термінів використовуйте функцію %s. Змінюються лише ті налаштування, які ви вказали. Використовуйте лише ті змінні фрагментів, які стосуються сторінок, що оновлюються, оскільки ті, що не стосуються, тихо видаляються під час візуалізації сторінки."
-
 #: src/abilities/user-interface/abilities/update-author-schema-ability.php:105
 msgid "Update Author Schema"
 msgstr "Оновити схему автора"
@@ -105,10 +264,6 @@ msgstr "З’являється лише в тому випадку, якщо д
 msgid "Get the SEO settings of the homepage when it shows the latest posts, the archives and the special pages. Category, tag and other taxonomy archives are not included; use the %1$s ability for their individual terms. A static homepage is not included either, as it is a page whose SEO data is read with the %2$s ability. The title and description templates can contain snippet variables, and are returned as stored rather than as shown on the site."
 msgstr "Отримайте налаштування SEO домашньої сторінки, коли на ній відображаються останні публікації, архіви та спеціальні сторінки. Архіви категорій, тегів та інших таксономій не враховуються; для окремих термінів використовуйте функцію %1$s. Статична домашня сторінка також не враховується, оскільки це сторінка, дані SEO якої зчитуються за допомогою функції %2$s. Шаблони заголовків та описів можуть містити змінні для фрагментів, і вони повертаються у тому вигляді, в якому вони збережені, а не так, як відображаються на сайті."
 
-#: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:107
-msgid "The permalink (URL) of the term archive to retrieve."
-msgstr "Постійне посилання (URL) архіву групи таксономії, дані якої потрібно отримати."
-
 #: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:102
 msgid "The ID of the term to retrieve."
 msgstr "ID групи таксономії, дані якої потрібно отримати."
@@ -121,13 +276,13 @@ msgstr "Отримати SEO-дані окремої групи таксоном
 msgid "Get Term SEO Data"
 msgstr "Отримати SEO-дані групи таксономії"
 
+#: src/abilities/user-interface/abilities/get-author-seo-data-ability.php:94
+msgid "The permalink (URL) of the author archive to retrieve."
+msgstr "Постійне посилання (URL) архіву автора, який потрібно отримати."
+
 #: src/abilities/user-interface/abilities/get-archive-and-special-page-seo-settings-ability.php:73
 msgid "Get SEO Settings for Archives and Special Pages"
 msgstr "Отримати налаштування SEO для архівів та спеціальних сторінок"
-
-#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:120
-msgid "Whether these settings are shared by many pages, like all author archives. Shared settings apply to every one of those pages, so their templates must not contain text about one specific page; use snippet variables for what differs between them."
-msgstr "Незалежно від того, чи ці налаштування є спільними для багатьох сторінок, наприклад, для всіх архівів авторів. Спільні налаштування застосовуються до кожної з цих сторінок, тому їхні шаблони не повинні містити текст, що стосується однієї конкретної сторінки; для того, що відрізняється між ними, використовуйте змінні фрагментів."
 
 #: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:116
 msgid "Whether these pages are in use on the site. Read-only: it can only be changed in the Yoast SEO settings. The settings of disabled pages can still be changed, but have no effect until they are enabled."
@@ -170,6 +325,11 @@ msgstr "Коли %1$s увімкнено, архів товарів отриму
 msgid "No content type archive with SEO data exists for the given %1$s. The %2$s ability lists the ones that do."
 msgstr "Для вказаних %1$s не існує архіву типів вмісту з даними SEO. У списку можливостей %2$s наведено ті, для яких такі дані є."
 
+#. translators: %s: the format of a snippet variable.
+#: src/abilities/infrastructure/global-setting-field-map.php:150
+msgid "The meta description template, shown below the title in search results. It can contain snippet variables in the %s format, which are replaced with the values of the page it is shown on. When empty, no meta description is output."
+msgstr "Шаблон метаопису, який відображається під заголовком у результатах пошуку. Він може містити змінні у форматі %s, які замінюються значеннями зі сторінки, на якій він відображається. Якщо поле порожнє, метаопис не відображається."
+
 #. translators: %s expands to the name of a parameter.
 #: src/abilities/infrastructure/global-setting-targets/post-type-archive-target.php:118
 msgid "Provide the %s of the content type whose archive to update."
@@ -180,11 +340,6 @@ msgstr "Вкажіть %s типу вмісту, архів якого потр�
 msgid "The homepage of this site is a static page (ID %1$d), so its SEO data is set on that page with the %2$s ability instead."
 msgstr "Домашня сторінка цього сайту є статичною сторінкою (ID %1$d), тому її SEO-дані налаштовуються на цій сторінці за допомогою функції %2$s."
 
-#. translators: %s: the format of a snippet variable.
-#: src/abilities/infrastructure/global-setting-field-map.php:150
-msgid "The meta description template, shown below the title in search results. It can contain snippet variables in the %s format, which are replaced with the values of the page it is shown on. When empty, no meta description is output."
-msgstr "Шаблон метаопису, який відображається під заголовком у результатах пошуку. Він може містити змінні у форматі %s, які замінюються значеннями зі сторінки, на якій він відображається. Якщо поле порожнє, метаопис не відображається."
-
 #: src/abilities/infrastructure/term-identifier-resolver.php:107
 msgid "No term could be found for the given identifier."
 msgstr "За вказаним ідентифікатором не знайдено жодної групи таксономії."
@@ -193,7 +348,7 @@ msgstr "За вказаним ідентифікатором не знайден
 msgid "Provide a term_id or a permalink to identify the term."
 msgstr "Укажіть term_id або постійне посилання, щоб визначити групу таксономії."
 
-#: src/abilities/infrastructure/indexable-access-checker.php:38
+#: src/abilities/infrastructure/indexable-access-checker.php:43
 msgid "Sorry, you are not allowed to edit this term."
 msgstr "На жаль, вам не дозволено редагувати цю групу таксономії."
 
@@ -237,7 +392,7 @@ msgid "The X username of the user. A leading @ is removed, and an X profile URL 
 msgstr "Ім’я користувача в X. Початковий символ @ видаляється; також можна вказати URL облікового запису в X — його буде прийнято та збережено як ім’я користувача. Це значення також використовується в метатегах картки X: як ім’я автора записів користувача та як обліковий запис сайту в X, якщо сайт представляє цього користувача."
 
 #. translators: 1: the name of a setting, 2: the name of a target.
-#: src/abilities/application/archive-and-special-page-seo-settings-updater.php:143
+#: src/abilities/application/archive-and-special-page-seo-settings-updater.php:146
 msgid "The %1$s setting is not available for %2$s, so it was not saved."
 msgstr "Параметр %1$s недоступний для %2$s, тому його не було збережено."
 
@@ -426,15 +581,15 @@ msgid "The name of the organization the site represents. When empty, the site na
 msgstr "Назва організації, яку представляє сайт. Якщо значення порожнє, використовується назва сайту. Використовується лише тоді, коли company_or_person має значення \"company\"."
 
 #. translators: %s expands to the name of a setting.
-#: src/abilities/application/abstract-fields-updater.php:93
+#: src/abilities/application/abstract-fields-updater.php:134
 msgid "The %s setting could not be saved as provided, so its current value is returned."
 msgstr "Налаштування %s не вдалося зберегти із зазначеним значенням, тому повертається його поточне значення."
 
-#: src/abilities/application/abstract-fields-updater.php:62
+#: src/abilities/application/abstract-fields-updater.php:78
 msgid "No other settings were saved."
 msgstr "Інші налаштування не було збережено."
 
-#: src/abilities/application/abstract-fields-updater.php:62
+#: src/abilities/application/abstract-fields-updater.php:78
 msgid "The other settings were saved."
 msgstr "Інші налаштування збережено."
 
@@ -462,9 +617,9 @@ msgstr "Стан увімкнення є обов’язковим і повин
 #: admin/class-premium-upsell-admin-block.php:164
 #: src/presenters/admin/sidebar-presenter.php:86 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
-#: js/dist/block-editor.js:665 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/classic-editor.js:596
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/block-editor.js:671 js/dist/bulk-editor-page.js:2
+#: js/dist/classic-editor.js:2 js/dist/classic-editor.js:600
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Bulk AI-generated alt text for product images"
@@ -514,24 +669,16 @@ msgstr "Чи позначено публікацію, як ключовий вм
 msgid "The custom canonical URL for the post. Use null or an empty string to remove it and fall back to the default canonical."
 msgstr "Налаштований канонічний URL-адресу публікації. Щоб видалити його та використовувати канонічний URL-адресу за замовчуванням, вкажіть значення null або порожній рядок."
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:105
-msgid "The Schema.org article type stored for the post. Null means no override is set and the default for the post type applies."
-msgstr "Тип статті Schema.org, збережений для запису. Значення null означає, що спеціальне налаштування не встановлено та застосовується початкове значення для цього типу запису."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:101
-msgid "The Schema.org page type stored for the post. Null means no override is set and the default for the post type applies."
-msgstr "Тип сторінки Schema.org, збережений для запису. Значення null означає, що перевизначення не встановлено та застосовується початкове значення для цього типу запису."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:80
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:85
 msgid "The canonical URL as output on the front end: the custom value when set, otherwise the permalink of the post. Null when nothing is output."
 msgstr "Канонічна URL-адреса, що виводиться на фронтенді: це або власне значення (якщо воно задане), або постійне посилання (пермалінк) на запис. Повертає null, якщо нічого не виводиться."
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:76
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:81
 msgid "The custom canonical URL as stored for the post. Null when no custom value is set; the rendered companion field carries what is actually output."
 msgstr "Налаштований канонічний URL-адресу, який зберігається для запису. Має значення null, якщо налаштованого значення не вказано; у відображеному супутньому полі міститься те, що фактично виводиться."
 
 #. translators: %s expands to the name of the SEO field, e.g. "SEO title".
-#: src/abilities/user-interface/seo-data-output-schema.php:98
+#: src/abilities/user-interface/seo-data-output-schema.php:136
 msgid "The custom %s as stored, which may contain unexpanded snippet variables. Null when no custom value is set; the rendered companion field carries what is actually output."
 msgstr "Власне значення %s у тому вигляді, в якому воно збережено, яке може містити нерозгорнуті змінні фрагментів. Має значення null, якщо власне значення не задано; у відтвореному супутньому полі міститься те, що фактично виводиться."
 
@@ -545,37 +692,33 @@ msgstr "Масове редагування"
 msgid "Yoast SEO could not build the indexable for %1$s: %2$s"
 msgstr "Yoast SEO не зміг створити індексований елемент для %1$s: %2$s"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:109
-#: src/abilities/user-interface/seo-data-output-schema.php:80
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:128
+#: src/abilities/user-interface/seo-data-output-schema.php:118
 msgid "inclusive language analysis"
 msgstr "аналіз інклюзивної мови"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:108
-#: src/abilities/user-interface/seo-data-output-schema.php:79
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:127
+#: src/abilities/user-interface/seo-data-output-schema.php:117
 msgid "readability analysis"
 msgstr "аналіз читабельності"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:93
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:94
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:102
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:103
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:155
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:149
-#: src/abilities/user-interface/seo-data-output-schema.php:72
-#: src/abilities/user-interface/seo-data-output-schema.php:73
+#: src/abilities/user-interface/seo-data-output-schema.php:110
+#: src/abilities/user-interface/seo-data-output-schema.php:111
 msgid "Open Graph description"
 msgstr "Опис Open Graph"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:91
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:92
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:100
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:101
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:154
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:148
-#: src/abilities/user-interface/seo-data-output-schema.php:70
-#: src/abilities/user-interface/seo-data-output-schema.php:71
+#: src/abilities/user-interface/seo-data-output-schema.php:108
+#: src/abilities/user-interface/seo-data-output-schema.php:109
 msgid "Open Graph title"
 msgstr "Заголовок Open Graph"
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:85
-msgid "Whether search engines are told not to index this post. true means noindex (the post is excluded from search results); false means the post is forced to be indexed; null means no setting is stored and the post-type default applies."
-msgstr "Чи слід заборонити пошуковим системам індексувати цей запис. Значення «true» означає «noindex» (допис виключається з результатів пошуку); значення «false» означає, що запис обов’язково індексується; значення «null» означає, що налаштування не збережено та застосовується значення за замовчуванням для цього типу запису."
 
 #. translators: %s expands to the name of the analysis, e.g. "SEO analysis".
 #: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:31
@@ -596,7 +739,7 @@ msgstr "Тип сторінки Schema.org для запису. Повинен �
 
 #. translators: %s expands to the name of the SEO field, e.g. "SEO title".
 #: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:43
-#: src/abilities/user-interface/seo-data-output-schema.php:116
+#: src/abilities/user-interface/seo-data-output-schema.php:154
 msgid "The %s as output on the front end: the global default template applied when no custom value is set, with snippet variables expanded. Null when nothing is output."
 msgstr "Значення %s, що виводиться на інтерфейсі користувача: глобальний шаблон за замовчуванням, який застосовується, коли не вказано власного значення, із розгорнутими змінними-замінами. Має значення null, якщо нічого не виводиться."
 
@@ -604,43 +747,31 @@ msgstr "Значення %s, що виводиться на інтерфейсі
 msgid "The ID of the post to update."
 msgstr "ID запису, який потрібно оновити."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:107
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:113
 msgid "The page of title-search results to return, 1-based and defaulting to 1. Matches are ordered most recently modified first, so request a later page to reach older matches. An empty result means there are no further pages. Only applies to a title search."
 msgstr "Номер сторінки результатів пошуку за назвою, що має бути повернута; нумерація починається з 1, за замовчуванням — 1. Результати сортуються за датою останнього оновлення: найновіші відображаються першими, тому для перегляду старіших результатів слід запитувати наступну сторінку. Порожній результат означає, що подальших сторінок немає. Застосовується лише до пошуку за назвою."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:103
-msgid "Keywords to search for in post titles. Provide a comma-separated list to search for several titles at once; each value is matched as a whole phrase against the post title, and a post matching any value is returned. At most 10 phrases are used per request; any beyond the first 10 are ignored. Results are paginated to 10 entities per page; see the page parameter."
-msgstr "Ключові слова для пошуку в заголовках записів. Вкажіть список, розділений комами, щоб шукати за кількома заголовками одночасно; кожне значення порівнюється з заголовком записів, як цілісна фраза, і повертаються публікації, що відповідають будь-якому з цих значень. У кожному запиті використовується не більше 10 фраз; усі фрази, що виходять за межі перших 10, ігноруються. Результати розбиваються на сторінки по 10 записів на сторінку; див. параметр «page»."
-
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:122
-msgid "The permalink (URL) of the post to update."
-msgstr "Постійне посилання (URL) на запис для оновлення."
-
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:99
-msgid "The permalink (URL) of the post to retrieve."
-msgstr "Постійне посилання (URL) на запис, який потрібно отримати."
-
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:94
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:95
 msgid "The ID of the post to retrieve."
 msgstr "ID запису, який потрібно отримати."
 
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:72
-msgid "Update the SEO data for a single post. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated."
-msgstr "Оновити дані SEO для окремого запису. Вкажіть запис за ідентифікатором post_id або постійним посиланням (URL). Змінюються лише ті поля, які ви вкажете; якщо вказати порожнє значення, це поле буде очищено. Оновити можна лише ті записи, які поточний користувач має право редагувати."
+msgid "Update the SEO data for a single post of any post type. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated."
+msgstr "Оновіть SEO-дані для окремого запису будь-якого типу. Вкажіть запис за допомогою `post_id` або постійного посилання (URL). Змінюються лише ті поля, які ви передали; якщо передано порожнє значення, відповідне поле буде очищено. Оновлювати можна лише ті записи, які поточний користувач має право редагувати."
 
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:71
 msgid "Update Post SEO Data"
 msgstr "Оновлення даних SEO Запису"
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:59
-msgid "Get the SEO data for a post. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned."
-msgstr "Отримати дані SEO для публікації. Ідентифікуйте запис за post_id, постійним посиланням (URL) або ключовими словами у заголовку; заголовок може бути списком, розділеним комами, і функція повертає дані SEO для кожної записи, що відповідає будь-якому з цих значень, з сортуванням за датою останнього оновлення (спочатку відображаються найновіші записи; для перегляду старіших записів використовуйте параметр «page»). Необхідно вказати принаймні один ідентифікатор. Повертаються лише ті записи, які поточний користувач має право редагувати."
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:60
+msgid "Get the SEO data for a post of any post type. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned."
+msgstr "Отримайте дані SEO для запису будь-якого типу. Визначте запис за post_id, постійним посиланням (URL) або ключовими словами у заголовку; заголовок може бути списком, розділеним комами, і функція поверне дані SEO для кожного запису, що відповідає будь-якому з цих значень, з сортуванням за датою останнього оновлення (спочатку відображаються найновіші записи; для перегляду старіших записів використовуйте параметр «page»). Необхідно вказати принаймні один ідентифікатор. Повертаються лише ті записи, які поточний користувач має право редагувати."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:58
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:59
 msgid "Get Post SEO Data"
 msgstr "Отримати дані про SEO Записи"
 
-#: src/abilities/infrastructure/post-identifier-resolver.php:205
+#: src/abilities/infrastructure/post-identifier-resolver.php:211
 msgid "No post could be found for the given identifier."
 msgstr "Не вдалося знайти запис для вказаного ідентифікатора."
 
@@ -656,12 +787,12 @@ msgstr "Вкажіть post_id або постійне посилання для
 msgid "The post SEO data was saved but the indexable could not be rebuilt."
 msgstr "Запис дані SEO було збережено, але не вдалося відновити індекс."
 
-#: src/abilities/infrastructure/indexable-access-checker.php:45
+#: src/abilities/infrastructure/indexable-access-checker.php:50
 #: src/abilities/infrastructure/post-access-checker.php:47
 msgid "Sorry, you are not allowed to edit this post."
 msgstr "На жаль, вам не дозволено редагувати цей запис."
 
-#: src/myyoast-client/user-interface/myyoast-client-integration.php:76
+#: src/myyoast-client/user-interface/myyoast-client-integration.php:75
 msgid "Every 90 days"
 msgstr "Кожні 90 днів"
 
@@ -672,10 +803,6 @@ msgstr "Зрозуміла для людини мітка оцінки."
 #: src/abilities/user-interface/abilities/abstract-score-ability.php:203
 msgid "The score slug."
 msgstr "Частина посилання оцінки."
-
-#: src/abilities/user-interface/abilities/abstract-score-ability.php:198
-msgid "The post title."
-msgstr "Заголовок запису."
 
 #: src/abilities/user-interface/abilities/abstract-score-ability.php:140
 msgid "The number of recently modified posts to retrieve scores for. Defaults to 10."
@@ -709,13 +836,6 @@ msgstr "Ключова фраза для запису або нуль, якщо 
 msgid "Get SEO Scores"
 msgstr "Отримати оцінки SEO"
 
-#. translators: %1$s expands to <p>, %2$s expands to </p>, %3$s expands to <p>,
-#. %4$s expands to </p>, %5$s expands to <strong>, %6$s expands to </strong>,
-#. %7$s expands to <strong> and %8$s expands to </strong>.
-#: src/task-list/application/tasks/improve-default-meta-descriptions.php:111
-msgid "%1$sDefault meta descriptions don't always highlight what makes your page unique. Write your own to improve clarity and drive more clicks.%2$s%3$sShort on time? In %5$sYoast SEO Premium%6$s, use %7$sAI Generate%8$s to create tailored meta descriptions in seconds.%4$s"
-msgstr "%1$sСтандартні метаописи не завжди підкреслюють те, що робить вашу сторінку унікальною. Напишіть власні, щоб зробити її зрозумілішою та залучити більше кліків.%2$s%3$sНе вистачає часу? У %5$sYoast SEO Premium%6$s скористайтеся функцією %7$sAI Generate%8$s, щоб за лічені секунди створити індивідуальні метаописи.%4$s"
-
 #: src/task-list/domain/exceptions/complete-sample-page-task-exception.php:17
 msgid "Failed to delete the Sample Page."
 msgstr "Не вдалося видалити Приклад Сторінки."
@@ -729,7 +849,7 @@ msgid "Improve readability"
 msgstr "Поліпшити читабельність"
 
 #. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-default-meta-descriptions.php:108
+#: src/task-list/application/tasks/improve-default-meta-descriptions.php:112
 msgid "Improve default meta descriptions of your recent content: %1$s"
 msgstr "Покращіть стандартні метаописи ваших останніх публікацій: %1$s"
 
@@ -750,6 +870,11 @@ msgstr "%1$sУзгоджуючи свій контент із пошуковим
 msgid "Generic titles and descriptions make your results unclear in search. Templates ensure every %s has a clear, click-worthy snippet automatically. Go to Search appearance, choose your post type, and set default title and meta description patterns."
 msgstr "Загальні заголовки та описи роблять результати пошуку нечіткими. Шаблони гарантують, що кожен %s автоматично отримає чіткий фрагмент, який спонукає до натискання. Перейдіть у розділ «Вигляд у пошуку», виберіть тип публікації та встановіть шаблони заголовків і метаописів за замовчуванням."
 
+#. translators: %1$s expands to the post type label this task is about
+#: src/task-list/application/tasks/improve-content-seo.php:110
+msgid "Improve the SEO of your recent content: %1$s"
+msgstr "Покращіть SEO останнього контенту: %1$s"
+
 #. translators: %1$s expands to an opening p tag, %2$s and %4$s expand to a
 #. closing p tag, %3$s expands to an opening p tag and opening strong tag, %5$s
 #. expands to a closing strong tag, %6$s expands to an opening strong tag, %7$s
@@ -758,21 +883,16 @@ msgstr "Загальні заголовки та описи роблять ре�
 msgid "%1$sChecking your recent content's readability ensures it stays clear and easy to follow, improving your user experience. Follow the feedback to refine your sentence structure and word choice and maintain a high standard of engagement and comprehension.%2$s%3$sPro tip%5$s: Use %6$sAI Optimize%7$s to automatically simplify complex sentences and improve the flow of your writing.%4$s"
 msgstr "%1$sПеревірка читабельності вашого останнього контенту гарантує, що він є зрозумілими та легкими для сприйняття, що покращує користувацький досвід. Дотримуйтесь рекомендацій, щоб удосконалити структуру речень та вибір слів, а також підтримувати високий рівень зацікавленості та зрозумілості.%2$s%3$sПорада від профі%5$s: скористайтеся функцією %6$sAI Optimize%7$s, щоб автоматично спростити складні речення та поліпшити стиль письма.%4$s"
 
-#. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-content-seo.php:110
-msgid "Improve the SEO of your recent content: %1$s"
-msgstr "Покращіть SEO останнього контенту: %1$s"
-
-#. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-content-readability.php:109
-msgid "Improve the readability of your recent content: %1$s"
-msgstr "Покращіть читабельність ваших останніх публікацій: %1$s"
-
 #. translators: %1$s and %3$s expands to an opening p tag, %2$s and %5$s expand
 #. to a closing p tag and %4$s expands to Yoast
 #: src/task-list/application/tasks/create-new-content.php:111
 msgid "%1$sLong gaps without new content slow down your traffic growth. Publishing regularly gives search engines and visitors a reason to return.%2$s%3$sPlan a topic, write your post, and use the %4$s SEO and Readability Analyses to refine it before publishing.%5$s"
 msgstr "%1$sТривалі перерви без оновлення контенту уповільнюють зростання відвідуваності. Регулярні публікації дають пошуковим системам і відвідувачам привід повернутися.%2$s%3$sСплануйте тему, напишіть допис і скористайтеся %4$s аналізом SEO та читабельності, щоб доопрацювати його перед публікацією.%5$s"
+
+#. translators: %1$s expands to the post type label this task is about
+#: src/task-list/application/tasks/improve-content-readability.php:109
+msgid "Improve the readability of your recent content: %1$s"
+msgstr "Покращіть читабельність ваших останніх публікацій: %1$s"
 
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:57
 msgid "Your content is readable but could be clearer. Consider simplifying a few sentences to improve the overall flow."
@@ -886,7 +1006,7 @@ msgstr "Менше протиріч. Розумніша оптимізація."
 #: src/presenters/admin/sidebar-presenter.php:92 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Optimize pages for multiple keywords with guidance"
@@ -895,7 +1015,7 @@ msgstr "Оптимізуйте сторінки для декількох клю
 #: src/presenters/admin/sidebar-presenter.php:91 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Manage redirects with ease and without extra plugins"
@@ -904,7 +1024,7 @@ msgstr "З легкістю керуйте перенаправленнями б
 #: src/presenters/admin/sidebar-presenter.php:90 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Apply AI suggestions to improve content in 1 click"
@@ -913,7 +1033,7 @@ msgstr "Застосовуйте пропозиції ШІ для покраще
 #: src/presenters/admin/sidebar-presenter.php:89 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Create optimized SEO titles & meta descriptions in seconds"
@@ -922,7 +1042,7 @@ msgstr "Створюйте оптимізовані заголовки SEO та 
 #: src/presenters/admin/sidebar-presenter.php:85 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Create optimized SEO titles & meta descriptions with AI"
@@ -931,7 +1051,7 @@ msgstr "Створюйте оптимізовані заголовки SEO та 
 #: src/presenters/admin/sidebar-presenter.php:84 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Make sure search engines show the right version of your product page"
@@ -940,7 +1060,7 @@ msgstr "Переконайтеся, що пошукові системи від�
 #: src/presenters/admin/sidebar-presenter.php:83 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Add product details to help your listings stand out"
@@ -1019,7 +1139,7 @@ msgid "Your recent posts are using default %1$s, which can make them easy to ove
 msgstr "Ваші нещодавні дописи за замовчуванням викорстовують %1$s, через що їх легко пропустити в результатах пошуку.  Оновіть їх вручну або %2$sдізнайтеся, як %3$sYoast AI Generate%4$s може вдосконалити їх для вас.%5$s"
 
 #: src/alerts/application/default-seo-data/default-seo-data-alert.php:182
-#: js/dist/bulk-editor-page.js:8 js/dist/bulk-editor-page.js:24
+#: js/dist/bulk-editor-page.js:12 js/dist/bulk-editor-page.js:32
 msgid "SEO titles"
 msgstr "Заголовки SEO"
 
@@ -1045,7 +1165,7 @@ msgstr "Купуйте зараз із знижкою 30%"
 #. Link closing tag.
 #. translators: %1$s and %2$s are replaced by opening and closing <a> tags
 #: src/llms-txt/application/file/file-failure-notification-presenter.php:39
-#: js/dist/new-settings.js:40
+#: js/dist/new-settings.js:44
 msgid "An existing llms.txt file wasn't created by Yoast or has been edited manually. Yoast won't overwrite it. %1$sDelete it manually%2$s or turn off this feature."
 msgstr "Існуючий файл llms.txt не був створений Yoast або був відредагований вручну. Yoast не буде його перезаписувати. %1$sВидаліть його вручну%2$s або вимкніть цю функцію."
 
@@ -1093,7 +1213,7 @@ msgstr "Підвищіть видимість своїх продуктів, в�
 #: admin/class-premium-upsell-admin-block.php:159 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Access to friendly help when you need it, day or night"
@@ -1102,7 +1222,7 @@ msgstr "Доступ до дружньої допомоги, коли вона �
 #: admin/class-premium-upsell-admin-block.php:158 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Internal links and redirect management, easy"
@@ -1111,7 +1231,7 @@ msgstr "Просте керування внутрішніми посиланн�
 #: admin/class-premium-upsell-admin-block.php:157 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Easy Local SEO. Show up in Google Maps results"
@@ -1120,7 +1240,7 @@ msgstr "Просте локальне SEO. Відображайтеся в ре�
 #: admin/class-premium-upsell-admin-block.php:156 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Built to get found by search, AI, and real users"
@@ -1129,7 +1249,7 @@ msgstr "Створено для пошукових систем, штучног�
 #: admin/class-premium-upsell-admin-block.php:155 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Make your articles visible, be seen in Google News"
@@ -1138,7 +1258,7 @@ msgstr "Зробіть свої статті видимими, щоб їх мо�
 #: admin/class-premium-upsell-admin-block.php:154 js/dist/ai-consent.js:2
 #: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
 #: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/externals-components.js:105
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
 #: js/dist/general-page.js:5 js/dist/integrations-page.js:58
 #: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Generate SEO optimized metadata in seconds with AI"
@@ -1159,7 +1279,7 @@ msgid "Now includes:"
 msgstr "Тепер включає:"
 
 #: src/llms-txt/application/file/file-failure-notification-presenter.php:46
-#: js/dist/new-settings.js:40
+#: js/dist/new-settings.js:44
 msgid "You have activated the Yoast llms.txt feature, but we couldn't generate an llms.txt file. It looks like there aren't sufficient permissions on the web server's filesystem."
 msgstr "Ви активували функцію Yoast llms.txt, але ми не змогли створити файл llms.txt. Схоже, що у файловій системі веб-сервера недостатньо прав доступу."
 
@@ -1333,12 +1453,12 @@ msgstr "Інструкція"
 msgid "X username (without @)"
 msgstr "X Ім'я користувача (без @)"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:95
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:96
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:104
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:105
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:156
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:150
-#: src/abilities/user-interface/seo-data-output-schema.php:74
-#: src/abilities/user-interface/seo-data-output-schema.php:75
+#: src/abilities/user-interface/seo-data-output-schema.php:112
+#: src/abilities/user-interface/seo-data-output-schema.php:113
 #: js/dist/externals/socialMetadataForms.js:23
 msgid "X title"
 msgstr "Заголовок на X"
@@ -1372,20 +1492,20 @@ msgstr "Зараз інтерфейс %1$s недоступний в бета-в
 msgid "Compatibility issue: Yoast SEO is incompatible with the beta WooCommerce product editor."
 msgstr "Проблема сумісності: Yoast SEO несумісний з бета-версією редактора продуктів WooCommerce."
 
-#: admin/class-premium-upsell-admin-block.php:89 js/dist/block-editor.js:665
-#: js/dist/classic-editor.js:596 js/dist/general-page.js:8
+#: admin/class-premium-upsell-admin-block.php:89 js/dist/block-editor.js:670
+#: js/dist/classic-editor.js:599 js/dist/general-page.js:8
 #: js/dist/new-settings.js:8
 msgid "BLACK FRIDAY"
 msgstr "ЧОРНА П'ЯТНИЦЯ"
 
-#: admin/class-premium-upsell-admin-block.php:90 js/dist/block-editor.js:665
-#: js/dist/classic-editor.js:596 js/dist/general-page.js:8
+#: admin/class-premium-upsell-admin-block.php:90 js/dist/block-editor.js:671
+#: js/dist/classic-editor.js:600 js/dist/general-page.js:8
 #: js/dist/new-settings.js:8
 msgid "30% OFF"
 msgstr "Знижка 30%"
 
-#: admin/views/class-yoast-feature-toggles.php:202 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:202 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "AI title & description generator"
 msgstr "Генератор заголовків та описів ШІ"
 
@@ -1396,14 +1516,14 @@ msgstr "Використовуйте можливості Yoast AI для авт
 #. translators: %s expands to a unit of time (e.g. 1 day).
 #. translators: %1$s, %2$s and %3$s expand to units of time (e.g. 1 day).
 #: src/integrations/blocks/structured-data-blocks.php:178
-#: js/dist/how-to-block.js:6 js/dist/how-to-block.js:12
+#: js/dist/how-to-block.js:6 js/dist/how-to-block.js:14
 msgid "%1$s, %2$s and %3$s"
 msgstr "%1$s, %2$s і %3$s"
 
 #. translators: %s expands to a unit of time (e.g. 1 day).
 #. translators: %1$s and %2$s expand to units of time (e.g. 1 day).
 #: src/integrations/blocks/structured-data-blocks.php:172
-#: js/dist/how-to-block.js:5 js/dist/how-to-block.js:11
+#: js/dist/how-to-block.js:5 js/dist/how-to-block.js:13
 msgid "%1$s and %2$s"
 msgstr "%1$s і %2$s"
 
@@ -1442,7 +1562,7 @@ msgid "Support"
 msgstr "Підтримка"
 
 #: src/integrations/admin/crawl-settings-integration.php:163
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:269
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:273
 msgid "Prevent Google AdsBot from crawling"
 msgstr "Запобігти скануванню Google AdsBot"
 
@@ -1514,9 +1634,9 @@ msgid "Finish your %s"
 msgstr "Завершіть %s"
 
 #: inc/class-wpseo-rank.php:156 inc/class-wpseo-rank.php:245
-#: js/dist/block-editor.js:666 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals-components.js:463
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals-components.js:466
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Potentially non-inclusive"
 msgstr "Потенційно неінклюзивний"
@@ -1622,22 +1742,22 @@ msgstr[0] "Очищено %1$d запис."
 msgstr[1] "Очищено %1$d записи."
 msgstr[2] ""
 
-#: src/presenters/admin/sidebar-presenter.php:21 js/dist/block-editor.js:379
-#: js/dist/classic-editor.js:310 js/dist/editor-modules.js:190
-#: js/dist/externals-components.js:159 js/dist/general-page.js:5
+#: src/presenters/admin/sidebar-presenter.php:21 js/dist/block-editor.js:383
+#: js/dist/classic-editor.js:312 js/dist/editor-modules.js:190
+#: js/dist/externals-components.js:161 js/dist/general-page.js:5
 #: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "BLACK FRIDAY | 30% OFF"
 msgstr "ЧОРНА П'ЯТНИЦЯ | 30% ЗНИЖКА"
 
-#: admin/views/class-yoast-feature-toggles.php:206 js/dist/ai-generator.js:55
-#: js/dist/block-editor.js:69 js/dist/block-editor.js:722
-#: js/dist/block-editor.js:743 js/dist/bulk-editor-page.js:5
-#: js/dist/editor-modules.js:245 js/dist/externals-components.js:155
-#: js/dist/general-page.js:8 js/dist/general-page.js:21
+#: admin/views/class-yoast-feature-toggles.php:206 js/dist/ai-generator.js:56
+#: js/dist/block-editor.js:70 js/dist/block-editor.js:729
+#: js/dist/block-editor.js:758 js/dist/bulk-editor-page.js:7
+#: js/dist/editor-modules.js:248 js/dist/externals-components.js:156
+#: js/dist/general-page.js:10 js/dist/general-page.js:23
 #: js/dist/integrations-page.js:2 js/dist/integrations-page.js:52
-#: js/dist/integrations-page.js:58 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:71 js/dist/introductions.js:10
-#: js/dist/new-settings.js:53 js/dist/plans.js:3 js/dist/plans.js:7
+#: js/dist/integrations-page.js:60 js/dist/integrations-page.js:65
+#: js/dist/integrations-page.js:73 js/dist/introductions.js:10
+#: js/dist/new-settings.js:57 js/dist/plans.js:3 js/dist/plans.js:7
 msgid "Learn more"
 msgstr "Дізнатись більше"
 
@@ -1663,7 +1783,7 @@ msgid "%1$s attempted to load the class %2$s but it could not be found."
 msgstr "%1$s намагався завантажити клас %2$s, але не знайшов його."
 
 #: src/integrations/admin/crawl-settings-integration.php:189
-#: js/dist/new-settings.js:269
+#: js/dist/new-settings.js:273
 msgid "Remove unused resources"
 msgstr "Видалити невикористані ресурси"
 
@@ -1679,13 +1799,13 @@ msgstr "Заборонити пошуковим системам сканува�
 msgid "The inclusive language analysis offers suggestions to write more inclusive copy."
 msgstr "Інклюзивний мовний аналіз робить пропозиції щодо написання більш інклюзивної копії."
 
-#: admin/views/class-yoast-feature-toggles.php:87 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:87 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Inclusive language analysis"
 msgstr "Аналіз інклюзивної мови"
 
 #: admin/metabox/class-metabox-section-inclusive-language.php:30
-#: js/dist/externals-components.js:465
+#: js/dist/externals-components.js:468
 msgid "Inclusive language"
 msgstr "Інклюзивна мова"
 
@@ -1710,13 +1830,13 @@ msgid "Unlock with Premium!"
 msgstr "Розблокувати з Преміум!"
 
 #. translators: 1: Yoast SEO Premium
-#: src/integrations/admin/deactivated-premium-integration.php:99
+#: src/integrations/admin/deactivated-premium-integration.php:105
 msgid "Activate %1$s!"
 msgstr "Активуйте %1$s!"
 
 #. translators: 1: Yoast SEO Premium 2: Link start tag to activate premium, 3:
 #. Link closing tag.
-#: src/integrations/admin/deactivated-premium-integration.php:86
+#: src/integrations/admin/deactivated-premium-integration.php:92
 msgid "You've installed %1$s but it's not activated yet. %2$sActivate %1$s now!%3$s"
 msgstr "Ви встановили %1$s, але його ще не активовано. %2$s Активуйте %1$s зараз!%3$s"
 
@@ -1729,17 +1849,17 @@ msgid "Search cleanup settings"
 msgstr "Налаштування очищення пошуку"
 
 #: src/integrations/admin/crawl-settings-integration.php:155
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter searches with common spam patterns"
 msgstr "Фільтруйте пошук за типовими шаблонами спаму"
 
 #: src/integrations/admin/crawl-settings-integration.php:154
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter searches with emojis and other special characters"
 msgstr "Фільтруйте пошук за допомогою емодзі та інших спеціальних символів"
 
 #: src/integrations/admin/crawl-settings-integration.php:153
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter search terms"
 msgstr "Фільтрувати терміни пошуку"
 
@@ -1755,12 +1875,12 @@ msgstr "Параметри URL-адреси відстеження кампан�
 msgid "Find out how IndexNow can help your site."
 msgstr "Дізнайтеся як IndexNow може допомогти вашому сайту."
 
-#: admin/views/class-yoast-feature-toggles.php:194 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:194 js/dist/new-settings.js:532
 msgid "Automatically ping search engines like Bing and Yandex whenever you publish, update or delete a post."
 msgstr "Автоматично перевіряйте запит пошукових систем, таких як Bing і Yandex, коли ви публікуєте, оновлюєте чи видаляєте допис."
 
-#: admin/views/class-yoast-feature-toggles.php:191 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:191 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:532
 msgid "IndexNow"
 msgstr "IndexNow"
 
@@ -1838,7 +1958,7 @@ msgstr "Конфігурація SEO"
 
 #. translators: 1: Link start tag to the first-time configuration, 2: Link
 #. closing tag.
-#: src/integrations/admin/first-time-configuration-notice-integration.php:119
+#: src/integrations/admin/first-time-configuration-notice-integration.php:129
 msgid "We noticed that you haven't fully configured Yoast SEO yet. Optimize your SEO settings even further by using our improved %1$s First-time configuration%2$s."
 msgstr "Ми помітили, що ще не повністю налаштували Yoast SEO. Оптимізуйте налаштування SEO ще більше за допомогою вдосконаленого %1$s Першого налаштування%2$s."
 
@@ -1847,7 +1967,7 @@ msgid "Feed crawl settings"
 msgstr "Налаштування обходу стрічки"
 
 #: src/integrations/admin/crawl-settings-integration.php:143
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:269
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:273
 msgid "Pingback HTTP header"
 msgstr "Автоматичне сповіщення заголовка HTTP"
 
@@ -1872,7 +1992,7 @@ msgid "You should finish the %1$sfirst time configuration%2$s to make sure your 
 msgstr "Вам слід завершити %1$sперше налаштування%2$s, щоб переконатися, що дані SEO були оптимізовані й ви встановили основні налаштування Yoast SEO для свого сайту."
 
 #: src/integrations/admin/first-time-configuration-integration.php:128
-#: js/dist/general-page.js:59 js/dist/general-page.js:62
+#: js/dist/general-page.js:62 js/dist/general-page.js:66
 msgid "First-time configuration"
 msgstr "Перше налаштування"
 
@@ -1973,7 +2093,7 @@ msgstr "Запис у блозі"
 #. translators: 1: Yoast WooCommerce SEO
 #. translators: %s: Yoast WooCommerce SEO
 #: src/integrations/admin/workouts-integration.php:315
-#: js/dist/integrations-page.js:23 js/dist/new-settings.js:50
+#: js/dist/integrations-page.js:23 js/dist/new-settings.js:54
 msgid "Activate %s"
 msgstr "Активувати %s"
 
@@ -2029,7 +2149,7 @@ msgstr "Поновіть підписку %s"
 
 #. translators: 1: Link start tag to the first-time configuration, 2: Yoast
 #. SEO, 3: Link closing tag.
-#: src/integrations/admin/first-time-configuration-notice-integration.php:110
+#: src/integrations/admin/first-time-configuration-notice-integration.php:120
 msgid "Get started quickly with the %1$s%2$s First-time configuration%3$s and configure Yoast SEO with the optimal SEO settings for your site!"
 msgstr "Швидко розпочніть роботу з %1$sпершого налаштування %2$s%3$s та налаштуйте Yoast SEO з оптимальними для вашого сайту параметрами SEO!"
 
@@ -2143,8 +2263,8 @@ msgstr "Отримайте пропозиції внутрішніх посил�
 msgid "Find out how Insights can help you improve your content."
 msgstr "Дізнайтеся, як Інсайти можуть допомогти покращити ваш вміст."
 
-#: admin/views/class-yoast-feature-toggles.php:121 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:121 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Link suggestions"
 msgstr "Посилання пропозицій"
 
@@ -2152,9 +2272,9 @@ msgstr "Посилання пропозицій"
 msgid "Find relevant data about your content right in the Insights section in the Yoast SEO metabox. You’ll see what words you use most often and if they’re a match with your keywords! "
 msgstr "Знайдіть відповідні дані про ваш вміст у розділі Інсайти в метабоксі Yoast SEO. Ви побачите, які слова ви використовуєте найчастіше і чи збігаються вони з ключовими словами! "
 
-#: admin/views/class-yoast-feature-toggles.php:112 js/dist/block-editor.js:379
-#: js/dist/block-editor.js:682 js/dist/classic-editor.js:310
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:112 js/dist/block-editor.js:383
+#: js/dist/block-editor.js:688 js/dist/classic-editor.js:312
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:529
 msgid "Insights"
 msgstr "Статистика"
 
@@ -2227,9 +2347,9 @@ msgstr "Автоматичні оновлення вимкнені на осно
 
 #: src/presenters/admin/badge-presenter.php:80
 #: src/presenters/admin/badge-presenter.php:87
-#: js/dist/externals-components.js:465 js/dist/externals/componentsNew.js:563
-#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:71 js/dist/new-settings.js:590
+#: js/dist/externals-components.js:468 js/dist/externals/componentsNew.js:565
+#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:65
+#: js/dist/integrations-page.js:73 js/dist/new-settings.js:596
 msgid "New"
 msgstr "Нове"
 
@@ -2246,7 +2366,7 @@ msgstr "Таксономію не знайдено."
 msgid "The post could not be found."
 msgstr "Допис не знайдено."
 
-#: admin/class-yoast-form.php:1009 js/dist/general-page.js:55
+#: admin/class-yoast-form.php:1009 js/dist/general-page.js:58
 msgid "This feature has been disabled since subsites never send tracking data."
 msgstr "Цю можливість було вимкнено, оскільки підсайти ніколи не надсилають дані про стеження."
 
@@ -2260,7 +2380,7 @@ msgstr "Ми помітили, що ви встановили WPML. Щоб пе�
 msgid "Because of a change in your category base setting, some of your SEO data needs to be reprocessed."
 msgstr "У зв'язку із зміною налаштувань вашої основної категорії, деякі ваші дані SEO мають бути опрацьовано ще раз."
 
-#: admin/views/class-yoast-feature-toggles.php:185 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:185 js/dist/new-settings.js:532
 msgid "This adds an author byline and reading time estimate to the article’s snippet when shared on Slack."
 msgstr "Це додає авторський підпис і приблизний час читання до фрагмента статті, коли він публікується в Slack."
 
@@ -2325,17 +2445,17 @@ msgid "Learn more about the benefits of optimized SEO data."
 msgstr "Дізнайтеся більше про переваги оптимізованих даних SEO."
 
 #: src/presenters/admin/indexing-notification-presenter.php:59
-#: js/dist/general-page.js:45 js/dist/indexation.js:1
+#: js/dist/general-page.js:48 js/dist/indexation.js:1
 msgid "Start SEO data optimization"
 msgstr "Розпочати оптимізацію даних SEO"
-
-#: src/integrations/watchers/indexable-homeurl-watcher.php:97
-msgid "All permalinks were successfully reset"
-msgstr "Усі постійні посилання успішно скинуто"
 
 #: src/presenters/admin/indexing-list-item-presenter.php:40
 msgid "You can speed up your site and get insight into your internal linking structure by letting us perform a few optimizations to the way SEO data is stored. If you have a lot of content it might take a while, but trust us, it's worth it."
 msgstr "Ви можете пришвидшити роботу свого сайту та отримати уявлення про свою внутрішню структуру посилань, дозволивши нам виконати кілька оптимізацій способу зберігання даних SEO. Якщо у вас багато вмісту, це може зайняти деякий час, але повірте нам, воно того варте."
+
+#: src/integrations/watchers/indexable-homeurl-watcher.php:97
+msgid "All permalinks were successfully reset"
+msgstr "Усі постійні посилання успішно скинуто"
 
 #: src/presenters/admin/indexing-notification-presenter.php:96
 msgid "You can speed up your site and get insight into your internal linking structure by letting us perform a few optimizations to the way SEO data is stored."
@@ -2434,8 +2554,8 @@ msgstr "Сторінка оформлення замовлення"
 msgid "Search Results Page"
 msgstr "Сторінка результатів пошуку"
 
-#: src/config/schema-types.php:64 js/dist/block-editor.js:660
-#: js/dist/classic-editor.js:591
+#: src/config/schema-types.php:64 js/dist/block-editor.js:665
+#: js/dist/classic-editor.js:594
 msgid "Item Page"
 msgstr "Сторінка товару"
 
@@ -2468,8 +2588,8 @@ msgid "Profile Page"
 msgstr "Сторінка профілю"
 
 #: admin/views/class-yoast-feature-toggles.php:161
-#: admin/views/class-yoast-feature-toggles.php:162 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:523
+#: admin/views/class-yoast-feature-toggles.php:162 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:528
 msgid "Usage tracking"
 msgstr "Відстеження користування"
 
@@ -2711,10 +2831,10 @@ msgstr "Імпортувати налаштування з іншого сере
 msgid "We have both free and premium online courses to learn everything you need to know about SEO."
 msgstr "Ми пропонуємо як безкоштовні, так і преміум онлайн курси для вивчення всього, що необхідно знати про SEO."
 
-#: admin/metabox/class-metabox.php:383 js/dist/block-editor.js:707
-#: js/dist/new-settings.js:21 js/dist/new-settings.js:31
-#: js/dist/new-settings.js:35 js/dist/new-settings.js:40
-#: js/dist/new-settings.js:92 js/dist/new-settings.js:410
+#: admin/metabox/class-metabox.php:415 js/dist/block-editor.js:713
+#: js/dist/new-settings.js:22 js/dist/new-settings.js:32
+#: js/dist/new-settings.js:36 js/dist/new-settings.js:44
+#: js/dist/new-settings.js:96 js/dist/new-settings.js:415
 msgid "Schema"
 msgstr "Schema"
 
@@ -2794,7 +2914,7 @@ msgstr "Робота Google API для перевірки помилок при�
 
 #: src/integrations/admin/first-time-configuration-integration.php:480
 #: src/integrations/admin/first-time-configuration-integration.php:493
-#: js/dist/new-settings.js:540
+#: js/dist/new-settings.js:545
 msgid "Organization"
 msgstr "Організація"
 
@@ -2858,8 +2978,8 @@ msgstr "Вихідні внутрішні посилання"
 msgid "Received internal links"
 msgstr "Отримані внутрішні посилання"
 
-#: admin/class-meta-columns.php:132 js/dist/block-editor.js:158
-#: js/dist/classic-editor.js:89 js/dist/wincher-dashboard-widget.js:130
+#: admin/class-meta-columns.php:132 js/dist/block-editor.js:160
+#: js/dist/classic-editor.js:89 js/dist/wincher-dashboard-widget.js:131
 msgid "Keyphrase"
 msgstr "Ключова фраза"
 
@@ -2972,7 +3092,7 @@ msgstr "%s - необхідний аргумент для включення а�
 msgid "Focus keyphrase not set."
 msgstr "Фокусне ключове слово не встановлено."
 
-#: admin/class-yoast-form.php:1005 js/dist/general-page.js:55
+#: admin/class-yoast-form.php:1005 js/dist/general-page.js:58
 msgid "This feature has been disabled by the network admin."
 msgstr "Ця можливість відключена адміністратором мережі."
 
@@ -2980,8 +3100,8 @@ msgstr "Ця можливість відключена адміністрато�
 #. translators: %s expands to Yoast WooCommerce SEO.
 #. translators: WooCommerce SEO
 #: admin/class-premium-popup.php:81
-#: admin/watchers/class-slug-change-watcher.php:228 js/dist/block-editor.js:666
-#: js/dist/classic-editor.js:597 js/dist/externals-components.js:438
+#: admin/watchers/class-slug-change-watcher.php:228 js/dist/block-editor.js:672
+#: js/dist/classic-editor.js:601 js/dist/externals-components.js:441
 msgid "Get %s"
 msgstr "Отримайте %s"
 
@@ -3005,9 +3125,9 @@ msgstr[2] "Є нових сповіщень."
 #. translators: %d expands to the number of day/days.
 #. translators: %d expands to the number of days.
 #: src/integrations/blocks/structured-data-blocks.php:132
-#: js/dist/block-editor.js:137 js/dist/classic-editor.js:68
-#: js/dist/how-to-block.js:2 js/dist/how-to-block.js:8
-#: js/dist/wincher-dashboard-widget.js:72
+#: js/dist/block-editor.js:139 js/dist/classic-editor.js:68
+#: js/dist/how-to-block.js:2 js/dist/how-to-block.js:10
+#: js/dist/wincher-dashboard-widget.js:73
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d день"
@@ -3022,7 +3142,7 @@ msgstr "%1$s структуровані блоки даних"
 #. translators: %d expands to the number of hour/hours.
 #. translators: %d expands to the number of hours.
 #: src/integrations/blocks/structured-data-blocks.php:139
-#: js/dist/how-to-block.js:3 js/dist/how-to-block.js:9
+#: js/dist/how-to-block.js:3 js/dist/how-to-block.js:11
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d година"
@@ -3032,7 +3152,7 @@ msgstr[2] "%d годин"
 #. translators: %d expands to the number of minute/minutes.
 #. translators: %d expands to the number of minutes.
 #: src/integrations/blocks/structured-data-blocks.php:146
-#: js/dist/how-to-block.js:4 js/dist/how-to-block.js:10
+#: js/dist/how-to-block.js:4 js/dist/how-to-block.js:12
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d хвилина"
@@ -3045,7 +3165,7 @@ msgid "Create a How-to guide in an SEO-friendly way. You can only use one How-to
 msgstr "Створюйте ваші How-to керівництва в SEO-оптимізованому вигляді. Ви можете використати лише 1 блок How-to на допис."
 
 #: src/integrations/blocks/structured-data-blocks.php:197
-#: js/dist/how-to-block.js:1 js/dist/how-to-block.js:12
+#: js/dist/how-to-block.js:1 js/dist/how-to-block.js:14
 msgid "Time needed:"
 msgstr "Потрібний час:"
 
@@ -3134,7 +3254,7 @@ msgid "Parent title"
 msgstr "Назва предка"
 
 #: inc/class-wpseo-replace-vars.php:1475 js/dist/externals-redux.js:1
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:520
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:525
 msgid "Tagline"
 msgstr "Ключова фраза"
 
@@ -3239,7 +3359,7 @@ msgid "Excerpt"
 msgstr "Уривок"
 
 #: inc/class-wpseo-replace-vars.php:1487 js/dist/externals-redux.js:1
-#: js/dist/new-settings.js:31
+#: js/dist/new-settings.js:32
 msgid "Separator"
 msgstr "Роздільник"
 
@@ -3366,12 +3486,12 @@ msgstr "Довідка по: %s"
 
 #: admin/class-yoast-form.php:902 admin/class-yoast-form.php:942
 #: admin/views/class-yoast-feature-toggles.php:156
-#: js/dist/externals/componentsNew.js:532
+#: js/dist/externals/componentsNew.js:534
 msgid "Off"
 msgstr "Вимк."
 
 #: admin/class-yoast-form.php:901 admin/class-yoast-form.php:941
-#: js/dist/externals/componentsNew.js:532
+#: js/dist/externals/componentsNew.js:534
 msgid "On"
 msgstr "Увімк."
 
@@ -3412,7 +3532,7 @@ msgstr "Лічильник текстових посилань допомага�
 msgid "Learn how the SEO analysis can help you rank."
 msgstr "Дізнайтеся, як аналіз SEO може допомогти вам оцінити."
 
-#: admin/views/class-yoast-feature-toggles.php:81 js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:81 js/dist/new-settings.js:529
 msgid "The readability analysis offers suggestions to improve the structure and style of your text."
 msgstr "Аналіз читабельності пропонує пропозиції щодо вдосконалення структури та стилю вашого тексту."
 
@@ -3432,11 +3552,11 @@ msgid "%s integration"
 msgstr "%s інтеграція"
 
 #: admin/views/class-yoast-feature-toggles.php:71
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:107
-#: src/abilities/user-interface/seo-data-output-schema.php:78
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:126
+#: src/abilities/user-interface/seo-data-output-schema.php:116
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:64
-#: js/dist/externals-components.js:445 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:448 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "SEO analysis"
 msgstr "SEO аналіз"
 
@@ -3526,37 +3646,40 @@ msgstr "Старий майстер конфігурації"
 #: src/integrations/admin/workouts-integration.php:245
 #: src/presenters/admin/help-link-presenter.php:76
 #: src/presenters/admin/sidebar-presenter.php:159 js/dist/academy.js:12
-#: js/dist/ai-consent.js:2 js/dist/ai-generator.js:2 js/dist/ai-generator.js:55
-#: js/dist/ai-generator.js:67 js/dist/ai-generator.js:282
-#: js/dist/block-editor.js:19 js/dist/block-editor.js:69
-#: js/dist/block-editor.js:667 js/dist/block-editor.js:668
-#: js/dist/block-editor.js:722 js/dist/block-editor.js:727
-#: js/dist/block-editor.js:739 js/dist/bulk-editor-page.js:2
-#: js/dist/bulk-editor-page.js:5 js/dist/bulk-editor-page.js:6
-#: js/dist/bulk-editor-page.js:15 js/dist/bulk-editor-page.js:22
-#: js/dist/bulk-editor-page.js:23 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/editor-modules.js:245
-#: js/dist/editor-modules.js:260 js/dist/editor-modules.js:475
-#: js/dist/externals-components.js:100 js/dist/externals-components.js:104
-#: js/dist/externals-components.js:105 js/dist/externals-components.js:155
-#: js/dist/externals-components.js:203 js/dist/externals-components.js:418
-#: js/dist/externals/componentsNew.js:675 js/dist/externals/helpers.js:11
-#: js/dist/externals/relatedKeyphraseSuggestions.js:3
-#: js/dist/externals/relatedKeyphraseSuggestions.js:7 js/dist/general-page.js:4
-#: js/dist/general-page.js:5 js/dist/general-page.js:8
-#: js/dist/general-page.js:22 js/dist/general-page.js:59
-#: js/dist/installation-success.js:5 js/dist/integrations-page.js:2
-#: js/dist/integrations-page.js:3 js/dist/integrations-page.js:5
-#: js/dist/integrations-page.js:25 js/dist/integrations-page.js:53
-#: js/dist/integrations-page.js:58 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:64 js/dist/integrations-page.js:65
-#: js/dist/integrations-page.js:71 js/dist/integrations-page.js:72
-#: js/dist/integrations-page.js:73 js/dist/introductions.js:5
-#: js/dist/introductions.js:10 js/dist/introductions.js:11
-#: js/dist/new-settings.js:4 js/dist/new-settings.js:5
-#: js/dist/new-settings.js:8 js/dist/plans.js:2 js/dist/redirects.js:2
-#: js/dist/redirects.js:7 js/dist/support.js:4 js/dist/support.js:5
-#: js/dist/support.js:7
+#: js/dist/ai-consent.js:2 js/dist/ai-generator.js:2 js/dist/ai-generator.js:56
+#: js/dist/ai-generator.js:57 js/dist/ai-generator.js:69
+#: js/dist/ai-generator.js:284 js/dist/block-editor.js:19
+#: js/dist/block-editor.js:70 js/dist/block-editor.js:71
+#: js/dist/block-editor.js:673 js/dist/block-editor.js:674
+#: js/dist/block-editor.js:729 js/dist/block-editor.js:736
+#: js/dist/block-editor.js:748 js/dist/bulk-editor-page.js:2
+#: js/dist/bulk-editor-page.js:7 js/dist/bulk-editor-page.js:9
+#: js/dist/bulk-editor-page.js:20 js/dist/bulk-editor-page.js:29
+#: js/dist/bulk-editor-page.js:31 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/editor-modules.js:248
+#: js/dist/editor-modules.js:249 js/dist/editor-modules.js:264
+#: js/dist/editor-modules.js:479 js/dist/externals-components.js:100
+#: js/dist/externals-components.js:104 js/dist/externals-components.js:105
+#: js/dist/externals-components.js:156 js/dist/externals-components.js:157
+#: js/dist/externals-components.js:206 js/dist/externals-components.js:421
+#: js/dist/externals/componentsNew.js:678 js/dist/externals/helpers.js:11
+#: js/dist/externals/relatedKeyphraseSuggestions.js:5
+#: js/dist/externals/relatedKeyphraseSuggestions.js:10
+#: js/dist/externals/relatedKeyphraseSuggestions.js:11
+#: js/dist/general-page.js:4 js/dist/general-page.js:5
+#: js/dist/general-page.js:8 js/dist/general-page.js:24
+#: js/dist/general-page.js:62 js/dist/installation-success.js:5
+#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:3
+#: js/dist/integrations-page.js:5 js/dist/integrations-page.js:25
+#: js/dist/integrations-page.js:53 js/dist/integrations-page.js:58
+#: js/dist/integrations-page.js:65 js/dist/integrations-page.js:66
+#: js/dist/integrations-page.js:67 js/dist/integrations-page.js:73
+#: js/dist/integrations-page.js:74 js/dist/integrations-page.js:75
+#: js/dist/introductions.js:5 js/dist/introductions.js:10
+#: js/dist/introductions.js:11 js/dist/new-settings.js:4
+#: js/dist/new-settings.js:5 js/dist/new-settings.js:8 js/dist/plans.js:2
+#: js/dist/redirects.js:2 js/dist/redirects.js:7 js/dist/support.js:4
+#: js/dist/support.js:5 js/dist/support.js:7
 msgid "(Opens in a new browser tab)"
 msgstr "(Відкриється в новій вкладці браузера)"
 
@@ -3609,8 +3732,8 @@ msgstr "Читабельність: %s"
 msgid "Request method %1$s is not valid."
 msgstr "Запит методу %1$s недійсний."
 
-#: admin/views/class-yoast-feature-toggles.php:104 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:104 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Text link counter"
 msgstr "Лічильник текстових посилань"
 
@@ -3627,14 +3750,14 @@ msgstr "Оцінка читабельності"
 
 #: admin/filters/class-cornerstone-filter.php:87
 #: admin/views/class-yoast-feature-toggles.php:96
-#: js/dist/externals-components.js:99 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:99 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Cornerstone content"
 msgstr "Ключовий вміст"
 
 #: admin/class-yoast-form.php:149 admin/class-yoast-form.php:154
-#: js/dist/bulk-editor-page.js:23 js/dist/general-page.js:45
-#: js/dist/new-settings.js:9
+#: js/dist/bulk-editor-page.js:31 js/dist/general-page.js:48
+#: js/dist/new-settings.js:10
 msgid "Save changes"
 msgstr "Зберегти зміни"
 
@@ -3662,11 +3785,11 @@ msgstr "Розгорніть, щоб побачити вміст таблиці.
 msgid "Save all"
 msgstr "Зберегти все"
 
-#: admin/class-bulk-editor-list-table.php:926 js/dist/bulk-editor-page.js:20
+#: admin/class-bulk-editor-list-table.php:926 js/dist/bulk-editor-page.js:25
 msgid "Save"
 msgstr "Зберегти"
 
-#: admin/views/partial-notifications-warnings.php:22 js/dist/general-page.js:29
+#: admin/views/partial-notifications-warnings.php:22 js/dist/general-page.js:32
 msgid "No new notifications."
 msgstr "Немає нових сповіщень."
 
@@ -3675,7 +3798,7 @@ msgstr "Немає нових сповіщень."
 msgid "%1$s, Author at %2$s"
 msgstr "%1$s, автор у %2$s"
 
-#: inc/class-wpseo-replace-vars.php:1518 js/dist/general-page.js:46
+#: inc/class-wpseo-replace-vars.php:1518 js/dist/general-page.js:49
 msgid "Name"
 msgstr "Ім'я"
 
@@ -3724,8 +3847,8 @@ msgstr "До речі, ви знали, що у нас також є %1$sPremium
 msgid "The %1$s admin bar menu contains useful links to third-party tools for analyzing pages and makes it easy to see if you have new notifications."
 msgstr "Меню адміністрування панелі керування %1$s містить корисні посилання на сторонні інструменти для аналізу сторінок та полегшує перевірку наявності нових сповіщень."
 
-#: admin/views/class-yoast-feature-toggles.php:143 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:527 js/dist/new-settings.js:530
+#: admin/views/class-yoast-feature-toggles.php:143 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:532 js/dist/new-settings.js:535
 msgid "Admin bar menu"
 msgstr "Меню в панелі адміністратора"
 
@@ -3733,21 +3856,23 @@ msgstr "Меню в панелі адміністратора"
 msgid "Features"
 msgstr "Можливості"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:69
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:70
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:74
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:75
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:124
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:134
-#: src/abilities/user-interface/seo-data-output-schema.php:64
-#: src/abilities/user-interface/seo-data-output-schema.php:65
-#: js/dist/bulk-editor-page.js:24
+#: src/abilities/user-interface/seo-data-output-schema.php:76
+#: src/abilities/user-interface/seo-data-output-schema.php:77
+#: src/abilities/user-interface/seo-data-output-schema.php:102
+#: src/abilities/user-interface/seo-data-output-schema.php:103
+#: js/dist/bulk-editor-page.js:32
 #: js/dist/externals/replacementVariableEditor.js:71
-#: js/dist/externals/searchMetadataPreviews.js:102 js/dist/new-settings.js:18
-#: js/dist/new-settings.js:24 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:31 js/dist/new-settings.js:35
-#: js/dist/new-settings.js:88 js/dist/new-settings.js:108
-#: js/dist/new-settings.js:157 js/dist/new-settings.js:204
-#: js/dist/new-settings.js:310 js/dist/new-settings.js:337
-#: js/dist/new-settings.js:352 js/dist/new-settings.js:410
+#: js/dist/externals/searchMetadataPreviews.js:102 js/dist/new-settings.js:19
+#: js/dist/new-settings.js:25 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:32 js/dist/new-settings.js:36
+#: js/dist/new-settings.js:92 js/dist/new-settings.js:112
+#: js/dist/new-settings.js:161 js/dist/new-settings.js:208
+#: js/dist/new-settings.js:314 js/dist/new-settings.js:341
+#: js/dist/new-settings.js:356 js/dist/new-settings.js:415
 msgid "SEO title"
 msgstr "SEO-заголовок"
 
@@ -3821,7 +3946,7 @@ msgid "Disable SEO analysis"
 msgstr "Вимкнути аналіз SEO"
 
 #: admin/views/partial-notifications-warnings.php:20
-#: inc/class-wpseo-admin-bar-menu.php:396 js/dist/general-page.js:29
+#: inc/class-wpseo-admin-bar-menu.php:396 js/dist/general-page.js:32
 msgid "Notifications"
 msgstr "Сповіщення"
 
@@ -3831,7 +3956,7 @@ msgstr "Видаляє вкладку ключових слів з метабл�
 
 #. translators: Hidden accessibility text; %s: number of notifications.
 #: admin/menu/class-admin-menu.php:118 inc/class-wpseo-admin-bar-menu.php:937
-#: js/dist/general-page.js:63
+#: js/dist/general-page.js:67
 msgid "%s notification"
 msgid_plural "%s notifications"
 msgstr[0] "%s повідомлення"
@@ -3848,22 +3973,23 @@ msgstr "Зробити основним"
 msgid "Readability"
 msgstr "Читабельність"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:217
 #: inc/class-wpseo-rank.php:140 inc/class-wpseo-rank.php:176
 #: inc/class-wpseo-rank.php:208 inc/class-wpseo-rank.php:240
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:52
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:52
-#: js/dist/block-editor.js:666 js/dist/bulk-editor-page.js:8
-#: js/dist/editor-modules.js:194 js/dist/editor-modules.js:477
-#: js/dist/externals-components.js:163 js/dist/externals/analysis.js:481
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/bulk-editor-page.js:12
+#: js/dist/editor-modules.js:195 js/dist/editor-modules.js:481
+#: js/dist/externals-components.js:166 js/dist/externals/analysis.js:483
+#: js/dist/externals/analysis.js:484 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Needs improvement"
 msgstr "Можна краще"
 
 #: admin/views/class-yoast-feature-toggles.php:79
-#: js/dist/externals-components.js:437 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:440 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Readability analysis"
 msgstr "Аналіз читабельності"
 
@@ -3893,27 +4019,27 @@ msgstr "Мета опис не вказано."
 
 #: inc/class-wpseo-rank.php:138
 #: src/abilities/application/score-retriever.php:140
-#: js/dist/block-editor.js:666 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Not available"
 msgstr "Недоступно"
 
-#: admin/views/partial-notifications-errors.php:21 js/dist/general-page.js:29
+#: admin/views/partial-notifications-errors.php:21 js/dist/general-page.js:32
 msgid "We have detected the following issues that affect the SEO of your site."
 msgstr "Ми виявили такі проблеми, що впливають на SEO вашого сайту."
 
-#: admin/views/partial-notifications-errors.php:22 js/dist/general-page.js:29
+#: admin/views/partial-notifications-errors.php:22 js/dist/general-page.js:32
 msgid "Good job! We could detect no serious SEO problems."
 msgstr "Гарна робота! Ми не змогли виявити жодних серйозних SEO проблем."
 
 #: admin/views/partial-notifications-errors.php:20
-#: js/dist/editor-modules.js:194 js/dist/externals-components.js:163
-#: js/dist/externals/analysisReport.js:38 js/dist/general-page.js:29
+#: js/dist/editor-modules.js:195 js/dist/externals-components.js:166
+#: js/dist/externals/analysisReport.js:38 js/dist/general-page.js:32
 msgid "Problems"
 msgstr "Проблеми"
 
-#: admin/menu/class-admin-menu.php:56 js/dist/general-page.js:62
+#: admin/menu/class-admin-menu.php:56 js/dist/general-page.js:66
 msgid "Dashboard"
 msgstr "Майстерня"
 
@@ -3945,7 +4071,7 @@ msgid "Redirects"
 msgstr "Перенаправлення"
 
 #: src/integrations/admin/crawl-settings-integration.php:242
-#: js/dist/externals/relatedKeyphraseSuggestions.js:1
+#: js/dist/externals/relatedKeyphraseSuggestions.js:2
 msgid "Remove"
 msgstr "Видалити"
 
@@ -3974,7 +4100,7 @@ msgstr "Зробити %1$s основним %2$s"
 
 #: admin/pages/network.php:20 admin/views/tabs/network/integrations.php:22
 #: src/integrations/admin/integrations-page.php:156
-#: js/dist/integrations-page.js:79
+#: js/dist/integrations-page.js:81
 msgid "Integrations"
 msgstr "Інтеграції"
 
@@ -3983,9 +4109,10 @@ msgstr "Інтеграції"
 msgid "Enabled"
 msgstr "Увімкнено"
 
+#. translators: Hidden accessibility text.
 #: src/integrations/admin/crawl-settings-integration.php:194
 #: src/presenters/admin/light-switch-presenter.php:120
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/externals/dashboardFrontend.js:5
 msgid "Disabled"
 msgstr "Вимкнено"
 
@@ -4002,7 +4129,7 @@ msgstr "Не індексувати"
 #: admin/taxonomy/class-taxonomy-columns.php:87
 #: admin/taxonomy/class-taxonomy-columns.php:88
 #: inc/class-wpseo-admin-bar-menu.php:240
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/externals/dashboardFrontend.js:5
 msgid "SEO score"
 msgstr "Оцінка SEO"
 
@@ -4016,14 +4143,15 @@ msgstr "Перше SEO-рішення для WordPress, що є справжні
 msgid "Team Yoast"
 msgstr "Команда Yoast"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:227
 #: inc/class-wpseo-rank.php:142 inc/class-wpseo-rank.php:186
 #: inc/class-wpseo-rank.php:218 inc/class-wpseo-rank.php:250
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:50
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:50
-#: js/dist/block-editor.js:666 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals/analysis.js:481 js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals/analysis.js:488 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Good"
 msgstr "Добре"
@@ -4100,7 +4228,7 @@ msgstr "Налаштування блогу за умовчанням має м�
 
 #. Plugin Name of the plugin
 #: wp-seo.php admin/capabilities/class-capability-manager-integration.php:74
-#: src/presenters/meta-description-presenter.php:36 js/dist/block-editor.js:743
+#: src/presenters/meta-description-presenter.php:36 js/dist/block-editor.js:758
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -4124,7 +4252,7 @@ msgstr "Налагоджувач Facebook"
 
 #: admin/pages/tools.php:42
 #: src/bulk-editor/user-interface/bulk-editor-integration.php:269
-#: js/dist/bulk-editor-page.js:25
+#: js/dist/bulk-editor-page.js:33
 msgid "Bulk editor"
 msgstr "Груповий редактор"
 
@@ -4460,8 +4588,8 @@ msgstr "Ранг краще локально та на Картах Google, не
 msgid "Are you in Google News? Increase your traffic from Google News by optimizing for it!"
 msgstr "Ви в Новинах Google? Збільште трафік з Новин Google, оптимізуючи його!"
 
-#: inc/class-wpseo-replace-vars.php:1471 js/dist/block-editor.js:723
-#: js/dist/block-editor.js:724 js/dist/bulk-editor-page.js:20
+#: inc/class-wpseo-replace-vars.php:1471 js/dist/block-editor.js:730
+#: js/dist/block-editor.js:732 js/dist/bulk-editor-page.js:26
 #: js/dist/externals-redux.js:1
 msgid "Title"
 msgstr "Заголовок"
@@ -4488,7 +4616,7 @@ msgid "Optimize your videos to show them off in search results and get more clic
 msgstr "Оптимізуйте свої відео, щоб показати їх у результатах пошуку і отримати більше кліків!"
 
 #: src/integrations/admin/first-time-configuration-integration.php:485
-#: js/dist/new-settings.js:540
+#: js/dist/new-settings.js:545
 msgid "Person"
 msgstr "Приватна особа"
 
@@ -4521,14 +4649,15 @@ msgstr "%1$s і %2$s одночасно генерують XML мапи сайт
 msgid "Deactivate %s"
 msgstr "Деактивувати %s"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:222
 #: inc/class-wpseo-rank.php:141 inc/class-wpseo-rank.php:181
 #: inc/class-wpseo-rank.php:213
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:51
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:51
-#: js/dist/block-editor.js:666 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals/analysis.js:481 js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals/analysis.js:486 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "OK"
 msgstr "OK"
@@ -4549,24 +4678,24 @@ msgstr "Як %1$s, так і %2$s створюють вихідні дані Ope
 msgid "%s Posts Overview"
 msgstr "Огляд публікацій %s"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:97
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:98
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:106
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:107
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:157
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:151
-#: src/abilities/user-interface/seo-data-output-schema.php:76
-#: src/abilities/user-interface/seo-data-output-schema.php:77
+#: src/abilities/user-interface/seo-data-output-schema.php:114
+#: src/abilities/user-interface/seo-data-output-schema.php:115
 #: js/dist/externals/socialMetadataForms.js:23
 msgid "X description"
 msgstr "Опис Х"
 
 #: admin/class-admin.php:212 src/integrations/settings-integration.php:382
-#: src/presenters/meta-description-presenter.php:37 js/dist/how-to-block.js:7
+#: src/presenters/meta-description-presenter.php:37 js/dist/how-to-block.js:9
 msgid "Settings"
 msgstr "Налаштування"
 
-#: admin/class-bulk-editor-list-table.php:849 js/dist/bulk-editor-page.js:20
-#: js/dist/bulk-editor-page.js:22 js/dist/externals/dashboardFrontend.js:4
-#: js/dist/general-page.js:44 js/dist/general-page.js:59
+#: admin/class-bulk-editor-list-table.php:849 js/dist/bulk-editor-page.js:25
+#: js/dist/bulk-editor-page.js:28 js/dist/externals/dashboardFrontend.js:5
+#: js/dist/general-page.js:47 js/dist/general-page.js:62
 msgid "Edit"
 msgstr "Редагувати"
 
@@ -4604,7 +4733,7 @@ msgstr "Ви не можете редагувати %s, бо це не ваше.
 msgid "%1$s detected you are using version %2$s of %3$s, please update to the latest version to prevent compatibility issues."
 msgstr "%1$s визначено використання версії %2$s з %3$s. Будь ласка, оновіть до останньої версії, щоб запобігти проблем зі сумісністю."
 
-#: admin/metabox/class-metabox.php:366
+#: admin/metabox/class-metabox.php:398
 #: admin/taxonomy/class-taxonomy-metabox.php:141
 #: inc/class-wpseo-admin-bar-menu.php:790
 #: src/services/health-check/report-builder.php:168
@@ -4619,7 +4748,7 @@ msgstr "Редагувати файли"
 msgid "Posts"
 msgstr "Записи"
 
-#: admin/menu/class-admin-menu.php:96 js/dist/new-settings.js:530
+#: admin/menu/class-admin-menu.php:96 js/dist/new-settings.js:535
 msgid "Tools"
 msgstr "Інструменти"
 
@@ -4694,8 +4823,8 @@ msgstr "Просто ще один сайт на WordPress"
 msgid "You have used HTML in your value which is not allowed."
 msgstr "У цьому полі не можна використовувати HTML-теги."
 
-#: admin/metabox/class-metabox.php:391
-#: admin/taxonomy/class-taxonomy-metabox.php:159 js/dist/new-settings.js:35
+#: admin/metabox/class-metabox.php:423
+#: admin/taxonomy/class-taxonomy-metabox.php:159 js/dist/new-settings.js:36
 msgid "Social"
 msgstr "Соціальні мережі"
 
@@ -4711,24 +4840,26 @@ msgstr "Заголовок сторінки WP"
 msgid "Post Status"
 msgstr "Статус запису"
 
-#: admin/views/class-yoast-feature-toggles.php:132 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:132 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529 js/dist/new-settings.js:532
 msgid "XML sitemaps"
 msgstr "XML Карта сайту"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:71
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:72
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:76
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:77
 #: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:125
 #: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:135
-#: src/abilities/user-interface/seo-data-output-schema.php:66
-#: src/abilities/user-interface/seo-data-output-schema.php:67
-#: js/dist/new-settings.js:28
+#: src/abilities/user-interface/seo-data-output-schema.php:78
+#: src/abilities/user-interface/seo-data-output-schema.php:79
+#: src/abilities/user-interface/seo-data-output-schema.php:104
+#: src/abilities/user-interface/seo-data-output-schema.php:105
+#: js/dist/new-settings.js:29
 msgid "meta description"
 msgstr "мета-опис"
 
 #: admin/menu/class-network-admin-menu.php:56 admin/pages/network.php:18
 #: src/general/user-interface/general-page-integration.php:213
-#: js/dist/new-settings.js:590
+#: js/dist/new-settings.js:596
 msgid "General"
 msgstr "Загальне"
 
@@ -4736,7 +4867,7 @@ msgstr "Загальне"
 msgid "Search Console"
 msgstr "Search Console"
 
-#: admin/class-admin.php:217 js/dist/externals-components.js:465
+#: admin/class-admin.php:217 js/dist/externals-components.js:468
 msgid "FAQ"
 msgstr "FAQ"
 
@@ -4744,9 +4875,9 @@ msgstr "FAQ"
 msgid "Preview"
 msgstr "Попередній перегляд"
 
-#: admin/class-bulk-editor-list-table.php:871 js/dist/block-editor.js:137
-#: js/dist/classic-editor.js:68 js/dist/externals/dashboardFrontend.js:5
-#: js/dist/wincher-dashboard-widget.js:125
+#: admin/class-bulk-editor-list-table.php:871 js/dist/block-editor.js:139
+#: js/dist/classic-editor.js:68 js/dist/externals/dashboardFrontend.js:7
+#: js/dist/wincher-dashboard-widget.js:126
 msgid "View"
 msgstr "Дивитися"
 
@@ -4755,7 +4886,7 @@ msgid "SEO Title"
 msgstr "SEO-заголовок"
 
 #: admin/class-yoast-network-admin.php:43 src/config/schema-types.php:163
-#: src/integrations/settings-integration.php:647 js/dist/new-settings.js:9
-#: js/dist/new-settings.js:592
+#: src/integrations/settings-integration.php:647 js/dist/new-settings.js:10
+#: js/dist/new-settings.js:599
 msgid "None"
 msgstr "Немає"
