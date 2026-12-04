@@ -5,6 +5,40 @@ WordPress.org-formatted history lives in [`readme.txt`](readme.txt); this file m
 recent releases in [Keep a Changelog](https://keepachangelog.com/) style and follows
 [Semantic Versioning](https://semver.org/).
 
+## [2.9.2] - 2026-12-01
+
+### Fixed
+- **Roles ticked in *Who can reorder* got "Permission denied" on every drag** (forum report by northernbear). A drag sends every row on the list page, and since 2.8.3 each row had to pass `edit_post`. Contributors cannot edit published posts or other people's posts, and Authors cannot edit other people's posts, so a ticked Contributor or Author was refused on any page holding such a row, which is every page of the All view. A ticked role is now itself the permission to reorder: for those users a post passes when they hold the type's `cap->edit_posts`, its status is one the list shows (`order_post_statuses()`), and, for a private status, they pass `read_post`. That is the set of rows the type's All list shows them (`user_may_reorder_listed_post()`). With no role ticked, the strict per-row `edit_post` rule is unchanged. The Order column's input and `scpo_set_position` follow the same rule.
+
+### Security
+- Changing a parent by dragging still requires `edit_post` on the moved item, because it changes the item's URL. The check now lives in `apply_post_parent_moves()` itself instead of relying on the caller's row check. Other users' private posts, trashed posts, and post types whose list a role cannot open stay refused.
+
+### Changed
+- The *Who can reorder* description says that a ticked role can reorder items it cannot edit.
+
+### Tests
+- 13 regression checks cover the ticked and unticked cases, private and trashed posts, a type the role cannot open, the Order column, and parent changes. Five of them fail on 2.9.1.
+
+## [2.9.1] - 2026-11-26
+
+### Changed
+- The *Parent / child* setting's description now states that moving a published page under another page changes its URL and that WordPress does not redirect the old one (core keeps `_wp_old_slug` redirects for non-hierarchical types only). Found while testing 2.9.0: the old address of a nested page returns 404, while a nested category's old archive URL keeps working.
+- Plugin Check reports no errors. `finish_order_transaction()` issues `COMMIT`/`ROLLBACK` as literal statements; the internal savepoint name and the posts/terms table and column identifiers carry a documented `phpcs:ignore`; the order-column output casts its `%d` values. No SQL sent to the database changed.
+
+### Tests
+- The suites no longer assume the original dev site (see #159) and cover parent dragging: 22 regression and 24 Chrome checks. They pass on WordPress 6.2/PHP 7.4 through 7.2/PHP 8.6, on MariaDB 11 and MySQL 8.4, with a Redis object cache, with WooCommerce, and on a multisite subsite as a site admin.
+
+## [2.9.0] - 2026-11-26
+
+### Added
+- **Change the parent by dragging** (#156, #58, props @jgramp). On hierarchical post types and taxonomies the SortableJS engine now lets a row be dragged sideways to nest it (one level per 28 px) or move it back out. While dragging, the row's `level-N` class and "— " dashes preview the result, on both the placeholder and the floating row. `parentChain()` offers only the parents that keep the flat, depth-first list a valid tree (the row above or one of its ancestors, never above the next row's own parent), and with no sideways travel a row keeps its parent whenever that is still possible, so ordinary reordering never re-parents anything by accident. The row's subtree moves with it. Keyboard: Right / Left Arrow while a row is grabbed (`nest()`), mirrored in RTL, announced through the live region; Escape restores the level too.
+- The new parent is sent with the order as `parents[<id>]=<parent id|0>` (pending moves are kept until a save is confirmed, so a failed or overlapping request never loses one). Server side `parse_parent_moves()` requires the moved rows to be part of the submitted order, and `apply_post_parent_moves()` / `apply_term_parent_moves()` apply them through `wp_update_post()` / `wp_update_term()` (slugs, permalinks, caches and save hooks as in Quick Edit), after the same per-row capability checks as reordering, with same-type, loop and existence checks. A refused move shows WordPress's message with the existing Reload button instead of leaving the list out of sync. Parent changes are applied only after the stale-order checks have passed, so a refused save never leaves a parent changed without its order.
+- Setting *Parent / child* under Advanced Options and the `scpo_allow_reparent` filter. **Off by default**: in testing, an ordinary up/down drag that wobbled 14 px sideways nested the row, which for a page changes its URL. Existing sites and options written without the key stay off.
+
+### Notes
+- Only the default (SortableJS) engine; the classic jQuery UI engine is unchanged.
+- Tested with WordPress 7.2 RC3 and PHP 8.6.
+
 ## [2.8.12] - 2026-11-03
 
 Fixes the remaining "The order changed in another window or request" reports,

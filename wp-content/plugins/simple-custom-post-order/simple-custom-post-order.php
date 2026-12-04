@@ -3,7 +3,7 @@
  * Plugin Name: Simple Custom Post Order
  * Plugin URI: https://wordpress.org/plugins/simple-custom-post-order/
  * Description: Order posts, pages, custom post types, and taxonomies with a simple drag and drop interface.
- * Version: 2.8.12
+ * Version: 2.9.2
  * Author: Colorlib
  * Author URI: https://colorlib.com/
  * Requires at least: 6.2
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'SCPORDER_URL', plugins_url( '', __FILE__ ) );
 define( 'SCPORDER_DIR', plugin_dir_path( __FILE__ ) );
-define( 'SCPORDER_VERSION', '2.8.12' );
+define( 'SCPORDER_VERSION', '2.9.2' );
 
 $scporder = new SCPO_Engine();
 
@@ -459,6 +459,8 @@ class SCPO_Engine {
 			'ajax_url' => $this->get_ajax_url(),
 			'nonce'    => wp_create_nonce( 'scporder_nonce_action' ),
 			'showHandle' => ( ! isset( $options['show_handle'] ) || '0' !== $options['show_handle'] ) ? '1' : '',
+			// Only hierarchical lists have a parent to change.
+			'allowReparent' => ( $this->reparent_enabled() && $this->screen_is_hierarchical() ) ? '1' : '',
 			'i18n'     => [
 				'saving'       => __( 'Saving order…', 'simple-custom-post-order' ),
 				'saved'        => __( 'Order saved', 'simple-custom-post-order' ),
@@ -479,6 +481,16 @@ class SCPO_Engine {
 				/* translators: %1$s: item title. */
 				'atBottom'     => __( '%1$s can’t move down any further.', 'simple-custom-post-order' ),
 				'retry'        => __( 'Retry', 'simple-custom-post-order' ),
+				'parentFailed' => __( 'Couldn’t change the parent — reload to see the saved hierarchy', 'simple-custom-post-order' ),
+				'instructionsNest' => __( 'Use the Left and Right arrow keys to nest or un-nest the item.', 'simple-custom-post-order' ),
+				/* translators: 1: item title, 2: title of its new parent. */
+				'movedUnder'   => __( '%1$s is now a child of %2$s.', 'simple-custom-post-order' ),
+				/* translators: %1$s: item title. */
+				'movedTop'     => __( '%1$s is now at the top level.', 'simple-custom-post-order' ),
+				/* translators: %1$s: item title. */
+				'cantNest'     => __( '%1$s has no item above it to nest under.', 'simple-custom-post-order' ),
+				/* translators: %1$s: item title. */
+				'cantUnnest'   => __( '%1$s is already at the top level.', 'simple-custom-post-order' ),
 				'dismiss'      => __( 'Dismiss', 'simple-custom-post-order' ),
 				'reload'       => __( 'Reload list', 'simple-custom-post-order' ),
 				'notInOrder'   => __( 'Drag and drop is turned off here: this list is not shown in its custom order, so your theme or another plugin is sorting it. Saving would replace the custom order with that order. Remove the code that sorts this admin list (for example a pre_get_posts or get_terms filter) to reorder again.', 'simple-custom-post-order' ),
@@ -998,13 +1010,14 @@ class SCPO_Engine {
 	private function finish_order_transaction( array $transaction, bool $commit ): bool {
 		global $wpdb;
 		if ( $transaction['owned'] ) {
-			return false !== $wpdb->query( $commit ? 'COMMIT' : 'ROLLBACK' );
+			return false !== ( $commit ? $wpdb->query( 'COMMIT' ) : $wpdb->query( 'ROLLBACK' ) );
 		}
+		// begin_order_transaction() builds the name: 'scpo_order_' plus a counter, never input.
 		$name = $transaction['name'];
-		if ( ! $commit && false === $wpdb->query( "ROLLBACK TO SAVEPOINT $name" ) ) {
+		if ( ! $commit && false === $wpdb->query( "ROLLBACK TO SAVEPOINT $name" ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- internal savepoint name, see above.
 			return false;
 		}
-		return false !== $wpdb->query( "RELEASE SAVEPOINT $name" );
+		return false !== $wpdb->query( "RELEASE SAVEPOINT $name" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- internal savepoint name, see above.
 	}
 
 	/** A conflict is recoverable by reloading, never by overwriting another save. */
@@ -1060,7 +1073,7 @@ class SCPO_Engine {
 		foreach ( array_chunk( $current, 1000, true ) as $expected ) {
 			$in = implode( ', ', array_fill( 0, count( $expected ), '%d' ) );
 			$rows = $wpdb->get_results( $wpdb->prepare(
-				"SELECT $id_column, $order_column FROM $table WHERE $id_column IN ($in) ORDER BY $id_column FOR UPDATE",
+				"SELECT $id_column, $order_column FROM $table WHERE $id_column IN ($in) ORDER BY $id_column FOR UPDATE", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table/column names are the posts or terms identifiers passed by this class; $in is a generated %d list and every value is bound.
 				array_keys( $expected )
 			), ARRAY_N );
 			$read_failed = $wpdb->last_error || ! is_array( $rows );
@@ -1151,7 +1164,7 @@ class SCPO_Engine {
 		$missing = array_diff_key( $changed, $current );
 		if ( $missing ) {
 			$in = implode( ', ', array_fill( 0, count( $missing ), '%d' ) );
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT $id_column, $order_column FROM $table WHERE $id_column IN ($in)", array_keys( $missing ) ), ARRAY_N );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT $id_column, $order_column FROM $table WHERE $id_column IN ($in)", array_keys( $missing ) ), ARRAY_N ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- same identifiers and generated %d list as above.
 			if ( $wpdb->last_error || ! is_array( $rows ) ) {
 				return new WP_Error( 'scpo_order_read_failed', __( 'Could not read the current order. Please try again.', 'simple-custom-post-order' ) );
 			}
@@ -1499,6 +1512,25 @@ class SCPO_Engine {
 			}
 		}
 
+		// Optional parent changes ("drag sideways to nest"). Applied only after
+		// every stale-order check above has passed, so a refused save never leaves
+		// a parent changed without its order. Applied before the guarded write
+		// below, so a save hook that touches menu_order can't undo the order
+		// written afterwards; if one did, the guard reports a conflict instead.
+		$moves = $this->parse_parent_moves( $ids );
+		if ( ! empty( $moves ) ) {
+			$parent_result = $is_posts ? $this->apply_post_parent_moves( $moves ) : $this->apply_term_parent_moves( $moves );
+			if ( is_wp_error( $parent_result ) ) {
+				wp_send_json_error(
+					[
+						'message' => $parent_result->get_error_message(),
+						'reload'  => true,
+						'code'    => 'parent',
+					]
+				);
+			}
+		}
+
 		// One batched write for the rows whose value actually changed, with the
 		// object-cache invalidation that raw writes need (see
 		// invalidate_order_cache(); for terms it resolves each term's taxonomy).
@@ -1538,6 +1570,183 @@ class SCPO_Engine {
 			$group_max = null === $group_max ? $order : max( $group_max, $order );
 			$previous = $value;
 		}
+		return true;
+	}
+
+	/**
+	 * Read the `parents[<id>]=<new parent id>` pairs a drag may carry.
+	 *
+	 * Only rows that are part of the submitted order can be re-parented, and
+	 * the whole request is refused when the feature is switched off.
+	 *
+	 * @param int[] $ids Row IDs of the submitted order.
+	 * @return array<int,int> Map of row ID => new parent ID (0 = top level).
+	 */
+	private function parse_parent_moves( array $ids ): array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in save_dragged_order().
+		if ( ! isset( $_POST['parents'] ) || ! is_array( $_POST['parents'] ) ) {
+			return [];
+		}
+
+		if ( ! $this->reparent_enabled() ) {
+			wp_send_json_error(
+				[
+					'message' => __( 'Changing the parent by dragging is turned off.', 'simple-custom-post-order' ),
+					'code'    => 'parent',
+				],
+				403
+			);
+		}
+
+		$moves = [];
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked by the caller; every key and value is validated as a positive integer below.
+		foreach ( wp_unslash( $_POST['parents'] ) as $id => $parent ) {
+			if ( ! is_scalar( $parent ) || ! ctype_digit( (string) $id ) || ! ctype_digit( (string) $parent ) ) {
+				continue;
+			}
+			$id     = (int) $id;
+			$parent = (int) $parent;
+			if ( $id <= 0 ) {
+				continue;
+			}
+			if ( ! in_array( $id, $ids, true ) ) {
+				wp_send_json_error( [ 'message' => __( 'Permission denied.', 'simple-custom-post-order' ) ], 403 );
+			}
+			$moves[ $id ] = $parent;
+		}
+
+		return $moves;
+	}
+
+	/**
+	 * Change the parent of posts, through wp_update_post() so slugs, permalinks,
+	 * caches and every save hook behave exactly as they do in Quick Edit.
+	 *
+	 * Everything is validated before the first write. Moves are then applied
+	 * until none is left; one that would momentarily form a loop (A under B while
+	 * B is still under A) is retried after the others have landed.
+	 *
+	 * The caller has checked that the user may reorder every row; moving one to
+	 * another parent additionally needs edit_post, checked here.
+	 *
+	 * @param array<int,int> $moves Map of post ID => new parent ID.
+	 * @return true|WP_Error
+	 */
+	private function apply_post_parent_moves( array $moves ) {
+		$pending = [];
+
+		foreach ( $moves as $id => $parent ) {
+			$post = get_post( $id );
+			if ( ! $post instanceof WP_Post || ! is_post_type_hierarchical( $post->post_type ) ) {
+				return new WP_Error( 'scpo_parent', __( 'This item cannot have a parent.', 'simple-custom-post-order' ) );
+			}
+			if ( (int) $post->post_parent === $parent ) {
+				continue;
+			}
+			// The row check also passes posts a "Who can reorder" role may only
+			// reorder; a new parent changes the URL, which is an edit.
+			if ( ! current_user_can( 'edit_post', $id ) ) {
+				return new WP_Error( 'scpo_parent', __( 'Permission denied.', 'simple-custom-post-order' ) );
+			}
+			if ( $parent > 0 ) {
+				$new_parent = get_post( $parent );
+				if (
+					! $new_parent instanceof WP_Post
+					|| $new_parent->post_type !== $post->post_type
+					|| in_array( $new_parent->post_status, [ 'trash', 'auto-draft' ], true )
+					|| ! current_user_can( 'read_post', $parent )
+				) {
+					return new WP_Error( 'scpo_parent', __( 'That item cannot be used as a parent.', 'simple-custom-post-order' ) );
+				}
+			}
+			$pending[ $id ] = $parent;
+		}
+
+		while ( ! empty( $pending ) ) {
+			$progress = false;
+
+			foreach ( $pending as $id => $parent ) {
+				// wp_insert_post() would silently drop a looping parent to 0.
+				if ( $parent > 0 && ! wp_check_post_hierarchy_for_loops( $parent, $id ) ) {
+					continue;
+				}
+
+				$updated = wp_update_post(
+					[
+						'ID'          => $id,
+						'post_parent' => $parent,
+					],
+					true
+				);
+				if ( is_wp_error( $updated ) ) {
+					return $updated;
+				}
+				if ( ! $updated || (int) get_post_field( 'post_parent', $id ) !== $parent ) {
+					return new WP_Error( 'scpo_parent', __( 'The parent could not be changed.', 'simple-custom-post-order' ) );
+				}
+
+				unset( $pending[ $id ] );
+				$progress = true;
+			}
+
+			if ( ! $progress ) {
+				return new WP_Error( 'scpo_parent', __( 'An item cannot be placed inside itself.', 'simple-custom-post-order' ) );
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Term counterpart of apply_post_parent_moves(), through wp_update_term()
+	 *
+	 * @param array<int,int> $moves Map of term ID => new parent term ID.
+	 * @return true|WP_Error
+	 */
+	private function apply_term_parent_moves( array $moves ) {
+		$pending = [];
+
+		foreach ( $moves as $id => $parent ) {
+			$term = get_term( $id );
+			if ( ! $term instanceof WP_Term || ! is_taxonomy_hierarchical( $term->taxonomy ) ) {
+				return new WP_Error( 'scpo_parent', __( 'This item cannot have a parent.', 'simple-custom-post-order' ) );
+			}
+			if ( (int) $term->parent === $parent ) {
+				continue;
+			}
+			if ( ! current_user_can( 'edit_term', $id ) ) {
+				return new WP_Error( 'scpo_parent', __( 'Permission denied.', 'simple-custom-post-order' ) );
+			}
+			if ( $parent > 0 && ! get_term( $parent, $term->taxonomy ) instanceof WP_Term ) {
+				return new WP_Error( 'scpo_parent', __( 'That item cannot be used as a parent.', 'simple-custom-post-order' ) );
+			}
+			$pending[ $id ] = [ $term->taxonomy, $parent ];
+		}
+
+		while ( ! empty( $pending ) ) {
+			$progress = false;
+
+			foreach ( $pending as $id => $move ) {
+				list( $taxonomy, $parent ) = $move;
+
+				if ( $parent > 0 && ! wp_check_term_hierarchy_for_loops( $parent, $id, $taxonomy ) ) {
+					continue;
+				}
+
+				$updated = wp_update_term( $id, $taxonomy, [ 'parent' => $parent ] );
+				if ( is_wp_error( $updated ) ) {
+					return $updated;
+				}
+
+				unset( $pending[ $id ] );
+				$progress = true;
+			}
+
+			if ( ! $progress ) {
+				return new WP_Error( 'scpo_parent', __( 'An item cannot be placed inside itself.', 'simple-custom-post-order' ) );
+			}
+		}
+
 		return true;
 	}
 
@@ -1624,6 +1833,7 @@ class SCPO_Engine {
 					'show_advanced_view' => '',
 					'engine'             => 'sortable',
 					'show_handle'        => '1',
+					'allow_reparent'     => '0',
 					'new_post_position'  => 'top',
 					'allowed_roles'      => [],
 					'order_column'       => '',
@@ -1712,6 +1922,14 @@ class SCPO_Engine {
 		);
 
 		add_settings_field(
+			'scporder_allow_reparent',
+			__( 'Parent / child', 'simple-custom-post-order' ),
+			[ $this, 'render_reparent_field' ],
+			'scporder-settings',
+			'scporder_advanced_section'
+		);
+
+		add_settings_field(
 			'scporder_order_column',
 			__( 'Order column', 'simple-custom-post-order' ),
 			[ $this, 'render_order_column_field' ],
@@ -1751,6 +1969,7 @@ class SCPO_Engine {
 			'show_advanced_view' => '',
 			'engine'             => 'sortable',
 			'show_handle'        => '1',
+			'allow_reparent'     => '0',
 			'new_post_position'  => 'top',
 			'allowed_roles'      => [],
 			'order_column'       => '',
@@ -1783,6 +2002,19 @@ class SCPO_Engine {
 			$sanitized['show_handle'] = ! empty( $input['show_handle'] ) ? '1' : '0';
 		} else {
 			$sanitized['show_handle'] = ( isset( $input['show_handle'] ) && '0' === (string) $input['show_handle'] ) ? '0' : '1';
+		}
+
+		// Change-parent-by-dragging toggle, which defaults to off: a stray
+		// sideways wobble while dragging would otherwise move a page under
+		// another and change its URL. From the settings form an unchecked box is
+		// absent; any other writer that omits the key keeps the stored choice.
+		if ( ! empty( $input['_scpo_form'] ) ) {
+			$sanitized['allow_reparent'] = ! empty( $input['allow_reparent'] ) ? '1' : '0';
+		} elseif ( isset( $input['allow_reparent'] ) ) {
+			$sanitized['allow_reparent'] = '1' === (string) $input['allow_reparent'] ? '1' : '0';
+		} else {
+			$stored                      = get_option( 'scporder_options', [] );
+			$sanitized['allow_reparent'] = ( is_array( $stored ) && isset( $stored['allow_reparent'] ) && '1' === $stored['allow_reparent'] ) ? '1' : '0';
 		}
 
 		// Where newly created items are placed in the order.
@@ -2049,6 +2281,23 @@ class SCPO_Engine {
 	}
 
 	/**
+	 * Render the "change the parent by dragging" toggle.
+	 *
+	 * @return void
+	 */
+	public function render_reparent_field(): void {
+		$options = get_option( 'scporder_options', [] );
+		$on      = isset( $options['allow_reparent'] ) && '1' === $options['allow_reparent'];
+
+		printf(
+			'<label><input type="checkbox" name="scporder_options[allow_reparent]" value="1" %s /> %s</label>',
+			checked( $on, true, false ),
+			esc_html__( 'Let me change an item’s parent by dragging it sideways', 'simple-custom-post-order' )
+		);
+		echo '<p class="description">' . esc_html__( 'On hierarchical post types (such as Pages) and taxonomies (such as Categories), drag a row to the right to nest it under the item above, or to the left to move it back out — the dashes in front of the title show where it will land. With the keyboard, grab a row and press the Right or Left arrow key. Moving a published page under another page changes its address (URL), and WordPress does not redirect the old address, so update any links to it. Off by default. Applies to the Modern engine. Developers can override with the scpo_allow_reparent filter.', 'simple-custom-post-order' ) . '</p>';
+	}
+
+	/**
 	 * Render the "new items placement" choice (#45).
 	 *
 	 * @return void
@@ -2104,7 +2353,7 @@ class SCPO_Engine {
 				esc_html( translate_user_role( $role['name'] ) )
 			);
 		}
-		echo '<p class="description">' . esc_html__( 'Restrict drag-and-drop reordering to these roles. Leave all unchecked to allow anyone who can edit posts (default). Developers can override with the scpo_capability filter.', 'simple-custom-post-order' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Restrict drag-and-drop reordering to these roles. A role ticked here can reorder every item in the lists it can open, including posts it cannot edit, such as other people\'s or (for Contributors) published ones. Leave all unchecked to let anyone who can edit posts reorder the items they can edit (default). Developers can override with the scpo_capability filter.', 'simple-custom-post-order' ) . '</p>';
 		echo '</fieldset>';
 	}
 
@@ -2123,6 +2372,37 @@ class SCPO_Engine {
 	public function get_allowed_roles(): array {
 		$o = get_option( 'scporder_options', [] );
 		return ( isset( $o['allowed_roles'] ) && is_array( $o['allowed_roles'] ) ) ? $o['allowed_roles'] : [];
+	}
+
+	/**
+	 * Whether dragging may change an item's parent (setting + filter).
+	 *
+	 * @return bool
+	 */
+	public function reparent_enabled(): bool {
+		$o  = get_option( 'scporder_options', [] );
+		$on = isset( $o['allow_reparent'] ) && '1' === $o['allow_reparent'];
+
+		/**
+		 * Filters whether drag-and-drop may change an item's parent.
+		 *
+		 * @param bool $on Default derived from the saved setting.
+		 */
+		return (bool) apply_filters( 'scpo_allow_reparent', $on );
+	}
+
+	/**
+	 * Whether the list screen being viewed is a hierarchical one (a page-like
+	 * post type or a category-like taxonomy) — the only place a parent exists.
+	 *
+	 * @return bool
+	 */
+	private function screen_is_hierarchical(): bool {
+		$screen = $this->current_sortable_screen();
+		if ( null === $screen ) {
+			return false;
+		}
+		return 'post' === $screen[0] ? is_post_type_hierarchical( $screen[1] ) : is_taxonomy_hierarchical( $screen[1] );
 	}
 
 	public function get_reorder_capability(): string {
@@ -2148,8 +2428,23 @@ class SCPO_Engine {
 		if ( is_multisite() && is_super_admin() ) {
 			return true;
 		}
-		$user = wp_get_current_user();
-		return (bool) array_intersect( $roles, (array) $user->roles );
+		return $this->user_has_granted_role();
+	}
+
+	/**
+	 * Whether the current user holds a role ticked in "Who can reorder".
+	 *
+	 * False when no role is ticked: the default grants reordering to everyone
+	 * with the reorder capability, which is not an explicit grant.
+	 *
+	 * @return bool
+	 */
+	private function user_has_granted_role(): bool {
+		$roles = $this->get_allowed_roles();
+		if ( empty( $roles ) ) {
+			return false;
+		}
+		return (bool) array_intersect( $roles, (array) wp_get_current_user()->roles );
 	}
 
 	/**
@@ -2161,6 +2456,14 @@ class SCPO_Engine {
 	 * belong to an enabled sortable post type, and be editable by the current
 	 * user under that type's own capabilities — so e.g. someone who can edit
 	 * posts but not pages cannot reorder pages.
+	 *
+	 * A role ticked in "Who can reorder" is itself the permission to change the
+	 * order (not the content) of any row in a list that role can open (see
+	 * user_may_reorder_listed_post()). Without that, a Contributor or Author
+	 * ticked there was refused every drag on the All view, because the dragged
+	 * page always holds posts they cannot edit — published ones, or other
+	 * people's. Changing a parent still requires edit_post on the moved row
+	 * (apply_post_parent_moves()), since that changes the item's URL.
 	 *
 	 * @param int        $post_id Post ID.
 	 * @param array|null $objects Enabled post types; fetched when null.
@@ -2180,7 +2483,35 @@ class SCPO_Engine {
 		if ( ! in_array( $post->post_type, $objects, true ) ) {
 			return false;
 		}
-		return current_user_can( 'edit_post', $post_id );
+		return current_user_can( 'edit_post', $post_id ) || $this->user_may_reorder_listed_post( $post );
+	}
+
+	/**
+	 * Whether a role ticked in "Who can reorder" lets the current user reorder a
+	 * post they cannot edit: they must be able to open the type's list screen,
+	 * and the post must be a row that screen shows them — an orderable status,
+	 * and for a private status (others' private posts) read access to it,
+	 * exactly as WP_Query filters private rows on the "All" view.
+	 *
+	 * @param WP_Post $post Post of an enabled type.
+	 * @return bool
+	 */
+	private function user_may_reorder_listed_post( WP_Post $post ): bool {
+		if ( ! $this->user_has_granted_role() ) {
+			return false;
+		}
+		$type = get_post_type_object( $post->post_type );
+		if ( ! $type || ! current_user_can( $type->cap->edit_posts ) ) {
+			return false;
+		}
+		if ( ! in_array( $post->post_status, $this->order_post_statuses(), true ) ) {
+			return false;
+		}
+		$status = get_post_status_object( $post->post_status );
+		if ( $status && $status->private ) {
+			return current_user_can( 'read_post', $post->ID );
+		}
+		return true;
 	}
 
 	/**
@@ -2262,7 +2593,7 @@ class SCPO_Engine {
 		$sql          = "SELECT $aggregate(menu_order) FROM $wpdb->posts
 			WHERE post_type = %s AND ID <> %d AND post_status IN ($placeholders)";
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- $sql is built above from a hard-coded aggregate and a generated %s list; it is prepared right here.
 		$boundary = $wpdb->get_var( $wpdb->prepare( $sql, array_merge( [ $post->post_type, $post_id ], $statuses ) ) );
 
 		if ( null === $boundary ) {
@@ -2319,25 +2650,25 @@ class SCPO_Engine {
 
 		$order = (int) get_post_field( 'menu_order', $post_id );
 
-		// `scpo_set_position` requires edit_post on this specific row (2.8.3), but
-		// the column itself is registered off the broad reorder capability. Where
-		// the two disagree — most often a CPT registered with a custom
-		// `capability_type` and no `map_meta_cap`, so even administrators fail the
-		// meta-cap check — an editable input would render and then reject every
-		// save. Show the number read-only instead of a control that cannot work.
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		// `scpo_set_position` checks this specific row (2.8.3), but the column
+		// itself is registered off the broad reorder capability. Where the two
+		// disagree — most often a CPT registered with a custom `capability_type`
+		// and no `map_meta_cap`, so even administrators fail the meta-cap check —
+		// an editable input would render and then reject every save. Show the
+		// number read-only instead of a control that cannot work.
+		if ( ! $this->scporder_user_can_edit_post( $post_id ) ) {
 			printf(
 				'<span class="scpo-order-static" title="%s">%d</span>',
 				esc_attr__( 'You do not have permission to reorder this item.', 'simple-custom-post-order' ),
-				$order
+				(int) $order
 			);
 			return;
 		}
 
 		printf(
 			'<input type="number" class="scpo-order-input small-text" value="%d" min="1" step="1" data-id="%d" aria-label="%s" />',
-			$order,
-			$post_id,
+			(int) $order,
+			(int) $post_id,
 			esc_attr__( 'Set position', 'simple-custom-post-order' )
 		);
 	}
@@ -2393,8 +2724,9 @@ class SCPO_Engine {
 		}
 
 		// Object-level authorization: holding the reorder capability is not enough,
-		// the user must be able to edit this specific post (defense against IDOR).
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		// the user must be able to edit this specific post, or reorder it through a
+		// "Who can reorder" role (defense against IDOR).
+		if ( ! $this->scporder_user_can_edit_post( $post_id ) ) {
 			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'simple-custom-post-order' ) ], 403 );
 		}
 
