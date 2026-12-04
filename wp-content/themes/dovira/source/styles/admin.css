@@ -42,6 +42,9 @@
 @import "@styles/blocks/seo-text.css";
 @import "@styles/blocks/cta.css";
 
+/* Features */
+@import "@styles/features/city-popup/admin-strip.css";
+
 div.acf-block-preview {
   max-width: none!important;
   font-size: 16px;

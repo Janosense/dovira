@@ -154,7 +154,7 @@ final class PricePageTest extends TestCase {
 		Functions\when( 'get_term_by' )->justReturn( (object) [ 'term_id' => 4, 'name' => 'Харків' ] );
 		Functions\when( 'dovira_translate_string' )->justReturn( 'Харків' );
 		Functions\when( 'dovira_get_acf_field' )->justReturn( [
-			[ 'city' => 'Харків', 'phones' => [ [ 'number' => '068' ], [ 'number' => '050' ] ], 'address' => 'вул. Клочківська', 'schedule' => '24/7' ],
+			[ 'city' => 'Харків', 'phones' => [ [ 'number' => '068' ], [ 'number' => '050' ] ], 'address' => 'вул. Клочківська', 'schedule' => '24/7', 'map_link' => 'https://maps.example/klochkivska' ],
 			[ 'city' => 'Київ', 'phones' => [ [ 'number' => '097' ] ], 'address' => 'вул. Здановської', 'schedule' => '9–21' ],
 			[ 'city' => 'Харків', 'phones' => [ [ 'number' => '073' ] ], 'address' => 'просп. Науки', 'schedule' => '9–20' ],
 		] );
@@ -162,9 +162,10 @@ final class PricePageTest extends TestCase {
 		$city = SiteCity::current();
 
 		$this->assertSame( [
-			[ 'address' => 'вул. Клочківська', 'schedule' => '24/7', 'phone' => '068' ],
-			[ 'address' => 'просп. Науки', 'schedule' => '9–20', 'phone' => '073' ],
+			[ 'address' => 'вул. Клочківська', 'schedule' => '24/7', 'phone' => '068', 'map_link' => 'https://maps.example/klochkivska' ],
+			[ 'address' => 'просп. Науки', 'schedule' => '9–20', 'phone' => '073', 'map_link' => '' ],
 		], $city->addresses() );
 		$this->assertSame( '068', $city->phone() );
+		$this->assertSame( 'https://maps.example/klochkivska', $city->map_link() );
 	}
 }
