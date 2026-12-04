@@ -8,12 +8,12 @@
     "name": "filter-logic"
   },
   "source/admin.js": {
-    "file": "admin.fQqtjd13.js",
+    "file": "admin.Dt6qd8bC.js",
     "name": "admin",
     "src": "source/admin.js",
     "isEntry": true,
     "css": [
-      "admin.DuIEnHKl.css"
+      "admin.BeBRsNLC.css"
     ]
   },
   "source/main.js": {
@@ -53,6 +53,15 @@
     "isDynamicEntry": true,
     "imports": [
       "__chunk.Nu4SnBSe.js"
+    ]
+  },
+  "source/scripts/features/city-popup/login.js": {
+    "file": "city-popup-login.DZP5M_JA.js",
+    "name": "city-popup-login",
+    "src": "source/scripts/features/city-popup/login.js",
+    "isEntry": true,
+    "css": [
+      "city-popup-login.BvuyWV6D.css"
     ]
   },
   "source/scripts/features/search-stats/record.js": {

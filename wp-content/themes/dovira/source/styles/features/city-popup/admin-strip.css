@@ -1,21 +1,25 @@
 /*
  * Admin city strip (docs/features/city-popup/FEATURE.md → UI): a thin bar
- * fixed to the bottom of every wp-admin screen naming this install's city.
+ * fixed to the bottom of every wp-admin screen and of the login screen,
+ * naming this install's city.
  *
  * Imported by admin.css, whose rules the build prefixes with
- * .acf-block-preview unless a selector starts with `body`; every rule here
- * starts with `body.wp-admin`, which also keeps them out of the block
+ * .acf-block-preview unless a selector starts with `body`, and, for the login
+ * screen, by source/scripts/features/city-popup/login.js. Every rule starts
+ * with `body.wp-admin` or `body.login`, which also keeps them out of the block
  * editor's inner frame.
  */
 
-body.wp-admin {
+body.wp-admin,
+body.login {
   /* The two city colours, changed here only. */
   --city-strip-kharkiv: #1B6B3A;
   --city-strip-kyiv: #1E5AA8;
   --city-strip-height: 17px;
 }
 
-body.wp-admin .city-strip {
+body.wp-admin .city-strip,
+body.login .city-strip {
   position: fixed;
   right: 0;
   bottom: 0;
@@ -34,15 +38,18 @@ body.wp-admin .city-strip {
   user-select: none;
 }
 
-body.wp-admin .city-strip--kharkiv {
+body.wp-admin .city-strip--kharkiv,
+body.login .city-strip--kharkiv {
   background-color: var(--city-strip-kharkiv);
 }
 
-body.wp-admin .city-strip--kyiv {
+body.wp-admin .city-strip--kyiv,
+body.login .city-strip--kyiv {
   background-color: var(--city-strip-kyiv);
 }
 
-body.wp-admin .city-strip__name {
+body.wp-admin .city-strip__name,
+body.login .city-strip__name {
   padding: 0 14px;
 }
 
@@ -59,4 +66,15 @@ body.wp-admin #wpfooter {
 /* The block editor's fixed frame ends above the strip. */
 body.wp-admin .interface-interface-skeleton {
   bottom: var(--city-strip-height);
+}
+
+/*
+ * The login screen fixes its body at the window's height, so padding adds no
+ * room once the page is longer than the window: an empty block after the last
+ * element (the language switcher) keeps it above the strip.
+ */
+body.login::after {
+  content: "";
+  display: block;
+  height: var(--city-strip-height);
 }
