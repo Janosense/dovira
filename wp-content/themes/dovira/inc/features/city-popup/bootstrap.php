@@ -21,5 +21,7 @@ add_action( 'wp_footer', [ Dialog::class, 'print_config' ] );
 // A marked 404 under the service base → the services list. The default priority
 // runs it after core's wp_old_slug_redirect and redirect_canonical.
 add_action( 'template_redirect', [ Fallback::class, 'redirect' ] );
-// The strip naming this install's city, at the bottom of every admin screen.
+// The strip naming this install's city, at the bottom of every admin screen and of the login screen.
 add_action( 'admin_footer', [ AdminStrip::class, 'print' ] );
+add_action( 'login_footer', [ AdminStrip::class, 'print' ] );
+add_action( 'login_enqueue_scripts', [ AdminStrip::class, 'enqueue_on_login' ] );

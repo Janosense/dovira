@@ -21,10 +21,25 @@ final class AdminStrip {
 	}
 
 	/**
-	 * The admin_footer callback.
+	 * The admin_footer and login_footer callback.
 	 */
 	public static function print(): void {
 		( new self( new Sites( home_url() ) ) )->render();
+	}
+
+	/**
+	 * The login_enqueue_scripts callback: the strip's styles, which reach admin
+	 * screens through admin.css. In development the Vite server compiles the
+	 * file, as for the block editor's styles.
+	 */
+	public static function enqueue_on_login(): void {
+		if ( wp_get_environment_type() === 'development' ) {
+			wp_enqueue_style( 'dovira-city-strip', VITE_SERVER . '/source/styles/features/city-popup/admin-strip.css?direct', [], null );
+
+			return;
+		}
+
+		wp_enqueue_style( 'dovira-city-strip', starter_theme_vite_asset( 'source/scripts/features/city-popup/login.css' ), [], wp_get_theme()->get( 'Version' ) );
 	}
 
 	public function render(): void {

@@ -39,6 +39,7 @@ export default ({ mode }) => {
         input: {
           main: normalizePath(join(__dirname, process.env.VITE_ENTRY_POINT ? `.${process.env.VITE_ENTRY_POINT}` : './source/main.js')),
           admin: normalizePath(join(__dirname, './source/admin.js')),
+          'city-popup-login': normalizePath(join(__dirname, './source/scripts/features/city-popup/login.js')),
         },
         output: {
           assetFileNames: '[name].[hash][extname]',
