@@ -11,6 +11,11 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-07 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet`: a signed-out request for an application's or a questionnaire's address answers an empty 302 to the home page, `/wp-json/wp/v2/questionary` answers 404, `/wp-sitemap.xml` names no `application` or `questionary` sitemap and `wp-sitemap-posts-application-1.xml` answers 404 (no permalink flush is needed; Settings → Permalinks → Save once if it still answers), and the blood-donor and vacancy forms still save a record and send the Telegram message.
+- 2026-12-07 · The staff print views were not opened in a browser after the record guard: «View» on an application and on a questionnaire as an administrator and as a support user, and the same address sending an editor home, are still to be seen once, before the deploy.
+- 2026-12-07 · An applicant's CV file stays reachable at its upload address by anyone who knows it; closing it needs a server rule — a separate task if wanted.
+- 2026-12-07 · `dovira_redirect_to_lowercase_url()` sends the whole page in the body of its 301, as the record pages did — an `/adhoc` if wanted.
+- 2026-12-07 · The vacancy application's Telegram message links to the list on `dev.dovira.vet` and the questionnaire's to the list on `dovira.vet`, on both installs — an `/adhoc` if wanted.
 - 2026-12-04 · After the next deploy of `kyiv`, every wp-admin screen and the login screen of `kyiv.dovira.vet` show the blue «Київ» strip at the bottom (locally only the Kharkiv strip can be seen; the Kyiv one is proven by `AdminStripTest`).
 - 2026-12-02 · Before the deploy, each install's contact forms 6 and 1692 carry the `pet-type` radio («Кіт|cat» «Собака|dog» «Хтось інший|other», ru «Кошка|cat» «Собака|dog» «Кто-то другой|other»); the local form 6 still asks for an e-mail.
 - 2026-12-02 · Search-stats 3.3 was closed while this computer showed no trace of a *Preview* after the guide was written: items 1–3 of `verification/sprint-3/step-3.md` (the weekly block in *Preview* with today as the weekly day, and its absence on another day) are still to be seen once, before the deploy.
@@ -58,6 +63,18 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-07 — [adhoc] [core] Applications and questionnaires are shown only to staff
+- **Changed:** `application` and `questionary` are registered not public and out of REST (still publicly queryable for the staff print views), so they leave the core sitemap and `/wp/v2/questionary`; the new `inc/utils/records.php` redirects home and exits on `template_redirect` (priority 1) any front-end request for a record — its page, embed or feed, a `post_type` list, an attachment of a record — unless the viewer has `edit_others_conversations`, and refuses a record's oEmbed data, replacing the templates' redirect without `exit`. `RecordAccessTest` proves the rule.
+- **Decisions:** —
+- **Shared code:** `inc/utils.php` (loads `records.php`), `inc/post-types/application.php`, `inc/post-types/questionary.php` — content-mcp reads records with `get_post()` and links them while `is_post_type_viewable()` holds, which is unchanged.
+- **Opened / closed:** opened the five 2026-12-07 bullets (the deploy check, the print views in a browser, the CV files, the lowercase redirect, the Telegram links' hosts).
+
+## 2026-12-07 — [adhoc] [search-stats] The report's bootstrap test passes on Mondays too
+- **Changed:** `BootstrapFilterTest` names the weekly list's day through `Stats::WEEKDAY_FILTER` as tomorrow's weekday in Kyiv, so `Renderer::add_to()` reads only the six daily lists on any day the suite runs; on Mondays it read the seventh, the week's «шукали й не знайшли», and the gate failed.
+- **Decisions:** —
+- **Shared code:** none — a test of `search-stats` only.
+- **Opened / closed:** —
 
 ## 2026-12-04 — [adhoc] [city-popup] The city strip on the login screen too
 - **Changed:** `AdminStrip::print()` also runs on `login_footer`, and `AdminStrip::enqueue_on_login()` on `login_enqueue_scripts` adds the strip's styles — the build entry `city-popup-login` (`source/scripts/features/city-popup/login.js`, which imports `admin-strip.css`) in production, the file from the Vite server in development. `admin-strip.css` draws the strip and holds the colours for `body.wp-admin` and `body.login` alike, and gives the login screen a `body.login::after` block of the strip's height.

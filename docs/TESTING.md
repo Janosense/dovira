@@ -35,6 +35,7 @@ The full run's time on the development machine: 25 seconds.
 - In the theme, a test class that defines `DOVIRA_TELEGRAM_BOT_TOKEN` or `DOVIRA_TELEGRAM_JOIN_PASSWORD` runs in separate processes (`#[RunTestsInSeparateProcesses]`, `#[PreserveGlobalState( false )]`), and `SecretsUnsetTest` holds that the suite's own process never defines them.
 - A test of code that calls `error_log()` declares `$this->expectErrorLog()`.
 - A message is asserted whole, built through the real `ReportBuilder` from the recorded payloads, with `wp_date()` and `number_format_i18n()` stubbed in English; the Ukrainian rendering is a guide item.
+- A theme test that builds the daily report's search blocks with today's time names the weekly list's day through `Stats::WEEKDAY_FILTER`, because on that day the report reads one list more.
 - The clock a report test pins (`NOON` in `ReportBuilderTest`, `MessageRendererTest`, `RunnerTest`) is noon UTC of the day `batch-run-reports-daily-call-2.json` was recorded, and it moves with any re-recording of the daily calls.
 - A fixture is added in the commit of the parser that reads it, and no test or fixture holds a real token, key, property id, service-account address or chat id.
 

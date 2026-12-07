@@ -33,7 +33,7 @@ return [
 			'attributes'            => __( 'Attributes', 'dovira' ),
 		],
 		'description'         => '',
-		'public'              => true,
+		'public'              => false,
 		'publicly_queryable'  => true,
 		'exclude_from_search' => true,
 		'show_ui'             => true,
