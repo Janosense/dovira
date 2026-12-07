@@ -59,6 +59,7 @@ of it and is run when a task changes `source/`.
 - Do not give a modal `<dialog>` a `position` of its own — the browser's `fixed` keeps it in view on a scrolled page, and a close button is placed against it as it is (`booking.css`).
 - Do not colour `::backdrop` with a `:root` custom property — older browsers do not pass custom properties into it, so write the value.
 - Do not expose a core, adapter or other plugin's ability on the `dovira` MCP server, nor a `dovira/*` ability on the adapter's default server — every `dovira/*` ability carries `meta.mcp.public: false` and `meta.show_in_rest: true` and never `meta.public: true` (`DescribeSite::args()`, `Catalogue::TOOLS`).
+- Do not guard a page with `wp_redirect()` / `wp_safe_redirect()` alone, which still sends the page in the redirect's body — refuse on `template_redirect` and `exit` after the redirect (`dovira_guard_record_pages()`).
 - Do not gate a read of `conversation`, `application` or `questionary` with `read_post` — core maps it to plain `read` for a published post, so gate with `edit_others_conversations` (`Scope::can_read_type()`).
 - Do not hand-edit `assets/` or `assets/.vite/manifest.json` — run `npm run build`.
 - Do not enqueue a front-end asset by a written path — go through `starter_theme_vite_asset()`.
