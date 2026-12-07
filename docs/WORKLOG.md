@@ -59,6 +59,12 @@
 
 ## Entries
 
+## 2026-12-07 — [adhoc] [search-stats] The report's bootstrap test passes on Mondays too
+- **Changed:** `BootstrapFilterTest` names the weekly list's day through `Stats::WEEKDAY_FILTER` as tomorrow's weekday in Kyiv, so `Renderer::add_to()` reads only the six daily lists on any day the suite runs; on Mondays it read the seventh, the week's «шукали й не знайшли», and the gate failed.
+- **Decisions:** —
+- **Shared code:** none — a test of `search-stats` only.
+- **Opened / closed:** —
+
 ## 2026-12-04 — [adhoc] [city-popup] The city strip on the login screen too
 - **Changed:** `AdminStrip::print()` also runs on `login_footer`, and `AdminStrip::enqueue_on_login()` on `login_enqueue_scripts` adds the strip's styles — the build entry `city-popup-login` (`source/scripts/features/city-popup/login.js`, which imports `admin-strip.css`) in production, the file from the Vite server in development. `admin-strip.css` draws the strip and holds the colours for `body.wp-admin` and `body.login` alike, and gives the login screen a `body.login::after` block of the strip's height.
 - **Decisions:** —
