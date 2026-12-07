@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-07 · After the next deploy of `master` and of `kyiv`, `dovira/v1/telegram/send-test-message` and `reset-telegram-log` answer 401 `rest_forbidden` to a signed-out request on `dovira.vet` and `kyiv.dovira.vet`.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet`: a signed-out request for an application's or a questionnaire's address answers an empty 302 to the home page, `/wp-json/wp/v2/questionary` answers 404, `/wp-sitemap.xml` names no `application` or `questionary` sitemap and `wp-sitemap-posts-application-1.xml` answers 404 (no permalink flush is needed; Settings → Permalinks → Save once if it still answers), and the blood-donor and vacancy forms still save a record and send the Telegram message.
 - 2026-12-07 · The staff print views were not opened in a browser after the record guard: «View» on an application and on a questionnaire as an administrator and as a support user, and the same address sending an editor home, are still to be seen once, before the deploy.
 - 2026-12-07 · An applicant's CV file stays reachable at its upload address by anyone who knows it; closing it needs a server rule — a separate task if wanted.
@@ -58,11 +59,16 @@
 - 2026-11-04 · Every install needs Polylang ≥ 3.9 before the language-switcher change is deployed to it.
 - 2026-10-20 · The vacancy notification links to `dev.dovira.vet` and the blood-donor one to `dovira.vet`, unlike the conversation one, which links to its own install.
 - 2026-10-20 · Before each hand deploy, the install's `wp-config.php` defines `DOVIRA_TELEGRAM_BOT_TOKEN`, `DOVIRA_TELEGRAM_JOIN_PASSWORD`, `DOVIRA_TELEGRAM_CHAT_ID` and `DOVIRA_TELEGRAM_THREAD_ID`; then the token is rotated in BotFather and a new join password chosen, because the old ones are in the git history.
-- 2026-10-20 · The public routes `dovira/v1/telegram/send-test-message` and `reset-telegram-log` are still unauthenticated.
 - 2026-10-20 · After the hand deploy of plugin 0.4.1 to `dovira.vet`, the settings screen is saved once with thread id `172` and *Check Telegram* confirms the message lands in the thread.
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-07 — [adhoc] [core] The manual Telegram routes answer only an administrator
+- **Changed:** `TelegramController`'s `send-test-message` and `reset-telegram-log` routes take `can_manage()` (`manage_options`) as their permission callback, so WordPress answers 401 signed out and 403 without the capability; the webhook `handle-updates` keeps `__return_true`. `ManualRoutesTest` proves it.
+- **Decisions:** —
+- **Shared code:** `inc/rest-api/TelegramController.php` (`core` only; no feature calls these routes).
+- **Opened / closed:** closed the 2026-10-20 bullet on the unauthenticated routes; opened the 2026-12-07 deploy check of the two routes.
 
 ## 2026-12-07 — [adhoc] [core] Applications and questionnaires are shown only to staff
 - **Changed:** `application` and `questionary` are registered not public and out of REST (still publicly queryable for the staff print views), so they leave the core sitemap and `/wp/v2/questionary`; the new `inc/utils/records.php` redirects home and exits on `template_redirect` (priority 1) any front-end request for a record — its page, embed or feed, a `post_type` list, an attachment of a record — unless the viewer has `edit_others_conversations`, and refuses a record's oEmbed data, replacing the templates' redirect without `exit`. `RecordAccessTest` proves the rule.
