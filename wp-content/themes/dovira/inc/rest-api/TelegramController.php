@@ -27,14 +27,24 @@ class TelegramController extends WP_REST_Controller {
 		register_rest_route( $this->namespace, "/$this->rest_base/send-test-message/", [
 			'callback'            => [ $this, 'send_test_message' ],
 			'methods'             => 'GET',
-			'permission_callback' => '__return_true',
+			'permission_callback' => [ $this, 'can_manage' ],
 		] );
 
 		register_rest_route( $this->namespace, "/$this->rest_base/reset-telegram-log/", [
 			'callback'            => [ $this, 'reset_telegram_log' ],
 			'methods'             => 'GET',
-			'permission_callback' => '__return_true',
+			'permission_callback' => [ $this, 'can_manage' ],
 		] );
+	}
+
+	/**
+	 * Whether the current user may call the manual routes: an administrator only.
+	 * WordPress answers 401 when no one is signed in and 403 otherwise.
+	 *
+	 * @return bool
+	 */
+	public function can_manage(): bool {
+		return current_user_can( 'manage_options' );
 	}
 
 	/**
