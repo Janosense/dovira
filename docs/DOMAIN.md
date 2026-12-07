@@ -107,6 +107,7 @@
 - Only an open vacancy accepts applications.
 - A blood-donor questionnaire requires the owner's name and phone, the animal, its sex, age and weight, the vaccination date and every yes/no health answer; e-mail and the pet's name are optional.
 - Records are created only by visitors' forms, never by staff or the connector.
+- A record's content is shown only to staff who may process records, and anyone else gets no page, list, sitemap entry or API answer of it.
 - A request sent through «Записатись» is a conversation that names the price row it was sent from.
 - «Записатись» is offered only where the site's settings name the form it opens.
 - «Записатись» stands beside every found price row of the results page and every row of a service's price list, in each city tab, with that tab's price or, without one, its city's phone.

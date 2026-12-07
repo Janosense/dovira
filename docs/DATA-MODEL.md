@@ -89,7 +89,7 @@
 | `responsible_persons` | postmeta, array `{user_id: {name, email}}` | |
 
 ### application
-- **Purpose:** a candidate's response to a vacancy (post type, public, hierarchical, slug `applications/`, not in REST, `capability_type` conversation).
+- **Purpose:** a candidate's response to a vacancy (post type, not public and out of the sitemap, publicly queryable only for the staff print view at `applications/{slug}/`, hierarchical, not in REST, `capability_type` conversation).
 - **Written by:** `dovira_wpcf7_before_send_mail()` (form 1399); staff in wp-admin (`status`, `note`).
 
 | Column | Type | Notes |
@@ -103,7 +103,7 @@
 | `processing_date`, `responsible_persons` | postmeta | as `conversation` |
 
 ### questionary
-- **Purpose:** a blood-donor questionnaire (post type, public, in REST, `capability_type` conversation).
+- **Purpose:** a blood-donor questionnaire (post type, not public and out of the sitemap, publicly queryable only for the staff print view, not in REST, `capability_type` conversation).
 - **Written by:** `QuestionaryController::save_questionary()`; staff in wp-admin (`admin_note`).
 
 | Column | Type | Notes |
