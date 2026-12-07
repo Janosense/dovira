@@ -7,9 +7,12 @@ declare( strict_types=1 );
 
 namespace dovira\Tests\Unit\SearchStats;
 
+use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
+use DateTimeImmutable;
 use DateTimeZone;
 use dovira\SearchStats\Renderer;
+use dovira\SearchStats\Stats;
 use dovira\Tests\TestCase;
 use dovira\Tests\WpdbDouble;
 
@@ -34,7 +37,12 @@ final class BootstrapFilterTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		Functions\when( 'wp_timezone' )->justReturn( new DateTimeZone( 'Europe/Kyiv' ) );
+		$zone = new DateTimeZone( 'Europe/Kyiv' );
+		Functions\when( 'wp_timezone' )->justReturn( $zone );
+
+		// The weekly list's day is tomorrow, so the six daily lists alone are read on any day the suite runs.
+		$tomorrow = (int) ( new DateTimeImmutable( 'now', $zone ) )->format( 'N' ) % 7 + 1;
+		Filters\expectApplied( Stats::WEEKDAY_FILTER )->zeroOrMoreTimes()->andReturn( $tomorrow );
 
 		$this->wpdb      = new WpdbDouble( 'wp_' );
 		$GLOBALS['wpdb'] = $this->wpdb;
