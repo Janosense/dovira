@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, `dovira/v1/telegram/send-test-message` and `reset-telegram-log` answer 401 `rest_forbidden` to a signed-out request on `dovira.vet` and `kyiv.dovira.vet`.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet`: a signed-out request for an application's or a questionnaire's address answers an empty 302 to the home page, `/wp-json/wp/v2/questionary` answers 404, `/wp-sitemap.xml` names no `application` or `questionary` sitemap and `wp-sitemap-posts-application-1.xml` answers 404 (no permalink flush is needed; Settings → Permalinks → Save once if it still answers), and the blood-donor and vacancy forms still save a record and send the Telegram message.
 - 2026-12-07 · The staff print views were not opened in a browser after the record guard: «View» on an application and on a questionnaire as an administrator and as a support user, and the same address sending an editor home, are still to be seen once, before the deploy.
@@ -49,7 +50,7 @@
 - 2026-12-01 · Before the next deploy, the uk and ru values of the Polylang strings `Suggestions`, `Service pages`, `All results`, `by phone` and `Nothing found. Call us and we will help` are entered in Polylang → Strings on dev, Kharkiv and Kyiv.
 - 2026-11-12 · Before the next deploy, the uk and ru values of the ~60 Polylang strings keyed in English are filled in Polylang → Strings on dev, Kharkiv and Kyiv — until then both languages show the English keys.
 - 2026-11-12 · Hardcoded strings remain on the staff print pages (`single-questionary.php`, `single-application.php`, the simple header), in the Telegram texts and in the legacy LMS templates — an `/adhoc` if wanted.
-- 2026-11-12 · `QuestionaryController` and the schema.org breadcrumbs still hold `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
+- 2026-11-12 · `QuestionaryController` still holds `dovira.vet` URL literals, and `TelegramController::send_test_message()` sends a forgotten personal message — an `/adhoc` if wanted.
 - 2026-11-05 · The content-mcp hand-over values were never reported (the `curl` codes, the dump footers for `docs/ops/content-mcp-production-checklist.md` → B, Kyiv's term id and webroot path).
 - 2026-11-05 · One more hand deploy of `master` and `kyiv` brings content-mcp's final instructions and tool order to production.
 - 2026-11-05 · Local `master` is not pushed to `origin/main`.
@@ -63,6 +64,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-08 — [adhoc] [core] Breadcrumbs lead to the section page in the page's language
+- **Changed:** the new `dovira_page_url( $slug )` (`inc/utils/pages.php`) gives the permalink of the page at a Ukrainian slug in the current Polylang language, or '' when the page, its copy or its publication is missing; the breadcrumbs of `single-service.php`, `templates/sub-service.php`, `single-vacancy.php`, `single.php` and `single-employee.php` print their section link through it and only when it is not empty (so the dead `/team/` link is gone — no `team` page exists), and the service BreadcrumbList of `dovira_add_micro_markup()` uses `pll_home_url()` and the services page instead of `https://dovira.vet/` literals. `PageUrlTest` proves the rule.
+- **Decisions:** —
+- **Shared code:** `inc/utils.php` (loads `pages.php`), `inc/utils/pages.php`, `inc/template-functions.php` — no feature calls them; `site-search`'s price page keeps its own lookup.
+- **Opened / closed:** narrowed the 2026-11-12 bullet on URL literals to `QuestionaryController` and the Telegram test message; opened the 2026-12-08 deploy check of the breadcrumbs.
 
 ## 2026-12-07 — [adhoc] [core] The manual Telegram routes answer only an administrator
 - **Changed:** `TelegramController`'s `send-test-message` and `reset-telegram-log` routes take `can_manage()` (`manage_options`) as their permission callback, so WordPress answers 401 signed out and 403 without the capability; the webhook `handle-updates` keeps `__return_true`. `ManualRoutesTest` proves it.

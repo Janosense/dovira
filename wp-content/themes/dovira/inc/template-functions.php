@@ -659,21 +659,26 @@ function dovira_add_micro_markup(): void {
 					'@type'    => 'ListItem',
 					'position' => 1,
 					'name'     => dovira_translate_string( 'Home' ),
-					'item'     => 'https://dovira.vet/'
-				],
-				[
-					'@type'    => 'ListItem',
-					'position' => 2,
-					'name'     => dovira_translate_string( 'Services' ),
-					'item'     => 'https://dovira.vet/services/'
+					'item'     => pll_home_url(),
 				],
 			]
 		];
 
+		$services_url = dovira_page_url( 'services' );
+
+		if ( '' !== $services_url ) {
+			$micro_markup['itemListElement'][] = [
+				'@type'    => 'ListItem',
+				'position' => count( $micro_markup['itemListElement'] ) + 1,
+				'name'     => dovira_translate_string( 'Services' ),
+				'item'     => $services_url,
+			];
+		}
+
 		if ( ! empty( $post ) ) {
 			$micro_markup['itemListElement'][] = [
 				'@type'    => 'ListItem',
-				'position' => 3,
+				'position' => count( $micro_markup['itemListElement'] ) + 1,
 				'name'     => $post->post_title,
 			];
 
