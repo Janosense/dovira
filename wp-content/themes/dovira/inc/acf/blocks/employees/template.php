@@ -75,24 +75,7 @@ endif;
 				</header>
 			<?php endif; ?>
 			<?php if ( ! empty( $employees ) ) : ?>
-				<?php if ( $show_all_employees && ! empty( $cities ) ) : ?>
-					<div class="city-toggle">
-						<?php
-						$toggles_index = 0;
-						foreach ( $cities as $city ) :
-							if ( $toggles_index === 0 ) :
-								$active_city = $city->slug;
-							endif; ?>
-							<button
-								data-city="<?= $city->slug; ?>"
-								class="city-toggle__button <?php if ( $toggles_index === 0 ): ?>city-toggle__button--active<?php endif; ?>"
-								type="button"><?= dovira_translate_string( $city->name ); ?>
-							</button>
-							<?php $toggles_index ++;
-						endforeach; ?>
-					</div>
-				<?php endif; ?>
-				<ul class="employees__grid employees__grid--5"
+				<ul class="employees__grid employees__grid--4"
 					data-city-toggle-list
 					style="color: <?= $text_color; ?>; text-align: <?= $text_align; ?>">
 					<?php foreach ( $employees as $employee ) :
@@ -105,7 +88,6 @@ endif;
 						endif;
 						?>
 						<li class="employees__item"
-							<?php if ( $show_all_employees && strpos( $cities_str, $active_city ) === false ) : ?>style="display: none;"<?php endif; ?>
 							data-city="<?= $cities_str; ?>">
 							<a href="<?= get_permalink( $employee->ID ); ?>" class="employees__link">
 								<div class="employees__photo-holder">
