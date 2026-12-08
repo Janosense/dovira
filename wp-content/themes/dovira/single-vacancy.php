@@ -15,9 +15,12 @@
 					<li class="breadcrumbs__item">
 						<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
 					</li>
-					<li class="breadcrumbs__item">
-						<a href="/vacancies/" class="breadcrumbs__link"><?= dovira_translate_string('Vacancies'); ?></a>
-					</li>
+					<?php $section_url = dovira_page_url( 'vacancies' ); ?>
+					<?php if ( '' !== $section_url ) : ?>
+						<li class="breadcrumbs__item">
+							<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Vacancies' ); ?></a>
+						</li>
+					<?php endif; ?>
 					<li class="breadcrumbs__item">
 						<span class="breadcrumbs__current"><?php the_title(); ?></span>
 					</li>
