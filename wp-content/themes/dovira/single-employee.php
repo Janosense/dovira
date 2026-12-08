@@ -18,7 +18,7 @@
 				<li class="breadcrumbs__item">
 					<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
 				</li>
-				<?php $section_url = dovira_page_url( 'team' ); ?>
+				<?php $section_url = dovira_page_url( 'employees' ); ?>
 				<?php if ( '' !== $section_url ) : ?>
 					<li class="breadcrumbs__item">
 						<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Team' ); ?></a>

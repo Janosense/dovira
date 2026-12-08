@@ -49,7 +49,7 @@ return [
 		'taxonomies'          => [],
 		'has_archive'         => false,
 		'rewrite'             => [
-			'slug' => 'team',
+			'slug' => 'employees',
 			'with_front' => false,
 		],
 		'query_var'           => true,
