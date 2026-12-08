@@ -13,9 +13,12 @@ global $post; ?>
 			<li class="breadcrumbs__item">
 				<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
 			</li>
-			<li class="breadcrumbs__item">
-				<a href="/services/" class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
-			</li>
+			<?php $section_url = dovira_page_url( 'services' ); ?>
+			<?php if ( '' !== $section_url ) : ?>
+				<li class="breadcrumbs__item">
+					<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
+				</li>
+			<?php endif; ?>
 			<?php if ( ! empty( $post->post_parent ) ) : ?>
 				<li class="breadcrumbs__item">
 					<a href="<?= get_permalink( $post->post_parent ); ?>"
