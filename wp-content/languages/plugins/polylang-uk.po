@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Polylang - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-19 08:53:10+0000\n"
+"PO-Revision-Date: 2026-12-07 15:24:54+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -31,21 +31,6 @@ msgstr "Селектор"
 msgid "Alignment"
 msgstr "Вирівнювання"
 
-#: src/Switcher/Fields/Widget.php:42
-msgctxt "alignment"
-msgid "Left"
-msgstr "Left"
-
-#: src/Switcher/Fields/Widget.php:43
-msgctxt "alignment"
-msgid "Center"
-msgstr "Centre"
-
-#: src/Switcher/Fields/Widget.php:44
-msgctxt "alignment"
-msgid "Right"
-msgstr "Right"
-
 #: src/Switcher/Fields/Widget.php:45
 msgctxt "alignment"
 msgid "Stretched"
@@ -65,11 +50,6 @@ msgstr "Поведінка"
 #: js/build/blocks.js:882
 msgid "Flags Settings"
 msgstr "Налаштування прапорців"
-
-#: src/Switcher/Fields/Menu.php:52 src/Switcher/Fields/Widget.php:67
-#: js/build/blocks.js:897
-msgid "Aspect"
-msgstr "Аспект"
 
 #: src/Switcher/Fields/Menu.php:54 src/Switcher/Fields/Widget.php:69
 #: js/build/blocks.js:900
@@ -135,11 +115,6 @@ msgstr "Випадаючий список"
 #: js/build/blocks.js:838
 msgid "Display"
 msgstr "Показати"
-
-#: src/Switcher/Fields/Menu.php:40 src/Switcher/Fields/Widget.php:49
-#: js/build/blocks.js:860 js/build/blocks.js:985
-msgid "Labels"
-msgstr "Labels"
 
 #: src/Switcher/Fields/Menu.php:42 src/Switcher/Fields/Widget.php:51
 #: js/build/blocks.js:805 js/build/blocks.js:822
@@ -214,13 +189,38 @@ msgstr "Корнуолл"
 msgid "Guernsey"
 msgstr "Гуернсі"
 
-#: src/settings/flags.php:125
-msgid "Hazaragi language"
-msgstr "Мова хазара"
-
 #: src/settings/flags.php:137
 msgid "Ido language"
 msgstr "Мова ідо"
+
+#: src/Switcher/Fields/Widget.php:42
+msgctxt "alignment"
+msgid "Left"
+msgstr "Ліворуч"
+
+#: src/Switcher/Fields/Widget.php:43
+msgctxt "alignment"
+msgid "Center"
+msgstr "По центру"
+
+#: src/Switcher/Fields/Widget.php:44
+msgctxt "alignment"
+msgid "Right"
+msgstr "Праворуч"
+
+#: src/Switcher/Fields/Menu.php:52 src/Switcher/Fields/Widget.php:67
+#: js/build/blocks.js:897
+msgid "Aspect"
+msgstr "Співвідношення сторін"
+
+#: src/Switcher/Fields/Menu.php:40 src/Switcher/Fields/Widget.php:49
+#: js/build/blocks.js:860 js/build/blocks.js:985
+msgid "Labels"
+msgstr "Мітки"
+
+#: src/settings/flags.php:125
+msgid "Hazaragi language"
+msgstr "Хазарейська мова"
 
 #: src/modules/Blocks/Language_Switcher/Standard/block.json
 msgctxt "block description"
@@ -363,12 +363,6 @@ msgstr "Збережіть %s у гарних постійних посилан�
 msgid "Remove %s in pretty permalinks"
 msgstr "Видаліть %s у гарних постійних посиланнях"
 
-#. translators: %s is the name of the term property (`term_id` or
-#. `term_taxonomy_id`).
-#: src/modules/REST/V1/Languages.php:614 src/modules/REST/V1/Languages.php:620
-msgid "The %s of the language term for this translatable entity."
-msgstr "%s мовного виразу для сутності, що перекладається."
-
 #: src/modules/REST/V1/Languages.php:567
 msgid "Page on front ID in this language."
 msgstr "Ідентифікатор головної сторінки цією мовою."
@@ -431,10 +425,6 @@ msgstr "Вказує, чи категорія за замовчуванням м
 msgid "Language properties."
 msgstr "Властивості мови."
 
-#: src/modules/REST/V1/Languages.php:581
-msgid "List of language locale fallbacks."
-msgstr "Перелік мовних локалізацій для резервного копіювання."
-
 #: src/modules/REST/V1/Languages.php:574
 msgid "Identifier of the page for posts in this language."
 msgstr "Ідентифікатор сторінки для записів цією мовою."
@@ -442,10 +432,6 @@ msgstr "Ідентифікатор сторінки для записів ціє
 #: src/modules/REST/V1/Languages.php:560
 msgid "Host for this language."
 msgstr "Хост для цієї мови."
-
-#: src/modules/REST/V1/Languages.php:553
-msgid "Search URL in this language."
-msgstr "Пошук URL цією мовою."
 
 #: src/modules/REST/V1/Languages.php:546
 msgid "Home URL in this language."
@@ -544,11 +530,6 @@ msgstr "Невірний ID запису."
 msgid "Language taxonomy properties for post types."
 msgstr "Властивості мовної таксономії для типів записів."
 
-#. translators: %s is the name of a database table.
-#: src/translatable-object.php:670
-msgid "Language taxonomy properties for table %s."
-msgstr "Властивості мовних таксономій для %s."
-
 #: src/Options/Options.php:363
 msgid "Polylang options"
 msgstr "Параметри Polylang"
@@ -632,6 +613,25 @@ msgstr "Будь ласка, вкажіть дійсну мову."
 #: src/admin/admin-notices.php:290
 msgid "Translations matching the original string are shown as empty in the table. Untranslated content remains unchanged."
 msgstr "Переклади, що збігаються з оригінальним рядком, показані в таблиці як порожні. Неперекладений вміст залишається без змін."
+
+#. translators: %s is the name of the term property (`term_id` or
+#. `term_taxonomy_id`).
+#: src/modules/REST/V1/Languages.php:614 src/modules/REST/V1/Languages.php:620
+msgid "The %s of the language term for this translatable entity."
+msgstr "%s групи мови для цього об'єкта, що перекладається."
+
+#: src/modules/REST/V1/Languages.php:553
+msgid "Search URL in this language."
+msgstr "URL пошуку цією мовою."
+
+#. translators: %s is the name of a database table.
+#: src/translatable-object.php:670
+msgid "Language taxonomy properties for table %s."
+msgstr "Властивості мовних таксономій для таблиці %s."
+
+#: src/modules/REST/V1/Languages.php:581
+msgid "List of language locale fallbacks."
+msgstr "Перелік резервних мовних локалей."
 
 #. translators: %1$s placeholder is the language name, %2$s is the language
 #. code
@@ -734,7 +734,7 @@ msgstr "Активуйте мови чи переклади для медіа, �
 
 #: src/settings/settings-browser.php:35
 msgid "When the front page is visited, redirects to itself in the browser preferred language. As this doesn't work if it is cached, Polylang will attempt to disable the front page cache for known cache plugins."
-msgstr "Під час відвідування головної сторінки відбувається переспрямування на себе мовою, якій браузер надає перевагу. Оскільки це не працює, якщо сторінка, кешується, Polylang спробує вимкнути кеш головної сторінки для відомих плагінів кешу. "
+msgstr "Під час відвідування головної сторінки відбувається переспрямування на себе мовою, якій браузер надає перевагу. Оскільки це не працює, якщо сторінка кешується, Polylang спробує вимкнути кеш головної сторінки для відомих плагінів кешу."
 
 #: src/modules/site-health/admin-site-health.php:288
 msgid "Terms without language"
@@ -826,10 +826,6 @@ msgstr "Вам необхідно активувати переклад меді
 msgid "You need to add at least one language."
 msgstr "Вам необхідно додати принаймні одну мову."
 
-#: src/modules/wizard/wizard.php:491
-msgid "You need to select a language to be added."
-msgstr "Вам необхіно обрати мову для додання."
-
 #: src/modules/wizard/view-wizard-step-home-page.php:49
 msgid "Your static homepage is already translated in"
 msgstr "Ваша статична домашня сторінка вже перекладена"
@@ -889,7 +885,7 @@ msgstr "Вітаємо у %s"
 msgid "Content"
 msgstr "Вміст"
 
-#: src/modules/wizard/wizard.php:854
+#: src/modules/wizard/wizard.php:859
 msgid "Ready!"
 msgstr "Готово!"
 
@@ -906,7 +902,7 @@ msgid "To get your website ready, there are still two steps you need to perform 
 msgstr "До завершення робіт над сайтом залишилося два кроки: додайте меню для кожної мови та перемикач мови, що дозволить вашим відвідувачам обирати мову за бажанням."
 
 #: src/modules/wizard/view-wizard-step-home-page.php:22
-#: src/modules/wizard/wizard.php:743 src/modules/wizard/wizard.php:794
+#: src/modules/wizard/wizard.php:743 src/modules/wizard/wizard.php:799
 msgid "Homepage"
 msgstr "Домашня сторінка"
 
@@ -1061,14 +1057,6 @@ msgstr "Створити меню"
 msgid "Yes"
 msgstr "Так"
 
-#: src/modules/wizard/view-wizard-step-last.php:16
-msgid "You're now able to translate your contents such as posts, pages, categories and tags. You can learn how to use Polylang by reading the documentation."
-msgstr "Тепер ви можете перекладати ваш контект, як-от записи, сторінки, категорії та мітки. Ви можете дізнатися, як використовувати Polylang за допомогою документації."
-
-#: src/modules/wizard/view-wizard-step-languages.php:23
-msgid "This wizard will help you configure your Polylang settings, and get you started quickly with your multilingual website."
-msgstr "Цей майстер допоже налаштувати Polylang і швидко розпочати роботу з багатомовним сайтом."
-
 #: src/modules/wizard/view-wizard-step-last.php:24
 #: src/modules/wizard/view-wizard-step-last.php:42
 msgid "Read documentation"
@@ -1081,6 +1069,18 @@ msgstr "Якщо ви додаєте нову мову, не забудьте п
 #: src/modules/wizard/view-wizard-step-media.php:41
 msgid "Allow Polylang to translate media"
 msgstr "Дозволити Polylang перекладати медіа"
+
+#: src/modules/wizard/wizard.php:491
+msgid "You need to select a language to be added."
+msgstr "Вам необхідно обрати мову для додання."
+
+#: src/modules/wizard/view-wizard-step-last.php:16
+msgid "You're now able to translate your contents such as posts, pages, categories and tags. You can learn how to use Polylang by reading the documentation."
+msgstr "Тепер ви можете перекладати ваш контент, як-от записи, сторінки, категорії та мітки. Ви можете дізнатися, як використовувати Polylang за допомогою документації."
+
+#: src/modules/wizard/view-wizard-step-languages.php:23
+msgid "This wizard will help you configure your Polylang settings, and get you started quickly with your multilingual website."
+msgstr "Цей майстер допоможе налаштувати Polylang і швидко розпочати роботу з багатомовним сайтом."
 
 #: src/license.php:297
 msgid "Your license key has been disabled."
@@ -1105,10 +1105,6 @@ msgstr "%1$s деактивувався, тому що ви використов
 msgid "North Macedonia"
 msgstr "Північна Македонія"
 
-#: src/settings/settings-module.php:348
-msgid "To enable this feature, you need Polylang Pro."
-msgstr "Вам необхідний Polylang Pro для активації цієї фукнції."
-
 #: src/admin/admin-classic-editor.php:370
 msgid "Some taxonomies or metadata may be synchronized with existing translations that you are not allowed to modify."
 msgstr "Деякі таксономії або метадані можуть бути синхронизовані з існуючими перекладами, для яких ви не маєте права редагування."
@@ -1128,11 +1124,6 @@ msgstr "Ми помітили, що ви користувалися Polylang д�
 msgid "We have noticed that you are using Polylang with WooCommerce. To ensure compatibility, we recommend you use %1$sPolylang for WooCommerce%2$s."
 msgstr "Ми помітили, що ви користуєтеся Polylang разом з WooCommerce. Щоб бути впевненним у сумісності, рекомендуємо скористатися %1$sPolylang для WooCommerce%2$s."
 
-#. translators: %s is a comma separated list of native language names
-#: src/admin/admin-static-pages.php:154
-msgid "You must translate your static front page in %s."
-msgstr "Необхідно перекласта статичну домашню сторінку мовою %s."
-
 #. translators: %1$s and %2$s are Polylang version numbers
 #: src/install/upgrade.php:77
 msgid "Before upgrading to %2$s, please upgrade to %1$s."
@@ -1141,6 +1132,15 @@ msgstr "Перед оновленням до %2$s, будь ласка, онов
 #: src/admin/admin-classic-editor.php:372
 msgid "If you attempt to modify them anyway, your changes will not be saved."
 msgstr "Якщо ви спробуєте змінити їх у будь-якому випадку, ваші зміни не збережуться."
+
+#: src/settings/settings-module.php:348
+msgid "To enable this feature, you need Polylang Pro."
+msgstr "Вам необхідний Polylang Pro для активації цієї функції."
+
+#. translators: %s is a comma separated list of native language names
+#: src/admin/admin-static-pages.php:154
+msgid "You must translate your static front page in %s."
+msgstr "Необхідно перекласти статичну домашню сторінку мовою %s."
 
 #. Author of the plugin
 #: polylang.php
@@ -1204,11 +1204,6 @@ msgstr "Ліцензійні ключі"
 msgid "Translate slugs"
 msgstr "Перекладати частини посилання"
 
-#. translators: %1$s is link start tag, %2$s is link end tag.
-#: src/settings/view-about.php:23
-msgid "Support and extra features are available to %1$sPolylang Pro%2$s users."
-msgstr "Підтримка і додаткові функції достіпні користувачам %1$sPolylang Pro%2$s."
-
 #: src/modules/share-slug/settings-preview-share-slug.php:38
 msgid "Share slugs"
 msgstr "Розділяти частини посилань"
@@ -1245,13 +1240,18 @@ msgstr "Термін дії ліцензійного ключа завершує
 msgid "You do not have permission to install plugin updates"
 msgstr "У вас недостатньо повноважень для оновлення плагінів"
 
-#: src/modules/translate-slugs/settings-preview-translate-slugs.php:54
-msgid "Allows to translate custom post types and taxonomies slugs in URLs."
-msgstr "Дозволяє перекладати типи користувацьких записів і уривки таксономій в посиланнях."
-
 #: src/modules/share-slug/settings-preview-share-slug.php:54
 msgid "Allows to share the same URL slug across languages for posts and terms."
 msgstr "Дозволяє розділяти ті самі частини посилань між мовами для записів і груп."
+
+#. translators: %1$s is link start tag, %2$s is link end tag.
+#: src/settings/view-about.php:23
+msgid "Support and extra features are available to %1$sPolylang Pro%2$s users."
+msgstr "Підтримка і додаткові функції доступні користувачам %1$sPolylang Pro%2$s."
+
+#: src/modules/translate-slugs/settings-preview-translate-slugs.php:54
+msgid "Allows to translate custom post types and taxonomies slugs in URLs."
+msgstr "Дозволяє перекладати типи користувацьких записів і ярлики таксономій в посиланнях."
 
 #. translators: Post calendar label. %s: Date.
 #: src/Widgets/Calendar.php:330
