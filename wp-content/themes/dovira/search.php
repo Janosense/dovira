@@ -70,6 +70,9 @@
 				static fn( $service ): \dovira\SiteSearch\Title => \dovira\SiteSearch\PriceRows::titles( $service, pll_current_language( 'slug' ) )
 			);
 
+			// Feature site-search: the team lists only the staff members of this city the rule finds by name and position.
+			$search_posts['employee'] = \dovira\SiteSearch\StaffSearch::find( $search_query_var );
+
 			// Feature search-stats: the browser module records the query with how many results are listed below.
 			$search_stats_results = \dovira\SearchStats\ResultsCount::shown( $sub_services, $search_posts, null !== $quick_link ); ?>
 

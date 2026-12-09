@@ -32,7 +32,7 @@ member's page text finds nobody.
      here — /plan-step derives it from the tasks by the Write index of
      docs/CONTRACTS.md. -->
 
-### [ ] Step 1 — Staff members on the results page
+### [x] Step 1 — Staff members on the results page
 - **Tasks:**
   - What a query finds among the staff: the published `employee` posts of this install's `service-city` term whose name and `position` together hold every counted word of the query, by `Matcher` with its misspelling and its dictionary switched off; those found by the name first, then those found by the position, each in the order of the team page.
   - The team section of `search.php` lists what that gives and nothing WordPress's own query or the `key_words` query returned for `employee`; a query that finds only staff members is not an empty results page; the count handed to `ResultsCount::shown()` is of what is listed — touches shared code (`search.php`: `core`, `search-stats`).

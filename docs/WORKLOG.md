@@ -65,6 +65,12 @@
 
 ## Entries
 
+## 2026-12-09 — [site-search] Sprint 7 Step 1 — Staff members on the results page
+- **Changed:** `StaffSearch` gives the published `employee` posts of this city's `service-city` term, in any language and in the team page's order, whose name and `position` together hold every counted word of the query by `Matcher` without misspelling and dictionary, name matches first; `search.php` lists only them in the team section, so `ResultsCount::shown()` and the empty page follow them.
+- **Decisions:** —
+- **Shared code:** `search.php` (`core`, `search-stats`).
+- **Opened / closed:** —
+
 ## 2026-12-08 — [adhoc] [core] Breadcrumbs lead to the section page in the page's language
 - **Changed:** the new `dovira_page_url( $slug )` (`inc/utils/pages.php`) gives the permalink of the page at a Ukrainian slug in the current Polylang language, or '' when the page, its copy or its publication is missing; the breadcrumbs of `single-service.php`, `templates/sub-service.php`, `single-vacancy.php`, `single.php` and `single-employee.php` print their section link through it and only when it is not empty (so the dead `/team/` link is gone — no `team` page exists), and the service BreadcrumbList of `dovira_add_micro_markup()` uses `pll_home_url()` and the services page instead of `https://dovira.vet/` literals. `PageUrlTest` proves the rule.
 - **Decisions:** —
