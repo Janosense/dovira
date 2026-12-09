@@ -504,6 +504,7 @@
 - **Decision:** Build nothing for employees — no matching, no suggestion, no ordering — and leave what the results page's team section finds and shows untouched.
 - **Alternatives rejected:** Doctor search as listed — it may not be shown and cannot be verified. Removing the team section from the results within this feature — the owner keeps the search as it is; closing the `employee` pages is outside this feature.
 - **Consequences:** No employee is ever suggested; the mockups draw no staff member; a step that reorders the results page moves the team section without changing it.
+- **Superseded by:** "[site-search] A staff member is found by name and position on both installs alike, and a draft is found nowhere" (2026-12-09).
 
 ## 2026-12-01 — [site-search] The mockups are named in FEATURE.md → UI, and DESIGN.md stays as it is
 - **Context:** The discovery instructions write `docs/DESIGN.md` "only when the feature adds a design system, tokens or shared components", while the `DESIGN.md` Contract's Source record asks for "one bullet per design artifact", and Source says «Feature designs: none» and «Artboards: none». The two were put to the owner as a process contradiction.
@@ -547,6 +548,43 @@
 - **Decision:** Record nothing in that case; only a results page says that a header query found nothing.
 - **Alternatives rejected:** A row with 0 — the suggestions look in no page and no article, so a query such as «контакти», which the results page finds, would be reported and listed weekly as not found.
 - **Consequences:** Every header row with 0 comes from a results page; a visitor who reads «Нічого не знайшли» under the field and leaves is counted nowhere.
+
+## 2026-12-09 — [site-search] A staff member is found by name and position on both installs alike, and a draft is found nowhere
+- **Context:** The owner now asks that a visitor find a staff member through the search. The Kharkiv install has its staff published; on the Kyiv install they are drafts and are to be opened later.
+- **Decision:** Find a published staff member of this site's city in the results page and in the suggestions by one rule on both installs, and let the post status alone decide who is shown.
+- **Alternatives rejected:** A switch that turns the staff search on for the Kharkiv install only — the owner withdrew it: the Kyiv install will open its staff later, and a draft is already shown nowhere. Leaving the team section as it was — it finds a staff member by any word of their page and in whatever city.
+- **Consequences:** No install differs in code; a staff member published on the Kyiv install is found there from that moment; the team section of the results page shows only what the rule finds, in this site's city.
+- **Supersedes:** "[site-search] The feature adds nothing for staff members and leaves the team section of the results page as it is" (2026-12-01).
+
+## 2026-12-09 — [site-search] A staff member is looked for in the name and the position only, by the one matching rule without misspellings and without the dictionary
+- **Context:** A staff member has one card for both languages: a name, a position in free text and the text of the page. The earlier list of improvements asked for a misspelt surname and for a speciality; the results page found a staff member by any word of the page.
+- **Decision:** Look for every word of the query in the name and the position taken together, whatever the letter case, also when a word is only begun, with the rule of "A match is decided on the server by one rule" (2026-12-01), its misspelling and its dictionary switched off.
+- **Alternatives rejected:** A misspelt surname — the owner wants a staff member found only as written. The synonym dictionary acting on positions, so that «хирург» finds «хірург» — the owner declined it. The text of the staff member's page, as WordPress's own search reads it — «вакцинація» would list a doctor who only mentions it. A separate field or list of specialities — a speciality is what the position says, and a position without one is not found by it.
+- **Consequences:** A Russian spelling finds no staff member whose card is written otherwise; a query that is in a staff member's page text alone finds nobody; WordPress's own search and the key-words search no longer supply the team section.
+
+## 2026-12-09 — [site-search] Staff members come last among the suggestions, at most five, those found by name before those found by position
+- **Context:** A query such as «лікар» is in the position of nearly every one of the 51 staff members, and the suggestions open under the search field of a phone.
+- **Decision:** Suggest staff members after the price rows, each with the name and the position and a link to the staff member's page, at most five; order them, here and in the team section of the results page, by name match first, then position match, each in the order of the team page.
+- **Alternatives rejected:** Every found staff member suggested, as every found price row is — the list would push the prices away and cover the screen. Alphabetical order — staff already keep the order of the team.
+- **Consequences:** The results page lists every found staff member, the suggestions the first five of the same order; a click on a suggested staff member is recorded as a click on one in the results is.
+
+## 2026-12-09 — [site-search] The number of suggested staff members is a default of the suggestions' size filter, not a field in the admin
+- **Context:** The sizes of the suggestion groups are defaults of the filter `dovira_site_search_suggestions_size` (3 price pages, every price row), changed by a developer.
+- **Decision:** Give the staff group the default 5 of the same filter.
+- **Alternatives rejected:** A field on the tab «Search» of the settings — one limit kept apart from the others, for a number staff are not expected to change.
+- **Consequences:** The filter takes a third group; staff cannot change the number in wp-admin.
+
+## 2026-12-09 — [site-search] The search for staff members is a new sprint of site-search, not a feature of its own
+- **Context:** The staff search uses the matching rule, the suggestions route and list, and the results page that `site-search` owns.
+- **Decision:** Plan it as Sprint 7 of `site-search`.
+- **Alternatives rejected:** A new feature with its own documents — its code would still live in the files of `site-search` and change them.
+- **Consequences:** `FEATURE.md` of `site-search` takes staff members into its Scope; no row is added to the Features table.
+
+## 2026-12-09 — [site-search] No mockup is drawn for staff members: a suggested one follows the price row, and the team section keeps its look
+- **Context:** The mockups `design/site-search-v1` draw no staff member; the design question was put to the owner for this sprint.
+- **Decision:** Build the suggested staff member after the suggested price row — the name where the title is, the position where the service is, no price — and leave the look of the team section of the results page as it is.
+- **Alternatives rejected:** New artboards drafted in the discovery chat, or in Claude Design — the owner chose none for two states that repeat what is already drawn.
+- **Consequences:** `FEATURE.md` → UI gains no artboard; the step's verification names the screens Suggestions and SearchResults without a new state.
 
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**

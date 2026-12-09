@@ -44,6 +44,7 @@ const titleOf = (parts) => {
 const textsOf = (dataset) => ({
   pricePages: dataset.textPricePages,
   prices: dataset.textPrices,
+  employees: dataset.textEmployees,
   from: dataset.textFrom,
   currency: dataset.textCurrency,
   byPhone: dataset.textByPhone,

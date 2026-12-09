@@ -28,6 +28,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/StaffSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Suggestions.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
@@ -35,7 +36,8 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php'
 
 /**
  * The Kharkiv install (term 4). The services 60 and 70 have the Russian copies
- * 160 and 170; the pages of 500 and 600 are copies of one another.
+ * 160 and 170; the pages of 500 and 600 are copies of one another. STAFF are
+ * the published staff members of the city, in the team's order.
  */
 final class SuggestionsTest extends TestCase {
 
@@ -53,6 +55,17 @@ final class SuggestionsTest extends TestCase {
 	];
 
 	private const PRICE_PAGES = [ 500, 600, 501, 502 ];
+
+	/** By id: the name and the position. */
+	private const STAFF = [
+		901 => [ 'Форкун Валерія', 'Лікар-хірург' ],
+		902 => [ 'Казанцев Роман', 'Лікар-хірург' ],
+		903 => [ 'Хірургова Олена', 'Терапевт' ],
+		904 => [ 'Борзаков Михайло', 'Хірург, ортопед' ],
+		905 => [ 'Суворов Роман', 'Лікар-хірург' ],
+		906 => [ 'Щука Марина', 'Лікар-хірург' ],
+		907 => [ 'Стерненко Ігор', 'Анестезіолог' ],
+	];
 
 	/**
 	 * A row offered in Kharkiv unless said otherwise.
@@ -114,10 +127,21 @@ final class SuggestionsTest extends TestCase {
 			static fn( int $id ): string => in_array( $id, self::PRICE_PAGES, true ) ? 'templates/price-page.php' : ''
 		);
 		Functions\when( 'dovira_get_acf_field' )->alias(
-			static fn( string $name, $id ): array => 'prices' === $name ? self::rows( $id ) : []
+			static fn( string $name, $id ): mixed => match ( $name ) {
+				'prices'   => self::rows( $id ),
+				'position' => self::STAFF[ $id ][1],
+				default    => [],
+			}
 		);
 		Functions\when( 'get_posts' )->alias(
 			static function ( array $args ): array {
+				if ( 'employee' === $args['post_type'] ) {
+					return array_map(
+						static fn( int $id ): object => (object) [ 'ID' => $id, 'post_title' => self::STAFF[ $id ][0] ],
+						array_keys( self::STAFF )
+					);
+				}
+
 				self::assertSame( [ 'service', 'publish' ], [ $args['post_type'], $args['post_status'] ] );
 
 				$ids = array_filter(
@@ -216,7 +240,7 @@ final class SuggestionsTest extends TestCase {
 			}
 		);
 		$this->assertSame( [ 'price_pages' => 3, 'prices' => 5 ], array_map( 'count', self::find( 'стерилізація' ) ), 'Every price row, more than three.' );
-		$this->assertSame( [ 'price_pages' => 3, 'prices' => -1 ], $defaults, 'Three price pages, every price row.' );
+		$this->assertSame( [ 'price_pages' => 3, 'prices' => -1, 'employees' => 5 ], $defaults, 'Three price pages, every price row, five staff members.' );
 
 		$sizes = [ 'price_pages' => 0, 'prices' => 2 ];
 		$this->assertSame( [ 'prices' => 2 ], array_map( 'count', self::find( 'стерилізація' ) ) );
@@ -234,5 +258,33 @@ final class SuggestionsTest extends TestCase {
 		$this->assertNull( Suggestions::find( 'ст', 'uk' ) );
 		$this->assertNull( Suggestions::find( '«ст!»', 'uk' ), 'Only letters and digits are counted.' );
 		$this->assertNull( Suggestions::find( 'на до по', 'uk' ) );
+	}
+
+	public function test_staff_members_are_suggested_after_the_price_rows_with_their_page(): void {
+		self::no_limit();
+		$groups = Suggestions::find( 'стер', 'uk' );
+
+		$this->assertSame( [ 'price_pages', 'prices', 'employees' ], array_column( (array) $groups, 'name' ) );
+		$this->assertSame(
+			[ [ 'title' => 'Стерненко Ігор', 'service' => 'Анестезіолог', 'url' => 'https://dovira.vet/p907/', 'post' => 907 ] ],
+			self::find( 'стер' )['employees']
+		);
+	}
+
+	public function test_a_query_that_finds_only_staff_members_suggests_the_first_of_them_up_to_the_size(): void {
+		$this->assertSame( [ 'employees' ], array_column( (array) Suggestions::find( 'хірург', 'uk' ), 'name' ) );
+		$this->assertSame(
+			[ 903, 901, 902, 904, 905 ],
+			array_column( self::find( 'хірург' )['employees'], 'post' ),
+			'Five: the one found by the name first, then the team\'s order.'
+		);
+
+		self::no_limit();
+		$this->assertCount( 6, self::find( 'хірург' )['employees'] );
+	}
+
+	public function test_the_answer_outside_a_service_holds_no_staff_member(): void {
+		$this->assertSame( [ 'prices' ], array_column( (array) Suggestions::find( 'стер', 'uk', 70 ), 'name' ) );
+		$this->assertSame( [], Suggestions::find( 'хірург', 'uk', 70 ) );
 	}
 }

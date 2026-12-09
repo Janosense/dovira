@@ -8,8 +8,11 @@ const SAME_LETTER = {ґ: 'г', ё: 'е'};
 const WORD = /[\p{L}\p{N}]+/gu;
 
 // The kinds of the recorder (ResultLink.php).
-const KINDS = {price_pages: 'price_page', prices: 'price'};
-const CAPTIONS = {price_pages: 'pricePages', prices: 'prices'};
+const KINDS = {price_pages: 'price_page', prices: 'price', employees: 'employee'};
+const CAPTIONS = {price_pages: 'pricePages', prices: 'prices', employees: 'employees'};
+
+// A staff member shows the name and the position, and no price.
+const UNPRICED = ['employees'];
 
 // «Всі результати» is the first place; the items follow it.
 const ALL = 0;
@@ -129,7 +132,7 @@ const groupsOf = (state, texts) => {
       url: item.url,
       parts: partsOf(item.title, state.text),
       note: item.service,
-      price: priceOf(item, texts),
+      price: UNPRICED.includes(name) ? null : priceOf(item, texts),
     })),
   }));
 };
