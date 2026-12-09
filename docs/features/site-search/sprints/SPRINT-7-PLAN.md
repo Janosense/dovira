@@ -3,7 +3,7 @@
 <!-- Written by /plan-step, one section per step; /do-step adds
      `### Mid-step decisions`, /fix-step `### Verification fix`. -->
 
-## Plan — Sprint 7, Step 1: Staff members on the results page   (status: implemented, awaiting verification)
+## Plan — Sprint 7, Step 1: Staff members on the results page   (status: closed)
 ### Branch
 `site-search/sprint-7-staff-results` ← `master`
 ### Tasks (ordered)
