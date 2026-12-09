@@ -8,7 +8,7 @@
 `site-search/sprint-7-staff-results` ← `master`
 ### Tasks (ordered)
 - [x] **1. The staff search.** A new `StaffSearch` in `inc/features/site-search/` (required by `bootstrap.php`) gives the published `employee` posts of `SiteCity::current()`'s `service-city` term, in any language (one card serves both), fetched with the arguments of the team block so they keep the team page's order, that a `Matcher` with misspelling off and no dictionary finds in one form made of the name and `position`; those whose name alone holds the query come first, the rest after, each in that order. → `feat(site-search): find a staff member of this city by name and position`
-- [ ] **2. The team section.** `search.php` fills `$search_posts['employee']` with `StaffSearch::find()` in place of what WordPress's own query and the `key_words` query returned for `employee`, so the team section, the count handed to `ResultsCount::shown()` and the empty page follow what is listed. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): list on the results page only the staff members the rule finds`
+- [x] **2. The team section.** `search.php` fills `$search_posts['employee']` with `StaffSearch::find()` in place of what WordPress's own query and the `key_words` query returned for `employee`, so the team section, the count handed to `ResultsCount::shown()` and the empty page follow what is listed. **Touches shared code — may affect other features:** `search.php` (`core`, `search-stats`) → `feat(site-search): list on the results page only the staff members the rule finds`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/site-search/StaffSearch.php` (new), `bootstrap.php`
 - `wp-content/themes/dovira/search.php`
