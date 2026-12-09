@@ -35,7 +35,7 @@ none
 `site-search/sprint-7-staff-suggestions` ← `master`
 ### Tasks (ordered)
 - [x] **1. The list shows staff members.** `suggestions-logic.js` gives a group `employees` the caption «Команда» (`data-text-employees`, the registered string `Team`, printed by `SuggestionsBox`), its items the name as the title and the position as the note with no price, and records a chosen one as the kind `employee` without a row; keyboard, the count a chosen or left query is recorded with, and the mobile form follow from the shared list. `npm run build`. **Touches shared code — may affect other features:** the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`) → `feat(site-search): show and record a suggested staff member`
-- [ ] **2. The route answers staff members.** `Suggestions::find()` adds the group `employees` after `prices`: `StaffSearch::find()` in its order, each item with `title` (the name), `service` (the position), `url` (the staff member's page) and `post`, cut to the size of `dovira_site_search_suggestions_size` with the default 5; the answer for `outside` stays `prices` only. → `feat(site-search): suggest the staff members of this city after the prices`
+- [x] **2. The route answers staff members.** `Suggestions::find()` adds the group `employees` after `prices`: `StaffSearch::find()` in its order, each item with `title` (the name), `service` (the position), `url` (the staff member's page) and `post`, cut to the size of `dovira_site_search_suggestions_size` with the default 5; the answer for `outside` stays `prices` only. → `feat(site-search): suggest the staff members of this city after the prices`
 ### Files to create/change
 - `wp-content/themes/dovira/source/scripts/features/site-search/suggestions-logic.js`, `suggestions.js`
 - `wp-content/themes/dovira/inc/features/site-search/SuggestionsBox.php`, `Suggestions.php`
@@ -60,3 +60,5 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- A position is trimmed before it is shown or matched, because a position left blank in wp-admin is stored as a space and would print an empty note under a suggested name.
