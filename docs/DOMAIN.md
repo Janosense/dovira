@@ -139,10 +139,14 @@
 - A found price row is shown in the language of the page with the price of this site's city, and never when it is not offered in this city.
 - The Ukrainian and the Russian row of one position are one price row while both copies of the service have as many rows; otherwise each is found by its own title and shown only in its own language.
 - A price page is found by its own title and through the price rows that name it.
-- Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters.
+- Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters, and never when a staff member is looked for.
 - A query word stands for its dictionary group also when it is only begun or has one letter mistyped, and a word of one or two letters or digits stands for none.
 - In the header search and the suggestions a phrase of a dictionary group counts only whole: all its words in a row in the query, or all of them in the title.
-- Suggestions begin with the link to all results, then come price pages and price rows in that order; a service and a staff member are never suggested.
+- Suggestions begin with the link to all results, then come price pages, price rows and staff members in that order; a service is never suggested.
+- A staff member is found by a query whose every word is in their name or their position, whatever the letter case, also when a word is only begun, and never by a mistyped word or by the text of their page.
+- Only a published staff member of this site's city is found.
+- Found staff members come those found by their name first, then those found by their position, each in the order of the team page.
+- The results page lists every found staff member, and the suggestions only the first of them up to their limit.
 - A query of fewer than three letters or digits is not searched for suggestions.
 - A price page is suggested by its own title or through a found price row that names it, and every found price row is suggested.
 - The filter of a price list looks in a row's title in both languages, in its description and in the words of the dictionary groups these belong to.
@@ -181,7 +185,7 @@
 ## Roles
 | Role | Can do |
 |---|---|
-| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; search prices and leave a request from a found price; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
+| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; search prices and staff members and leave a request from a found price; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
 | Editor / administrator (clinic staff) | build pages from blocks; edit services and prices, team, vacancies, contacts and translations; add price pages and name them in price rows; keep the synonym dictionary, the quick links and the popular services |
 | Customer support specialist | see and process conversations, applications and questionnaires, and nothing else in the admin |
 | Staff in the Telegram group | receive a message for every new record in the group topic the site is configured with |

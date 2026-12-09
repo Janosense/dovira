@@ -13,7 +13,8 @@ row of a service's price list have «Записатись», which opens the con
 price pages for the rows they choose; the header search suggests price pages
 and prices while the visitor types. Staff keep a synonym dictionary,
 quick links and the popular services of the empty results page in the admin.
-Staff members are not part of this feature.
+A visitor also finds a published staff member of the city by name or by
+position, in the results and in the suggestions.
 
 ## Fit
 - **Code path:** `wp-content/themes/dovira/inc/features/site-search/` (JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`)
@@ -55,3 +56,4 @@ Staff members are not part of this feature.
 - Sprint 4 — the header search suggests price pages, prices and services while the visitor types (`sprints/SPRINT-4.md`)
 - Sprint 5 — the synonym dictionary acts in the search, the suggestions and both filters, and the price-list filter shows what other services have (`sprints/SPRINT-5.md`)
 - Sprint 6 — quick links, the order of results and the empty results page (`sprints/SPRINT-6.md`)
+- Sprint 7 — a visitor finds a staff member of the city by name or position in the results and in the suggestions (`sprints/SPRINT-7.md`)
