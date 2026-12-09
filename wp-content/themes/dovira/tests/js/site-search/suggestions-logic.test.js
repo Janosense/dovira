@@ -23,6 +23,7 @@ const TEXTS = {
   from: 'від',
   currency: 'грн',
   byPhone: 'за телефоном',
+  employees: 'Команда',
 }
 
 const ANSWER = {
@@ -36,6 +37,15 @@ const ANSWER = {
       { title: 'Стерилізація суки', service: 'Ендоскопія', price: null, url: '/endo/#price-2', post: 60, row: 2 },
       { title: 'Стерилізація кота', service: 'Репродуктологія', price: 1200, url: '/repro/#price-1', post: 70, row: 1 },
       { title: 'Стерилізація кішки', service: 'Репродуктологія', price: 1500, url: '/repro/#price-2', post: 70, row: 2 },
+    ] },
+  ],
+  results: '/?s=стери',
+}
+const WITH_STAFF = {
+  groups: [
+    ANSWER.groups[1],
+    { name: 'employees', items: [
+      { title: 'Форкун Валерія Ігорівна', service: 'Лікар-хірург', url: '/employees/forkun/', post: 420 },
     ] },
   ],
   results: '/?s=стери',
@@ -169,5 +179,28 @@ describe('what an item shows', () => {
     ])
     expect(partsOf('Ґрунт', 'грунт')).toEqual([{ text: 'Ґрунт', isMarked: true }])
     expect(partsOf('Дестерилізація', 'стери')).toEqual([{ text: 'Дестерилізація', isMarked: false }])
+  })
+})
+
+describe('a suggested staff member', () => {
+  it('is shown under «Команда» with the name as the title, the position as the note and no price', () => {
+    const [, staff] = groupsOf(shownFor('форк', WITH_STAFF), TEXTS)
+
+    expect(staff.caption).toBe('Команда')
+    expect(staff.items).toEqual([{
+      place: 5,
+      url: '/employees/forkun/',
+      parts: [{ text: 'Форк', isMarked: true }, { text: 'ун Валерія Ігорівна', isMarked: false }],
+      note: 'Лікар-хірург',
+      price: null,
+    }])
+  })
+
+  it('is recorded as a staff member without a row, with the number of every suggestion shown', () => {
+    const state = shownFor('форк', WITH_STAFF)
+
+    expect(resultOf(state, 5)).toStrictEqual({ kind: 'employee', post: 420, row: undefined })
+    expect(recordOf(state, 5)).toEqual({ query: 'форк', results: 5 })
+    expect(leftRecordOf(state)).toEqual({ query: 'форк', results: 5 })
   })
 })

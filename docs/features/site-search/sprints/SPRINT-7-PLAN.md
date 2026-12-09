@@ -29,3 +29,34 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+
+## Plan — Sprint 7, Step 2: Staff members in the suggestions   (status: approved, in progress)
+### Branch
+`site-search/sprint-7-staff-suggestions` ← `master`
+### Tasks (ordered)
+- [x] **1. The list shows staff members.** `suggestions-logic.js` gives a group `employees` the caption «Команда» (`data-text-employees`, the registered string `Team`, printed by `SuggestionsBox`), its items the name as the title and the position as the note with no price, and records a chosen one as the kind `employee` without a row; keyboard, the count a chosen or left query is recorded with, and the mobile form follow from the shared list. `npm run build`. **Touches shared code — may affect other features:** the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`) → `feat(site-search): show and record a suggested staff member`
+- [ ] **2. The route answers staff members.** `Suggestions::find()` adds the group `employees` after `prices`: `StaffSearch::find()` in its order, each item with `title` (the name), `service` (the position), `url` (the staff member's page) and `post`, cut to the size of `dovira_site_search_suggestions_size` with the default 5; the answer for `outside` stays `prices` only. → `feat(site-search): suggest the staff members of this city after the prices`
+### Files to create/change
+- `wp-content/themes/dovira/source/scripts/features/site-search/suggestions-logic.js`, `suggestions.js`
+- `wp-content/themes/dovira/inc/features/site-search/SuggestionsBox.php`, `Suggestions.php`
+- `wp-content/themes/dovira/assets/**`
+- `wp-content/themes/dovira/tests/js/site-search/suggestions-logic.test.js`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/SuggestionsTest.php`
+- `docs/API.md`, `docs/features/site-search/FEATURE.md`
+### Tests to write
+- `suggestions-logic.test.js` (Theme JS unit) — a staff member is shown under «Команда» with the name as the title, the position as the note and no price; a chosen staff member is recorded as one on a staff member, without a row, with the number of every suggestion shown
+- `SuggestionsTest` (Theme unit) — staff members are suggested after the price rows, each with its name, position, page and post; no more than the group's size, the first of the order, and the size filter changes it; a query that finds only staff members suggests them; the answer for `outside` holds no staff member
+### Docs to update
+- `docs/API.md` → Exposed: the row `GET /wp-json/dovira/v1/site-search/suggestions` names the group `employees` and its items (task 2)
+- `docs/features/site-search/FEATURE.md` → Fit → Exposes: `dovira_site_search_suggestions_size` takes the group `employees`, default 5 (task 2)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step names `template-parts/header/site-header.php` and `inc/utils/polylang-string-translations.php`, but `SuggestionsBox` prints the texts under both header forms and `Team` («Команда») is already registered → neither file changes (task 1)
+- Docs vs reality: mismatch: the step names `search-stats`, but its click route already accepts `employee` and the recorded count already counts every group shown → no `search-stats` file changes; the kind is set in `suggestions-logic.js` (task 1)
+- Design: n/a — a suggested staff member follows the price row (DECISIONS 2026-12-09 — No mockup is drawn for staff members)
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches the built `assets/` — consuming features: `core`, `search-stats`, `city-popup`, `content-mcp` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
