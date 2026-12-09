@@ -30,7 +30,7 @@
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 7, Step 2: Staff members in the suggestions   (status: approved, in progress)
+## Plan — Sprint 7, Step 2: Staff members in the suggestions   (status: implemented, awaiting verification)
 ### Branch
 `site-search/sprint-7-staff-suggestions` ← `master`
 ### Tasks (ordered)
