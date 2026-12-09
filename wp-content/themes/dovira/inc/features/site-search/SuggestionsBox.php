@@ -15,6 +15,7 @@ final class SuggestionsBox {
 	private const TEXTS = [
 		'price-pages' => 'Service pages',
 		'prices'      => 'Prices',
+		'employees'   => 'Team',
 		'all'         => 'All results',
 		'from'        => 'from',
 		'currency'    => 'UAH',

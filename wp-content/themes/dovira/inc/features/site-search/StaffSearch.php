@@ -65,9 +65,10 @@ final class StaffSearch {
 		return array_merge( $by_name, $by_position );
 	}
 
-	private static function position_of( int $id ): string {
+	/** The position of a staff member, '' when there is none. */
+	public static function position_of( int $id ): string {
 		$position = dovira_get_acf_field( self::POSITION_FIELD, $id );
 
-		return is_string( $position ) ? $position : '';
+		return is_string( $position ) ? trim( $position ) : '';
 	}
 }

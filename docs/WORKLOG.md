@@ -65,6 +65,14 @@
 
 ## Entries
 
+## 2026-12-09 — [site-search] Sprint 7 Step 2 — Staff members in the suggestions
+- **Changed:** `Suggestions::find()` answers a third group `employees` after `prices` — `StaffSearch::find()` cut to the default size 5 of `dovira_site_search_suggestions_size`, each item the name, the position, the page and the post, never in the answer for `outside`; `suggestions-logic.js` shows it under «Команда» (`Team`) without a price and records a chosen one as the kind `employee`.
+- **Decisions:** —
+- **Shared code:** the built `assets/` (`core`, `search-stats`, `city-popup`, `content-mcp`).
+- **Opened / closed:** —
+
+Sprint 7 complete — site-search/sprint-7-staff-search merged into main.
+
 ## 2026-12-09 — [site-search] Sprint 7 Step 1 — Staff members on the results page
 - **Changed:** `StaffSearch` gives the published `employee` posts of this city's `service-city` term, in any language and in the team page's order, whose name and `position` together hold every counted word of the query by `Matcher` without misspelling and dictionary, name matches first; `search.php` lists only them in the team section, so `ResultsCount::shown()` and the empty page follow them.
 - **Decisions:** —

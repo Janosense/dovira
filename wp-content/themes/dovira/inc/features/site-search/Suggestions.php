@@ -4,7 +4,7 @@ namespace dovira\SiteSearch;
 
 /**
  * What the header search suggests while a visitor types: price pages, then
- * price rows, of this install's city.
+ * price rows, then staff members, of this install's city.
  *
  * @phpstan-type Group array{name: string, items: list<array<string, mixed>>}
  */
@@ -17,11 +17,13 @@ final class Suggestions {
 
 	public const PRICE_PAGES = 'price_pages';
 	public const PRICES = 'prices';
+	public const EMPLOYEES = 'employees';
 
 	/** The size of each group by its name; a negative size is no limit. */
 	public const DEFAULT_SIZES = [
 		self::PRICE_PAGES => 3,
 		self::PRICES      => -1,
+		self::EMPLOYEES   => 5,
 	];
 
 	/** Where a published service is looked for. */
@@ -86,6 +88,7 @@ final class Suggestions {
 		foreach ( [
 			self::PRICE_PAGES => $suggestions->price_pages(),
 			self::PRICES      => $suggestions->prices(),
+			self::EMPLOYEES   => self::employees( $query ),
 		] as $name => $items ) {
 			$items = array_slice( $items, 0, self::size( $name ) );
 			if ( [] !== $items ) {
@@ -144,6 +147,23 @@ final class Suggestions {
 		}
 
 		return $items;
+	}
+
+	/**
+	 * The staff members the results page lists, in its order.
+	 *
+	 * @return list<array{title: string, service: string, url: string, post: int}> `service` is the position.
+	 */
+	private static function employees( string $query ): array {
+		return array_map(
+			static fn( object $member ): array => [
+				'title'   => (string) $member->post_title,
+				'service' => StaffSearch::position_of( (int) $member->ID ),
+				'url'     => (string) get_permalink( (int) $member->ID ),
+				'post'    => (int) $member->ID,
+			],
+			StaffSearch::find( $query )
+		);
 	}
 
 	/**

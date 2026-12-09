@@ -40,7 +40,7 @@ member's page text finds nobody.
 - **Verification (manual):** on the local Kharkiv site open SearchResults for a surname in lower case, for its first four letters and for the beginning of a speciality written in a position: the team section shows those staff members, the ones found by name first; search a word that stands only in a staff member's description, and «хирург»: no team section; make one found staff member a draft, and untick this city for another: neither is listed.
 - **Depends on:** — (Sprint 6 closed)
 
-### [ ] Step 2 — Staff members in the suggestions
+### [x] Step 2 — Staff members in the suggestions
 - **Tasks:**
   - `Suggestions::find()` answers a third group, `employees`, after `prices`: the staff members Step 1 finds, in its order, each with the name, the position, the address of the staff member's page and the post; its size is the default 5 of `dovira_site_search_suggestions_size`; the list of what the other services have, asked by a price-list filter, never holds it — touches what the feature exposes.
   - The suggestions list prints the group under the caption «Команда» (the site's string `Team`), an item built after the price row — the name where the title is, the position where the service is, no price — reached by the keyboard as the other items are, in the header search and in the mobile one — touches shared code (`template-parts/header/site-header.php`, `inc/utils/polylang-string-translations.php`).
