@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
 - 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, `dovira/v1/telegram/send-test-message` and `reset-telegram-log` answer 401 `rest_forbidden` to a signed-out request on `dovira.vet` and `kyiv.dovira.vet`.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet`: a signed-out request for an application's or a questionnaire's address answers an empty 302 to the home page, `/wp-json/wp/v2/questionary` answers 404, `/wp-sitemap.xml` names no `application` or `questionary` sitemap and `wp-sitemap-posts-application-1.xml` answers 404 (no permalink flush is needed; Settings → Permalinks → Save once if it still answers), and the blood-donor and vacancy forms still save a record and send the Telegram message.
@@ -64,6 +65,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-10 — [adhoc] [site-search] Staff members are found only by their card in the page's language
+- **Changed:** `StaffSearch::find()` asks Polylang for the `employee` cards of the page's language (`pll_current_language()` on the results page, the request's `lang` in `Suggestions`) instead of every language, so a staff member with a Russian copy is no longer listed twice.
+- **Decisions:** [site-search] A staff member is found by their card in the language of the page
+- **Shared code:** none
+- **Opened / closed:** opened the item about a Russian staff card not seen locally.
 
 ## 2026-12-09 — [site-search] Sprint 7 Step 2 — Staff members in the suggestions
 - **Changed:** `Suggestions::find()` answers a third group `employees` after `prices` — `StaffSearch::find()` cut to the default size 5 of `dovira_site_search_suggestions_size`, each item the name, the position, the page and the post, never in the answer for `outside`; `suggestions-logic.js` shows it under «Команда» (`Team`) without a price and records a chosen one as the kind `employee`.
