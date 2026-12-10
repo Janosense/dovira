@@ -17,7 +17,7 @@
 - Time is WordPress's (`post_date` in the site zone, `post_date_gmt` in UTC); the custom tables store UTC; `processing_date` is a Unix timestamp shifted by +10800 s in code.
 - Records (`conversation`, `application`, `questionary`) are facts: they are processed by a status, and removed only to the WordPress trash by an administrator.
 - Options of the ACF options page are `options_{name}` for Ukrainian and `options_ru_{name}` for Russian.
-- Polylang links translations with its taxonomies `language` and `post_translations`; `service`, `vacancy`, `page`, `post` are translatable, `employee` and the three records are not.
+- Polylang links translations with its taxonomies `language` and `post_translations`; `service`, `vacancy`, `page`, `post` and `employee` are translatable, the three records are not.
 
 ## Tables
 
