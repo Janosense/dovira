@@ -54,7 +54,8 @@ final class StaffSearchTest extends TestCase {
 	/**
 	 * @return list<int> The ids of the staff members found.
 	 */
-	private function find( string $query, string $city = 'kharkiv' ): array {
+	private function find( string $query, string $city = 'kharkiv', ?string $lang = null ): array {
+		Functions\when( 'pll_current_language' )->justReturn( 'uk' );
 		Functions\when( 'get_site_url' )->justReturn( 'kyiv' === $city ? 'https://kyiv.dovira.vet' : 'https://dovira.vet' );
 		Functions\when( 'get_term_by' )->alias(
 			static fn( string $by, string $slug ): object => (object) self::TERMS[ $slug ]
@@ -79,7 +80,7 @@ final class StaffSearchTest extends TestCase {
 			}
 		);
 
-		return array_map( static fn( object $member ): int => $member->ID, StaffSearch::find( $query ) );
+		return array_map( static fn( object $member ): int => $member->ID, StaffSearch::find( $query, $lang ) );
 	}
 
 	public function test_a_staff_member_is_found_by_a_word_of_the_name_or_the_position_in_any_case_also_begun(): void {
@@ -109,20 +110,20 @@ final class StaffSearchTest extends TestCase {
 		$this->assertSame( [], $this->find( 'вакцинація' ) );
 	}
 
-	public function test_only_published_staff_members_of_this_city_are_asked_for_in_any_language(): void {
-		foreach ( [ 'kharkiv' => 4, 'kyiv' => 3 ] as $city => $term_id ) {
-			$this->find( 'лікар', $city );
+	public function test_only_published_staff_members_of_this_city_in_the_language_of_the_page_are_asked_for(): void {
+		foreach ( [ [ 'kharkiv', 4, null, 'uk' ], [ 'kyiv', 3, 'ru', 'ru' ] ] as [ $city, $term_id, $lang, $asked_lang ] ) {
+			$this->find( 'лікар', $city, $lang );
 
 			$this->assertSame(
 				[
 					'numberposts' => -1,
 					'post_type'   => 'employee',
 					'post_status' => 'publish',
-					'lang'        => '',
+					'lang'        => $asked_lang,
 					'tax_query'   => [ [ 'taxonomy' => 'service-city', 'field' => 'term_id', 'terms' => $term_id ] ],
 				],
 				$this->asked,
-				'No orderby: the team page\'s order, as the team block asks.'
+				'No orderby: the team page\'s order, as the team block asks; without a language, the page\'s current one.'
 			);
 		}
 	}

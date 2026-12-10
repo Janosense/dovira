@@ -88,7 +88,7 @@ final class Suggestions {
 		foreach ( [
 			self::PRICE_PAGES => $suggestions->price_pages(),
 			self::PRICES      => $suggestions->prices(),
-			self::EMPLOYEES   => self::employees( $query ),
+			self::EMPLOYEES   => self::employees( $query, $lang ),
 		] as $name => $items ) {
 			$items = array_slice( $items, 0, self::size( $name ) );
 			if ( [] !== $items ) {
@@ -154,7 +154,7 @@ final class Suggestions {
 	 *
 	 * @return list<array{title: string, service: string, url: string, post: int}> `service` is the position.
 	 */
-	private static function employees( string $query ): array {
+	private static function employees( string $query, string $lang ): array {
 		return array_map(
 			static fn( object $member ): array => [
 				'title'   => (string) $member->post_title,
@@ -162,7 +162,7 @@ final class Suggestions {
 				'url'     => (string) get_permalink( (int) $member->ID ),
 				'post'    => (int) $member->ID,
 			],
-			StaffSearch::find( $query )
+			StaffSearch::find( $query, $lang )
 		);
 	}
 

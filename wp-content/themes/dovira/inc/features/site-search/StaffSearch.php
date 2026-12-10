@@ -13,14 +13,16 @@ final class StaffSearch {
 	public const POSITION_FIELD = 'position';
 
 	/**
-	 * Published staff members of this city whose name and position together
-	 * hold every counted word of the query: those found by the name alone
-	 * first, then the rest, each in the order of the team page.
+	 * Published staff members of this city, in the language of the page, whose
+	 * name and position together hold every counted word of the query: those
+	 * found by the name alone first, then the rest, each in the order of the
+	 * team page.
 	 *
-	 * @param string $query What the visitor typed.
+	 * @param string      $query What the visitor typed.
+	 * @param string|null $lang  The language of the page, `uk` or `ru`; null for the current one.
 	 * @return list<object> The `employee` posts.
 	 */
-	public static function find( string $query ): array {
+	public static function find( string $query, ?string $lang = null ): array {
 		$city = SiteCity::current();
 		if ( null === $city ) {
 			return [];
@@ -33,13 +35,13 @@ final class StaffSearch {
 		}
 
 		// The arguments of the team block, which the order plugin sorts as the
-		// team page; one card serves both languages.
+		// team page; each language has its own copy of a card.
 		$staff = get_posts(
 			[
 				'numberposts' => -1,
 				'post_type'   => self::POST_TYPE,
 				'post_status' => 'publish',
-				'lang'        => '',
+				'lang'        => $lang ?? (string) pll_current_language( 'slug' ),
 				'tax_query'   => [
 					[
 						'taxonomy' => 'service-city',

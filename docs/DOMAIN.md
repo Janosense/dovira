@@ -144,7 +144,7 @@
 - In the header search and the suggestions a phrase of a dictionary group counts only whole: all its words in a row in the query, or all of them in the title.
 - Suggestions begin with the link to all results, then come price pages, price rows and staff members in that order; a service is never suggested.
 - A staff member is found by a query whose every word is in their name or their position, whatever the letter case, also when a word is only begun, and never by a mistyped word or by the text of their page.
-- Only a published staff member of this site's city is found.
+- Only a published staff member of this site's city is found, by their card in the language of the page.
 - Found staff members come those found by their name first, then those found by their position, each in the order of the team page.
 - The results page lists every found staff member, and the suggestions only the first of them up to their limit.
 - A query of fewer than three letters or digits is not searched for suggestions.
