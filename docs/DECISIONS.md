@@ -561,6 +561,7 @@
 - **Decision:** Look for every word of the query in the name and the position taken together, whatever the letter case, also when a word is only begun, with the rule of "A match is decided on the server by one rule" (2026-12-01), its misspelling and its dictionary switched off.
 - **Alternatives rejected:** A misspelt surname — the owner wants a staff member found only as written. The synonym dictionary acting on positions, so that «хирург» finds «хірург» — the owner declined it. The text of the staff member's page, as WordPress's own search reads it — «вакцинація» would list a doctor who only mentions it. A separate field or list of specialities — a speciality is what the position says, and a position without one is not found by it.
 - **Consequences:** A Russian spelling finds no staff member whose card is written otherwise; a query that is in a staff member's page text alone finds nobody; WordPress's own search and the key-words search no longer supply the team section.
+- **Superseded by:** in part — "[site-search] A staff member is found by their card in the language of the page" (2026-12-10).
 
 ## 2026-12-09 — [site-search] Staff members come last among the suggestions, at most five, those found by name before those found by position
 - **Context:** A query such as «лікар» is in the position of nearly every one of the 51 staff members, and the suggestions open under the search field of a phone.
@@ -585,6 +586,12 @@
 - **Decision:** Build the suggested staff member after the suggested price row — the name where the title is, the position where the service is, no price — and leave the look of the team section of the results page as it is.
 - **Alternatives rejected:** New artboards drafted in the discovery chat, or in Claude Design — the owner chose none for two states that repeat what is already drawn.
 - **Consequences:** `FEATURE.md` → UI gains no artboard; the step's verification names the screens Suggestions and SearchResults without a new state.
+
+## 2026-12-10 — [site-search] A staff member is found by their card in the language of the page
+- **Context:** Staff cards now have Russian copies, and the staff search, which looked in every language as if one card served both, listed the same person twice — in Ukrainian and in Russian — on the results page and in the suggestions.
+- **Decision:** Look for staff members only among the cards in the language of the page, the suggestions taking the language of their request.
+- **Alternatives rejected:** The cards of every language — each person is listed once per copy. The card in the page's language with the Ukrainian card when there is no Russian copy — the team page of a Russian page lists only Russian cards, and the search would show what that page does not.
+- **Consequences:** A staff member is found on a Russian page only by a published Russian copy that has this city ticked; the city of a copy is not synced from the Ukrainian card.
 
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**

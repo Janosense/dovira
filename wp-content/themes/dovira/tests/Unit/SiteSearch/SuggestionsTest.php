@@ -136,7 +136,8 @@ final class SuggestionsTest extends TestCase {
 		Functions\when( 'get_posts' )->alias(
 			static function ( array $args ): array {
 				if ( 'employee' === $args['post_type'] ) {
-					return array_map(
+					// The staff cards are Ukrainian.
+					return 'uk' !== $args['lang'] ? [] : array_map(
 						static fn( int $id ): object => (object) [ 'ID' => $id, 'post_title' => self::STAFF[ $id ][0] ],
 						array_keys( self::STAFF )
 					);
@@ -281,6 +282,11 @@ final class SuggestionsTest extends TestCase {
 
 		self::no_limit();
 		$this->assertCount( 6, self::find( 'хірург' )['employees'] );
+	}
+
+	public function test_staff_members_are_suggested_in_the_language_of_the_request(): void {
+		$this->assertSame( [ 'employees' ], array_column( (array) Suggestions::find( 'хірург', 'uk' ), 'name' ) );
+		$this->assertSame( [], Suggestions::find( 'хірург', 'ru' ), 'No Russian card holds the word.' );
 	}
 
 	public function test_the_answer_outside_a_service_holds_no_staff_member(): void {
