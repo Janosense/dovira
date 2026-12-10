@@ -81,3 +81,4 @@ wp-content/mysql.sql
 # playbook action log written by .claude/hooks/log.py — local, never committed
 .claude/log/
 __pycache__/
+sync-branches.sh
