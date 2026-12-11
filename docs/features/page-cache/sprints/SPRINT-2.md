@@ -32,7 +32,7 @@ switch them off on dev, Kharkiv and Kyiv.
 - **Verification (manual):** In the header search type «вакц» and then a word of the synonym dictionary: the suggestions are the ones the site gave before the step, in the same order, and the results page lists the same. In wp-admin change the price and the title of one suggested row and press «Оновити»: the next «вакц» already shows the new title and price, in Ukrainian and in Russian. The filter of the services list and of a price list find as before, and the report's *Preview* names the searches just made.
 - **Depends on:** —
 
-### [ ] Step 2 — The installs' set-up checklist
+### [x] Step 2 — The installs' set-up checklist
 - **Tasks:**
   - Write `docs/ops/page-cache-production-checklist.md` for dev, Kharkiv and Kyiv: the `WP_CACHE` line of `wp-config.php`, the content of `wp-content/advanced-cache.php`, the folder the copies need, how to see that a copy answers and that a change is on the site at once, and how to switch the copies off.
   - Name the two set-up items beside the other per-install items where the environments are described.

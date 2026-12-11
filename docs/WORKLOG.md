@@ -11,7 +11,7 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-11 · Polylang's «Detect the browser language» is off locally; it is not read on `dovira.vet` or `kyiv.dovira.vet` — page-cache's set-up checklist (Sprint 2) confirms it per install, and the plugin «Dovira SEO» (inactive locally) is active or not there.
+- 2026-12-11 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), each install is taken through `docs/ops/page-cache-production-checklist.md` A–C — no other page cache, Polylang's browser detection off, «Dovira SEO» noted, `WP_CACHE` and the drop-in set — and a page opened twice ends with «копія від …» and a changed price is on it at the next visit; its row of table E is filled.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
 - 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, `dovira/v1/telegram/send-test-message` and `reset-telegram-log` answer 401 `rest_forbidden` to a signed-out request on `dovira.vet` and `kyiv.dovira.vet`.
@@ -66,6 +66,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-11 — [page-cache] Sprint 2 Step 2 — The installs' set-up checklist
+- **Changed:** No code. `docs/ops/page-cache-production-checklist.md` takes an install through the checks before switching on (no other page cache, Polylang's browser detection, «Dovira SEO», a writable `wp-content`), the drop-in and `WP_CACHE`, the checks of a copy, a signed-in person, the search and a change, and switching off; `ARCHITECTURE.md` → Environments & deploy points to it.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** opened the per-install run of the checklist after the next deploys; closed the per-install check of Polylang's browser detection and «Dovira SEO» (now items A2–A3 of the checklist).
+
+Sprint 2 complete — page-cache/sprint-2-search-list-set-up merged into main.
 
 ## 2026-12-11 — [page-cache] Sprint 2 Step 1 — The kept list of price rows
 - **Changed:** `site-search`'s `PriceRows::all()` answers from a transient per language (a day at most, named with the generation in the option `dovira_price_rows_generation`), read and kept when absent; `PriceRows::forget()` drops both lists and starts a new generation, and `page-cache`'s bootstrap calls it on `dovira_content_changed`. The suggestions and the results page answer byte for byte as before.
