@@ -45,7 +45,7 @@ none
   - how to see that a copy answers, that a signed-in person and the search get none, and that a changed price is on the page at the next visit;
   - switching off.
   → `docs(page-cache): the installs' set-up checklist`
-- [ ] **2. Where the environments are described.** `docs/ARCHITECTURE.md` → Environments & deploy already names `WP_CACHE` and the drop-in among the per-install items; its paragraph names the checklist for them → `docs(page-cache): the environments point to the copies' set-up`
+- [x] **2. Where the environments are described.** `docs/ARCHITECTURE.md` → Environments & deploy already names `WP_CACHE` and the drop-in among the per-install items; its paragraph names the checklist for them → `docs(page-cache): the environments point to the copies' set-up`
 ### Files to create/change
 - `docs/ops/page-cache-production-checklist.md` (new)
 - `docs/ARCHITECTURE.md`

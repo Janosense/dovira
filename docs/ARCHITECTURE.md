@@ -213,7 +213,8 @@ Each install's `wp-config.php` (gitignored, never committed) carries its own
 `GATB_GA_SERVICE_ACCOUNT_JSON`, `GATB_TELEGRAM_BOT_TOKEN`,
 `DOVIRA_MCP_DUMP_DIR` and `WP_CACHE`, set before the code that reads them is
 deployed, and its own `wp-content/advanced-cache.php` (gitignored), which only
-loads `inc/features/page-cache/serve.php`; the
+loads `inc/features/page-cache/serve.php` — both set up, checked and removed by
+`docs/ops/page-cache-production-checklist.md`; the
 dump folder of every install sits directly under `/home/dovirave/`, outside
 every webroot. Per-install set-up is in `docs/ops/` (THIRD-PARTY-SERVICES.md
 names the files).
