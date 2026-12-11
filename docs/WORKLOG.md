@@ -11,7 +11,6 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-11 · Page-cache Step 4 must also cover what its sprint text does not list: a scheduled post published by WP-Cron (`transition_post_status`), a Contact Form 7 form edit (`wpcf7_after_save`), WordPress and Yoast settings (`update_option_{name}`, `permalink_structure_changed`), a user's display name (`profile_update`, Yoast's article schema), Simple Custom Post Order's «Reset order» (fires nothing), and fire `dovira_content_changed` once at the end of a connector write (a price-row write fires no `save_post`) and of a `wp dovira` command (fields are written after `save_post`) — the full list is in `verification/sprint-1/step-1.md` of page-cache.
 - 2026-12-11 · Polylang's «Detect the browser language» is off locally; it is not read on `dovira.vet` or `kyiv.dovira.vet` — page-cache's set-up checklist (Sprint 2) confirms it per install, and the plugin «Dovira SEO» (inactive locally) is active or not there.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
 - 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
@@ -67,6 +66,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-11 — [page-cache] Sprint 1 Step 4 — Any change drops the copies
+- **Changed:** New `inc/features/page-cache/Changes.php` marks a change on WordPress's own hooks (published posts and their meta, terms, attachments but a form record's file, Polylang strings, «Settings» and the site/theme/Polylang/Yoast options a page prints, menus, Simple Custom Post Order incl. its reset, Enable Media Replace, Contact Form 7, users, themes and plugins) and fires `dovira_content_changed` once on `shutdown` (`PHP_INT_MAX`), which drops every copy via `Store::drop_all()` with a new generation, so a page built across the drop is not kept; the connector and the `wp dovira` commands are covered by those hooks with no change to their code. `TECH-STACK.md` holds the rule for new ways to change content.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** closed Step 4's additional ways of change.
+
+Sprint 1 complete — page-cache/sprint-1-page-copies merged into main.
 
 ## 2026-12-11 — [page-cache] Sprint 1 Step 3 — A copy answers before WordPress loads
 - **Changed:** `inc/features/page-cache/serve.php` with `Answer` answers a good copy (this build's mark, not past its moment, keyed by the shared `Rule::request_key()` with the ignored query names the capture keeps in `ignored.json` beside the copies) before WordPress loads, else WordPress builds and the capture keeps it anew; the local install has `WP_CACHE` and `wp-content/advanced-cache.php` (both outside git, the drop-in's text in `serve.php`'s docblock; `ARCHITECTURE.md` → Environments & deploy → Local).

@@ -117,7 +117,7 @@ none
 - The local `WP_CACHE` sits in the custom section of DDEV's `wp-config.php`, whose `#ddev-generated` line is kept: DDEV writes that file only when it is missing.
 - After a new build, the first visit is built anew with no «копія від» line, and the second shows the new time; the guide says so in place of the sprint's "the first visit has a new time".
 
-## Plan — Sprint 1, Step 4: Any change drops the copies   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 4: Any change drops the copies   (status: closed)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

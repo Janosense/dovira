@@ -58,7 +58,7 @@ and an install without the set-up builds every page as before.
 - **Verification (manual):** In a private window open a service page twice and look at the end of the page's source: the second time it ends with «копія від …» and the time of the first visit. Sign in to wp-admin and open the same page: no such ending. Run `npm run build` in the theme after a change of a style and open the page in the private window: the first visit has a new time.
 - **Depends on:** Step 2
 
-### [ ] Step 4 — Any change drops the copies
+### [x] Step 4 — Any change drops the copies
 - **Tasks:**
   - Fire the action `dovira_content_changed` on every way content changes that Step 1 listed — wp-admin, the connector's writers, the `wp dovira` commands — and on nothing that Step 1 listed as changing no public page.
   - Drop every copy of the install on that action, so the next visit of any page is built and kept anew.
