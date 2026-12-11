@@ -593,6 +593,30 @@
 - **Alternatives rejected:** The cards of every language — each person is listed once per copy. The card in the page's language with the Ukrainian card when there is no Russian copy — the team page of a Russian page lists only Russian cards, and the search would show what that page does not.
 - **Consequences:** A staff member is found on a Russian page only by a published Russian copy that has this city ticked; the city of a copy is not synced from the Ukrainian card.
 
+## 2026-12-11 — [page-cache] Copies of public pages are kept, served and dropped by the theme's own code, with no cache plugin
+- **Context:** Every visit builds its page anew although a page is the same for every visitor; the host allows 100 processor minutes a day for the whole account and counted 152 on 2026-12-07; staff need a saved change to be on the site at once, and the search while typing must work as it does.
+- **Decision:** A new theme feature `page-cache` keeps a copy of each public page, answers from it before WordPress is loaded, and drops every copy of the install on any change of content, settings, menus or string translations, whoever makes it.
+- **Alternatives rejected:** A ready disk-cache plugin — a new dependency with a settings screen of its own that staff could change. The web server's own cache (LiteSpeed) — ties the rule to the host's server and to its plugin. A network in front of the site (Cloudflare) — a new outside service with its own key, a DNS change, and the connector's and Dovira Bridge's passage to set up again. A persistent object cache (Redis, Memcached) — WordPress still loads on every visit, and it is a paid extra of the host.
+- **Consequences:** The headers, the addresses with a query, and a failed write or read of a copy are the feature's own rules and tests; the file that answers before WordPress loads lies outside git on each install; the suggestions, the search-statistics routes, the results page, the forms, the admin and a signed-in person never get a copy.
+
+## 2026-12-11 — [page-cache] The list of price rows the search reads is built once and kept until content changes
+- **Context:** Every suggestion of the header search and every results page reads all services with their price rows in both languages — about 1 400 rows — through a public address that answers anyone; the suggestions, the filters and the search statistics must behave as they do.
+- **Decision:** The list `PriceRows::all()` returns is kept as a transient per language and dropped by the same rule that drops the page copies, so a changed price, row, service or price page gives a new list at the next search.
+- **Alternatives rejected:** A persistent object cache behind WordPress's object cache (Redis, Memcached) — a paid extra of the host, and the limit was exceeded on the web server, not on MySQL. Copies of the suggestions route's answers per query — one entry for every typed text, and a second place for the matching rule's result. Leaving the read as it is — a crawler on the open route costs a full read of every service per request.
+- **Consequences:** `page-cache` touches shared code of `site-search` (`PriceRows`); the matching rule, the order and the size of the suggestions stay decided per request over the kept list; the synonym dictionary is read per request and is not part of the list.
+
+## 2026-12-11 — [page-cache] A copy is answered by WordPress's `advanced-cache.php` drop-in, which only loads the theme's code
+- **Context:** A copy saves processor time only when it is answered before WordPress and its plugins load; the rules of who gets a copy must be the same on every install and provable by tests.
+- **Decision:** Each install has `WP_CACHE` in its `wp-config.php` and a `wp-content/advanced-cache.php` that does nothing but load the feature's file from the theme, where every rule of answering a copy lives.
+- **Alternatives rejected:** A rewrite rule of the web server in `.htaccess` that serves the copy as a static file — PHP does not start at all, but the rules of who gets a copy would live outside git, once per install, without tests, and be rewritten with a change of web server.
+- **Consequences:** PHP starts for every visit and answers a copy without loading WordPress; an install without the two set-up items builds every page as before; the drop-in and the constant are per-install set-up outside git, like the `wp-config.php` constants of the other features.
+
+## 2026-12-11 — [page-cache] No UI design phase
+- **Context:** The design question was asked once the approach was fixed: the feature works without a screen of its own.
+- **Decision:** Nothing is designed before coding; whatever the feature shows staff is standard wp-admin.
+- **Alternatives rejected:** A screen drawn in Claude Design or in the chat — there is no screen to draw.
+- **Consequences:** `FEATURE.md` → UI names no artboard, and `docs/DESIGN.md` stays as it is.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

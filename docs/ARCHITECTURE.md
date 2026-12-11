@@ -52,6 +52,7 @@ translations. Constraints every step respects:
 | Own tables | `dbDelta()` from a schema version kept in an option | `inc/features/search-stats/Schema.php` | a new table copies `Schema` (version option, `after_switch_theme` + `init`) |
 | Scheduled work | WP-Cron events, registered on `init` when absent | the owning feature or plugin (Jobs) | never runs from a public request; registers itself when missing |
 | Short-lived state | transients | the owning feature | never holds a secret except the Google access token |
+| Page copies | files of built public pages, answered before WordPress loads; the search's list of price rows as a transient | `inc/features/page-cache/`; each install's `WP_CACHE` and `wp-content/advanced-cache.php` | a new way to change what a public page shows fires `dovira_content_changed`; a new page that depends on the request has no copy |
 | Settings | ACF options page «Settings» (per language); a plugin's own option row through the Settings API | `inc/acf/option-pages/settings.php`; plugin `Settings` | a business value is a setting or a filter, never a constant |
 | Secrets | theme `.env` (phpdotenv) for `ANTHROPIC_API_KEY`; `wp-config.php` constants for the Telegram bots, GA key and dump folder | each install's own files, never committed | read through the one accessor that owns the secret |
 | Authentication | WordPress users and roles; application passwords for outside callers (`mcp/dovira`, `dovira-bridge/v1`) | wp-admin → Users | every REST route sets an explicit `permission_callback` |
@@ -158,6 +159,25 @@ translations. Constraints every step respects:
 4. `translations-export` writes the result as a JSON bundle keyed by source post id and fingerprint; `translations-import` recreates it on another environment without the API.
 - **State kept in:** the Russian posts; the bundles in `temp-data/`.
 
+### Visit → page copy
+- **Started by:** a `GET` of a public page by a visitor who is not signed in, on an install with `WP_CACHE` and the drop-in `wp-content/advanced-cache.php`.
+1. The drop-in loads `inc/features/page-cache/serve.php` before WordPress and its plugins.
+2. `Rule` decides from the method, the address, the query and the cookies whether the request has a copy and under which key, the advertising marks left out of the key.
+3. A copy of this build of the code that is not past its lifetime is answered with the page's headers, and the request ends without WordPress.
+4. Otherwise WordPress builds the page, and `Capture` keeps it through `Store` when its answer has a copy — found, shown, HTML — ending with the time it was made.
+5. A copy that cannot be read or written is passed over, and the visitor gets the built page.
+- **State kept in:** the files under `wp-content/cache/dovira-pages/` of the install.
+- `FIXED`
+
+### Change → copies dropped
+- **Started by:** the action `dovira_content_changed`, fired by `Changes` after a save in wp-admin of content, of the «Settings», of a menu or of a string translation, after a write of the connector and after a `wp dovira` command that writes.
+1. `Store` drops every copy of the install.
+2. The kept lists of price rows of both languages are dropped.
+3. The next visit of a page builds and keeps it anew, and the next search builds and keeps the list anew.
+4. A form record, a search-statistics row, a run of the daily report and a dump of the connector fire nothing.
+- **State kept in:** nothing; the copies and the lists are made again on demand.
+- `FIXED`
+
 ## Jobs
 | Job | Schedule | What it does | Module |
 |---|---|---|---|
@@ -190,8 +210,10 @@ translations. Constraints every step respects:
 Each install's `wp-config.php` (gitignored, never committed) carries its own
 `DOVIRA_TELEGRAM_BOT_TOKEN`, `DOVIRA_TELEGRAM_JOIN_PASSWORD`,
 `DOVIRA_TELEGRAM_CHAT_ID`, `DOVIRA_TELEGRAM_THREAD_ID`,
-`GATB_GA_SERVICE_ACCOUNT_JSON`, `GATB_TELEGRAM_BOT_TOKEN` and
-`DOVIRA_MCP_DUMP_DIR`, set before the code that reads them is deployed; the
+`GATB_GA_SERVICE_ACCOUNT_JSON`, `GATB_TELEGRAM_BOT_TOKEN`,
+`DOVIRA_MCP_DUMP_DIR` and `WP_CACHE`, set before the code that reads them is
+deployed, and its own `wp-content/advanced-cache.php` (gitignored), which only
+loads `inc/features/page-cache/serve.php`; the
 dump folder of every install sits directly under `/home/dovirave/`, outside
 every webroot. Per-install set-up is in `docs/ops/` (THIRD-PARTY-SERVICES.md
 names the files).

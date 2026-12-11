@@ -72,6 +72,7 @@ of it and is run when a task changes `source/`.
 - Do not read an options field with a plain `get_field( …, 'option' )` where the request's language is not the one meant (a REST request, a list both languages share) — set `acf/settings/current_language` for that read (`Settings::in()`).
 - Do not add a dev or tooling package to the theme's own `composer.json`, whose committed `vendor/` loads on every request — it goes into `tests/composer.json` or the theme's `package.json` `devDependencies`.
 - Do not install a check, lint or test tool globally — it is a committed script or a dev dependency.
+- Do not add a cache plugin, a server cache or a rewrite rule that answers a page — the copies of public pages are kept, answered and dropped by `inc/features/page-cache/` alone (DECISIONS 2026-12-11 — [page-cache] Copies of public pages are kept, served and dropped by the theme's own code, with no cache plugin).
 
 ## CONVENTIONS
 - A theme feature's JavaScript logic is pure modules with no DOM access, unit-tested with Vitest in `tests/js/{feature}/`, and the DOM glue that calls them stays thin and is verified by hand (DECISIONS 2026-09-23 — The theme gets Vitest for the unit tests of its JavaScript).

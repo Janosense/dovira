@@ -108,6 +108,8 @@ Outside the step cycle:
 9. Staff build pages only from the clinic's own blocks; a blog article may also use WordPress's standard blocks.
 10. The connector writes only what the person saw in a preview and agreed to, in every language.
 11. Before a session's first change the connector saves a dump of the database, and if it cannot, it changes nothing.
+12. A saved change of content, settings, menus or translations is on the site for the next visitor.
+13. What depends on the request — search results, suggestions, forms, the admin, the connector — is never answered from a copy.
 
 ## Features
 This table is the router: a feature's docs are `docs/features/{feature}/`,
@@ -122,6 +124,7 @@ the file hierarchy.
 | city-popup | `docs/features/city-popup/` | `wp-content/themes/dovira/inc/features/city-popup/` (theme feature; JS in `source/scripts/features/city-popup/`, styles in `source/styles/features/city-popup/`, tests in `tests/Unit/CityPopup/` and `tests/js/city-popup/`) |
 | content-mcp | `docs/features/content-mcp/` | `wp-content/themes/dovira/inc/features/content-mcp/` (theme feature; tests in `tests/Unit/ContentMcp/`; transport = third-party plugin `wp-content/plugins/mcp-adapter/`) |
 | site-search | `docs/features/site-search/` | `wp-content/themes/dovira/inc/features/site-search/` (theme feature; JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`) |
+| page-cache | `docs/features/page-cache/` | `wp-content/themes/dovira/inc/features/page-cache/` (theme feature; tests in `tests/Unit/PageCache/`; the kept list of price rows in `inc/features/site-search/PriceRows.php`; per install `WP_CACHE` and `wp-content/advanced-cache.php`, outside git) |
 
 ## Commands
 ```bash
