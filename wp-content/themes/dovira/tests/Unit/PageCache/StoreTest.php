@@ -103,4 +103,26 @@ final class StoreTest extends TestCase {
 		file_put_contents( $this->dir . '/ignored.json', '{"a":1' );
 		$this->assertNull( $store->ignored() );
 	}
+
+	public function test_a_drop_removes_every_copy_of_its_folder_and_leaves_another_installs(): void {
+		$store = new Store( $this->dir . '/kharkiv' );
+		$other = new Store( $this->dir . '/kyiv' );
+		$store->write( 'dovira.vet/', 'home', [], 'mark-1', 1 );
+		$store->write( 'dovira.vet/ru/', 'ru home', [], 'mark-1', 1 );
+		$other->write( 'kyiv.dovira.vet/', 'kyiv home', [], 'mark-1', 1 );
+		$before = $store->generation();
+
+		$this->assertTrue( $store->drop_all() );
+
+		$this->assertNull( $store->read( 'dovira.vet/' ) );
+		$this->assertNull( $store->read( 'dovira.vet/ru/' ) );
+		$this->assertSame( 'kyiv home', $other->read( 'kyiv.dovira.vet/' )['page'] ?? null );
+		$this->assertNotSame( $before, $store->generation() );
+		$this->assertNotSame( '', $store->generation() );
+
+		foreach ( [ 'kharkiv', 'kyiv' ] as $sub ) {
+			array_map( 'unlink', glob( $this->dir . '/' . $sub . '/*' ) ?: [] );
+			rmdir( $this->dir . '/' . $sub );
+		}
+	}
 }

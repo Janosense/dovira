@@ -21,6 +21,7 @@ final class Store {
 
 	private const SUFFIX = '.html';
 	private const IGNORED = 'ignored.json';
+	private const GENERATION = 'generation';
 
 	private string $dir;
 
@@ -110,6 +111,28 @@ final class Store {
 			'mark'    => $meta['mark'],
 			'expires' => $meta['expires'],
 		];
+	}
+
+	/**
+	 * Drops every copy of the folder, after giving it a new generation, so
+	 * a page whose build began before the drop is not kept (Capture).
+	 */
+	public function drop_all(): bool {
+		$kept = $this->put( $this->dir . '/' . self::GENERATION, bin2hex( random_bytes( 8 ) ) );
+		foreach ( glob( $this->dir . '/*' . self::SUFFIX ) ?: [] as $file ) {
+			@unlink( $file );
+		}
+
+		return $kept;
+	}
+
+	/**
+	 * The folder's generation: it changes with every drop; '' before the first.
+	 */
+	public function generation(): string {
+		$generation = @file_get_contents( $this->dir . '/' . self::GENERATION );
+
+		return is_string( $generation ) ? $generation : '';
 	}
 
 	/**

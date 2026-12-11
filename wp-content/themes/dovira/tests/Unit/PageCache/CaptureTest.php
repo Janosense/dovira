@@ -156,4 +156,15 @@ final class CaptureTest extends TestCase {
 		$this->assertSame( [ 'ref', 'utm_*' ], $this->store->ignored() );
 		$this->assertNotNull( $this->store->read( 'dovira.vet/services/' ) );
 	}
+
+	public function test_a_page_whose_build_spans_a_drop_is_not_kept(): void {
+		$capture = $this->capture();
+		$this->store->drop_all();
+
+		$this->assertSame( self::PAGE, $capture?->finish( self::PAGE, self::WHOLE ) );
+		$this->assertNull( $this->store->read( 'dovira.vet/services/' ) );
+
+		$this->capture()?->finish( self::PAGE, self::WHOLE );
+		$this->assertNotNull( $this->store->read( 'dovira.vet/services/' ) );
+	}
 }
