@@ -10,7 +10,9 @@ namespace dovira\PageCache;
  * that it receives the page after their rewrites. When the buffer ends it
  * asks the rule with the answer's status and type, and keeps the page with
  * its headers but its cookies, ending with the time the copy was made. The
- * visitor always gets the page as it was built.
+ * visitor always gets the page as it was built. Beside the copy it keeps the
+ * query names the page was keyed without, which only a filter gives, so the
+ * answer before WordPress loads keys the request the same way.
  */
 final class Capture {
 
@@ -47,7 +49,7 @@ final class Capture {
 		$capture = self::for_request(
 			$_SERVER,
 			array_keys( $_COOKIE ),
-			new Store( WP_CONTENT_DIR . '/cache/dovira-pages' ),
+			new Store( WP_CONTENT_DIR . '/' . Store::FOLDER ),
 			TEMPLATE_DIR . '/assets/.vite/manifest.json',
 			static fn(): array => [
 				'status'  => (int) http_response_code(),
@@ -75,20 +77,12 @@ final class Capture {
 			return null;
 		}
 
-		$host = strtolower( (string) preg_replace( '/:\d+$/', '', (string) ( $server['HTTP_HOST'] ?? '' ) ) );
-		if ( $host !== strtolower( (string) parse_url( home_url(), PHP_URL_HOST ) ) ) {
+		if ( Rule::host( $server ) !== strtolower( (string) parse_url( home_url(), PHP_URL_HOST ) ) ) {
 			return null;
 		}
 
-		$uri = (string) ( $server['REQUEST_URI'] ?? '/' );
 		$rule = new Rule( (array) apply_filters( self::IGNORED_FILTER, Rule::DEFAULT_IGNORED ) );
-		$key = $rule->key(
-			(string) ( $server['REQUEST_METHOD'] ?? 'GET' ),
-			$host,
-			(string) ( parse_url( $uri, PHP_URL_PATH ) ?? '/' ),
-			(string) ( parse_url( $uri, PHP_URL_QUERY ) ?? '' ),
-			array_map( 'strval', $cookie_names )
-		);
+		$key = $rule->request_key( $server, $cookie_names );
 		$mark = is_readable( $manifest ) ? md5_file( $manifest ) : false;
 		if ( null === $key || false === $mark ) {
 			return null;
@@ -118,6 +112,10 @@ final class Capture {
 		$headers = array_values(
 			array_filter( $answer['headers'], static fn( string $line ): bool => 0 !== stripos( $line, 'set-cookie:' ) )
 		);
+
+		if ( ! $this->store->keep_ignored( $this->rule->ignored() ) ) {
+			return $html;
+		}
 
 		$this->store->write(
 			$this->key,

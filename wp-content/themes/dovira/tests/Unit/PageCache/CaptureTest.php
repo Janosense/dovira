@@ -147,4 +147,13 @@ final class CaptureTest extends TestCase {
 
 		$this->assertNull( $this->capture() );
 	}
+
+	public function test_the_ignored_names_the_page_was_keyed_without_are_kept_beside_it(): void {
+		Filters\expectApplied( Capture::IGNORED_FILTER )->once()->andReturn( [ 'ref', 'utm_*' ] );
+
+		$this->capture( server: [ 'REQUEST_URI' => '/services/?ref=x' ] + self::SERVER )?->finish( self::PAGE, self::WHOLE );
+
+		$this->assertSame( [ 'ref', 'utm_*' ], $this->store->ignored() );
+		$this->assertNotNull( $this->store->read( 'dovira.vet/services/' ) );
+	}
 }

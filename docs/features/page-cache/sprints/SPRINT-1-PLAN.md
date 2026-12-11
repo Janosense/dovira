@@ -77,3 +77,42 @@ none
 - A page is kept only when it reaches the end of the buffer in one piece — never after a flush or a clean of the buffer.
 - An unreadable `assets/.vite/manifest.json` means no build mark, and no copy is kept.
 - The copy file is named by the MD5 of its key with `.html`, a line of JSON (mark, end moment, headers) before the page.
+
+## Plan — Sprint 1, Step 3: A copy answers before WordPress loads   (status: closed)
+### Branch
+`page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. One key for keeping and answering.** `Rule.php` reads the request itself (method, host without its port, path and query of `REQUEST_URI`, cookie names) so the capture and the answer build the same key, and `Store.php` keeps the ignored query names the capture used (`dovira_page_cache_ignored_query`, a WordPress filter) in one file of the copies folder, written whole and only when it differs, and reads them back (none when there are none; the answer then uses the default). `Capture.php` uses both and keeps a copy only after its ignored names are kept. With `RuleTest`, `StoreTest`, `CaptureTest` → `feat(page-cache): keeping and answering build one key`
+- [x] **2. The answer.** `inc/features/page-cache/Answer.php` (plain PHP) gives the page and headers of a good copy for a request — a key the rule grants with the kept ignored names, a copy that reads back, made by this build (`md5_file` of `assets/.vite/manifest.json`) and not past its moment — or nothing. `inc/features/page-cache/serve.php` requires Rule, Store and Answer and, given a copy, answers it with status 200 and its headers and stops; otherwise it returns and WordPress builds the page, which the capture keeps over the old copy. Its docblock gives the drop-in's one line. With `tests/Unit/PageCache/AnswerTest.php` → `feat(page-cache): a good copy answers before WordPress loads`
+- [x] **3. The local install.** `define( 'WP_CACHE', true );` in the custom section of the local `wp-config.php`, and `wp-content/advanced-cache.php` loading `wp-content/themes/dovira/inc/features/page-cache/serve.php` when it is readable (both gitignored); `docs/ARCHITECTURE.md` → Environments & deploy → Local names both → `docs(page-cache): the local install answers from copies`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/page-cache/Rule.php`, `Store.php`, `Capture.php`
+- `wp-content/themes/dovira/inc/features/page-cache/Answer.php`, `serve.php` (new)
+- `wp-content/themes/dovira/tests/Unit/PageCache/RuleTest.php`, `StoreTest.php`, `CaptureTest.php`, `AnswerTest.php` (new)
+- `wp-config.php`, `wp-content/advanced-cache.php` (local, outside git)
+- `docs/features/page-cache/FEATURE.md`, `docs/ARCHITECTURE.md`
+- `docs/features/page-cache/verification/sprint-1/step-3.md` (new, at the hand-over)
+### Tests to write
+- `tests/Unit/PageCache/RuleTest.php` (Theme unit) — the key is read from the request: the host without its port, the path and the query of the address.
+- `tests/Unit/PageCache/StoreTest.php` (Theme unit) — the ignored names read back as they were kept; none kept, or a file that cannot be read, reads as none.
+- `tests/Unit/PageCache/CaptureTest.php` (Theme unit, Brain\Monkey) — the capture keeps the ignored names it keyed the page with.
+- `tests/Unit/PageCache/AnswerTest.php` (Theme unit, a temporary folder of the test's own) — a good copy is answered to a visitor who is not signed in and to nobody else; a copy of another build is never answered; a copy past its moment is not answered; an unreadable copy or build mark gives no answer and no error; an address that differs only by a kept ignored name gets the copy.
+### Docs to update
+- `docs/features/page-cache/FEATURE.md` → Structure: the Serve row names `serve.php` and `Answer.php` (task 2)
+- `docs/ARCHITECTURE.md` → Environments & deploy: the Local row (task 3)
+- `docs/features/page-cache/verification/sprint-1/step-3.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- The copies folder's name is one constant of the store, shared by the capture and `serve.php`.
+- `serve.php` sends a copy's headers keeping every line of a repeated name (the page's three `Link` lines), the first of each name replacing PHP's own.
+- The local `WP_CACHE` sits in the custom section of DDEV's `wp-config.php`, whose `#ddev-generated` line is kept: DDEV writes that file only when it is missing.
+- After a new build, the first visit is built anew with no «копія від» line, and the second shows the new time; the guide says so in place of the sprint's "the first visit has a new time".

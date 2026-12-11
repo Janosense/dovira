@@ -90,4 +90,17 @@ final class StoreTest extends TestCase {
 		file_put_contents( $file, '{"mark":"mark-1","headers":[]}' . "\n<html></html>" );
 		$this->assertNull( $store->read( 'dovira.vet/' ) );
 	}
+
+	public function test_the_ignored_names_read_back_as_they_were_kept(): void {
+		$store = new Store( $this->dir );
+
+		$this->assertNull( $store->ignored() );
+		$this->assertTrue( $store->keep_ignored( [ 'ref', 'utm_*' ] ) );
+		$this->assertSame( [ 'ref', 'utm_*' ], $store->ignored() );
+		$this->assertTrue( $store->keep_ignored( [ 'gclid' ] ) );
+		$this->assertSame( [ 'gclid' ], ( new Store( $this->dir ) )->ignored() );
+
+		file_put_contents( $this->dir . '/ignored.json', '{"a":1' );
+		$this->assertNull( $store->ignored() );
+	}
 }

@@ -68,6 +68,12 @@
 
 ## Entries
 
+## 2026-12-11 — [page-cache] Sprint 1 Step 3 — A copy answers before WordPress loads
+- **Changed:** `inc/features/page-cache/serve.php` with `Answer` answers a good copy (this build's mark, not past its moment, keyed by the shared `Rule::request_key()` with the ignored query names the capture keeps in `ignored.json` beside the copies) before WordPress loads, else WordPress builds and the capture keeps it anew; the local install has `WP_CACHE` and `wp-content/advanced-cache.php` (both outside git, the drop-in's text in `serve.php`'s docblock; `ARCHITECTURE.md` → Environments & deploy → Local).
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** —
+
 ## 2026-12-11 — [page-cache] Sprint 1 Step 2 — Which page has a copy, and keeping it
 - **Changed:** New theme feature `inc/features/page-cache/` (Rule, Store, Capture, bootstrap): every built public page a signed-out `GET` receives — status 200, HTML, not a search, no own cookie, query only of ignored names, the site's own host — is kept as one whole file under `wp-content/cache/dovira-pages/` with its headers (no `Set-Cookie`), the build mark and its end moment, ending with the `копія від` comment; nothing answers a copy yet. The blood-donor block prints no REST nonce any more.
 - **Decisions:** The blood-donor form sends no REST nonce, so its page has a day-long copy like every other
