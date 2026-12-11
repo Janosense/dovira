@@ -63,7 +63,6 @@ $margin_bottom       = dovira_get_acf_field( 'margin_bottom' );
 				      data-message-success="<?= esc_attr( dovira_translate_string( 'The questionnaire has been sent!' ) ); ?>"
 				      data-message-error="<?= esc_attr( dovira_translate_string( 'An error occurred while sending the questionnaire' ) ); ?>"
 				      data-message-network="<?= esc_attr( dovira_translate_string( 'Could not send the questionnaire. Please try again later.' ) ); ?>">
-					<?php wp_nonce_field( 'wp_rest' ); ?>
 					<div class="questionary-form__row">
 						<div class="questionary-form__item">
 							<label>

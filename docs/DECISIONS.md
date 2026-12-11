@@ -617,6 +617,12 @@
 - **Alternatives rejected:** A screen drawn in Claude Design or in the chat — there is no screen to draw.
 - **Consequences:** `FEATURE.md` → UI names no artboard, and `docs/DESIGN.md` stays as it is.
 
+## 2026-12-11 — [page-cache] The blood-donor form sends no REST nonce, so its page has a day-long copy like every other
+- **Context:** The blood-donor block printed a `wp_rest` nonce valid 12–24 h for a signed-out visitor and checked by core when sent, so a copy older than about 12 h would make the form answer 403 `rest_cookie_invalid_nonce` and save nothing.
+- **Decision:** The block prints no nonce; `dovira/v1/questionary/save` keeps accepting a signed-out visitor as it did, and «Банк крові» / «Банк крови» get a copy under the same rule and lifetime as every page.
+- **Alternatives rejected:** A page carrying a nonce gets no copy — the form's pages would be built for every visit, and every future form with a nonce would silently fall out of the cache; a default lifetime under 12 h — every page would be rebuilt twice as often for the sake of one form; keeping the nonce — an anonymous visitor's nonce protects nothing anyone who loads the page cannot obtain (as for the search-stats route).
+- **Consequences:** A form a signed-out visitor sends from a public page carries no nonce; its route stands on its own validation and `permission_callback`.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,
