@@ -117,7 +117,7 @@ none
 - The local `WP_CACHE` sits in the custom section of DDEV's `wp-config.php`, whose `#ddev-generated` line is kept: DDEV writes that file only when it is missing.
 - After a new build, the first visit is built anew with no «копія від» line, and the second shows the new time; the guide says so in place of the sprint's "the first visit has a new time".
 
-## Plan — Sprint 1, Step 4: Any change drops the copies   (status: approved, in progress)
+## Plan — Sprint 1, Step 4: Any change drops the copies   (status: implemented, awaiting verification)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -148,3 +148,8 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- Yoast rewrites its option `wpseo` (`last_known_no_unindexed` timestamps) while staff only browse wp-admin, which dropped every copy → `wpseo` marks a change only when a `*verify` or `remove_*` key differs; `wpseo_titles` and `wpseo_social` mark as listed.
+- `dovira_content_changed` is fired on `shutdown` at `PHP_INT_MAX`, after the writes other code makes on `shutdown` itself.
+- A post counts only while published (or on a transition into or out of `publish`); an attachment counts unless its parent is of a type no page shows (a form record's CV); a post restored from the trash comes back as a draft and drops nothing until published.
+- The services list shows no price, so the guide checks that its copy was made anew rather than a new price on it.
