@@ -73,8 +73,10 @@ of it and is run when a task changes `source/`.
 - Do not add a dev or tooling package to the theme's own `composer.json`, whose committed `vendor/` loads on every request — it goes into `tests/composer.json` or the theme's `package.json` `devDependencies`.
 - Do not install a check, lint or test tool globally — it is a committed script or a dev dependency.
 - Do not add a cache plugin, a server cache or a rewrite rule that answers a page — the copies of public pages are kept, answered and dropped by `inc/features/page-cache/` alone (DECISIONS 2026-12-11 — [page-cache] Copies of public pages are kept, served and dropped by the theme's own code, with no cache plugin).
+- Do not mark a change of what a page shows on a whole option that a plugin also rewrites for its own bookkeeping, such as Yoast's `wpseo` (timestamps written while staff only browse wp-admin), which would drop every copy at each admin visit — compare the keys a page prints instead (`Changes::yoast_shown()`).
 
 ## CONVENTIONS
 - A theme feature's JavaScript logic is pure modules with no DOM access, unit-tested with Vitest in `tests/js/{feature}/`, and the DOM glue that calls them stays thin and is verified by hand (DECISIONS 2026-09-23 — The theme gets Vitest for the unit tests of its JavaScript).
 - Every `dovira/*` write ability extends `WriteAbility`: it implements `preview()` → `Diff` and `write()`, leaves the token, the session's dump and the result's keys to `run()`, and reads the session only through `Session::id()`.
 - A list of the «Settings» page that both languages share is kept in the Ukrainian options, read with `Settings::in( PriceRows::SOURCE, … )` and hidden on the Russian page by `Settings::only_in_source()` on `acf/prepare_field` (`Synonyms`).
+- A write that changes what a public page shows goes through WordPress's own functions, whose hooks `Changes` watches, or fires `dovira_content_changed` after it (a raw `$wpdb` write, a new plugin's action); a new public address whose answer depends on the request is refused by `Rule` (`inc/features/page-cache/Changes.php`, `Rule.php`).

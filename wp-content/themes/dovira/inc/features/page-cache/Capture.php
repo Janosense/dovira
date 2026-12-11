@@ -26,6 +26,7 @@ final class Capture {
 	private string $key;
 	private string $mark;
 	private int $lifetime;
+	private string $generation;
 
 	/** @var callable(): array{status: int, headers: list<string>, search: bool} */
 	private $answer;
@@ -40,6 +41,7 @@ final class Capture {
 		$this->mark = $mark;
 		$this->lifetime = $lifetime;
 		$this->answer = $answer;
+		$this->generation = $store->generation();
 	}
 
 	/**
@@ -96,7 +98,8 @@ final class Capture {
 	/**
 	 * The buffer's callback: keeps the page when its answer has a copy and
 	 * returns it unchanged. Only a page that reached the end of the buffer in
-	 * one piece is kept — never a part already flushed or a cleaned buffer.
+	 * one piece is kept — never a part already flushed or a cleaned buffer —
+	 * and never one whose build spans a drop of the copies.
 	 */
 	public function finish( string $html, int $phase ): string {
 		$whole = ( $phase & PHP_OUTPUT_HANDLER_START ) && ( $phase & PHP_OUTPUT_HANDLER_FINAL ) && ! ( $phase & PHP_OUTPUT_HANDLER_CLEAN );
@@ -113,7 +116,7 @@ final class Capture {
 			array_filter( $answer['headers'], static fn( string $line ): bool => 0 !== stripos( $line, 'set-cookie:' ) )
 		);
 
-		if ( ! $this->store->keep_ignored( $this->rule->ignored() ) ) {
+		if ( $this->store->generation() !== $this->generation || ! $this->store->keep_ignored( $this->rule->ignored() ) ) {
 			return $html;
 		}
 

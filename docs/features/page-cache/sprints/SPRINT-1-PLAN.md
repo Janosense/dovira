@@ -116,3 +116,40 @@ none
 - `serve.php` sends a copy's headers keeping every line of a repeated name (the page's three `Link` lines), the first of each name replacing PHP's own.
 - The local `WP_CACHE` sits in the custom section of DDEV's `wp-config.php`, whose `#ddev-generated` line is kept: DDEV writes that file only when it is missing.
 - After a new build, the first visit is built anew with no «копія від» line, and the second shows the new time; the guide says so in place of the sprint's "the first visit has a new time".
+
+## Plan — Sprint 1, Step 4: Any change drops the copies   (status: closed)
+### Branch
+`page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. Dropping.** `Store.php` drops every copy of its folder and bumps a generation token kept in the folder; `Capture.php` notes the token when the page starts and keeps no copy when it changed before the page ended, so a page built across a change is never kept. With `StoreTest`, `CaptureTest` → `feat(page-cache): a drop removes every copy of the install`
+- [x] **2. Changes.** `inc/features/page-cache/Changes.php`, registered in the feature's `bootstrap.php`, marks a change on the WordPress hooks of every way Step 1 listed — a published post, page, service, team member, vacancy, menu item, contact form or the custom CSS saved, published, unpublished, trashed or deleted (`save_post`, `transition_post_status`, `deleted_post`), its fields (`added/updated/deleted_post_meta` but `_edit_lock`/`_edit_last`, which also covers the connector's price-row write and the commands' late field writes), its terms (`set_object_terms`), an attachment not of a form record, a term (`created_term`, `edited_term`, `delete_term`), Polylang's strings (`_pll_strings_translations` term meta, `pll_save_strings_translations`), the options of «Settings» (`options_*`, `_options_*`) and of the site, theme, Polylang and Yoast that a page prints, menus (`wp_update_nav_menu`, `wp_delete_nav_menu`, `wp_update_nav_menu_item`, `customize_save_after`), Simple Custom Post Order (`scp_update_menu_order`, `scp_update_menu_order_tags`, and `wp_ajax_scpo_reset_order` before its handler), Enable Media Replace (`emr/cache/flush`), Contact Form 7 (`wpcf7_after_save`), `profile_update`, `switch_theme`, `activated_plugin`, `deactivated_plugin`, `upgrader_process_complete` — and fires `dovira_content_changed` once, on `shutdown`, so a connector write or a `wp dovira` command drops once after its last write. A form record, its CV, a revision, a draft, a search-statistics row, the report's and WordPress's own options mark nothing. It drops the copies on `dovira_content_changed`. With `tests/Unit/PageCache/ChangesTest.php` → `feat(page-cache): any change of what a page shows drops the copies`
+- [x] **3. The rule for new code.** `docs/TECH-STACK.md` → CONVENTIONS: a write that WordPress's hooks do not mark fires `dovira_content_changed`, and a new address that depends on the request is refused by the rule → `docs(page-cache): the rule for new ways to change content`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/page-cache/Store.php`, `Capture.php`, `bootstrap.php`
+- `wp-content/themes/dovira/inc/features/page-cache/Changes.php` (new)
+- `wp-content/themes/dovira/tests/Unit/PageCache/StoreTest.php`, `CaptureTest.php`, `ChangesTest.php` (new)
+- `docs/ARCHITECTURE.md`, `docs/TECH-STACK.md`
+- `docs/features/page-cache/verification/sprint-1/step-4.md` (new, at the hand-over)
+### Tests to write
+- `tests/Unit/PageCache/StoreTest.php` (Theme unit) — a drop removes every copy of its folder and leaves another install's folder; it changes the generation.
+- `tests/Unit/PageCache/CaptureTest.php` (Theme unit, Brain\Monkey) — a page whose build spans a drop is not kept.
+- `tests/Unit/PageCache/ChangesTest.php` (Theme unit, Brain\Monkey) — a saved change of content, settings, menus or translations fires `dovira_content_changed` once at the end of the request, however many hooks it passed; the connector's price-row write (fields only) and a command's options and late field writes mark a change like a save in wp-admin; a form record and its CV, a revision, a draft, `_edit_lock`, a search-statistics or report option and WordPress's own options mark none; the action drops the copies.
+### Docs to update
+- `docs/ARCHITECTURE.md` → Flows → Change → copies dropped: fired once at the end of the request; a page built across the drop is not kept (task 1, 2)
+- `docs/TECH-STACK.md` → CONVENTIONS: one sentence (task 3)
+- `docs/features/page-cache/verification/sprint-1/step-4.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step and Step 1's audit place the action inside the connector's writers and the `wp dovira` commands (shared code); the WordPress hooks those writes already fire, with one firing at `shutdown`, cover both, the price-row write included (`update_field` fires the post-meta hooks) → no task touches content-mcp or `inc/cli`
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- Yoast rewrites its option `wpseo` (`last_known_no_unindexed` timestamps) while staff only browse wp-admin, which dropped every copy → `wpseo` marks a change only when a `*verify` or `remove_*` key differs; `wpseo_titles` and `wpseo_social` mark as listed.
+- `dovira_content_changed` is fired on `shutdown` at `PHP_INT_MAX`, after the writes other code makes on `shutdown` itself.
+- A post counts only while published (or on a transition into or out of `publish`); an attachment counts unless its parent is of a type no page shows (a form record's CV); a post restored from the trash comes back as a draft and drops nothing until published.
+- The services list shows no price, so the guide checks that its copy was made anew rather than a new price on it.

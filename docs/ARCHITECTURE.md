@@ -170,8 +170,8 @@ translations. Constraints every step respects:
 - `FIXED`
 
 ### Change → copies dropped
-- **Started by:** the action `dovira_content_changed`, fired by `Changes` after a save in wp-admin of content, of the «Settings», of a menu or of a string translation, after a write of the connector and after a `wp dovira` command that writes.
-1. `Store` drops every copy of the install.
+- **Started by:** the action `dovira_content_changed`, fired once by `Changes` on `shutdown` of a request whose WordPress hooks marked a change — a save in wp-admin of content, of the «Settings», of a menu or of a string translation, a write of the connector (its price-row write by the post-meta hooks), a `wp dovira` command that writes, a scheduled post published — or by any code after a write no hook marks.
+1. `Store` gives the copies folder a new generation and drops every copy of the install; a page whose build began before the drop is not kept.
 2. The kept lists of price rows of both languages are dropped.
 3. The next visit of a page builds and keeps it anew, and the next search builds and keeps the list anew.
 4. A form record, a search-statistics row, a run of the daily report and a dump of the connector fire nothing.

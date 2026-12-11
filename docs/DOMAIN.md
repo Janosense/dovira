@@ -192,6 +192,7 @@
 - An address that differs only by advertising marks is the same page with the same copy, and an address with any other addition has none.
 - Each city site and each language has its own copies.
 - A form submission changes no public page and drops no copy.
+- A change of a draft drops no copy; publishing or unpublishing it does.
 - A copy made by an older version of the site's code is never shown.
 - A copy older than its lifetime is made anew.
 - A copy that cannot be kept or read never fails the page.
