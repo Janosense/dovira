@@ -1,6 +1,6 @@
 # Sprint 2 — plans
 
-## Plan — Sprint 2, Step 1: The kept list of price rows   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 1: The kept list of price rows   (status: closed)
 ### Branch
 `page-cache/sprint-2-search-list-set-up` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
