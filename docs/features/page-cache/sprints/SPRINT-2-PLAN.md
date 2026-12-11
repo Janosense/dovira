@@ -33,3 +33,35 @@ none
 - The site-search tests that read the rows stub `get_option`, `get_transient` and `set_transient` as an empty store in their `setUp()`; `PriceRowsTest` alone keeps lists in a serializing store of its own for the kept-list rules.
 - `page-cache`'s bootstrap registers `PriceRows::forget()` only when `PriceRows` is loaded (site-search's bootstrap comes first in `functions.php`).
 - The local synonym dictionary is empty and the report shows a day's searches from the next day, so the guide adds and removes a synonym group and reads today's searches from `wp_dovira_search_queries`.
+
+## Plan — Sprint 2, Step 2: The installs' set-up checklist   (status: approved, in progress)
+### Branch
+`page-cache/sprint-2-search-list-set-up` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The checklist.** `docs/ops/page-cache-production-checklist.md`, once per install (dev, Kharkiv, Kyiv), after the deploy:
+  - what to check first: no other page cache or drop-in; Polylang's «Detect the browser language» off; whether «Dovira SEO» is active; `wp-content/` writable;
+  - switching on: the content of `wp-content/advanced-cache.php` and the `WP_CACHE` line of `wp-config.php`;
+  - the copies folder `wp-content/cache/dovira-pages/`;
+  - how to see that a copy answers, that a signed-in person and the search get none, and that a changed price is on the page at the next visit;
+  - switching off.
+  → `docs(page-cache): the installs' set-up checklist`
+- [ ] **2. Where the environments are described.** `docs/ARCHITECTURE.md` → Environments & deploy already names `WP_CACHE` and the drop-in among the per-install items; its paragraph names the checklist for them → `docs(page-cache): the environments point to the copies' set-up`
+### Files to create/change
+- `docs/ops/page-cache-production-checklist.md` (new)
+- `docs/ARCHITECTURE.md`
+- `docs/features/page-cache/verification/sprint-2/step-2.md` (new, at the hand-over)
+### Tests to write
+none (the step writes no code)
+### Docs to update
+- `docs/ARCHITECTURE.md` → Environments & deploy: the per-install paragraph names `docs/ops/page-cache-production-checklist.md` (task 2)
+- `docs/features/page-cache/verification/sprint-2/step-2.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step asks to name the two set-up items where the environments are described, and `ARCHITECTURE.md` → Environments & deploy names them already → task 2 adds only the pointer to the checklist
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command) — not run: no code changes
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: the checklist on dev, Kharkiv and Kyiv — verified by the next deploy from `main` (and of `kyiv`), done by the user, following it
+### Questions / ambiguities
+none
