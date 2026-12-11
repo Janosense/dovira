@@ -78,7 +78,7 @@ none
 - An unreadable `assets/.vite/manifest.json` means no build mark, and no copy is kept.
 - The copy file is named by the MD5 of its key with `.html`, a line of JSON (mark, end moment, headers) before the page.
 
-## Plan — Sprint 1, Step 3: A copy answers before WordPress loads   (status: approved, in progress)
+## Plan — Sprint 1, Step 3: A copy answers before WordPress loads   (status: implemented, awaiting verification)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -111,3 +111,8 @@ none
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The copies folder's name is one constant of the store, shared by the capture and `serve.php`.
+- `serve.php` sends a copy's headers keeping every line of a repeated name (the page's three `Link` lines), the first of each name replacing PHP's own.
+- The local `WP_CACHE` sits in the custom section of DDEV's `wp-config.php`, whose `#ddev-generated` line is kept: DDEV writes that file only when it is missing.
+- After a new build, the first visit is built anew with no «копія від» line, and the second shows the new time; the guide says so in place of the sprint's "the first visit has a new time".
