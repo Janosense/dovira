@@ -27,7 +27,7 @@ and an install without the set-up builds every page as before.
 
 ## Steps
 
-### [ ] Step 1 — Delta-audit of the pages and of the ways content changes
+### [x] Step 1 — Delta-audit of the pages and of the ways content changes
 - **Tasks:**
   - Read `FEATURE.md` → Fit of `core`, `site-search`, `search-stats`, `city-popup` and `content-mcp`, and the shared code a public page passes through: `functions.php`, `header.php`, `footer.php`, `search.php`, `404.php`, `templates/`, `template-parts/`, the output buffer of the plugin `dovira-seo`, Contact Form 7's form markup, Polylang's language choice and Yoast's head.
   - Confirm that no public page differs by visitor, cookie, signed-out request header or moment other than the year in the footer, and that Polylang's detection of the browser's language is off in the local database; report anything that does differ.
