@@ -51,7 +51,7 @@ final class Changes {
 	/** Post fields WordPress writes while staff only open a post. */
 	private const IGNORED_META = [ '_edit_lock', '_edit_last' ];
 
-	/** Options a page prints: the site's, the theme's, Polylang's, Yoast's. */
+	/** Options a page prints: the site's, Polylang's, Yoast's titles and social. */
 	private const OPTIONS = [
 		'blogname',
 		'blogdescription',
@@ -64,13 +64,20 @@ final class Changes {
 		'site_icon',
 		'sticky_posts',
 		'polylang',
-		'wpseo',
 		'wpseo_titles',
 		'wpseo_social',
 	];
 
 	/** The «Settings» page in each language, and the theme's own options. */
 	private const OPTION_PREFIXES = [ 'options_', '_options_', 'theme_mods_' ];
+
+	/**
+	 * Yoast keeps its own bookkeeping (counts, timestamps) in the option
+	 * `wpseo` beside the settings a page prints: the site verification codes
+	 * (`*verify`) and what it removes from the page's head (`remove_*`). Only
+	 * a change of those marks.
+	 */
+	private const YOAST = 'wpseo';
 
 	/** Where Polylang keeps the string translations of a language. */
 	private const STRINGS_META = '_pll_strings_translations';
@@ -108,10 +115,11 @@ final class Changes {
 			add_action( $hook, [ $this, 'on_term_meta' ], 10, 3 );
 		}
 		foreach ( [ 'added_option', 'updated_option', 'deleted_option' ] as $hook ) {
-			add_action( $hook, [ $this, 'on_option' ], 10, 1 );
+			add_action( $hook, [ $this, 'on_option' ], 10, 3 );
 		}
 
-		add_action( 'shutdown', [ $this, 'flush' ], 0, 0 );
+		// Last, after the writes other code makes on `shutdown` itself.
+		add_action( 'shutdown', [ $this, 'flush' ], PHP_INT_MAX, 0 );
 		add_action( self::ACTION, [ $this->store, 'drop_all' ], 10, 0 );
 	}
 
@@ -192,10 +200,22 @@ final class Changes {
 	}
 
 	/**
+	 * An option added, updated or deleted. For an update the old and the new
+	 * value come too; for an addition the value comes second.
+	 *
 	 * @param mixed $name
+	 * @param mixed $old
+	 * @param mixed $new
 	 */
-	public function on_option( $name ): void {
+	public function on_option( $name, $old = null, $new = null ): void {
 		$name = (string) $name;
+		if ( self::YOAST === $name ) {
+			if ( $this->yoast_shown( $old, $new ) ) {
+				$this->mark();
+			}
+			return;
+		}
+
 		if ( in_array( $name, self::OPTIONS, true ) ) {
 			$this->mark();
 			return;
@@ -207,6 +227,25 @@ final class Changes {
 				return;
 			}
 		}
+	}
+
+	/**
+	 * Whether two values of Yoast's `wpseo` differ in a setting a page prints.
+	 *
+	 * @param mixed $old
+	 * @param mixed $new
+	 */
+	private function yoast_shown( $old, $new ): bool {
+		$old = is_array( $old ) ? $old : [];
+		$new = is_array( $new ) ? $new : [];
+		foreach ( array_unique( array_merge( array_keys( $old ), array_keys( $new ) ) ) as $key ) {
+			$key = (string) $key;
+			if ( ( str_ends_with( $key, 'verify' ) || str_starts_with( $key, 'remove_' ) ) && ( $old[ $key ] ?? null ) !== ( $new[ $key ] ?? null ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

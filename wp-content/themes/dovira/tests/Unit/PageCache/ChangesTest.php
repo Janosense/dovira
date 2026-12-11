@@ -109,6 +109,7 @@ final class ChangesTest extends TestCase {
 			'«Settings» in Russian, by the command'    => [ static fn( self $t ) => $t->changes->on_option( 'options_ru_address' ) ],
 			'a menu location'                          => [ static fn( self $t ) => $t->changes->on_option( 'theme_mods_dovira' ) ],
 			'the site name'                            => [ static fn( self $t ) => $t->changes->on_option( 'blogname' ) ],
+			'a site verification code in Yoast'       => [ static fn( self $t ) => $t->changes->on_option( 'wpseo', [ 'googleverify' => '' ], [ 'googleverify' => 'abc' ] ) ],
 			'a string translation'                     => [ static fn( self $t ) => $t->changes->on_term_meta( 1, 2, '_pll_strings_translations' ) ],
 			'a hook that only follows a change'        => [ static fn( self $t ) => $t->changes->mark() ],
 		];
@@ -141,6 +142,11 @@ final class ChangesTest extends TestCase {
 		$this->changes->on_post_id( 999 );
 		$this->changes->on_post( 29, null );
 		$this->changes->on_term_meta( 4, 5, 'order' );
+		$this->changes->on_option(
+			'wpseo',
+			[ 'googleverify' => 'abc', 'last_known_no_unindexed' => [ 'wpseo_total_unindexed_posts' => 1796994798 ] ],
+			[ 'googleverify' => 'abc', 'last_known_no_unindexed' => [ 'wpseo_total_unindexed_posts' => 1796994889 ] ]
+		);
 		foreach ( [ 'cron', '_transient_doing_cron', 'gatb_settings', 'gatb_run_log', 'dovira_search_stats_db_version', '_site_transient_update_plugins', 'rewrite_rules' ] as $option ) {
 			$this->changes->on_option( $option );
 		}
@@ -148,11 +154,11 @@ final class ChangesTest extends TestCase {
 		$this->expect_changed( 0 );
 	}
 
-	public function test_the_action_drops_the_copies_and_the_end_of_the_request_fires_it(): void {
+	public function test_the_action_drops_the_copies_and_the_very_end_of_the_request_fires_it(): void {
 		$this->changes->hook();
 
 		$this->assertNotFalse( has_action( Changes::ACTION, [ $this->store, 'drop_all' ] ) );
-		$this->assertNotFalse( has_action( 'shutdown', [ $this->changes, 'flush' ] ) );
+		$this->assertSame( PHP_INT_MAX, has_action( 'shutdown', [ $this->changes, 'flush' ] ) );
 		$this->assertSame( 0, has_action( 'wp_ajax_scpo_reset_order', [ $this->changes, 'mark' ] ) );
 		$this->assertNotFalse( has_action( 'updated_post_meta', [ $this->changes, 'on_post_meta' ] ) );
 	}
