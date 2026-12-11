@@ -17,6 +17,7 @@ namespace dovira\PageCache;
 final class Store {
 
 	private const SUFFIX = '.html';
+	private const IGNORED = 'ignored.json';
 
 	private string $dir;
 
@@ -30,10 +31,6 @@ final class Store {
 	 * @param list<string> $headers The answer's header lines.
 	 */
 	public function write( string $key, string $page, array $headers, string $mark, int $expires ): bool {
-		if ( ! is_dir( $this->dir ) && ! @mkdir( $this->dir, 0755, true ) && ! is_dir( $this->dir ) ) {
-			return false;
-		}
-
 		$meta = json_encode(
 			[
 				'mark'    => $mark,
@@ -42,20 +39,48 @@ final class Store {
 			],
 			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
 		);
-		if ( false === $meta ) {
-			return false;
+
+		return false !== $meta && $this->put( $this->file( $key ), $meta . "\n" . $page );
+	}
+
+	/**
+	 * Keeps the query names the copies of this folder are keyed without, so
+	 * the answer before WordPress loads, where no filter runs, keys a request
+	 * as the capture did. The file is written only when the names differ.
+	 *
+	 * @param list<string> $names
+	 */
+	public function keep_ignored( array $names ): bool {
+		$names = array_values( $names );
+		if ( $this->ignored() === $names ) {
+			return true;
 		}
 
-		$data = $meta . "\n" . $page;
-		$file = $this->file( $key );
-		$temp = $file . '.' . bin2hex( random_bytes( 6 ) ) . '.tmp';
+		$data = json_encode( $names, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 
-		if ( strlen( $data ) !== @file_put_contents( $temp, $data ) || ! @rename( $temp, $file ) ) {
-			@unlink( $temp );
-			return false;
+		return false !== $data && $this->put( $this->dir . '/' . self::IGNORED, $data );
+	}
+
+	/**
+	 * The query names kept by keep_ignored(), or null when none are kept or
+	 * the file cannot be read.
+	 *
+	 * @return list<string>|null
+	 */
+	public function ignored(): ?array {
+		$data = @file_get_contents( $this->dir . '/' . self::IGNORED );
+		$names = is_string( $data ) ? json_decode( $data, true ) : null;
+		if ( ! is_array( $names ) || ! array_is_list( $names ) ) {
+			return null;
 		}
 
-		return true;
+		foreach ( $names as $name ) {
+			if ( ! is_string( $name ) ) {
+				return null;
+			}
+		}
+
+		return $names;
 	}
 
 	/**
@@ -82,6 +107,24 @@ final class Store {
 			'mark'    => $meta['mark'],
 			'expires' => $meta['expires'],
 		];
+	}
+
+	/**
+	 * Writes a file of the folder whole: to a temporary file beside it, then
+	 * renamed into place; on failure nothing is left.
+	 */
+	private function put( string $file, string $data ): bool {
+		if ( ! is_dir( $this->dir ) && ! @mkdir( $this->dir, 0755, true ) && ! is_dir( $this->dir ) ) {
+			return false;
+		}
+
+		$temp = $file . '.' . bin2hex( random_bytes( 6 ) ) . '.tmp';
+		if ( strlen( $data ) !== @file_put_contents( $temp, $data ) || ! @rename( $temp, $file ) ) {
+			@unlink( $temp );
+			return false;
+		}
+
+		return true;
 	}
 
 	private function file( string $key ): string {

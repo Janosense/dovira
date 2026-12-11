@@ -98,6 +98,21 @@ final class RuleTest extends TestCase {
 		$this->assertSame( 'kyiv.dovira.vet/ru/', $rule->key( 'GET', 'Kyiv.Dovira.vet', '/ru/', '', [] ) );
 	}
 
+	public function test_the_key_is_read_from_the_request(): void {
+		$rule = new Rule();
+		$server = [
+			'HTTP_HOST'      => 'Dovira.vet:443',
+			'REQUEST_METHOD' => 'GET',
+			'REQUEST_URI'    => '/ru/services/?utm_source=test',
+		];
+
+		$this->assertSame( 'dovira.vet/ru/services/', $rule->request_key( $server, [ 'pll_language' ] ) );
+		$this->assertNull( $rule->request_key( [ 'REQUEST_URI' => '/ru/services/?page=2' ] + $server, [] ) );
+		$this->assertNull( $rule->request_key( [ 'REQUEST_METHOD' => 'POST' ] + $server, [] ) );
+		$this->assertNull( $rule->request_key( $server, [ 'wordpress_logged_in_0a1b2c' ] ) );
+		$this->assertNull( $rule->request_key( [ 'HTTP_HOST' => '' ] + $server, [] ) );
+	}
+
 	public function test_only_a_page_found_and_shown_as_html_and_not_a_search_is_kept(): void {
 		$rule = new Rule();
 

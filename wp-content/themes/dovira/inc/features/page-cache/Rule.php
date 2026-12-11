@@ -51,6 +51,44 @@ final class Rule {
 	}
 
 	/**
+	 * The host a request names, in lower case and without its port.
+	 *
+	 * @param array<string, mixed> $server The request's `$_SERVER`.
+	 */
+	public static function host( array $server ): string {
+		return strtolower( (string) preg_replace( '/:\d+$/', '', (string) ( $server['HTTP_HOST'] ?? '' ) ) );
+	}
+
+	/**
+	 * The query names this rule leaves out of the key.
+	 *
+	 * @return list<string>
+	 */
+	public function ignored(): array {
+		return $this->ignored;
+	}
+
+	/**
+	 * The key of the page a request asks for, read from its `$_SERVER` and
+	 * the names of its cookies, or null when it has no copy. The code that
+	 * keeps a copy and the code that answers one both key a request here.
+	 *
+	 * @param array<string, mixed> $server       The request's `$_SERVER`.
+	 * @param list<int|string>     $cookie_names The names of its cookies.
+	 */
+	public function request_key( array $server, array $cookie_names ): ?string {
+		$uri = (string) ( $server['REQUEST_URI'] ?? '/' );
+
+		return $this->key(
+			(string) ( $server['REQUEST_METHOD'] ?? 'GET' ),
+			self::host( $server ),
+			(string) parse_url( $uri, PHP_URL_PATH ),
+			(string) parse_url( $uri, PHP_URL_QUERY ),
+			array_map( 'strval', $cookie_names )
+		);
+	}
+
+	/**
 	 * The key of the page a request asks for, or null when it has no copy.
 	 *
 	 * @param string       $query        The raw query string, without `?`.
