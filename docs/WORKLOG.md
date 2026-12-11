@@ -67,6 +67,12 @@
 
 ## Entries
 
+## 2026-12-11 — [page-cache] Sprint 2 Step 1 — The kept list of price rows
+- **Changed:** `site-search`'s `PriceRows::all()` answers from a transient per language (a day at most, named with the generation in the option `dovira_price_rows_generation`), read and kept when absent; `PriceRows::forget()` drops both lists and starts a new generation, and `page-cache`'s bootstrap calls it on `dovira_content_changed`. The suggestions and the results page answer byte for byte as before.
+- **Decisions:** —
+- **Shared code:** `inc/features/site-search/PriceRows.php` and the site-search tests that read the rows — `site-search` (suggestions, results page, price pages), `page-cache`.
+- **Opened / closed:** —
+
 ## 2026-12-11 — [page-cache] Sprint 1 Step 4 — Any change drops the copies
 - **Changed:** New `inc/features/page-cache/Changes.php` marks a change on WordPress's own hooks (published posts and their meta, terms, attachments but a form record's file, Polylang strings, «Settings» and the site/theme/Polylang/Yoast options a page prints, menus, Simple Custom Post Order incl. its reset, Enable Media Replace, Contact Form 7, users, themes and plugins) and fires `dovira_content_changed` once on `shutdown` (`PHP_INT_MAX`), which drops every copy via `Store::drop_all()` with a new generation, so a page built across the drop is not kept; the connector and the `wp dovira` commands are covered by those hooks with no change to their code. `TECH-STACK.md` holds the rule for new ways to change content.
 - **Decisions:** —

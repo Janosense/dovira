@@ -55,6 +55,15 @@ final class PriceSearchTest extends TestCase {
 		],
 	];
 
+	protected function setUp(): void {
+		parent::setUp();
+
+		// No list is kept: every read of the price rows reads the services.
+		Functions\when( 'get_option' )->justReturn( '' );
+		Functions\when( 'get_transient' )->justReturn( false );
+		Functions\when( 'set_transient' )->justReturn( true );
+	}
+
 	/**
 	 * @return list<array<string, mixed>>
 	 */

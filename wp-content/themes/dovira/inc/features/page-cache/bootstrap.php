@@ -7,6 +7,7 @@
 
 use dovira\PageCache\Capture;
 use dovira\PageCache\Changes;
+use dovira\SiteSearch\PriceRows;
 
 require_once __DIR__ . '/Rule.php';
 require_once __DIR__ . '/Store.php';
@@ -19,3 +20,9 @@ add_action( 'template_redirect', [ Capture::class, 'start' ], 0 );
 
 // Every change of what a page shows drops the copies, once per request.
 Changes::register();
+
+// The search's kept lists of price rows go with the copies (site-search is
+// loaded before this feature in functions.php).
+if ( class_exists( PriceRows::class ) ) {
+	add_action( Changes::ACTION, [ PriceRows::class, 'forget' ], 10, 0 );
+}

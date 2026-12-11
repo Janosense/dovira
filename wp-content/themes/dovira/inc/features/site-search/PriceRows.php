@@ -12,12 +12,55 @@ final class PriceRows {
 	public const SOURCE = 'uk';
 	public const COPY = 'ru';
 
+	/** The option holding the generation of the kept lists. */
+	public const GENERATION_OPTION = 'dovira_price_rows_generation';
+
+	/** The start of a kept list's transient name: then the language and the generation. */
+	private const KEPT = 'dovira_price_rows_';
+
+	/** How long a kept list lives at most; any change of content drops it before. */
+	private const KEPT_FOR = DAY_IN_SECONDS;
+
 	/**
-	 * Every row of every published Ukrainian service, to be shown in the given language.
+	 * Every row of every published Ukrainian service, to be shown in the
+	 * given language: the kept list of the language, read and kept when there
+	 * is none (DECISIONS 2026-12-11 — [page-cache] The list of price rows the
+	 * search reads is built once and kept until content changes).
 	 *
 	 * @return list<PriceRow>
 	 */
 	public static function all( string $lang ): array {
+		$key  = self::KEPT . $lang . '_' . self::generation();
+		$kept = get_transient( $key );
+		if ( is_array( $kept ) && array_is_list( $kept ) && [] === array_filter( $kept, static fn( $row ): bool => ! $row instanceof PriceRow ) ) {
+			return $kept;
+		}
+
+		$rows = self::read( $lang );
+		set_transient( $key, $rows, self::KEPT_FOR );
+
+		return $rows;
+	}
+
+	/**
+	 * Drops the kept lists of both languages and starts a new generation, so
+	 * a list whose reading began before a change is never read after it.
+	 */
+	public static function forget(): void {
+		$generation = self::generation();
+		foreach ( [ self::SOURCE, self::COPY ] as $lang ) {
+			delete_transient( self::KEPT . $lang . '_' . $generation );
+		}
+
+		update_option( self::GENERATION_OPTION, bin2hex( random_bytes( 6 ) ), true );
+	}
+
+	/**
+	 * Every row of every published Ukrainian service, read from the services.
+	 *
+	 * @return list<PriceRow>
+	 */
+	private static function read( string $lang ): array {
 		$services = get_posts(
 			[
 				'post_type'   => 'service',
@@ -33,6 +76,10 @@ final class PriceRows {
 		}
 
 		return $rows;
+	}
+
+	private static function generation(): string {
+		return (string) get_option( self::GENERATION_OPTION, '' );
 	}
 
 	/**

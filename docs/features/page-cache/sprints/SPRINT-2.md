@@ -24,7 +24,7 @@ switch them off on dev, Kharkiv and Kyiv.
 
 ## Steps
 
-### [ ] Step 1 — The kept list of price rows
+### [x] Step 1 — The kept list of price rows
 - **Tasks:**
   - `PriceRows::all()` takes the list of a language from a transient and builds and keeps it when there is none (touches shared code of `site-search`).
   - Drop the kept lists on `dovira_content_changed`.
