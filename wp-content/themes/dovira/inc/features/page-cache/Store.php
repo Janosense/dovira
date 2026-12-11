@@ -16,6 +16,9 @@ namespace dovira\PageCache;
  */
 final class Store {
 
+	/** The folder of the copies, under `wp-content/`. */
+	public const FOLDER = 'cache/dovira-pages';
+
 	private const SUFFIX = '.html';
 	private const IGNORED = 'ignored.json';
 

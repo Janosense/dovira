@@ -26,7 +26,7 @@ records exactly as before.
 | Rule | `inc/features/page-cache/Rule.php` | whether a request and its answer have a copy, and under which key |
 | Store | `inc/features/page-cache/Store.php` | writes, reads and drops the copy files of this install under `wp-content/cache/dovira-pages/` |
 | Capture | `inc/features/page-cache/Capture.php` | keeps a built page that has a copy, with the mark of its time |
-| Serve | `inc/features/page-cache/serve.php` | answers a copy before WordPress loads, with no WordPress function |
+| Serve | `inc/features/page-cache/serve.php`, `inc/features/page-cache/Answer.php` | answers a good copy — this build's, not past its moment — before WordPress loads, with no WordPress function; `serve.php` is what the drop-in loads, `Answer` decides |
 | Changes | `inc/features/page-cache/Changes.php` | fires `dovira_content_changed` on every way content changes, and drops on it |
 | Kept list | `inc/features/site-search/PriceRows.php` (shared code of `site-search`) | the list of price rows per language, kept as a transient and dropped on `dovira_content_changed` |
 

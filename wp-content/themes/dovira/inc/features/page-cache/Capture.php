@@ -49,7 +49,7 @@ final class Capture {
 		$capture = self::for_request(
 			$_SERVER,
 			array_keys( $_COOKIE ),
-			new Store( WP_CONTENT_DIR . '/cache/dovira-pages' ),
+			new Store( WP_CONTENT_DIR . '/' . Store::FOLDER ),
 			TEMPLATE_DIR . '/assets/.vite/manifest.json',
 			static fn(): array => [
 				'status'  => (int) http_response_code(),
