@@ -76,6 +76,11 @@ require_once TEMPLATE_DIR . '/inc/features/content-mcp/bootstrap.php';
 require_once TEMPLATE_DIR . '/inc/features/site-search/bootstrap.php';
 
 /**
+ * Feature: page-cache
+ */
+require_once TEMPLATE_DIR . '/inc/features/page-cache/bootstrap.php';
+
+/**
  * WP-CLI commands
  */
 if ( defined( 'WP_CLI' ) && WP_CLI ) {

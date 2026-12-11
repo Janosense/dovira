@@ -116,6 +116,11 @@ final class SuggestionsTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
+		// No list is kept: every read of the price rows reads the services.
+		Functions\when( 'get_option' )->justReturn( '' );
+		Functions\when( 'get_transient' )->justReturn( false );
+		Functions\when( 'set_transient' )->justReturn( true );
+
 		Functions\when( 'get_site_url' )->justReturn( 'https://dovira.vet' );
 		Functions\when( 'get_term_by' )->justReturn( (object) [ 'term_id' => 4, 'name' => 'Харків' ] );
 		Functions\when( 'dovira_translate_string' )->returnArg();

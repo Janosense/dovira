@@ -54,6 +54,8 @@
 | Перегляд змін (preview) | What the connector shows before it writes: which post, in which language, which field, from what to what. | `Diff` |
 | Сеанс конектора (connector session) | One connection of one person's Claude to one city site. | `Mcp-Session-Id` |
 | Дамп (session dump) | A full copy of the site's database the connector saves before a session's first change, so the developer can undo the session by hand. | `Dump` |
+| Копія сторінки (page copy) | A public page as it was built once, kept to answer later visitors without building it again. | `dovira\PageCache` |
+| Рекламні мітки (advertising marks) | Additions to an address that advertising and analytics systems make and that do not change the page. | filter `dovira_page_cache_ignored_query` |
 
 ## Lifecycles
 
@@ -181,6 +183,20 @@
 - Through the connector a price page stands under a service that is not a price page itself, and its Russian copy under that service's Russian copy.
 - Through the connector a row named with a page that has no Russian copy leaves its Russian row naming none.
 - Through the connector records are read, never changed, and site settings, users and city terms are not touched.
+
+### Page copies
+- A saved change of content, settings, menus or translations is on the site for the next visitor.
+- What depends on the request — search results, suggestions, forms, the admin, the connector — is never answered from a copy.
+- Only a visitor who is not signed in gets a copy of a page.
+- A copy is kept only of a page that was found and shown, never of a redirect or of a page that was not found.
+- An address that differs only by advertising marks is the same page with the same copy, and an address with any other addition has none.
+- Each city site and each language has its own copies.
+- A form submission changes no public page and drops no copy.
+- A change of a draft drops no copy; publishing or unpublishing it does.
+- A copy made by an older version of the site's code is never shown.
+- A copy older than its lifetime is made anew.
+- A copy that cannot be kept or read never fails the page.
+- The list of price rows the search reads is made anew after any change, and the search finds and orders with it exactly as without it.
 
 ## Roles
 | Role | Can do |

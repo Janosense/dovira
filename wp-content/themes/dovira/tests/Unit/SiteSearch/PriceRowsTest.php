@@ -31,6 +31,45 @@ final class PriceRowsTest extends TestCase {
 	private const UK_ID = 60;
 	private const RU_ID = 160;
 
+	/** @var array<string, string> The kept lists, serialized as the database keeps a transient. */
+	private array $transients = [];
+	private string $generation = '';
+
+	protected function setUp(): void {
+		parent::setUp();
+
+		// No list is kept: every read of the price rows reads the services.
+		Functions\when( 'get_option' )->justReturn( '' );
+		Functions\when( 'get_transient' )->justReturn( false );
+		Functions\when( 'set_transient' )->justReturn( true );
+	}
+
+	/**
+	 * Keeps the lists in a store of the test's own instead.
+	 */
+	private function keep_lists(): void {
+		Functions\when( 'get_option' )->alias( fn( string $name, $fallback = false ) => PriceRows::GENERATION_OPTION === $name ? $this->generation : $fallback );
+		Functions\when( 'update_option' )->alias(
+			function ( string $name, $value ): bool {
+				$this->generation = (string) $value;
+				return true;
+			}
+		);
+		Functions\when( 'get_transient' )->alias( fn( string $key ) => isset( $this->transients[ $key ] ) ? unserialize( $this->transients[ $key ] ) : false );
+		Functions\when( 'set_transient' )->alias(
+			function ( string $key, $value ): bool {
+				$this->transients[ $key ] = serialize( $value );
+				return true;
+			}
+		);
+		Functions\when( 'delete_transient' )->alias(
+			function ( string $key ): bool {
+				unset( $this->transients[ $key ] );
+				return true;
+			}
+		);
+	}
+
 	/**
 	 * One service with the given rows in each copy.
 	 *
@@ -152,5 +191,51 @@ final class PriceRowsTest extends TestCase {
 
 		$this->assertEquals( new Title( 'Вакцинація' ), PriceRows::all( 'uk' )[0]->title );
 		$this->assertSame( [], PriceRows::all( 'ru' ) );
+	}
+
+	public function test_the_kept_list_is_the_list_read_anew_and_answers_without_reading_the_services(): void {
+		$this->keep_lists();
+		$this->service(
+			[ [ 'title' => 'Вакцинація', 'price' => '400' ], [ 'title' => 'Чіпування', 'price' => '700' ] ],
+			[ [ 'title' => 'Вакцинация', 'price' => '400' ], [ 'title' => 'Чипирование', 'price' => '700' ] ]
+		);
+		$read = [ 'uk' => PriceRows::all( 'uk' ), 'ru' => PriceRows::all( 'ru' ) ];
+
+		Functions\expect( 'get_posts' )->never();
+		Functions\expect( 'dovira_get_acf_field' )->never();
+
+		$this->assertEquals( $read['uk'], PriceRows::all( 'uk' ) );
+		$this->assertEquals( $read['ru'], PriceRows::all( 'ru' ) );
+		$this->assertSame( 'Чипирование', PriceRows::all( 'ru' )[1]->name );
+	}
+
+	public function test_after_a_change_the_next_read_reads_the_services_again(): void {
+		$this->keep_lists();
+		$this->service( [ [ 'title' => 'Вакцинація', 'price' => '400' ] ], [ [ 'title' => 'Вакцинация', 'price' => '400' ] ] );
+		PriceRows::all( 'uk' );
+		PriceRows::all( 'ru' );
+
+		PriceRows::forget();
+		$this->service( [ [ 'title' => 'Щеплення', 'price' => '425' ] ], [ [ 'title' => 'Прививка', 'price' => '425' ] ] );
+
+		$this->assertSame( [ 'Щеплення', '425' ], [ PriceRows::all( 'uk' )[0]->name, PriceRows::all( 'uk' )[0]->prices['price'] ] );
+		$this->assertSame( 'Прививка', PriceRows::all( 'ru' )[0]->name );
+	}
+
+	public function test_a_list_whose_reading_spans_a_change_is_not_read_after_it(): void {
+		$this->keep_lists();
+		$this->service( [ [ 'title' => 'Вакцинація' ] ], [ [ 'title' => 'Вакцинация' ] ] );
+		Functions\when( 'get_posts' )->alias(
+			static function (): array {
+				PriceRows::forget();
+
+				return [ (object) [ 'ID' => self::UK_ID, 'post_title' => 'Ендоскопія' ] ];
+			}
+		);
+		PriceRows::all( 'uk' );
+
+		$this->service( [ [ 'title' => 'Щеплення' ] ], [ [ 'title' => 'Прививка' ] ] );
+
+		$this->assertSame( 'Щеплення', PriceRows::all( 'uk' )[0]->name );
 	}
 }
