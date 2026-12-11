@@ -34,7 +34,7 @@ none
 - `page-cache`'s bootstrap registers `PriceRows::forget()` only when `PriceRows` is loaded (site-search's bootstrap comes first in `functions.php`).
 - The local synonym dictionary is empty and the report shows a day's searches from the next day, so the guide adds and removes a synonym group and reads today's searches from `wp_dovira_search_queries`.
 
-## Plan — Sprint 2, Step 2: The installs' set-up checklist   (status: approved, in progress)
+## Plan — Sprint 2, Step 2: The installs' set-up checklist   (status: implemented, awaiting verification)
 ### Branch
 `page-cache/sprint-2-search-list-set-up` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -65,3 +65,6 @@ none (the step writes no code)
 - Not locally verifiable: the checklist on dev, Kharkiv and Kyiv — verified by the next deploy from `main` (and of `kyiv`), done by the user, following it
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The checklist opens with the per-install checks Sprint 1 left open (Polylang's browser detection off, «Dovira SEO» active or not, with a head comparison when active) and with no other page cache or drop-in present.
+- The step gate was not run: the step changes only `docs/**`, so Step 1's green run stands for the tree.
