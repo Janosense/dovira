@@ -38,7 +38,7 @@ and an install without the set-up builds every page as before.
 - **Verification (manual):** The step's report names every way content changes and everything on a public page that depends on the visitor or the moment; nothing is opened.
 - **Depends on:** —
 
-### [ ] Step 2 — Which page has a copy, and keeping it
+### [x] Step 2 — Which page has a copy, and keeping it
 - **Tasks:**
   - Build the rule that decides from the request (method, address, query, cookies) and from the answer (status, type) whether a page has a copy and under which key, the names of `dovira_page_cache_ignored_query` being left out of the key.
   - Build the store that writes a copy as a file under `wp-content/cache/dovira-pages/`, whole or not at all, with the mark of the code's build and the moment the copy stops being good (`dovira_page_cache_lifetime`).

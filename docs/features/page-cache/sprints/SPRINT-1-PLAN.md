@@ -24,7 +24,7 @@ none — the step adds no rule
 ### Questions / ambiguities
 none
 
-## Plan — Sprint 1, Step 2: Which page has a copy, and keeping it   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 2: Which page has a copy, and keeping it   (status: closed)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
