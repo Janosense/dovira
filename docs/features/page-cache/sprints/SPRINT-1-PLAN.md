@@ -78,7 +78,7 @@ none
 - An unreadable `assets/.vite/manifest.json` means no build mark, and no copy is kept.
 - The copy file is named by the MD5 of its key with `.html`, a line of JSON (mark, end moment, headers) before the page.
 
-## Plan — Sprint 1, Step 3: A copy answers before WordPress loads   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 3: A copy answers before WordPress loads   (status: closed)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

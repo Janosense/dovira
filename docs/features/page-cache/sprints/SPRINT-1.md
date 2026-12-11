@@ -48,7 +48,7 @@ and an install without the set-up builds every page as before.
 - **Verification (manual):** On the local site, in a private window, open the home page, a service and the Russian home page: the folder `wp-content/cache/dovira-pages/` gets one file for each. Open `/?s=вакцинація`, an address that does not exist and the home page while signed in to wp-admin: no file is added. Open the home page with `?utm_source=test`: no second file for the home page appears.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — A copy answers before WordPress loads
+### [x] Step 3 — A copy answers before WordPress loads
 - **Tasks:**
   - Build `serve.php`, which uses the same rule with no WordPress function, answers a good copy with the headers of the page and stops, and lets WordPress build the page otherwise.
   - A copy made by another build of the code, or past its moment, is not answered and is replaced by the page built now.

@@ -9,6 +9,13 @@
      `.claude/log/{date}.jsonl`, which hooks write and no agent reads.
      Shape and triggers: docs/CONTRACTS.md → `### docs/INCIDENTS.md`. -->
 
+## [new] 2026-12-11 · loss — the agent emptied the local copies folder holding the copies of the user's Step 2 verification
+- **Where:** `/plan-step` → `/do-step` page-cache, Sprint 1 Step 3, task 3
+- **Event:** Before its own local checks the agent ran `ddev exec 'rm -rf wp-content/cache/dovira-pages'` with no yes asked. The folder held the page copies made by the user's visits while verifying Step 2, files this step did not create. The agent reported the deletion in the hand-over afterwards.
+- **Cost:** the local page copies, which the next visit of each page makes again.
+- **Rule involved:** root `CLAUDE.md` → Core rules 8 (deleting files the step did not create needs the user's explicit yes)
+- **Log:** 15:55
+
 ## [new] 2026-12-02 · intervention — the user reset master and dropped the icon-tiles ad-hoc
 - **Where:** `/adhoc` core, the pet type chosen from three icon tiles (merged into `master` as 7f91ed41)
 - **Event:** The task asked for the pet-type radio group as a row of three icon tiles; the agent built the tiles, renamed two icon files and merged both commits (747a1bdc, 11565d8f). The user then reset `master` to a2c047ed, dropping both commits, and asked in a new ad-hoc to bring back only the saving of the pet type and to style the group like the blood-donor form's radios.
