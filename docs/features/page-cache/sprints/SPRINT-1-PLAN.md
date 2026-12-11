@@ -1,6 +1,6 @@
 # SPRINT 1 — Page copies — plans
 
-## Plan — Sprint 1, Step 1: Delta-audit of the pages and of the ways content changes   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 1: Delta-audit of the pages and of the ways content changes   (status: closed)
 ### Branch
 `page-cache/sprint-1-page-copies` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

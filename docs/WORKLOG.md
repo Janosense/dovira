@@ -11,6 +11,9 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-11 · Before Step 2 of page-cache is planned: the blood-donor block (`inc/acf/blocks/questionary/`, pages 1261 «Банк крові» / 1635 «Банк крови») prints a `wp_rest` nonce, valid 12–24 h for a signed-out visitor and checked by core when sent, so a copy older than ~12 h makes the form answer 403 `rest_cookie_invalid_nonce` and save nothing. Options: (a) the form stops sending the nonce (recommended; shared code of `core`), (b) those pages get no copy, (c) a copy lifetime under 12 h. The user has not chosen.
+- 2026-12-11 · Page-cache Step 4 must also cover what its sprint text does not list: a scheduled post published by WP-Cron (`transition_post_status`), a Contact Form 7 form edit (`wpcf7_after_save`), WordPress and Yoast settings (`update_option_{name}`, `permalink_structure_changed`), a user's display name (`profile_update`, Yoast's article schema), Simple Custom Post Order's «Reset order» (fires nothing), and fire `dovira_content_changed` once at the end of a connector write (a price-row write fires no `save_post`) and of a `wp dovira` command (fields are written after `save_post`) — the full list is in `verification/sprint-1/step-1.md` of page-cache.
+- 2026-12-11 · Polylang's «Detect the browser language» is off locally; it is not read on `dovira.vet` or `kyiv.dovira.vet` — page-cache's set-up checklist (Sprint 2) confirms it per install, and the plugin «Dovira SEO» (inactive locally) is active or not there.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
 - 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
 - 2026-12-07 · After the next deploy of `master` and of `kyiv`, `dovira/v1/telegram/send-test-message` and `reset-telegram-log` answer 401 `rest_forbidden` to a signed-out request on `dovira.vet` and `kyiv.dovira.vet`.
@@ -65,6 +68,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-11 — [page-cache] Sprint 1 Step 1 — Delta-audit of the pages and of the ways content changes
+- **Changed:** No code. The audit of the public pages (what differs by visitor, cookie or moment) and of every way content changes with its hook is in page-cache's step-1 verification guide; `FEATURE.md` → Fit → Depends on now names `dovira-seo`'s buffers and `/llms.txt`, Simple Custom Post Order, Enable Media Replace, Contact Form 7's markup, Polylang's string storage and `pll_language` cookie, and the blood-donor block's nonce.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** opened the blood-donor nonce choice before Step 2; opened Step 4's additional ways of change; opened the per-install check of Polylang's browser detection and «Dovira SEO».
 
 ## 2026-12-10 — [adhoc] [site-search] Staff members are found only by their card in the page's language
 - **Changed:** `StaffSearch::find()` asks Polylang for the `employee` cards of the page's language (`pll_current_language()` on the results page, the request's `lang` in `Suggestions`) instead of every language, so a staff member with a Russian copy is no longer listed twice.
