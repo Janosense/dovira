@@ -27,13 +27,37 @@
   cursor: default;
 }
 
+/* Sending: Contact Form 7 marks its form `submitting` until the answer
+   arrives; the blood-donor form disables its button for the same time. */
+.wpcf7-form.submitting .button[type="submit"],
+.questionary-form__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin-left: 10px;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rotation 0.8s linear infinite;
+  }
+}
+
 .button--black {
   background-color: var(--color-black);
   color: var(--color-white);
 
-  &:not(:disabled):hover {
-    background-color: var(--color-violet-light);
-    color: var(--color-white);
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: var(--color-violet-light);
+      color: var(--color-white);
+    }
   }
 }
 
@@ -42,9 +66,11 @@
   color: var(--color-black);
   border: 1px solid var(--color-black);
 
-  &:not(:disabled):hover {
-    background-color: var(--color-black);
-    color: var(--color-white);
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: var(--color-black);
+      color: var(--color-white);
+    }
   }
 }
 
@@ -52,9 +78,11 @@
   background-color: var(--color-white);
   color: var(--color-black);
 
-  &:not(:disabled):hover {
-    background-color: var(--color-black);
-    color: var(--color-black);
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: var(--color-black);
+      color: var(--color-black);
+    }
   }
 }
 
@@ -62,9 +90,11 @@
   background-color: var(--color-violet-light);
   color: var(--color-white);
 
-  &:not(:disabled):hover {
-    background-color: var(--color-white);
-    color: var(--color-violet-light);
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: var(--color-white);
+      color: var(--color-violet-light);
+    }
   }
 }
 
@@ -73,9 +103,11 @@
   color: var(--color-violet-light);
   border: 1px solid var(--color-violet-light);
 
-  &:not(:disabled):hover {
-    background-color: var(--color-violet-light);
-    color: var(--color-white);
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: var(--color-violet-light);
+      color: var(--color-white);
+    }
   }
 }
 
@@ -84,10 +116,12 @@
   color: #FFF;
   border: 1px solid #ad0000!important;
 
-  &:hover {
-    background-color: #FFF;
-    color: #ad0000;
-    border: 1px solid #ad0000;
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: #FFF;
+      color: #ad0000;
+      border: 1px solid #ad0000;
+    }
   }
 }
 
@@ -96,9 +130,11 @@
   color: #ad0000;
   border: 1px solid #ad0000!important;
 
-  &:hover {
-    background-color: #ad0000;
-    color: #FFF;
-    border: 1px solid #ad0000;
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: #ad0000;
+      color: #FFF;
+      border: 1px solid #ad0000;
+    }
   }
 }
