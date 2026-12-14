@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-14 · The sending look was seen locally only with the sending state set by hand (the «Записатись» dialog, the vacancy page, the blood-donor form): a really sent form on each of the four Contact Form 7 places (text-form block, service page, vacancy page, «Записатись») and on the blood-donor form shows the ring on a faded button that cannot be pressed again until the answer, and on a phone a tapped `.button` does not stay coloured.
 - 2026-12-11 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), each install is taken through `docs/ops/page-cache-production-checklist.md` A–C — no other page cache, Polylang's browser detection off, «Dovira SEO» noted, `WP_CACHE` and the drop-in set — and a page opened twice ends with «копія від …» and a changed price is on it at the next visit; its row of table E is filled.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
 - 2026-12-08 · After the next deploy of `master` and of `kyiv`, on `dovira.vet` and `kyiv.dovira.vet` the breadcrumbs of a Russian service, sub-service, vacancy and article lead to `/ru/uslugi/`, `/ru/vakansii/` and `/ru/blog/`, and a team member's page shows no «Команда» link.
@@ -66,6 +67,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-14 — [adhoc] [core] Sending state for every form, no hover on touch screens
+- **Changed:** `source/styles/components/button.css` gives a submit `.button` in a form Contact Form 7 marks `submitting`, and the disabled blood-donor submit button, one sending look: a spinning ring after the label in the text colour (the `rotation` keyframes of `loader.css`), the `:disabled` opacity, `pointer-events: none`. Every `.button` variant's hover now applies only inside `@media (hover: hover)`, and the red variants got the `:not(:disabled)` guard. `contact-form7.css` hides `.wpcf7-spinner`. The blood-donor script and every form pipeline are unchanged; `assets/` rebuilt. No test: a look only (TESTING → Layers, Core rule 7).
+- **Decisions:** —
+- **Shared code:** `source/styles/components/button.css` — the `.button` of `site-search` (booking dialog, suggestions, quick link, service tile, empty results) and `city-popup` (its dialog) now hovers only on devices that can hover; `contact-form7.css` — the booking dialog's form loses Contact Form 7's spinner.
+- **Opened / closed:** opened the check of a really sent form on each place and of no stuck hover on a phone.
 
 ## 2026-12-11 — [page-cache] Sprint 2 Step 2 — The installs' set-up checklist
 - **Changed:** No code. `docs/ops/page-cache-production-checklist.md` takes an install through the checks before switching on (no other page cache, Polylang's browser detection, «Dovira SEO», a writable `wp-content`), the drop-in and `WP_CACHE`, the checks of a copy, a signed-in person, the search and a change, and switching off; `ARCHITECTURE.md` → Environments & deploy points to it.
