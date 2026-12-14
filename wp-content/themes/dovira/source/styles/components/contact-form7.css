@@ -108,3 +108,8 @@
     }
   }
 }
+
+/* The submit button shows the sending state itself (button.css). */
+.wpcf7-form .wpcf7-spinner {
+  display: none;
+}
