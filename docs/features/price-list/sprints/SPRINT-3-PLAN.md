@@ -1,6 +1,6 @@
 # SPRINT 3 — PLAN (price-list)
 
-## Plan — Sprint 3, Step 1: One tool that changes, deletes and moves rows   (status: approved, in progress)
+## Plan — Sprint 3, Step 1: One tool that changes, deletes and moves rows   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-3-connector-price-rows` ← `master`   (the **Branch** of `SPRINT-3.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -38,3 +38,9 @@
 ### Questions / ambiguities
 - A delete or a move named on a Russian copy: (a) refuse it, as a price on a Russian copy is refused, naming the Ukrainian copy, so the two copies keep the same rows in the same order; (b) allow it on the Russian copy alone, which leaves the copies with different rows. Under (a), task 1 adds the refusal and a test line; under (b), nothing is added. Recommended: (a). Bringing copies that already differ back into line stays in wp-admin.
   Resolved: as recommended — (a) a delete or a move on a Russian copy is refused.
+### Mid-step decisions
+- A row may be changed and moved in one call; only a delete together with any other action on the row, two moves of a row, two moves to one position and one field given twice are conflicts.
+- A moved row is placed before the row that stood at `to` when moving up and after it when moving down; two moves landing between the same two rows keep the order of their targets, then of their old positions.
+- A Russian text change on a row the Ukrainian delete removes from the Russian copy refuses the whole call as a conflict.
+- Task 1 kept the old one-row tool working by passing its one change through the new plan, so the branch stayed green until task 2 removed it.
+- The local write in the guide (item 4) is the user's run, because it changes the local database outside a test database (Core rule 8).
