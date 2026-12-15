@@ -27,7 +27,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/StaffSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
 /**
  * The staff of the Kharkiv install (term 4) in the order of its team page; the

@@ -19,6 +19,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Title.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageLink.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRow.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
@@ -125,7 +126,7 @@ final class PriceRowsTest extends TestCase {
 		foreach ( [ 'uk', 'ru' ] as $lang ) {
 			$row = PriceRows::all( $lang )[1];
 			$this->assertEquals( new Title( 'Чіпування', 'Чипирование' ), $row->title );
-			$this->assertSame( '700', $row->prices['price'], 'The price is the Ukrainian row\'s.' );
+			$this->assertSame( 700, $row->price, 'The price is the Ukrainian row\'s.' );
 		}
 	}
 
@@ -140,7 +141,7 @@ final class PriceRowsTest extends TestCase {
 
 		$this->assertSame( [ [ 'Эндоскопия', 'Чипирование' ] ], self::shown( 'ru' ) );
 		$this->assertEquals( new Title( '', 'Чипирование' ), PriceRows::all( 'ru' )[0]->title );
-		$this->assertSame( '650', PriceRows::all( 'ru' )[0]->prices['price'] );
+		$this->assertSame( 650, PriceRows::all( 'ru' )[0]->price );
 	}
 
 	public function test_the_address_of_a_row_is_its_place_in_the_copy_shown(): void {
@@ -218,7 +219,7 @@ final class PriceRowsTest extends TestCase {
 		PriceRows::forget();
 		$this->service( [ [ 'title' => 'Щеплення', 'price' => '425' ] ], [ [ 'title' => 'Прививка', 'price' => '425' ] ] );
 
-		$this->assertSame( [ 'Щеплення', '425' ], [ PriceRows::all( 'uk' )[0]->name, PriceRows::all( 'uk' )[0]->prices['price'] ] );
+		$this->assertSame( [ 'Щеплення', 425 ], [ PriceRows::all( 'uk' )[0]->name, PriceRows::all( 'uk' )[0]->price ] );
 		$this->assertSame( 'Прививка', PriceRows::all( 'ru' )[0]->name );
 	}
 

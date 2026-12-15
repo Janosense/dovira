@@ -22,7 +22,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRows.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
 /**
  * The page 500 (Russian copy 600) on the Kharkiv install (term 4).
@@ -63,9 +63,7 @@ final class PricePageTest extends TestCase {
 		return $row + [
 			'title'            => $title,
 			'description'      => "Про: $title",
-			'is_price_general' => true,
 			'price'            => $price,
-			'cities'           => [ 'city_4' ],
 			'price_page'       => self::PAGE,
 		];
 	}
@@ -121,21 +119,22 @@ final class PricePageTest extends TestCase {
 	}
 
 	public function test_a_row_without_a_price_here_gives_the_phone(): void {
-		$page = $this->page( [ self::row( 'Стерилізація суки', '', [ 'is_price_general' => false, 'city_prices' => [ 'price_city_3' => '900' ] ] ) ] );
+		$page = $this->page( [ self::row( 'Стерилізація суки', '' ) ] );
 
 		$this->assertNull( $page->priced() );
 		$this->assertSame( '068', $page->booked()['phone'] );
 	}
 
-	public function test_a_row_of_another_city_does_not_count(): void {
+	public function test_every_row_that_names_the_page_counts_whatever_was_stored_for_its_cities(): void {
 		$page = $this->page( [
-			self::row( 'У Києві', '900', [ 'cities' => [ 'city_3' ] ] ),
+			// Still stored from the time of the city tabs: ticked for Kyiv alone.
+			self::row( 'У Києві', '900', [ 'is_price_general' => true, 'cities' => [ 'city_3' ] ] ),
 			self::row( 'У Харкові', '4000' ),
 		] );
 
-		$this->assertSame( [ 'У Харкові' ], array_column( $page->rows, 'title' ) );
-		$this->assertSame( 4000, $page->priced()['price'] );
-		$this->assertFalse( $page->has_several() );
+		$this->assertSame( [ 'У Києві', 'У Харкові' ], array_column( $page->rows, 'title' ) );
+		$this->assertSame( 900, $page->priced()['price'], 'The lowest of the rows that name it.' );
+		$this->assertTrue( $page->has_several() );
 	}
 
 	public function test_a_page_no_row_names_has_no_price_and_nothing_to_book(): void {

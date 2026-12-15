@@ -33,7 +33,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Suggestions.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SuggestionsController.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
 /**
  * The route's registration, its answer, and every refusal reading nothing.

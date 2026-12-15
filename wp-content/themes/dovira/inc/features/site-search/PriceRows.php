@@ -2,6 +2,8 @@
 
 namespace dovira\SiteSearch;
 
+use dovira\PriceList\RowPrice;
+
 /**
  * The price rows of this install. The Ukrainian and the Russian row of one
  * position are one row while both copies have as many rows; otherwise each
@@ -145,10 +147,10 @@ final class PriceRows {
 				(string) $shown_from->post_title,
 				(string) ( $row['title'] ?? '' ),
 				(string) ( $row['description'] ?? '' ),
-				is_array( $row['linked_page'] ?? null ) ? $row['linked_page'] : [],
 				$price_page,
 				PricePageLink::of( $price_page, $lang ),
-				$uk[ $index ] ?? $row,
+				// The Ukrainian row decides the price of its position (DECISIONS 2026-11-05).
+				RowPrice::of( $uk[ $index ] ?? $row ),
 			);
 		}
 

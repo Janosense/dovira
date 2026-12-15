@@ -28,7 +28,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceRowAddress.
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/SiteCity.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PriceSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultsCount.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
@@ -74,9 +74,10 @@ final class PriceSearchTest extends TestCase {
 		][ $lang ];
 
 		return [
-			[ 'title' => $titles[0], 'is_price_general' => true, 'price' => 'uk' === $lang ? '4000' : '1', 'cities' => [ 'city_4', 'city_3' ] ],
-			[ 'title' => $titles[1], 'is_price_general' => false, 'price' => '', 'city_prices' => [ 'price_city_4' => '', 'price_city_3' => '4200' ], 'cities' => [ 'city_4', 'city_3' ] ],
-			[ 'title' => $titles[2], 'is_price_general' => true, 'price' => '900', 'cities' => [ 'city_3' ] ],
+			[ 'title' => $titles[0], 'price' => 'uk' === $lang ? '4000' : '1' ],
+			[ 'title' => $titles[1], 'price' => '' ],
+			// Still stored from the time of the city tabs: ticked for Kyiv alone.
+			[ 'title' => $titles[2], 'price' => '900', 'is_price_general' => true, 'cities' => [ 'city_3' ] ],
 		];
 	}
 
@@ -109,7 +110,6 @@ final class PriceSearchTest extends TestCase {
 			'service'     => 'Репродуктологія',
 			'title'       => 'Стерилізація кішки',
 			'description' => '',
-			'linked_page' => [],
 			'link'        => null,
 			'city'        => 'Харків',
 			'price'       => 4000,
@@ -138,14 +138,13 @@ final class PriceSearchTest extends TestCase {
 		);
 	}
 
-	public function test_a_row_not_offered_in_this_city_is_not_listed(): void {
+	public function test_every_row_of_a_published_service_is_found_whatever_was_stored_for_its_cities(): void {
 		$titles = static fn( array $rows ): array => array_column( $rows, 'title' );
+		$all    = [ 'Стерилізація кішки', 'Стерилізація суки', 'Стерилізація у Києві' ];
 
-		$this->assertSame( [ 'Стерилізація кішки', 'Стерилізація суки' ], $titles( $this->find( 'стерилізація' ) ) );
-		$this->assertSame(
-			[ 'Стерилізація кішки', 'Стерилізація суки', 'Стерилізація у Києві' ],
-			$titles( $this->find( 'стерилізація', 'uk', 'kyiv' ) )
-		);
+		$this->assertSame( $all, $titles( $this->find( 'стерилізація' ) ) );
+		$this->assertSame( $all, $titles( $this->find( 'стерилізація', 'uk', 'kyiv' ) ) );
+		$this->assertSame( 900, $this->find( 'у києві' )[0]['price'] );
 	}
 
 	public function test_a_service_leads_to_its_first_found_row(): void {
@@ -178,7 +177,7 @@ final class PriceSearchTest extends TestCase {
 				'contacts_cities' === $name => self::CONTACTS['uk'],
 				self::RU_ID === $id         => [],
 				default                     => array_map(
-					static fn( string $title ): array => [ 'title' => $title, 'is_price_general' => true, 'price' => '100', 'cities' => [ 'city_4' ] ],
+					static fn( string $title ): array => [ 'title' => $title, 'price' => '100' ],
 					$titles
 				),
 			}
@@ -187,7 +186,7 @@ final class PriceSearchTest extends TestCase {
 		return PriceSearch::find( $query, 'uk' );
 	}
 
-	public function test_a_row_without_a_price_here_carries_the_phone_of_the_city(): void {
+	public function test_a_found_row_shows_its_price_and_without_one_the_phone_of_the_city(): void {
 		foreach ( [ 'uk', 'ru' ] as $lang ) {
 			$row = $this->find( 'суки', $lang )[0];
 
@@ -195,7 +194,8 @@ final class PriceSearchTest extends TestCase {
 			$this->assertSame( '068', $row['phone'] );
 		}
 
-		$this->assertSame( 4200, $this->find( 'суки', 'uk', 'kyiv' )[0]['price'] );
+		$priced = $this->find( 'кішки' )[0];
+		$this->assertSame( [ 4000, '' ], [ $priced['price'], $priced['phone'] ] );
 	}
 
 	/**
@@ -246,9 +246,9 @@ final class PriceSearchTest extends TestCase {
 	}
 
 	public function test_a_price_page_is_found_by_its_title_through_the_rows_that_name_it(): void {
-		$this->assertSame( [ 'Стерилізація кішки' ], $this->found_with_a_page( 'планова операція' ), 'The third row, of Kyiv, is not offered here.' );
-		$this->assertSame( [ 'Стерилізація кішки' ], $this->found_with_a_page( 'плановая операция' ), 'By its Russian title.' );
-		$this->assertSame( [ 'Стерилизация кошки' ], $this->found_with_a_page( 'планова операція', 'ru' ) );
+		$this->assertSame( [ 'Стерилізація кішки', 'Стерилізація у Києві' ], $this->found_with_a_page( 'планова операція' ), 'The third row is found too, whatever its stored cities.' );
+		$this->assertSame( [ 'Стерилізація кішки', 'Стерилізація у Києві' ], $this->found_with_a_page( 'плановая операция' ), 'By its Russian title.' );
+		$this->assertSame( [ 'Стерилизация кошки', 'Стерилизация в Киеве' ], $this->found_with_a_page( 'планова операція', 'ru' ) );
 	}
 
 	public function test_a_query_is_not_split_between_the_row_and_its_page(): void {
@@ -256,7 +256,7 @@ final class PriceSearchTest extends TestCase {
 	}
 
 	public function test_the_statistics_count_the_rows_listed(): void {
-		$this->assertSame( 2, ResultsCount::shown( $this->find( 'стерилізація' ), [] ) );
+		$this->assertSame( 3, ResultsCount::shown( $this->find( 'стерилізація' ), [] ) );
 		$this->assertSame( 0, ResultsCount::shown( $this->find( 'паспорт' ), [] ) );
 	}
 }

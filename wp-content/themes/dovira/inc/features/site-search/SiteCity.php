@@ -3,7 +3,6 @@
 namespace dovira\SiteSearch;
 
 use dovira\CityPopup\Sites;
-use dovira\ContentMcp\CityPrice;
 
 /**
  * This install's city: the prices it shows and its contacts, in the language
@@ -65,17 +64,16 @@ final class SiteCity {
 	/**
 	 * The row as this city shows it.
 	 *
-	 * @return array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string}
+	 * @return array{service: string, title: string, description: string, link: PricePageLink|null, city: string, price: int|float|null, phone: string}
 	 *         `price` is null and `phone` is the city's first phone when the row has no price here.
 	 */
 	public function shown( PriceRow $row ): array {
-		$price = CityPrice::resolve( $row->prices, $this->term_id );
+		$price = $row->price;
 
 		return [
 			'service'     => $row->service,
 			'title'       => $row->name,
 			'description' => $row->description,
-			'linked_page' => $row->linked_page,
 			'link'        => $row->link,
 			'city'        => $this->name,
 			'price'       => $price,
