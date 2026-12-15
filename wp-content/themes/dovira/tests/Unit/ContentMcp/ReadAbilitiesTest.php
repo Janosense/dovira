@@ -30,7 +30,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 
-foreach ( [ 'Catalogue', 'Scope', 'Schema', 'FieldValues', 'CityPrice', 'PostReader', 'ReadTools', 'DescribeSite', 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm', 'Abilities' ] as $dovira_class ) {
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
+
+foreach ( [ 'Catalogue', 'Scope', 'Schema', 'FieldValues', 'PostReader', 'ReadTools', 'DescribeSite', 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm', 'Abilities' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 

@@ -16,7 +16,9 @@ use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 
-foreach ( [ 'Scope', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'Diff', 'PostWriter' ] as $dovira_class ) {
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
+
+foreach ( [ 'Scope', 'Schema', 'DescribeSite', 'FieldValues', 'FieldInput', 'PostReader', 'Diff', 'PriceRows', 'PostWriter' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
@@ -522,8 +524,12 @@ final class PostWriterTest extends TestCase {
 		$this->assertSame( 'dovira_cannot_publish', $this->writer()->create( [ 'post_type' => 'page', 'title' => 'x', 'status' => 'publish' ] )->get_error_code() );
 	}
 
-	public function test_a_new_services_price_rows_are_general_rows_of_this_city(): void {
+	public function test_a_new_services_rows_are_stored_as_the_person_gave_them_each_with_one_price_or_none(): void {
 		$this->creation_stubs();
+		// 1823 is a Ukrainian price page.
+		Functions\when( 'get_post' )->alias( static fn( int $id ) => 1823 === $id ? (object) [ 'ID' => 1823, 'post_type' => 'service', 'post_status' => 'publish' ] : null );
+		Functions\when( 'get_page_template_slug' )->justReturn( 'templates/price-page.php' );
+		Functions\when( 'pll_get_post_language' )->justReturn( 'uk' );
 
 		$plan = $this->writer()->create(
 			[
@@ -532,32 +538,35 @@ final class PostWriterTest extends TestCase {
 				'status'    => 'draft',
 				'acf'       => [
 					'image'  => [ 'id' => 768, 'url' => 'u', 'alt' => '' ],
-					'prices' => [ [ 'title' => 'Огляд', 'description' => '', 'price' => 450 ], [ 'title' => 'Аналіз', 'price' => null ] ],
+					'prices' => [ [ 'title' => 'Огляд', 'description' => '', 'price' => 450, 'price_page' => 1823 ], [ 'title' => 'Аналіз', 'price' => null ] ],
 				],
 			]
 		);
 		$plan['apply']();
 
 		$this->assertSame(
-			[ [ 'title' => 'Огляд', 'description' => '', 'price' => 450 ], [ 'title' => 'Аналіз', 'description' => '', 'price' => null ] ],
+			[ [ 'title' => 'Огляд', 'description' => '', 'price' => 450, 'price_page' => 1823 ], [ 'title' => 'Аналіз', 'description' => '', 'price' => null ] ],
 			array_values( array_filter( $plan['diff']->lines(), static fn( $l ) => 'acf.prices' === $l['field'] ) )[0]['to']
 		);
 		$rows = array_values( array_filter( $this->writes, static fn( $w ) => 'acf:field_service_prices' === $w[0] ) )[0][1];
-		$this->assertSame( [ 'title' => 'Огляд', 'description' => '', 'price' => '450', 'linked_page' => '', 'cities' => [ 'city_4' ], 'is_price_general' => 1 ], $rows[0] );
-		$this->assertSame( '', $rows[1]['price'], 'no amount: the site shows the phone' );
-		$this->assertArrayNotHasKey( 'city_prices', $rows[0] );
+		$this->assertSame( [ 'title' => 'Огляд', 'description' => '', 'price' => '450', 'price_page' => '1823' ], $rows[0] );
+		$this->assertSame( [ 'title' => 'Аналіз', 'description' => '', 'price' => '' ], $rows[1], 'no amount: the site shows the phone' );
 		$this->assertContains( [ 'acf:field_service_image', 768 ], $this->writes );
 	}
 
-	public function test_a_new_services_rows_are_refused_without_the_city_term_or_with_a_bad_price(): void {
+	public function test_a_new_services_row_with_a_bad_price_an_unknown_field_or_a_page_that_is_none_is_refused(): void {
 		$this->creation_stubs();
+		Functions\when( 'get_post' )->justReturn( (object) [ 'ID' => 3, 'post_type' => 'page', 'post_status' => 'publish' ] );
 		$input = [ 'post_type' => 'service', 'title' => 'x', 'status' => 'draft', 'acf' => [ 'image' => 5, 'prices' => [ [ 'title' => 'a', 'price' => 'договірна' ] ] ] ];
 
 		$this->assertSame( 'dovira_price_invalid', $this->writer()->create( $input )->get_error_code() );
 
-		Functions\when( 'get_term_by' )->justReturn( false );
-		$input['acf']['prices'][0]['price'] = 100;
-		$this->assertSame( 'dovira_city_term_missing', $this->writer()->create( $input )->get_error_code() );
+		$input['acf']['prices'][0] = [ 'title' => 'a', 'price' => 100, 'linked_page' => 'https://dovira.vet/x/' ];
+		$this->assertSame( 'dovira_prices_invalid', $this->writer()->create( $input )->get_error_code(), 'a linked page is no field of a row' );
+
+		$input['acf']['prices'][0] = [ 'title' => 'a', 'price' => 100, 'price_page' => 3 ];
+		$this->assertSame( 'dovira_not_a_price_page', $this->writer()->create( $input )->get_error_code() );
+		$this->assertSame( [], $this->writes, 'nothing is written' );
 	}
 
 	public function test_an_existing_services_prices_are_still_refused(): void {

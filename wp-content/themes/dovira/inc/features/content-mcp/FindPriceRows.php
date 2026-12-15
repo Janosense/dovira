@@ -4,7 +4,7 @@ namespace dovira\ContentMcp;
 
 /**
  * Ability `dovira/find-price-rows`: the price rows of the Ukrainian services
- * whose title or description contains a text, with the price in this city.
+ * whose title or description contains a text, each with its one price.
  */
 final class FindPriceRows {
 
@@ -16,7 +16,7 @@ final class FindPriceRows {
 	public static function args(): array {
 		return [
 			'label'               => 'Пошук рядків цін',
-			'description'         => 'Рядки прайсу послуг (українські копії), у назві чи описі яких є текст, без різниці регістру. price — ціна в місті цього сайту (null — ціни немає, сайт показує телефон); per_city — рядок має окремі ціни за містами; price_page — сторінка ціни, яку називає рядок, або null. Щоб змінити рядок — update-price-row з service.id і row_index.',
+			'description'         => 'Рядки прайсу послуг (українські копії), у назві чи описі яких є текст, без різниці регістру. price — ціна рядка (null — ціни немає, сайт показує телефон); price_page — сторінка ціни, яку називає рядок, або null. Щоб змінити рядок — update-price-row з service.id і row_index.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',
@@ -43,7 +43,6 @@ final class FindPriceRows {
 					'title'       => [ 'type' => 'string' ],
 					'description' => [ 'type' => 'string' ],
 					'price'       => [ 'type' => [ 'number', 'null' ] ],
-					'per_city'    => [ 'type' => 'boolean' ],
 					'price_page'  => [ 'type' => [ 'object', 'null' ] ],
 				]
 			),

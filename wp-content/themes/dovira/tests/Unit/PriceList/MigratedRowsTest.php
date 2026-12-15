@@ -7,21 +7,21 @@ declare( strict_types=1 );
 
 namespace dovira\Tests\Unit\PriceList;
 
-use dovira\ContentMcp\CityPrice;
 use dovira\PriceList\MigratedRows;
+use dovira\PriceList\RowPrice;
 use dovira\PriceList\ServicePlan;
 use dovira\PriceList\StoredRow;
 use dovira\Tests\TestCase;
 
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/StoredRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/ServicePlan.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/MigratedRows.php';
 
 /**
  * A service of this install's city (term 4) stored per city, rewritten for one
- * price: the code that reads the rows today — the service page's rule and the
- * search's and the connector's — shows each kept row as before.
+ * price: the rule the old service page read them by and the one-price rule
+ * every reader uses now both show each kept row with the price it had.
  */
 final class MigratedRowsTest extends TestCase {
 
@@ -109,7 +109,7 @@ final class MigratedRowsTest extends TestCase {
 			$this->assertTrue( StoredRow::shown( $after[ $now ], self::CITY ), 'ticked for this city' );
 			$this->assertSame( [ 'city_4' ], $after[ $now ]['cities'] );
 			$this->assertSame( StoredRow::price( $before[ $was ], self::CITY ), StoredRow::price( $after[ $now ], self::CITY ), 'the service page' );
-			$this->assertSame( CityPrice::resolve( $before[ $was ], self::CITY ), CityPrice::resolve( $after[ $now ], self::CITY ), 'the search and the connector' );
+			$this->assertSame( StoredRow::price( $before[ $was ], self::CITY ), RowPrice::of( $after[ $now ] ), 'the one-price rule that reads the rows now' );
 		}
 		$this->assertSame( [ 450, 550, null ], array_map( static fn( array $row ) => StoredRow::price( $row, self::CITY ), $after ) );
 	}

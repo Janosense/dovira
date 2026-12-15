@@ -16,7 +16,10 @@ final class Schema {
 	public const TERMS_CAP = 50;
 
 	/** How `service.prices[].price` is described: the reader resolves it per install. */
-	public const CITY_PRICE_DESCRIPTION = 'Ціна в місті цього сайту (загальна ціна рядка або ціна його міста); null — ціни немає, сайт показує телефон.';
+	public const PRICE_DESCRIPTION = 'Ціна рядка — число, більше за 0; null — ціни немає, сайт показує телефон.';
+
+	/** What a `service.prices` row is: the fields the connector shows and takes. */
+	public const PRICE_ROW_FIELDS = [ 'title', 'description', 'price', 'price_page' ];
 
 	/** Field types that only arrange the edit screen and hold no value. */
 	private const UI_TYPES = [ 'message', 'tab', 'accordion' ];
@@ -189,7 +192,7 @@ final class Schema {
 			}
 		}
 
-		return 'post_type' === $param && 'service' === $value ? self::city_price( $fields ) : $fields;
+		return 'post_type' === $param && 'service' === $value ? self::price_row( $fields ) : $fields;
 	}
 
 	/**
@@ -236,13 +239,13 @@ final class Schema {
 	}
 
 	/**
-	 * `service.prices`: the legacy per-city columns are hidden and `price`
-	 * means the price in this install's city (see `CityPrice`).
+	 * `service.prices`: a row is its title, description, one price and price
+	 * page; any other sub-field the group still has is hidden.
 	 *
 	 * @param list<array<string, mixed>> $fields
 	 * @return list<array<string, mixed>>
 	 */
-	private static function city_price( array $fields ): array {
+	private static function price_row( array $fields ): array {
 		foreach ( $fields as $i => $field ) {
 			if ( 'prices' !== $field['name'] || empty( $field['sub_fields'] ) ) {
 				continue;
@@ -250,11 +253,11 @@ final class Schema {
 
 			$sub_fields = [];
 			foreach ( $field['sub_fields'] as $sub ) {
-				if ( 'city_prices' === $sub['name'] ) {
+				if ( ! in_array( $sub['name'], self::PRICE_ROW_FIELDS, true ) ) {
 					continue;
 				}
 				if ( 'price' === $sub['name'] ) {
-					$sub['description'] = self::CITY_PRICE_DESCRIPTION;
+					$sub['description'] = self::PRICE_DESCRIPTION;
 				}
 				$sub_fields[] = $sub;
 			}

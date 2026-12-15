@@ -16,8 +16,9 @@ use dovira\ContentMcp\WriteAbility;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
-foreach ( [ 'Catalogue', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'CityPrice', 'DescribeSite', 'PriceRows', 'WriteAbility', 'UpdatePriceRow' ] as $dovira_class ) {
+foreach ( [ 'Catalogue', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'PriceRows', 'WriteAbility', 'UpdatePriceRow' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 

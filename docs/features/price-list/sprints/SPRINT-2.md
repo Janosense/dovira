@@ -54,7 +54,7 @@ values.
 - **Verification (manual):** a search for «стерилізація» lists the same price rows with the same prices as before the step, each with «Записатись» and none with «Детальніше»; the header suggestions, the filter of the services list and a price list's filter with the rows of other services behave as before; a price page shows its price, its rows and the addresses; the booking dialog names the row and its price.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The connector reads and writes the plain row
+### [x] Step 3 — The connector reads and writes the plain row
 - **Tasks:**
   - `content-mcp` (touches another feature's code): `PostReader` and `find-price-rows` return the row's price by `price-list`'s rule, without `per_city`; `update-price-row` writes `price`; `create-post` stores a new service's rows `{title, description, price, price_page?}` as given; `create-translation` copies the source's rows with their prices; `Schema` and `describe-site` show a price row as title, description, price and price page.
   - Remove `CityPrice` and its uses; the tools' descriptions and `Server::INSTRUCTIONS` no longer speak of a city's price or a linked page.

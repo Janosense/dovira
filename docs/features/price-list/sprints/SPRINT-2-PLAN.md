@@ -82,3 +82,45 @@ none
 - A row's price-page link also reads «Детальніше» and stays on the results page, as on the service page; only the linked page's «More» went.
 - `site-search`'s bootstrap loads `price-list`'s `RowPrice` itself, since `site-search` is loaded before `price-list` in `functions.php`.
 - The local database was again holding rows stored per city (31 services to change), so the guide's first item is the user's run of `prices-migrate` (Core rule 8).
+
+## Plan — Sprint 2, Step 3: The connector reads and writes the plain row   (status: closed)
+### Branch
+`price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The connector reads a row's one price.** `content-mcp`'s `PostReader` gives a service's `prices` rows as `{title, description, price, price_page}` with `price` by `price-list`'s `RowPrice`; `PriceRows::find()` (`find-price-rows`) returns the row's price by the same rule and no `per_city` (`FindPriceRows`'s output schema too); `Schema` shows a `prices` row as title, description, price and price page, `price` described as the row's one price → `feat(price-list): the connector reads a row's one price`. Touches shared code — may affect other features: `content-mcp`'s read tools, consumed by `site-search` (its price-page tools) and `page-cache` (none of its hooks change).
+- [x] **2. The connector writes a row's one price.** `PriceRows::update()` (`update-price-row`) writes `price` and reads the old one by `RowPrice`, the Ukrainian price still following into the Russian row of the same position; `PostWriter` (`create-post`) stores a new service's rows `{title, description, price, price_page?}` as given — `price_page` checked as `update-price-row` checks it — with no city, general flag or linked page; `Translator` (`create-translation`) keeps copying the source's rows with the source's prices, checked against the reader's one price → `feat(price-list): the connector writes a row's one price`. Touches shared code — may affect other features: `content-mcp`'s writers, after which `page-cache` drops the copies and the kept list.
+- [x] **3. No city price left in the connector.** `CityPrice` and `CityPriceTest` go with the `require` in `content-mcp`'s bootstrap and in the tests; `FindPriceRows`, `UpdatePriceRow`, `CreatePost`, `Schema` and `Server::INSTRUCTIONS` no longer speak of a city's price or a linked page → `refactor(price-list): the connector no longer knows a city's price`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/content-mcp/PostReader.php`, `PriceRows.php`, `FindPriceRows.php`, `Schema.php`, `PostWriter.php`, `Translator.php`, `UpdatePriceRow.php`, `CreatePost.php`, `Server.php`, `bootstrap.php`
+- `wp-content/themes/dovira/inc/features/content-mcp/CityPrice.php` (removed)
+- `wp-content/themes/dovira/tests/Unit/ContentMcp/PriceRowsTest.php`, `PostReaderTest.php`, `SchemaTest.php`, `PostWriterTest.php`, `TranslatorTest.php`, `WriteAbilityTest.php`, `ServerTest.php`, `TermWriterTest.php`, `ReadAbilitiesTest.php`, `PostAbilitiesTest.php`, `CreatePostTest.php`; `CityPriceTest.php` (removed)
+- `docs/features/content-mcp/FEATURE.md`, `docs/features/price-list/FEATURE.md`
+- `docs/features/price-list/verification/sprint-2/step-3.md` (new, at the hand-over)
+### Tests to write
+- `PriceRowsTest` (theme unit, changed) — a found row is returned with its price or none; a price changed in the Ukrainian copy is the row's `price` and follows into the Russian row of the same position (its test of a per-city row's city column becomes this one)
+- `PostReaderTest` (theme unit, changed) — a service read through the connector shows each row's one price or none, and no old field
+- `SchemaTest` (theme unit, changed) — a `prices` row is described as title, description, price and price page
+- `PostWriterTest` (theme unit, changed) — a new service's rows are stored as the person gave them, each with one price or none, a price page only when it is one
+- `TranslatorTest` (theme unit, changed) — a Russian copy gets the source's rows with the source's prices
+- `WriteAbilityTest`, `ServerTest`, `TermWriterTest`, `ReadAbilitiesTest`, `PostAbilitiesTest`, `CreatePostTest` (theme unit, changed) — their rows and requires lose the per-city fields and `CityPrice`; `CityPriceTest` goes with its class
+### Docs to update
+- `docs/features/content-mcp/FEATURE.md` → Fit: Depends on gains `price-list`'s `RowPrice`; Exposes loses `CityPrice::resolve()` (tasks 1, 3)
+- `docs/features/price-list/FEATURE.md` → Fit → Depends on: `content-mcp`'s `CityPrice` leaves the list (task 3)
+- `docs/features/price-list/verification/sprint-2/step-3.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: `create-post` takes `linked_page` today and no `price_page`, while the step names `{title, description, price, price_page?}` → `linked_page` is refused as an unknown key and `price_page` is checked as `update-price-row` checks it
+- Docs vs reality: mismatch: a row `create-post` stores from now on has no `cities` and no general flag, which `prices-migrate`'s rule reads as «not shown here» — its run after the second deploy would delete such rows, and so would it rows saved in wp-admin after Step 4 → no task here; Step 4's plan must make the command take a row without those stored values as migrated (`WORKLOG.md` → Open at close)
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `content-mcp` (`PostReader`, `PriceRows`, `FindPriceRows`, `Schema`, `PostWriter`, `Translator`, the tools' descriptions, `Server::INSTRUCTIONS`, `CityPrice` removed) — consuming features: `site-search` (its price-page tools and `PricePageFields`), `page-cache` (drops the copies after each write) — approved
+- Not locally verifiable: the connector called from Claude — verified on `dev.dovira.vet` after the user's push to `dev` and that install's run of `docs/ops/price-list-production-checklist.md`; locally the same tools are called through WP-CLI as an administrator
+### Questions / ambiguities
+none
+### Mid-step decisions
+- `update-price-row`'s write of the one `price` came into task 1, since the rebuilt `PriceRowsTest` no longer loads the city rule its old path needed.
+- `PriceRows::price_page()` is public, so `create-post` checks a row's price page as `update-price-row` does; `create-post` refuses any row field but `title`, `description`, `price` and `price_page`.
+- `Server::INSTRUCTIONS` named no city price and no linked page, so it is unchanged; `get-post`'s description, which did, is reworded.
+- `price-list`'s `MigratedRowsTest` compares a migrated row with `RowPrice` instead of the removed `CityPrice`.
+- Locally the tools were called through WP-CLI as an administrator — reads and a preview only; the write and the creation stay the user's runs on `dev.dovira.vet` (Core rule 8).
