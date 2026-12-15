@@ -248,45 +248,55 @@ final class PostWriter {
 	}
 
 	/**
-	 * A new service's price rows from the reader's shape: each a general row
-	 * (`is_price_general = 1`) ticked for this install's city only, so the
-	 * site shows it here; `city_prices` is never written.
+	 * A new service's price rows as the person gave them: each
+	 * `{title, description, price, price_page?}`, with one price or none and
+	 * a price page only when it is one in Ukrainian.
 	 *
 	 * @return array{stored: list<array<string, mixed>>, shown: list<array<string, mixed>>}|\WP_Error
 	 */
-	private static function new_price_rows( mixed $rows ) {
+	private function new_price_rows( mixed $rows ) {
 		if ( ! is_array( $rows ) || ! array_is_list( $rows ) ) {
-			return new \WP_Error( 'dovira_prices_invalid', 'prices — список рядків {title, description, price, linked_page?}.' );
+			return new \WP_Error( 'dovira_prices_invalid', 'prices — список рядків {title, description, price, price_page?}.' );
 		}
 
-		$term = CityPrice::term_id( DescribeSite::city( (string) get_site_url() ) );
-		if ( null === $term ) {
-			return new \WP_Error( 'dovira_city_term_missing', 'Місто цього сайту не знайдено серед міст послуг — рядки цін не створено.' );
-		}
-
+		$pages  = new PriceRows( $this->polylang );
 		$stored = [];
 		$shown  = [];
 		foreach ( $rows as $i => $row ) {
-			$row   = (array) $row;
+			$row     = (array) $row;
+			$unknown = array_diff( array_keys( $row ), Schema::PRICE_ROW_FIELDS );
+			if ( [] !== $unknown ) {
+				return new \WP_Error( 'dovira_prices_invalid', sprintf( 'Рядок %d: поля %s у рядка ціни немає — лише title, description, price, price_page.', $i, implode( ', ', $unknown ) ) );
+			}
 			$price = $row['price'] ?? null;
 			if ( null !== $price && '' !== $price && ( ! is_numeric( $price ) || 0 >= $price ) ) {
 				return new \WP_Error( 'dovira_price_invalid', sprintf( 'Рядок %d: ціна — число, більше за 0 (або порожньо — тоді сайт покаже телефон).', $i ) );
 			}
 			$amount = null === $price || '' === $price ? null : 0 + $price;
 
-			$stored[] = [
-				'title'            => (string) ( $row['title'] ?? '' ),
-				'description'      => (string) ( $row['description'] ?? '' ),
-				'price'            => null === $amount ? '' : (string) $amount,
-				'linked_page'      => $row['linked_page'] ?? '',
-				'cities'           => [ 'city_' . $term ],
-				'is_price_general' => 1,
-			];
-			$shown[]  = [
+			$one = [
 				'title'       => (string) ( $row['title'] ?? '' ),
 				'description' => (string) ( $row['description'] ?? '' ),
+				'price'       => null === $amount ? '' : (string) $amount,
+			];
+			$see = [
+				'title'       => $one['title'],
+				'description' => $one['description'],
 				'price'       => $amount,
 			];
+
+			$page = (int) ( $row['price_page'] ?? 0 );
+			if ( $page > 0 ) {
+				$valid = $pages->price_page( $page, $this->polylang ? PriceRows::SOURCE : null );
+				if ( is_wp_error( $valid ) ) {
+					return $valid;
+				}
+				$one['price_page'] = (string) $page;
+				$see['price_page'] = $page;
+			}
+
+			$stored[] = $one;
+			$shown[]  = $see;
 		}
 
 		return [
@@ -644,7 +654,7 @@ final class PostWriter {
 			if ( ! $this->creating ) {
 				return new \WP_Error( 'dovira_prices_through_price_tool', 'Ціни послуги змінює лише dovira-update-price-row (find-price-rows → update-price-row).' );
 			}
-			$prices = self::new_price_rows( $values['prices'] );
+			$prices = $this->new_price_rows( $values['prices'] );
 			if ( is_wp_error( $prices ) ) {
 				return $prices;
 			}

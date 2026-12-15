@@ -318,7 +318,7 @@ final class PriceRows {
 	 *
 	 * @return true|\WP_Error
 	 */
-	private function price_page( int $id, ?string $lang ) {
+	public function price_page( int $id, ?string $lang ) {
 		if ( 0 === $id ) {
 			return true;
 		}

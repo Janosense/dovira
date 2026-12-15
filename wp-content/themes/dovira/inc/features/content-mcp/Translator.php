@@ -361,11 +361,11 @@ final class Translator {
 
 	/**
 	 * The source's raw price rows with the translated title / description of
-	 * each; a price, when given, must be the source's in this city.
+	 * each; a price, when given, must be the source row's one price.
 	 *
 	 * @param array<string, mixed> $field   The `prices` field object, raw.
 	 * @param array<int, mixed>    $raw     Its rows keyed by sub-field key.
-	 * @param array<int, mixed>    $display Its rows in the reader's shape (this city's price).
+	 * @param array<int, mixed>    $display Its rows in the reader's shape (each row's one price).
 	 * @param array<int, mixed>    $rows    The payload's rows.
 	 * @return array{0: list<array<string, mixed>>, 1: list<array<string, mixed>>}|\WP_Error
 	 */
