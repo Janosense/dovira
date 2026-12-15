@@ -83,7 +83,7 @@ none
 - `site-search`'s bootstrap loads `price-list`'s `RowPrice` itself, since `site-search` is loaded before `price-list` in `functions.php`.
 - The local database was again holding rows stored per city (31 services to change), so the guide's first item is the user's run of `prices-migrate` (Core rule 8).
 
-## Plan — Sprint 2, Step 3: The connector reads and writes the plain row   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 3: The connector reads and writes the plain row   (status: closed)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
