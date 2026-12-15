@@ -1,6 +1,6 @@
 # SPRINT 1 — PLAN (price-list)
 
-## Plan — Sprint 1, Step 1: Delta-audit and the feature's skeleton   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 1: Delta-audit and the feature's skeleton   (status: closed)
 ### Branch
 `price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
