@@ -10,6 +10,7 @@ namespace dovira\Tests\Unit\ContentMcp;
 use Brain\Monkey\Functions;
 use dovira\ContentMcp\Abilities;
 use dovira\ContentMcp\Catalogue;
+use dovira\ContentMcp\ChangePriceRows;
 use dovira\ContentMcp\DescribeSite;
 use dovira\ContentMcp\Schema;
 use dovira\ContentMcp\Server;
@@ -106,6 +107,14 @@ final class ServerTest extends TestCase {
 		$this->assertStringContainsString( 'dovira-create-translation', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-upload-media', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-update-term', Server::INSTRUCTIONS );
+	}
+
+	public function test_the_instructions_find_the_rows_first_send_one_requests_row_changes_in_one_call_and_give_a_new_rows_russian_texts(): void {
+		foreach ( [ 'first find the rows', 'every row change of one request', 'one dovira-change-price-rows call', 'before that call', 'title_ru and description_ru' ] as $said ) {
+			$this->assertStringContainsString( $said, Server::INSTRUCTIONS );
+		}
+		$this->assertStringContainsString( 'одним викликом', ChangePriceRows::args()['description'] );
+		$this->assertStringContainsString( 'title_ru та description_ru', ChangePriceRows::args()['description'] );
 	}
 
 	public function test_the_instructions_say_how_a_price_page_is_made_and_named(): void {

@@ -238,7 +238,9 @@ final class WriteAbilityTest extends TestCase {
 		$this->assertFalse( $args['meta']['mcp']['public'] );
 		$this->assertArrayHasKey( 'confirmation', $args['input_schema']['properties'] );
 		$this->assertSame( [ 'actions' ], $args['input_schema']['required'] );
-		$this->assertSame( [ 'service_id', 'row_index', 'action' ], $args['input_schema']['properties']['actions']['items']['required'] );
+		$this->assertSame( [ 'service_id', 'action' ], $args['input_schema']['properties']['actions']['items']['required'] );
+		$this->assertSame( [ 'change', 'delete', 'move', 'add' ], $args['input_schema']['properties']['actions']['items']['properties']['action']['enum'] );
+		$this->assertArrayHasKey( 'title_ru', $args['input_schema']['properties']['actions']['items']['properties'] );
 	}
 
 	/**

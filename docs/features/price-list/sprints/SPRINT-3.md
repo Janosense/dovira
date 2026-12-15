@@ -40,7 +40,7 @@ price in one service and delete six rows in another» is done whole.
 - **Verification (manual):** on `dev.dovira.vet`, from Claude, one request: «Стерилізація лапароскопічно кішки — в Ендоскопії 4000; з Репродуктології видали п'ять рядків "Стерилізація лапароскопічно: 1–5 категорія, собака" і "Стерилізація лапароскопічно кішки"» — one preview names the price and the six rows in both languages, and after the yes «Ендоскопія» shows 4000 and «Репродуктологія та допомога новонародженим» has six rows fewer on its Ukrainian and Russian pages, in the search and in the suggestions; «постав рядок … першим» moves it in both languages.
 - **Depends on:** —
 
-### [ ] Step 2 — Adding rows, and the connector's instructions
+### [x] Step 2 — Adding rows, and the connector's instructions
 - **Tasks:**
   - The action «add»: a position, a title, a description, a price or none, a price page or none, and the Russian title and description; the row is written at that position in both copies, the Russian row with the same price and the Russian copy of the price page.
   - An added row without its Russian texts is refused for a service whose copies have as many rows; for a service whose copies differ, or that has no Russian copy, the Ukrainian row alone is written and the result warns.

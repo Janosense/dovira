@@ -16,7 +16,7 @@ final class GetPost {
 	public static function args(): array {
 		return [
 			'label'               => 'Запис повністю',
-			'description'         => 'Один запис за id: заголовок, статус, мова й id перекладу (translations.ru), рубрики/міста, шаблон (template; templates/price-page.php — «Сторінка ціни»), усі поля ACF за назвою (у послуги рядок prices — {title, description, price, price_page}: price — ціна рядка, null — ціни немає; prices[].price_page {id, title} — сторінка ціни рядка) і вміст як список блоків {block, fields} або {block, html}.',
+			'description'         => 'Один запис за id: заголовок, статус, мова й id перекладу (translations.ru), рубрики/міста, шаблон (template; templates/price-page.php — «Сторінка ціни»), усі поля ACF за назвою (у послуги рядок prices — {title, description, price, price_page}: price — ціна рядка, null — ціни немає; prices[].price_page {id, title} — сторінка ціни рядка; індекс рядка в prices, від 0, — його row_index і position для change-price-rows) і вміст як список блоків {block, fields} або {block, html}.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',

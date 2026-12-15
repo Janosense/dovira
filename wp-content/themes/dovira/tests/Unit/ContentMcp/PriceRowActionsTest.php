@@ -21,8 +21,8 @@ foreach ( [ 'Diff', 'PriceRows', 'PriceRowActions' ] as $dovira_class ) {
 }
 
 /**
- * Positions mean the lists before the call; a price, a page, a delete and a
- * move follow into the Russian copy of as many rows; a text changes only the
+ * Positions mean the lists before the call; a price, a page, a delete, a
+ * move and an add follow into the Russian copy of as many rows; a text changes only the
  * copy named; a missing row or two actions in conflict refuse the call.
  */
 final class PriceRowActionsTest extends TestCase {
@@ -38,6 +38,9 @@ final class PriceRowActionsTest extends TestCase {
 
 	/** @var list<int> */
 	private array $editable = [ self::UK, self::RU ];
+
+	/** @var array<int, int> Russian copies by Ukrainian post. */
+	private array $russian = [ self::UK => self::RU, 500 => 600 ];
 
 	/** @var list<array{0: string, 1: mixed, 2: int}> */
 	private array $updated = [];
@@ -71,7 +74,7 @@ final class PriceRowActionsTest extends TestCase {
 		Functions\when( 'get_field_object' )->justReturn( self::field() );
 		Functions\when( 'get_field' )->alias( fn( string $selector, int $id ) => 'field_prices' === $selector ? ( $this->raw[ $id ] ?? false ) : null );
 		Functions\when( 'pll_get_post_language' )->alias( fn( int $id ) => $this->langs[ $id ] ?? false );
-		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ) => 'ru' === $lang ? ( [ self::UK => self::RU, 500 => 600 ][ $id ] ?? 0 ) : 0 );
+		Functions\when( 'pll_get_post' )->alias( fn( int $id, string $lang ) => 'ru' === $lang ? ( $this->russian[ $id ] ?? 0 ) : 0 );
 		// 500 (Russian copy 600), 501 and the draft 503 are price pages.
 		Functions\when( 'get_page_template_slug' )->alias( static fn( object $post ) => in_array( $post->ID, [ 500, 501, 503, 600 ], true ) ? 'templates/price-page.php' : '' );
 		Functions\when( 'get_the_title' )->alias( static fn( int $id ) => "Сторінка $id" );
@@ -234,6 +237,85 @@ final class PriceRowActionsTest extends TestCase {
 		$this->assertNull( $plan['diff']->lines()[0]['target']['lang'] );
 	}
 
+	public function test_an_added_row_stands_at_its_position_in_both_copies_each_with_its_own_languages_text_and_the_same_price(): void {
+		$plan = $this->plan( [ self::add( 1, [ 'price' => 500 ] ) ] );
+
+		$this->assertSame( [ 'Екстрений прийом', 'Тестовий рядок', 'Аналіз крові', 'УЗД', 'Рентген' ], self::titles( $plan['writes'][ self::UK ]['rows'] ) );
+		$this->assertSame( [ 'Экстренный приём', 'Тестовая строка', 'Анализ крови', 'УЗИ', 'Рентген (ru)' ], self::titles( $plan['writes'][ self::RU ]['rows'] ) );
+		$this->assertSame(
+			[ 'field_t' => 'Тестовий рядок', 'field_d' => 'Тестовий опис', 'field_p' => '500', 'field_pp' => '' ],
+			$plan['writes'][ self::UK ]['rows'][1]
+		);
+		$this->assertSame(
+			[ 'field_t' => 'Тестовая строка', 'field_d' => 'Тестовое описание', 'field_p' => '500', 'field_pp' => '' ],
+			$plan['writes'][ self::RU ]['rows'][1]
+		);
+		$this->assertSame(
+			[
+				[ 'prices.added', null, [ 'position' => 1, 'title' => 'Тестовий рядок', 'price' => 500, 'description' => 'Тестовий опис', 'price_page' => null ] ],
+				[ 'prices.added', null, [ 'position' => 1, 'title' => 'Тестовая строка', 'price' => 500, 'description' => 'Тестовое описание', 'price_page' => null ] ],
+			],
+			self::fields( $plan )
+		);
+		$this->assertSame( [], $plan['diff']->warnings() );
+
+		$last = $this->plan( [ self::add( 4, [ 'price' => null ] ) ] );
+		$this->assertSame( 'Тестовий рядок', $last['writes'][ self::UK ]['rows'][4]['field_t'] );
+		$this->assertSame( '', $last['writes'][ self::RU ]['rows'][4]['field_p'], 'a row without a price has none in both copies' );
+	}
+
+	public function test_an_added_row_without_its_russian_texts_is_refused_where_the_copies_are_paired(): void {
+		$no_title       = ( new PriceRowActions( new PriceRows( true ) ) )->plan( [ self::add( 1, [ 'title_ru' => '' ] ) ] );
+		$no_description = ( new PriceRowActions( new PriceRows( true ) ) )->plan( [ self::add( 1, [ 'description_ru' => '' ] ) ] );
+
+		$this->assertSame( 'dovira_price_row_russian_missing', $no_title->get_error_code() );
+		$this->assertSame( 'dovira_price_row_russian_missing', $no_description->get_error_code() );
+	}
+
+	public function test_a_service_without_a_russian_copy_or_whose_copies_differ_gets_the_ukrainian_row_and_a_warning(): void {
+		$this->russian = [];
+		$alone         = $this->plan( [ self::add( 0, [ 'title_ru' => '' ] ) ] );
+
+		$this->assertSame( [ self::UK ], array_keys( $alone['writes'] ) );
+		$this->assertSame( 'Тестовий рядок', $alone['writes'][ self::UK ]['rows'][0]['field_t'] );
+		$this->assertSame( [ 'Послуга 18 не має російської копії — нові рядки додано лише в українську.' ], $alone['diff']->warnings() );
+
+		$this->russian = [ self::UK => self::RU ];
+		array_pop( $this->raw[ self::RU ] );
+		$differ = $this->plan( [ self::add( 0 ) ] );
+
+		$this->assertSame( [ self::UK ], array_keys( $differ['writes'] ) );
+		$this->assertStringContainsString( 'нові рядки змінено лише в українській', $differ['diff']->warnings()[0] );
+	}
+
+	public function test_rows_added_and_deleted_in_one_call_land_where_the_positions_before_the_call_put_them(): void {
+		$actions = [
+			[ 'service_id' => self::UK, 'row_index' => 1, 'action' => 'delete' ],
+			self::add( 1, [ 'title' => 'Новий перший', 'title_ru' => 'Новый первый' ] ),
+			self::add( 4, [ 'title' => 'Новий останній', 'title_ru' => 'Новый последний' ] ),
+			[ 'service_id' => self::UK, 'row_index' => 3, 'action' => 'delete' ],
+		];
+
+		$plan     = $this->plan( $actions );
+		$reversed = $this->plan( array_reverse( $actions ) );
+
+		$this->assertSame( [ 'Екстрений прийом', 'Новий перший', 'УЗД', 'Новий останній' ], self::titles( $plan['writes'][ self::UK ]['rows'] ) );
+		$this->assertSame( [ 'Экстренный приём', 'Новый первый', 'УЗИ', 'Новый последний' ], self::titles( $plan['writes'][ self::RU ]['rows'] ) );
+		$this->assertEquals( $plan['writes'], $reversed['writes'] );
+	}
+
+	public function test_an_added_row_that_names_a_price_page_names_its_russian_copy_in_the_russian_row_or_none(): void {
+		$paged = $this->plan( [ self::add( 0, [ 'price_page' => 500 ] ) ] );
+
+		$this->assertSame( [ '500', '600' ], [ $paged['writes'][ self::UK ]['rows'][0]['field_pp'], $paged['writes'][ self::RU ]['rows'][0]['field_pp'] ] );
+		$this->assertSame( [ 'id' => 600, 'title' => 'Сторінка 600' ], $paged['diff']->lines()[1]['to']['price_page'] );
+
+		$alone = $this->plan( [ self::add( 0, [ 'price_page' => 501 ] ) ] );
+
+		$this->assertSame( [ '501', '' ], [ $alone['writes'][ self::UK ]['rows'][0]['field_pp'], $alone['writes'][ self::RU ]['rows'][0]['field_pp'] ] );
+		$this->assertStringContainsString( '501 не має російської копії', $alone['diff']->warnings()[0] );
+	}
+
 	/**
 	 * @return array<string, array{list<array<string, mixed>>, string}>
 	 */
@@ -259,6 +341,10 @@ final class PriceRowActionsTest extends TestCase {
 			'a page on a Russian copy'           => [ [ $ru( 0, 'change', [ 'price_page' => 600 ] ) ], 'dovira_price_page_in_source' ],
 			'a delete on a Russian copy'         => [ [ $ru( 0, 'delete' ) ], 'dovira_price_row_order_in_source' ],
 			'a move on a Russian copy'           => [ [ $ru( 0, 'move', [ 'to' => 2 ] ) ], 'dovira_price_row_order_in_source' ],
+			'an add on a Russian copy'           => [ [ [ 'service_id' => self::RU, 'action' => 'add', 'position' => 0, 'title' => 'x' ] ], 'dovira_price_row_order_in_source' ],
+			'an add beyond the list'             => [ [ self::add( 5 ) ], 'dovira_price_row_missing' ],
+			'an add without a title'             => [ [ self::add( 0, [ 'title' => ' ' ] ) ], 'dovira_price_row_title_missing' ],
+			'an add with a zero price'           => [ [ self::add( 0, [ 'price' => 0 ] ) ], 'dovira_price_invalid' ],
 			'not a price page'                   => [ [ $uk( 0, 'change', [ 'price_page' => 3 ] ) ], 'dovira_not_a_price_page' ],
 			'a Russian page'                     => [ [ $uk( 0, 'change', [ 'price_page' => 600 ] ) ], 'dovira_price_page_language' ],
 			'zero price'                         => [ [ $uk( 0, 'change', [ 'price' => 0 ] ) ], 'dovira_price_invalid' ],
@@ -287,6 +373,24 @@ final class PriceRowActionsTest extends TestCase {
 		$this->assertIsArray( $plan, is_wp_error( $plan ) ? $plan->get_error_message() : '' );
 
 		return $plan;
+	}
+
+	/**
+	 * An add to the Ukrainian copy with both languages' texts.
+	 *
+	 * @param array<string, mixed> $more
+	 * @return array<string, mixed>
+	 */
+	private static function add( int $position, array $more = [] ): array {
+		return $more + [
+			'service_id'     => self::UK,
+			'action'         => 'add',
+			'position'       => $position,
+			'title'          => 'Тестовий рядок',
+			'description'    => 'Тестовий опис',
+			'title_ru'       => 'Тестовая строка',
+			'description_ru' => 'Тестовое описание',
+		];
 	}
 
 	/**
