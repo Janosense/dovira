@@ -61,4 +61,15 @@ final class PricePageFields {
 
 		return $args;
 	}
+
+	/**
+	 * The text of a page among a row's choices, the chosen one included: its
+	 * title without the «- » ACF puts before it for each parent, which in
+	 * the row's narrow column was all that could be seen.
+	 *
+	 * @param string $title The text ACF made: marks, title, status.
+	 */
+	public static function choice_title( string $title ): string {
+		return (string) preg_replace( '/^(?:- )+/', '', $title );
+	}
 }

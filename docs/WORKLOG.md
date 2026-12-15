@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-15 · The «Price page» column of a service's price list was seen only by the title ACF gives the local price pages 1823 and 1824 (without «- »), not in the editor: a service's row with a chosen price page shows the page's whole title in its closed field, on the Ukrainian and the Russian copy, its list offers only the copy's language, and after the next deploy the same on dev, `dovira.vet` and `kyiv.dovira.vet`.
 - 2026-12-15 · `price-list` Sprint 3 was closed while `origin/dev` still stood at 72ba53e0: items 7–8 of `verification/sprint-3/step-1.md` (the owner's request through Claude on `dev.dovira.vet` — the Endoscopy price and the six Reproductology rows deleted after one preview, then a row moved to the top) and item 6 of `verification/sprint-3/step-2.md` («Тестовий рядок» added after the first row of «Ендоскопія» in both languages, found by the search, then deleted) are still to be seen once after a push to `dev`, its dump folder and its run of `docs/ops/price-list-production-checklist.md` A–H.
 - 2026-12-15 · `price-list` Sprint 2 Step 3 was closed while `origin/dev` still stood at 72ba53e0: items 4–6 of `verification/sprint-2/step-3.md` (a price asked, changed and a service created through Claude on `dev.dovira.vet`) are still to be seen once after a push to `dev`, its dump folder and its run of `docs/ops/price-list-production-checklist.md`.
 - 2026-12-15 · After the next deploy from `main` (a push to `dev`, the hand deploy of `master` to `dovira.vet`, and `kyiv` with `master` merged into it to `kyiv.dovira.vet`), each install is taken through `docs/ops/price-list-production-checklist.md` A–E and then F–H — the list, the write with its dump, the pages as before, the write once more, the clean-up with its dump and a second clean-up with nothing left — and its rows of tables E and H are filled; `master` now holds the code of both deploys the checklist names, so one deploy brings both.
@@ -69,6 +70,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-15 — [adhoc] [site-search] A price row's «Price page» shows the chosen page's title
+- **Changed:** `PricePageFields::choice_title()` on `acf/fields/post_object/result/name=price_page` drops the «- » ACF puts before a child service's title, in the chosen value and the list alike; the `prices` row's columns get widths 30 / 35 / 10 / 25 (title, description, price, price page) instead of 11 for the price page and the rest shared evenly. Stored values and every reader are unchanged.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/post-type-service.php` (`core`) — only the sub-fields' `wrapper.width`; consumers `site-search`, `price-list`, `content-mcp`, `page-cache`.
+- **Opened / closed:** opened the «Price page» column seen in the editor and after the next deploy.
 
 ## 2026-12-15 — [price-list] Sprint 3 Step 2 — Adding rows, and the connector's instructions
 - **Changed:** `change-price-rows` takes the action `add` (`position` in the list before the call, `title`, `description`, `price` or none, `price_page` or none, `title_ru`, `description_ru`): `PriceRowActions` writes the row at that position in the Ukrainian copy and in its Russian copy with the Russian texts, the same price and the price page's Russian copy, refuses an add without the Russian title (or description, when the Ukrainian one has one) where the copies are paired, and writes the Ukrainian row alone with a warning for a service without a Russian copy or whose copies differ; an add on a Russian copy is refused. `Server::INSTRUCTIONS` and the descriptions of `change-price-rows`, `find-price-rows` and `get-post` tell the agent to find the rows first, to send every row change of one request in one call with positions as the lists stand before it, and to give a new row's Russian texts.
