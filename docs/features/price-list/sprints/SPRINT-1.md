@@ -51,7 +51,7 @@ it.
 - **Verification (manual):** `ddev wp dovira prices-migrate --dry-run` prints, per service, the rows to delete, the prices to move and the links lost — «Кастрація кішки / тхора» of «Репродуктологія та допомога новонародженим» among the lost links — and the totals; a service page opened before and after the run is the same.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The write
+### [x] Step 3 — The write
 - **Tasks:**
   - Without `--dry-run` the command takes a database dump through `content-mcp`'s `Dump` (touches another feature's code) and writes nothing when the dump cannot be taken.
   - It then writes every planned copy through `update_field()` on the whole `prices` repeater — each kept row a general row with its price, ticked for this install's city, the deleted rows gone, `title`, `description` and `price_page` as they were — and fires `dovira_content_changed` once.

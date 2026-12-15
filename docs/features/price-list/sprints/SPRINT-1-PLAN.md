@@ -72,7 +72,7 @@ none
 - The list numbers rows from 1, as wp-admin shows them, and prints in English like the other `wp dovira` commands; a row without a title shows as «».
 - Brain\Monkey stubs of the write functions record a call instead of `expect()->never()`, so the "writes nothing" rule is asserted once over every write function.
 
-## Plan — Sprint 1, Step 3: The write   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 3: The write   (status: closed)
 ### Branch
 `price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
