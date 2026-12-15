@@ -41,7 +41,7 @@ none
 - `RowPrice` is loaded by the feature's `bootstrap.php`, for the templates that print a price.
 - The local database still held rows stored per city, and its migration deletes rows (Core rule 8), so the guide's first item is the user's run of `prices-migrate`, not this session's.
 
-## Plan — Sprint 2, Step 2: The search and the price page   (status: approved, in progress)
+## Plan — Sprint 2, Step 2: The search and the price page   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -76,3 +76,9 @@ none
 ### Questions / ambiguities
 - **The found row's city tab.** Since Step 1 the service page has one list, but `site-search`'s script that opens a found row still works out a city tab and clicks one that no longer exists (the click never fires). (a) Remove that tab code in this step (task 3; its test changes) — recommended: it is the search's last per-city code and the sprint's goal is that none is left. (b) Leave it to an `/adhoc` — task 3 is dropped.
   Resolved: as recommended — (a), task 3 in this step.
+### Mid-step decisions
+- `PriceSearch::among()` lost its city parameter, which no rule reads any more.
+- A row on a Russian page keeps the price of the Ukrainian row of the same position when the copies have as many rows (DECISIONS 2026-11-05), now through `RowPrice`.
+- A row's price-page link also reads «Детальніше» and stays on the results page, as on the service page; only the linked page's «More» went.
+- `site-search`'s bootstrap loads `price-list`'s `RowPrice` itself, since `site-search` is loaded before `price-list` in `functions.php`.
+- The local database was again holding rows stored per city (31 services to change), so the guide's first item is the user's run of `prices-migrate` (Core rule 8).
