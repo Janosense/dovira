@@ -32,3 +32,42 @@ none
 - The audit found that Sprint 2 Step 1 removes `cities`, `is_price_general` and `city_prices` from the field group while the search (`PriceRow::offered_in()`, Sprint 2 Step 2) and the connector (`CityPrice`, `content-mcp`'s `PriceRows`, Sprint 2 Step 3) still read them through ACF, which returns no removed sub-field, so between those steps the search finds no row and the connector shows no price → reported in the guide for a re-planning chat before Sprint 2 starts; no task of this step changes.
 - The services list's «Послуг: N» counter and its filter text count and read every stored row, the rows this install hides included, so after Sprint 1 Step 3's write they shrink by the deleted rows → reported in the guide; no task of this step changes.
 - `WORKLOG.md` → Open still says the local `wp-config.php` sets `DOVIRA_MCP_DUMP_DIR` to dev's path, but it no longer defines it and `Dump` falls back to `wp-content/backup-db` → noted in the guide for Sprint 1 Step 3.
+
+## Plan — Sprint 1, Step 2: The list of what the migration changes   (status: closed)
+### Branch
+`price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The price a stored row shows today.** `inc/features/price-list/StoredRow.php` (`dovira\PriceList\StoredRow`): for a formatted `prices` row and this install's `service-city` term, whether the install shows it (ticked in `cities`) and the price it shows — the general `price` when `is_price_general`, otherwise `city_prices.price_city_{term}`, none when that is empty or not a number, as the service page shows the phone for it → `feat(price-list): the price a stored row shows today`
+- [x] **2. A service's plan.** `inc/features/price-list/ServicePlan.php` (`dovira\PriceList\ServicePlan`): from a service's Ukrainian rows and its Russian copy's rows, each copy's kept rows with their one price, the rows deleted and the rows whose «Linked page» is lost; copies with as many rows are decided by the Ukrainian rows (the Russian row of the same position takes its price and is deleted with it), otherwise each copy by its own values and the plan is marked unpaired → `feat(price-list): plan a service's rows for one price`
+- [x] **3. The dry-run command.** `inc/features/price-list/Migration.php` (`dovira\PriceList\Migration`) finds this install's term through `city-popup`'s `Sites::city()` and refuses without one, and plans every `service` with stored rows in every status, the trash included, Ukrainian copies with their Russian copy through `pll_get_post()` and a Russian service with no Ukrainian copy by its own values, writing nothing; `inc/features/price-list/MigrateCommand.php` prints, service by service, the rows to delete, the prices moved from a city column and the links lost, the unpaired services by name, and the totals, and without `--dry-run` stops with an error naming the flag, since the write comes in Step 3. Registered in `inc/cli.php` as `wp dovira prices-migrate` (one `require_once` and one `WP_CLI::add_command()`) — touches shared code — may affect other features: `core`'s `wp dovira translate*` commands load from the same file → `feat(price-list): wp dovira prices-migrate --dry-run lists what the migration changes`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/price-list/StoredRow.php` (new)
+- `wp-content/themes/dovira/inc/features/price-list/ServicePlan.php` (new)
+- `wp-content/themes/dovira/inc/features/price-list/Migration.php` (new)
+- `wp-content/themes/dovira/inc/features/price-list/MigrateCommand.php` (new)
+- `wp-content/themes/dovira/inc/cli.php`
+- `wp-content/themes/dovira/tests/Unit/PriceList/StoredRowTest.php`, `ServicePlanTest.php`, `MigrationTest.php` (new; `.gitkeep` removed)
+- `docs/TECH-STACK.md`, `docs/DOMAIN.md`
+- `docs/features/price-list/verification/sprint-1/step-2.md` (new, at the hand-over)
+### Tests to write
+- `StoredRowTest` (theme unit) — a general row keeps its price; a per-city row takes the price of this install's city; a row without a price in this city has none; a row not ticked for this install's city is not shown
+- `ServicePlanTest` (theme unit) — a row not ticked for this city is deleted and its link listed as lost; in a service whose copies have as many rows the Russian row takes the Ukrainian row's price and is deleted with it; a service whose copies differ in rows is planned copy by copy and marked unpaired
+- `MigrationTest` (theme unit, WordPress functions stubbed) — the list writes nothing (no `update_field`, `update_post_meta`, `delete_post_meta` or `wp_update_post`); an install without a term of its own city is refused
+### Docs to update
+- `docs/TECH-STACK.md` → one CONVENTIONS sentence: a feature's WP-CLI command class lives in its own directory and is registered in `inc/cli.php` under `wp dovira …` (`MigrateCommand`) — the first command of a theme feature (task 3)
+- `docs/DOMAIN.md` → Glossary row «Перенесення цін (price migration)»: bringing an install's stored price rows to one price each, listed first and written after a dump — `wp dovira prices-migrate` (task 3)
+- `docs/features/price-list/verification/sprint-1/step-2.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the theme's `CLAUDE.md` puts CLI classes in `inc/cli/`, its Feature isolation puts a feature's code in `inc/features/{name}/` → the command class stays in the feature's directory and only its registration is in `inc/cli.php`, as `FEATURE.md` → Fit → Entry point says; the rule is recorded in `TECH-STACK.md` → CONVENTIONS
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/cli.php` (one `require_once`, one `add_command`) — consuming features: `core` (`wp dovira translate`, `translate-options`, `translations-export`, `translations-import`) — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+none
+### Mid-step decisions
+- A kept row is listed when its price moves out of the city column or when its copy shows another price today (a Russian row following a Ukrainian one), and the totals count both → no Russian row of the local data changes its price.
+- The list numbers rows from 1, as wp-admin shows them, and prints in English like the other `wp dovira` commands; a row without a title shows as «».
+- Brain\Monkey stubs of the write functions record a call instead of `expect()->never()`, so the "writes nothing" rule is asserted once over every write function.

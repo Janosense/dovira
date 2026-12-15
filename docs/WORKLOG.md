@@ -69,6 +69,12 @@
 
 ## Entries
 
+## 2026-12-15 — [price-list] Sprint 1 Step 2 — The list of what the migration changes
+- **Changed:** `price-list` gained `StoredRow` (whether a stored row is shown on this install and the price it shows today), `ServicePlan` (each copy's kept rows with their one price, deleted rows and lost «Linked page» links; a Russian copy with as many rows follows the Ukrainian rows, otherwise each copy by its own values and the service reported) and `Migration` (every `service` with rows in every status, the trash included, with its Russian copy; refused without this install's `service-city` term). The command `wp dovira prices-migrate --dry-run` (`MigrateCommand`) prints the list and its totals and writes nothing, and without the flag it stops; locally it lists 34 services, 1380 rows kept, 52 deleted, 2 links lost and no unpaired service.
+- **Decisions:** —
+- **Shared code:** `inc/cli.php` — one `require_once` and one `add_command`; consumer `core` (the `wp dovira translate*` commands).
+- **Opened / closed:** —
+
 ## 2026-12-15 — [price-list] Sprint 1 Step 1 — Delta-audit and the feature's skeleton
 - **Changed:** `inc/features/price-list/bootstrap.php` (no hook yet) is required from `functions.php`, and `tests/Unit/PriceList/` exists. The audit listed every reader of a price row's `is_price_general`, `city_prices`, `cities` and `linked_page` per Sprint 2 step in the step's verification guide, found no conflict with `page-cache`, `search-stats`, `city-popup` or `content-mcp` (its `Dump` is loaded only with the Abilities API and the MCP adapter, so the migration requires it itself), and `FEATURE.md` → Fit → Depends on gained `service.css`, `price-row.js`, `price-row-logic.js`, `site-search`'s `bootstrap.php` and `CreatePost`.
 - **Decisions:** —
