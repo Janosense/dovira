@@ -6,7 +6,7 @@ use dovira\PriceList\RowPrice;
 
 /**
  * Plans a list of actions on the price rows of one service or several —
- * change a row, delete it, move it — as one diff and one write per touched
+ * change a row, delete it, move it, add one — as one diff and one write per touched
  * copy (DECISIONS 2026-12-15 — [price-list] The connector changes a price
  * list through one tool that takes a list of actions). Nothing is written
  * here; `PriceRows::apply()` writes the plan.
@@ -15,17 +15,25 @@ use dovira\PriceList\RowPrice;
  *   before the call, whatever the order of the actions.
  * - A moved row takes the place the row at `to` had before the call: before
  *   it when moving up, after it when moving down.
+ * - An added row stands before the row that held its `position` before the
+ *   call (last when `position` is the list's length), after any row moved
+ *   to the same place; added rows of one place keep the order of the call.
+ *   Its Russian row gets the Russian texts, the same price and the price
+ *   page's Russian copy.
  * - `title` / `description` change only the copy the action names.
- * - A price, a price page, a delete and a move are given on the Ukrainian
- *   copy and follow into the Russian copy's row of the same position when
- *   both copies have as many rows; otherwise the Ukrainian copy alone is
- *   written and the diff warns. On a Russian copy they are refused.
+ * - A price, a price page, a delete, a move and an add are given on the
+ *   Ukrainian copy and follow into the Russian copy's row of the same
+ *   position when both copies have as many rows; otherwise, or without a
+ *   Russian copy, the Ukrainian copy alone is written and the diff warns.
+ *   On a Russian copy they are refused. Where the copies are paired, an add
+ *   without the Russian title (or description, when the Ukrainian one has
+ *   one) refuses the call.
  * - A missing service or row, or two actions that cannot both hold for one
  *   row, refuse the whole call.
  */
 final class PriceRowActions {
 
-	public const KINDS = [ 'change', 'delete', 'move' ];
+	public const KINDS = [ 'change', 'delete', 'move', 'add' ];
 
 	public const FIELDS = [ 'title', 'description', 'price', 'price_page' ];
 
@@ -34,7 +42,7 @@ final class PriceRowActions {
 	/**
 	 * The copies the call touches, by post id, in the order first touched.
 	 *
-	 * @var array<int, array{id: int, lang: string|null, key: string, keys: array<string, string>, original: list<array<string, mixed>>, rows: list<array<string, mixed>>, fields: array<int, list<string>>, deleted: array<int, true>, moves: array<int, int>, prices: array<int, int|float|string>, pages: array<int, int>}>
+	 * @var array<int, array{id: int, lang: string|null, key: string, keys: array<string, string>, original: list<array<string, mixed>>, rows: list<array<string, mixed>>, fields: array<int, list<string>>, deleted: array<int, true>, moves: array<int, int>, prices: array<int, int|float|string>, pages: array<int, int>, adds: list<array{n: int, position: int, action: array<string, mixed>, row: array<string, mixed>}>}>
 	 */
 	private array $copies = [];
 
@@ -98,7 +106,7 @@ final class PriceRowActions {
 
 		$kind = $action['action'] ?? null;
 		if ( ! in_array( $kind, self::KINDS, true ) ) {
-			return self::error( $n, 'dovira_price_action_invalid', 'action — change, delete або move.' );
+			return self::error( $n, 'dovira_price_action_invalid', 'action — change, delete, move або add.' );
 		}
 
 		$id   = (int) ( $action['service_id'] ?? 0 );
@@ -107,15 +115,19 @@ final class PriceRowActions {
 			return self::error( $n, (string) $copy->get_error_code(), $copy->get_error_message() );
 		}
 
-		$row   = (int) ( $action['row_index'] ?? -1 );
-		$count = count( $copy['original'] );
-		if ( ! array_key_exists( 'row_index', $action ) || $row < 0 || $row >= $count ) {
-			return self::error( $n, 'dovira_price_row_missing', sprintf( 'у послуги %d немає рядка цін з індексом %d (рядків: %d).', $id, $row, $count ) );
-		}
-
+		$count   = count( $copy['original'] );
 		$russian = null !== $copy['lang'] && PriceRows::SOURCE !== $copy['lang'];
 		if ( $russian && 'change' !== $kind ) {
-			return self::error( $n, 'dovira_price_row_order_in_source', 'рядки видаляють і переставляють в українській копії послуги — російська повторює її сама.' );
+			return self::error( $n, 'dovira_price_row_order_in_source', 'рядки додають, видаляють і переставляють в українській копії послуги — російська повторює її сама.' );
+		}
+
+		if ( 'add' === $kind ) {
+			return $this->add( $n, $this->copies[ $id ], $action, $diff );
+		}
+
+		$row = (int) ( $action['row_index'] ?? -1 );
+		if ( ! array_key_exists( 'row_index', $action ) || $row < 0 || $row >= $count ) {
+			return self::error( $n, 'dovira_price_row_missing', sprintf( 'у послуги %d немає рядка цін з індексом %d (рядків: %d).', $id, $row, $count ) );
 		}
 
 		$state = &$this->copies[ $id ];
@@ -144,6 +156,74 @@ final class PriceRowActions {
 		}
 
 		return $this->change( $n, $state, $row, $action, $diff );
+	}
+
+	/**
+	 * A new row at a position of the list before the call.
+	 *
+	 * @param array<string, mixed> $state  The copy's plan, changed in place.
+	 * @param array<string, mixed> $action
+	 * @return true|\WP_Error
+	 */
+	private function add( int $n, array &$state, array $action, Diff $diff ) {
+		$count    = count( $state['original'] );
+		$position = $action['position'] ?? null;
+		if ( ! is_int( $position ) || $position < 0 || $position > $count ) {
+			return self::error( $n, 'dovira_price_row_missing', sprintf( 'position — від 0 до %d у послузі %d (%d — після останнього рядка).', $count, $state['id'], $count ) );
+		}
+
+		$title = $action['title'] ?? '';
+		if ( ! is_string( $title ) || '' === trim( $title ) ) {
+			return self::error( $n, 'dovira_price_row_title_missing', 'у нового рядка має бути title.' );
+		}
+
+		$price = $action['price'] ?? null;
+		if ( null !== $price && ( ! is_numeric( $price ) || 0 >= $price ) ) {
+			return self::error( $n, 'dovira_price_invalid', 'ціна — число, більше за 0, або її немає.' );
+		}
+
+		$page = (int) ( $action['price_page'] ?? 0 );
+		$valid = $this->rows->price_page( $page, $state['lang'] );
+		if ( is_wp_error( $valid ) ) {
+			return self::error( $n, (string) $valid->get_error_code(), $valid->get_error_message() );
+		}
+		$post = $page > 0 ? get_post( $page ) : null;
+		if ( is_object( $post ) && 'publish' !== $post->post_status ) {
+			$diff->warn( sprintf( 'Сторінка %d не опублікована — рядок матиме посилання на неї лише після публікації.', $page ) );
+		}
+
+		$state['adds'][] = [
+			'n'        => $n,
+			'position' => $position,
+			'action'   => $action,
+			'row'      => self::new_row( $state['keys'], $title, (string) ( $action['description'] ?? '' ), $price, $page ),
+		];
+
+		return true;
+	}
+
+	/**
+	 * A row as stored, keyed by field key: every sub-field the repeater has,
+	 * the four of a price row set.
+	 *
+	 * @param array<string, string>  $keys
+	 * @param int|float|string|null $price
+	 * @return array<string, mixed>
+	 */
+	private static function new_row( array $keys, string $title, string $description, $price, int $page ): array {
+		$values = [
+			'title'       => $title,
+			'description' => $description,
+			'price'       => null === $price ? '' : (string) ( 0 + $price ),
+			'price_page'  => $page > 0 ? (string) $page : '',
+		];
+
+		$row = [];
+		foreach ( $keys as $name => $key ) {
+			$row[ $key ] = $values[ $name ] ?? '';
+		}
+
+		return $row;
 	}
 
 	/**
@@ -255,6 +335,7 @@ final class PriceRowActions {
 				[] !== $source['pages'] ? 'сторінку ціни' : '',
 				[] !== $source['deleted'] ? 'видалення рядків' : '',
 				[] !== $source['moves'] ? 'порядок рядків' : '',
+				[] !== $source['adds'] ? 'нові рядки' : '',
 			]
 		);
 		if ( [] === $what ) {
@@ -264,6 +345,9 @@ final class PriceRowActions {
 
 		$copy_id = (int) pll_get_post( $id, PriceRows::COPY );
 		if ( $copy_id <= 0 || $copy_id === $id ) {
+			if ( [] !== $source['adds'] ) {
+				$diff->warn( sprintf( 'Послуга %d не має російської копії — нові рядки додано лише в українську.', $id ) );
+			}
 			return true;
 		}
 
@@ -329,6 +413,31 @@ final class PriceRowActions {
 		}
 		$state['moves'] = $source['moves'];
 
+		foreach ( $source['adds'] as $add ) {
+			$action = $add['action'];
+			$title  = $action['title_ru'] ?? '';
+			if ( ! is_string( $title ) || '' === trim( $title ) ) {
+				return self::error( $add['n'], 'dovira_price_row_russian_missing', sprintf( 'у послуги є російська копія (id %d) з тими самими рядками — дайте новому рядку title_ru і description_ru.', $copy_id ) );
+			}
+			$description = $action['description_ru'] ?? '';
+			if ( '' !== trim( (string) ( $action['description'] ?? '' ) ) && ( ! is_string( $description ) || '' === trim( $description ) ) ) {
+				return self::error( $add['n'], 'dovira_price_row_russian_missing', 'у нового рядка є український опис — дайте й description_ru.' );
+			}
+
+			$page      = (int) ( $action['price_page'] ?? 0 );
+			$page_copy = $page > 0 ? PriceRows::page_copy( $page ) : 0;
+			if ( $page > 0 && 0 === $page_copy ) {
+				$diff->warn( sprintf( 'Сторінка %d не має російської копії — російський рядок лишиться без сторінки; після create-translation назвіть її в рядку ще раз.', $page ) );
+			}
+
+			$state['adds'][] = [
+				'n'        => $add['n'],
+				'position' => $add['position'],
+				'action'   => $action,
+				'row'      => self::new_row( $state['keys'], $title, (string) $description, $action['price'] ?? null, $page_copy ),
+			];
+		}
+
 		return true;
 	}
 
@@ -347,19 +456,29 @@ final class PriceRowActions {
 			}
 			$to       = $copy['moves'][ $row ] ?? $row;
 			$place    = $to < $row ? $to - 0.5 : ( $to > $row ? $to + 0.5 : (float) $row );
-			$places[] = [ $place, $to, $row ];
+			$places[] = [ $place, 0, $to, $row, $copy['rows'][ $row ], $row ];
 		}
-		usort( $places, static fn( array $a, array $b ): int => [ $a[0], $a[1], $a[2] ] <=> [ $b[0], $b[1], $b[2] ] );
-		$order = array_column( $places, 2 );
+		foreach ( $copy['adds'] as $k => $add ) {
+			$places[] = [ $add['position'] - 0.5, 1, $add['n'], $k, $add['row'], null ];
+		}
+		usort( $places, static fn( array $a, array $b ): int => [ $a[0], $a[1], $a[2], $a[3] ] <=> [ $b[0], $b[1], $b[2], $b[3] ] );
 
 		foreach ( array_keys( $copy['deleted'] ) as $row ) {
 			$diff->add( $copy['id'], $copy['lang'], sprintf( 'prices[%d]', $row ), $this->shown( $copy, $copy['original'][ $row ] ), null );
 		}
+
+		$from = array_column( $places, 5 );
 		foreach ( $copy['moves'] as $row => $to ) {
-			$diff->add( $copy['id'], $copy['lang'], sprintf( 'prices[%d].position', $row ), $row, (int) array_search( $row, $order, true ) );
+			$diff->add( $copy['id'], $copy['lang'], sprintf( 'prices[%d].position', $row ), $row, (int) array_search( $row, $from, true ) );
 		}
 
-		return array_map( static fn( int $row ): array => $copy['rows'][ $row ], $order );
+		foreach ( $places as $at => $place ) {
+			if ( null === $place[5] ) {
+				$diff->add( $copy['id'], $copy['lang'], 'prices.added', null, [ 'position' => $at ] + $this->shown( $copy, $place[4] ) + [ 'description' => (string) ( $place[4][ $copy['keys']['description'] ?? '' ] ?? '' ), 'price_page' => PriceRows::page_shown( $place[4][ $copy['keys']['price_page'] ?? '' ] ?? 0 ) ] );
+			}
+		}
+
+		return array_column( $places, 4 );
 	}
 
 	/**
@@ -411,6 +530,7 @@ final class PriceRowActions {
 			'moves'    => [],
 			'prices'   => [],
 			'pages'    => [],
+			'adds'     => [],
 		];
 
 		return $this->copies[ $id ];

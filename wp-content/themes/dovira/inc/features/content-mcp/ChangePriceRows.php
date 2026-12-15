@@ -5,7 +5,7 @@ namespace dovira\ContentMcp;
 /**
  * Ability `dovira/change-price-rows`: a list of actions on the price rows of
  * one service or several — change a row's title, description, price or
- * price page, delete a row, move it — shown in one preview and written after
+ * price page, delete a row, move it, add one — shown in one preview and written after
  * one confirmation (`WriteAbility`), planned by `PriceRowActions`.
  */
 final class ChangePriceRows extends WriteAbility {
@@ -46,7 +46,7 @@ final class ChangePriceRows extends WriteAbility {
 								'row_index'   => [
 									'type'        => 'integer',
 									'minimum'     => 0,
-									'description' => 'Індекс рядка з find-price-rows, від 0, у списку до виклику.',
+									'description' => 'Для change, delete і move: індекс рядка з find-price-rows, від 0, у списку до виклику.',
 								],
 								'action'      => [
 									'type' => 'string',
@@ -68,8 +68,21 @@ final class ChangePriceRows extends WriteAbility {
 									'minimum'     => 0,
 									'description' => 'Для move: позиція від 0 у списку до виклику.',
 								],
+								'position'    => [
+									'type'        => 'integer',
+									'minimum'     => 0,
+									'description' => 'Для add: позиція від 0 у списку до виклику — новий рядок стає перед рядком, що стояв там; кількість рядків — у кінець.',
+								],
+								'title_ru'    => [
+									'type'        => 'string',
+									'description' => 'Для add: назва нового рядка російською.',
+								],
+								'description_ru' => [
+									'type'        => 'string',
+									'description' => 'Для add: опис нового рядка російською (потрібен, якщо є український).',
+								],
 							],
-							'required'             => [ 'service_id', 'row_index', 'action' ],
+							'required'             => [ 'service_id', 'action' ],
 							'additionalProperties' => false,
 						],
 					],
