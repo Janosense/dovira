@@ -165,7 +165,7 @@ none
 - `price_page` kept its width in the admin table; no other look of the row was changed.
 - `wp dovira translate --dry-run` translates through the Anthropic API, a paid call, so this session did not run it; the guide's item is the user's run.
 
-## Plan — Sprint 2, Step 5: The clean-up of the old stored values   (status: approved, in progress)
+## Plan — Sprint 2, Step 5: The clean-up of the old stored values   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -190,3 +190,7 @@ none
 - Not locally verifiable: the clean-up on `dev.dovira.vet`, `dovira.vet` and `kyiv.dovira.vet` — verified by the owner's runs after the next deploy from `main`, by `docs/ops/price-list-production-checklist.md`
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The clean-up walks every service copy in every status and language, not only those the migration lists, so the values left by rows removed in wp-admin go too.
+- With no old value stored it takes no dump and says «Nothing left to clean up».
+- The local clean-up deletes 15 600 stored values from 68 service copies, data outside a test database (Core rule 8), so it is the user's run in the guide.
