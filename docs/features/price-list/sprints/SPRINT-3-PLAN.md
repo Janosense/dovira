@@ -45,7 +45,7 @@
 - Task 1 kept the old one-row tool working by passing its one change through the new plan, so the branch stayed green until task 2 removed it.
 - The local write in the guide (item 4) is the user's run, because it changes the local database outside a test database (Core rule 8).
 
-## Plan — Sprint 3, Step 2: Adding rows, and the connector's instructions   (status: approved, in progress)
+## Plan — Sprint 3, Step 2: Adding rows, and the connector's instructions   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-3-connector-price-rows` ← `master`   (the **Branch** of `SPRINT-3.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -82,3 +82,9 @@ none
 - Not locally verifiable: the request from Claude on `dev.dovira.vet` («додай в Ендоскопію рядок "Тестовий рядок" за 500 після першого», then «видали "Тестовий рядок"»). It is verified by the owner after a push to `dev`; `origin/dev` still stands at 72ba53e0.
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The input schema requires only `service_id` and `action` of every action; `row_index` for a change, delete or move and `position` for an add are enforced by the plan's own refusals.
+- An added row's Russian description is required only when its Ukrainian description is not empty.
+- An added row stands after any row moved to the same place, and added rows of one place keep the order of the call.
+- An added row appears in the diff as `prices.added` with its final position, title, price, description and price page, once per copy.
+- The local add and delete in the guide (items 3–4) are the user's runs, because they change the local database outside a test database (Core rule 8).
