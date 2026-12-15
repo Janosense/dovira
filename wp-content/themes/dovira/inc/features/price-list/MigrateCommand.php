@@ -7,6 +7,7 @@ use WP_CLI;
 require_once __DIR__ . '/StoredRow.php';
 require_once __DIR__ . '/ServicePlan.php';
 require_once __DIR__ . '/MigratedRows.php';
+require_once __DIR__ . '/LegacyFields.php';
 require_once __DIR__ . '/Migration.php';
 require_once __DIR__ . '/../city-popup/Sites.php';
 require_once __DIR__ . '/../content-mcp/Dump.php';

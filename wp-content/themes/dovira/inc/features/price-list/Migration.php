@@ -30,6 +30,19 @@ final class Migration {
 			return $term_id;
 		}
 
+		LegacyFields::register( $term_id, self::term_ids() );
+		try {
+			return self::plan_for( $term_id );
+		} finally {
+			LegacyFields::unregister();
+		}
+	}
+
+	/**
+	 * @return list<Entry>
+	 */
+	private static function plan_for( int $term_id ): array {
+
 		$services = get_posts(
 			[
 				'post_type'        => 'service',
@@ -94,6 +107,20 @@ final class Migration {
 			return $term_id;
 		}
 
+		LegacyFields::register( $term_id, self::term_ids() );
+		try {
+			return self::write_for( $entries, $dump, $term_id );
+		} finally {
+			LegacyFields::unregister();
+		}
+	}
+
+	/**
+	 * @param list<Entry> $entries
+	 * @return array{dump: string, copies: int, services: int}|\WP_Error
+	 */
+	private static function write_for( array $entries, ?object $dump, int $term_id ) {
+
 		$writes   = [];
 		$services = 0;
 		foreach ( $entries as $entry ) {
@@ -141,6 +168,23 @@ final class Migration {
 			'copies'   => count( $writes ),
 			'services' => $services,
 		];
+	}
+
+	/**
+	 * Every `service-city` term, one city column each.
+	 *
+	 * @return list<int>
+	 */
+	private static function term_ids(): array {
+		$ids = get_terms(
+			[
+				'taxonomy'   => 'service-city',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			]
+		);
+
+		return is_array( $ids ) ? array_values( array_map( 'intval', $ids ) ) : [];
 	}
 
 	/**
