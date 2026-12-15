@@ -125,7 +125,7 @@ none
 - `price-list`'s `MigratedRowsTest` compares a migrated row with `RowPrice` instead of the removed `CityPrice`.
 - Locally the tools were called through WP-CLI as an administrator — reads and a preview only; the write and the creation stay the user's runs on `dev.dovira.vet` (Core rule 8).
 
-## Plan — Sprint 2, Step 4: The translate commands, and the old fields leave the admin   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 4: The translate commands, and the old fields leave the admin   (status: closed)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

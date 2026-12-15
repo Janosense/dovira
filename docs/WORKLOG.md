@@ -11,7 +11,6 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-15 · Before `/plan-step price-list 2 4`: rows `create-post` stores since Sprint 2 Step 3, and rows saved in wp-admin once Step 4 removes the old fields, have no stored `cities` or `is_price_general`, which `prices-migrate`'s rule reads as «not shown here» — its write after the second deploy would delete them; Step 4's plan makes the command take a row without those stored values as migrated.
 - 2026-12-15 · `price-list` Sprint 2 Step 3 was closed while `origin/dev` still stood at 72ba53e0: items 4–6 of `verification/sprint-2/step-3.md` (a price asked, changed and a service created through Claude on `dev.dovira.vet`) are still to be seen once after a push to `dev`, its dump folder and its run of `docs/ops/price-list-production-checklist.md`.
 - 2026-12-15 · After the next deploy from `main` (a push to `dev`, the hand deploy of `master` to `dovira.vet`, and `kyiv` with `master` merged into it to `kyiv.dovira.vet`), each install is taken through `docs/ops/price-list-production-checklist.md` A–D — the list read, the write with its dump, the pages as before, a second run with nothing left — and its row of table E is filled; until the second deploy of `price-list`, staff add only general rows ticked for the install's city.
 - 2026-12-14 · The sending look was seen locally only with the sending state set by hand (the «Записатись» dialog, the vacancy page, the blood-donor form): a really sent form on each of the four Contact Form 7 places (text-form block, service page, vacancy page, «Записатись») and on the blood-donor form shows the ring on a faded button that cannot be pressed again until the answer, and on a phone a tapped `.button` does not stay coloured.
@@ -69,6 +68,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-15 — [price-list] Sprint 2 Step 4 — The translate commands, and the old fields leave the admin
+- **Changed:** `inc/acf/fields/post-type-service.php` lost `city_prices`, `linked_page`, `cities` and `is_price_general` with the city-term query and `price`'s condition, and `image` previews at thumbnail size. `price-list`'s `LegacyFields` gives those sub-fields back under their old keys for `prices-migrate`'s own run (`Migration::plan()` / `write()` register and unregister it), a missing city tick reading as this install's city. `PostCopier` (all `wp dovira translate*` commands) skips the old rows' meta and `pm:` paths. `DATA-MODEL.md` → `service` names the row's four fields and the old stored values.
+- **Decisions:** 2026-12-15 — [price-list] A price row stored without the old city values is taken by the migration as already migrated
+- **Shared code:** `inc/acf/fields/post-type-service.php` and `inc/cli/PostCopier.php` (`core`) — consumers `site-search`, `content-mcp`, `page-cache`.
+- **Opened / closed:** closed the migration's handling of rows without the old stored values.
 
 ## 2026-12-15 — [price-list] Sprint 2 Step 3 — The connector reads and writes the plain row
 - **Changed:** `content-mcp` reads a `prices` row as `{title, description, price, price_page}` with `price` by `price-list`'s `RowPrice` (`PostReader`, `PriceRows::find()` without `per_city`, `Schema` hiding every other sub-field); `update-price-row` writes `price`, the Ukrainian price still following into the Russian row of the same position; `create-post` stores rows `{title, description, price, price_page?}` as given, refusing any other field and checking the price page through `PriceRows::price_page()`, now public; `create-translation` copies the source's rows with its prices. `CityPrice` and its test are gone, the tools' descriptions (`find-price-rows`, `update-price-row`, `create-post`, `get-post`) no longer speak of a city's price or a linked page, and `MigratedRowsTest` compares with `RowPrice`.
