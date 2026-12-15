@@ -84,7 +84,7 @@ final class Schema {
 		return [
 			'template'    => PricePageFields::TEMPLATE,
 			'label'       => 'Сторінка ціни',
-			'description' => 'Сторінка одного рядка прайсу: дочірня до послуги (parent обов’язковий), з полями fields замість полів послуги; ціну показує з рядків, що її називають (update-price-row, price_page).',
+			'description' => 'Сторінка одного рядка прайсу: дочірня до послуги (parent обов’язковий), з полями fields замість полів послуги; ціну показує з рядків, що її називають (change-price-rows, price_page).',
 			'fields'      => $this->fields_located( 'post_template', PricePageFields::TEMPLATE ),
 		];
 	}

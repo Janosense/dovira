@@ -652,7 +652,7 @@ final class PostWriter {
 		$prices = null;
 		if ( 'service' === $type && array_key_exists( 'prices', $values ) ) {
 			if ( ! $this->creating ) {
-				return new \WP_Error( 'dovira_prices_through_price_tool', 'Ціни послуги змінює лише dovira-update-price-row (find-price-rows → update-price-row).' );
+				return new \WP_Error( 'dovira_prices_through_price_tool', 'Ціни послуги змінює лише dovira-change-price-rows (find-price-rows → change-price-rows).' );
 			}
 			$prices = $this->new_price_rows( $values['prices'] );
 			if ( is_wp_error( $prices ) ) {

@@ -22,7 +22,7 @@ use dovira\ContentMcp\ReadTools;
 use dovira\ContentMcp\Scope;
 use dovira\ContentMcp\TrashPost;
 use dovira\ContentMcp\UpdatePost;
-use dovira\ContentMcp\UpdatePriceRow;
+use dovira\ContentMcp\ChangePriceRows;
 use dovira\ContentMcp\UpdateTerm;
 use dovira\ContentMcp\UploadMedia;
 use dovira\Tests\TestCase;
@@ -32,7 +32,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
-foreach ( [ 'Catalogue', 'Scope', 'Schema', 'FieldValues', 'PostReader', 'ReadTools', 'DescribeSite', 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm', 'Abilities' ] as $dovira_class ) {
+foreach ( [ 'Catalogue', 'Scope', 'Schema', 'FieldValues', 'PostReader', 'ReadTools', 'DescribeSite', 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'PriceRowActions', 'FieldInput', 'PostWriter', 'WriteAbility', 'ChangePriceRows', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm', 'Abilities' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
@@ -268,7 +268,7 @@ final class ReadAbilitiesTest extends TestCase {
 	}
 
 	public function test_every_catalogued_read_ability_is_readonly_with_an_output_schema(): void {
-		foreach ( array_diff_key( Abilities::definitions(), array_flip( [ UpdatePriceRow::NAME, UpdatePost::NAME, CreatePost::NAME, CreateTranslation::NAME, UploadMedia::NAME, TrashPost::NAME, CreateTerm::NAME, UpdateTerm::NAME ] ) ) as $name => $args ) {
+		foreach ( array_diff_key( Abilities::definitions(), array_flip( [ ChangePriceRows::NAME, UpdatePost::NAME, CreatePost::NAME, CreateTranslation::NAME, UploadMedia::NAME, TrashPost::NAME, CreateTerm::NAME, UpdateTerm::NAME ] ) ) as $name => $args ) {
 			$this->assertTrue( $args['meta']['annotations']['readonly'], $name );
 			$this->assertFalse( $args['meta']['mcp']['public'], $name );
 			$this->assertNotEmpty( $args['output_schema'], $name );

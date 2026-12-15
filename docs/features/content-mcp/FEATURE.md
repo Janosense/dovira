@@ -27,7 +27,7 @@ is preceded by a database dump.
 | `Scope`, `Schema`, `DescribeSite` | `inc/features/content-mcp/` | what the connected user may read and write; the content model as `describe-site` shows it |
 | `ReadTools`, `PostReader`, `FieldValues`, `CityPrice` and the read abilities (`ListPosts`, `GetPost`, `FindPriceRows`, `ListTerms`, `ListMedia`) | `inc/features/content-mcp/` | reading posts, ACF by name, blocks, prices in this city, terms and media |
 | `WriteAbility`, `Confirmation`, `Diff`, `Dump` | `inc/features/content-mcp/` | the write protocol: preview, token, session dump, write |
-| `PostWriter`, `FieldInput`, `PriceRows`, `Translator`, `TermWriter`, `MediaWriter` and the write abilities (`UpdatePriceRow`, `UpdatePost`, `CreateTerm`, `UpdateTerm`, `UploadMedia`, `CreatePost`, `CreateTranslation`, `TrashPost`) | `inc/features/content-mcp/` | each kind of write through WordPress's own functions |
+| `PostWriter`, `FieldInput`, `PriceRows`, `PriceRowActions`, `Translator`, `TermWriter`, `MediaWriter` and the write abilities (`ChangePriceRows`, `UpdatePost`, `CreateTerm`, `UpdateTerm`, `UploadMedia`, `CreatePost`, `CreateTranslation`, `TrashPost`) | `inc/features/content-mcp/` | each kind of write through WordPress's own functions |
 
 ## Data
 - transients `dovira_mcp_confirm_{hash}`, `dovira_mcp_dumped_{session}`
