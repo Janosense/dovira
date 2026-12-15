@@ -32,7 +32,7 @@ final class PriceRowAddressTest extends TestCase {
 	}
 
 	private static function address( int $index ): string {
-		return PriceRowAddress::of( new PriceRow( 60, $index, new Title( 'Чіпування' ), '', '', '', [], 0, null, [] ) );
+		return PriceRowAddress::of( new PriceRow( 60, $index, new Title( 'Чіпування' ), '', '', '', 0, null, null ) );
 	}
 
 	public function test_a_rows_address_on_the_service_page_is_the_one_a_suggested_or_found_row_opens(): void {

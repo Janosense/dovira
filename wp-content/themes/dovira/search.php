@@ -101,13 +101,6 @@
 											<?php if ( '' !== $sub_service['description'] ) : ?>
 												<p class="text"><?= esc_html( $sub_service['description'] ); ?></p>
 											<?php endif; ?>
-											<?php if ( ! empty( $sub_service['linked_page'] ) ) : ?>
-												<a href="<?= esc_url( $sub_service['linked_page']['url'] ); ?>"
-												   class="sub-service__linked-page"
-												   target="<?= esc_attr( $sub_service['linked_page']['target'] ); ?>">
-													<?= pll__( 'More' ); ?>
-												</a>
-											<?php endif; ?>
 											<?= $sub_service['link']?->html(); ?>
 										</div>
 										<div class="sub-service__prices">

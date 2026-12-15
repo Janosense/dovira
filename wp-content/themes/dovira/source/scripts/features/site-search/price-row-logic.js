@@ -14,9 +14,9 @@ const fragmentOf = (href, current) => {
   }
 };
 
-// `rows` are the addressed rows of the price list: {id, tab, isFilteredOut}.
+// `rows` are the addressed rows of the price list: {id, isFilteredOut}.
 // Null: the address is no row's, and the page stays as it is.
-const arrival = (fragment, rows, activeTab) => {
+const arrival = (fragment, rows) => {
   const row = fragment ? rows.find(({id}) => id === fragment) : undefined;
 
   if (!row) {
@@ -25,7 +25,6 @@ const arrival = (fragment, rows, activeTab) => {
 
   return {
     id: row.id,
-    opensTab: row.tab === activeTab ? null : row.tab,
     clearsFilter: row.isFilteredOut,
   };
 };

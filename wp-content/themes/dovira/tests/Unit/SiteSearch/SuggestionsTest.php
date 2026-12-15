@@ -31,7 +31,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePage.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/StaffSearch.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/Suggestions.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/search-stats/ResultLink.php';
 
 /**
@@ -68,13 +68,13 @@ final class SuggestionsTest extends TestCase {
 	];
 
 	/**
-	 * A row offered in Kharkiv unless said otherwise.
+	 * A row of the price list, with its one price.
 	 *
 	 * @param array<string, mixed> $row
 	 * @return array<string, mixed>
 	 */
 	private static function row( string $title, string $price, array $row = [] ): array {
-		return $row + [ 'title' => $title, 'is_price_general' => true, 'price' => $price, 'cities' => [ 'city_4' ] ];
+		return $row + [ 'title' => $title, 'price' => $price ];
 	}
 
 	/**
@@ -85,12 +85,14 @@ final class SuggestionsTest extends TestCase {
 			60 => [
 				self::row( 'Гастроскопія', '900' ),
 				self::row( 'Стерилізація лапароскопічно', '3500' ),
-				self::row( 'Стерилізація у Києві', '100', [ 'cities' => [ 'city_3' ] ] ),
+				// Still stored from the time of the city tabs: ticked for Kyiv alone.
+				self::row( 'Стерилізація у Києві', '100', [ 'is_price_general' => true, 'cities' => [ 'city_3' ] ] ),
 			],
 			70 => [
 				self::row( 'Стерилізація кішки', '4000', [ 'price_page' => 500 ] ),
 				self::row( 'Стерилізація суки до 5 кг', '4200', [ 'price_page' => 501 ] ),
 				self::row( 'Стерилізація суки понад 5 кг', '4600', [ 'price_page' => 501 ] ),
+				// Its old Kyiv column is no price of its own.
 				self::row( 'Стерилізація за оглядом', '', [ 'is_price_general' => false, 'city_prices' => [ 'price_city_3' => '7' ] ] ),
 			],
 			160 => [ self::row( 'Гастроскопия', '1' ), self::row( 'Стерилизация лапароскопически', '1' ), self::row( 'Стерилизация в Киеве', '1' ) ],
@@ -202,13 +204,9 @@ final class SuggestionsTest extends TestCase {
 		);
 	}
 
-	public function test_a_row_not_offered_here_is_suggested_nowhere(): void {
-		$this->assertSame( [], self::find( 'стерилізація києві' ) );
-
-		self::no_limit();
-		$groups = self::find( 'стерилізація' );
-
-		$this->assertNotContains( 'Стерилізація у Києві', array_column( $groups['prices'], 'title' ) );
+	public function test_every_row_of_a_published_service_is_suggested_whatever_was_stored_for_its_cities(): void {
+		$this->assertSame( [ 'Стерилізація у Києві' ], array_column( self::find( 'стерилізація києві' )['prices'], 'title' ) );
+		$this->assertSame( 100, self::find( 'стерилізація києві' )['prices'][0]['price'] );
 	}
 
 	public function test_a_row_without_a_price_here_carries_no_amount(): void {
@@ -230,8 +228,8 @@ final class SuggestionsTest extends TestCase {
 			$titles( 60 ),
 			'More than a group of the suggestions holds.'
 		);
-		$this->assertSame( [ 'prices' => [ 'Стерилізація лапароскопічно' ] ], $titles( 70 ) );
-		$this->assertSame( [ 'prices' => [ 'Стерилизация лапароскопически' ] ], $titles( 170, 'ru' ) );
+		$this->assertSame( [ 'prices' => [ 'Стерилізація лапароскопічно', 'Стерилізація у Києві' ] ], $titles( 70 ) );
+		$this->assertSame( [ 'prices' => [ 'Стерилизация лапароскопически', 'Стерилизация в Киеве' ] ], $titles( 170, 'ru' ) );
 		$this->assertSame( [], Suggestions::find( 'гастроскопія', 'uk', 60 ), 'Found only in the service itself.' );
 	}
 
@@ -245,14 +243,14 @@ final class SuggestionsTest extends TestCase {
 				return $sizes[ $group ] ?? $size;
 			}
 		);
-		$this->assertSame( [ 'price_pages' => 3, 'prices' => 5 ], array_map( 'count', self::find( 'стерилізація' ) ), 'Every price row, more than three.' );
+		$this->assertSame( [ 'price_pages' => 3, 'prices' => 6 ], array_map( 'count', self::find( 'стерилізація' ) ), 'Every price row, more than three.' );
 		$this->assertSame( [ 'price_pages' => 3, 'prices' => -1, 'employees' => 5 ], $defaults, 'Three price pages, every price row, five staff members.' );
 
 		$sizes = [ 'price_pages' => 0, 'prices' => 2 ];
 		$this->assertSame( [ 'prices' => 2 ], array_map( 'count', self::find( 'стерилізація' ) ) );
 
 		$sizes = [ 'price_pages' => 1, 'prices' => -7 ];
-		$this->assertSame( [ 'price_pages' => 1, 'prices' => 5 ], array_map( 'count', self::find( 'стерилізація' ) ), 'A negative size is no limit.' );
+		$this->assertSame( [ 'price_pages' => 1, 'prices' => 6 ], array_map( 'count', self::find( 'стерилізація' ) ), 'A negative size is no limit.' );
 
 		Filters\expectApplied( 'dovira_site_search_suggestions_length' )->andReturn( 6 );
 		$this->assertNull( Suggestions::find( 'стери', 'uk' ) );

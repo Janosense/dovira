@@ -11,7 +11,6 @@
      2026-11-24. -->
 
 ## Open
-- 2026-12-15 · `site-search`'s `price-row.js` and `price-row-logic.js` still work out a city tab for a found row and click `.service__prices-toggle`, which the one price list no longer has (the click never fires) — removed in `price-list` Sprint 2 Step 2 with the rest of the search's per-city code, or by an `/adhoc`.
 - 2026-12-15 · After the next deploy from `main` (a push to `dev`, the hand deploy of `master` to `dovira.vet`, and `kyiv` with `master` merged into it to `kyiv.dovira.vet`), each install is taken through `docs/ops/price-list-production-checklist.md` A–D — the list read, the write with its dump, the pages as before, a second run with nothing left — and its row of table E is filled; until the second deploy of `price-list`, staff add only general rows ticked for the install's city.
 - 2026-12-14 · The sending look was seen locally only with the sending state set by hand (the «Записатись» dialog, the vacancy page, the blood-donor form): a really sent form on each of the four Contact Form 7 places (text-form block, service page, vacancy page, «Записатись») and on the blood-donor form shows the ring on a faded button that cannot be pressed again until the answer, and on a phone a tapped `.button` does not stay coloured.
 - 2026-12-11 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), each install is taken through `docs/ops/page-cache-production-checklist.md` A–C — no other page cache, Polylang's browser detection off, «Dovira SEO» noted, `WP_CACHE` and the drop-in set — and a page opened twice ends with «копія від …» and a changed price is on it at the next visit; its row of table E is filled.
@@ -68,6 +67,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-15 — [price-list] Sprint 2 Step 2 — The search and the price page
+- **Changed:** `site-search`'s `PriceRow` carries the row's one price (`price-list`'s `RowPrice` of the Ukrainian row of the same position, or the copy's own when unpaired) and no linked page or stored row; `offered_in()` is gone, so `PriceSearch::among()` (no city parameter) and `PricePage::among()` keep every row of a published service; `SiteCity::shown()` takes the row's price; `site-search`'s bootstrap loads `RowPrice` instead of `content-mcp`'s `CityPrice`; `search.php` lost the linked page's «More». The kept lists are named `dovira_price_rows_v2_{lang}_{generation}`, so a list of the older row shape is never read. `price-row.js` / `price-row-logic.js` open a found row in the one list, clearing the filter, with no tab.
+- **Decisions:** —
+- **Shared code:** `site-search` (`PriceRow`, `PriceRows` with `page-cache`'s kept list, `SiteCity`, `PriceSearch`, `PricePage`, `Suggestions`, `bootstrap.php`, `price-row.js`, `price-row-logic.js`) and `core`'s `search.php` — consumers `site-search`, `page-cache`, `search-stats`.
+- **Opened / closed:** closed the dead city-tab click of `price-row.js`.
 
 ## 2026-12-15 — [price-list] Sprint 2 Step 1 — The row's one price and the service page
 - **Changed:** `price-list`'s `RowPrice` (loaded by its `bootstrap.php`) is the price a row shows: its `price` when a number above zero, otherwise none. `single-service.php` prints one `.service__price-list` (kept `--active`) of every row in the repeater's order, priced by `RowPrice` or showing `SiteCity::phone()`, with its price-page link, «Записатись», filter text and address, and no city tab, no linked-page «More» and no loader; `PriceRowAddress::id()` takes only the row's place; `init-service-price-lists.js` starts the filter without tabs and counts the rows it left in the one list; `service.css` lost the tab rules; `assets/` rebuilt. The field group is untouched. The re-planned `SPRINT-2.md` came in with this branch.

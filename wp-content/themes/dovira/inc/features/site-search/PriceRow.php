@@ -14,10 +14,9 @@ final class PriceRow {
 	 * @param string               $service     The service's title, in the language shown.
 	 * @param string               $name        The row's title, in the language shown.
 	 * @param string               $description The row's description, in the language shown.
-	 * @param array<string, mixed> $linked_page The row's link; empty when it has none.
 	 * @param int                  $price_page  The price page the row names, in the language shown; 0 when it names none.
 	 * @param PricePageLink|null   $link        The link to that page; null when the row links nowhere.
-	 * @param array<string, mixed> $prices      The ACF row the cities and the price are read from.
+	 * @param int|float|null       $price       The row's one price (`price-list`'s rule); null when it has none and the city's phone stands for it.
 	 */
 	public function __construct(
 		public readonly int $post_id,
@@ -26,15 +25,9 @@ final class PriceRow {
 		public readonly string $service,
 		public readonly string $name,
 		public readonly string $description,
-		public readonly array $linked_page,
 		public readonly int $price_page,
 		public readonly ?PricePageLink $link,
-		public readonly array $prices,
+		public readonly int|float|null $price,
 	) {
-	}
-
-	/** Whether the row is ticked for the city. */
-	public function offered_in( int $term_id ): bool {
-		return in_array( 'city_' . $term_id, (array) ( $this->prices['cities'] ?? [] ), true );
 	}
 }
