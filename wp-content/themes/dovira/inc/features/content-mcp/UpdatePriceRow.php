@@ -83,10 +83,12 @@ final class UpdatePriceRow extends WriteAbility {
 	 * @return Diff|\WP_Error
 	 */
 	protected function preview( array $payload ) {
-		$plan = $this->rows->update(
-			(int) ( $payload['service_id'] ?? 0 ),
-			(int) ( $payload['row_index'] ?? -1 ),
-			$payload
+		$plan = ( new PriceRowActions( $this->rows ) )->plan(
+			[
+				[
+					'action' => 'change',
+				] + array_intersect_key( $payload, array_flip( array_merge( [ 'service_id', 'row_index' ], PriceRowActions::FIELDS ) ) ),
+			]
 		);
 		if ( is_wp_error( $plan ) ) {
 			return $plan;
