@@ -35,6 +35,7 @@ translations. Constraints every step respects:
 | Form pipelines | `inc/utils/conversation.php`, `inc/utils/application.php`, `inc/rest-api/QuestionaryController.php`, `inc/utils/telegram.php` | a submission becomes a post, then a Telegram notification (Flows) | call Telegram before the post is saved | core |
 | Polylang glue | `inc/polylang.php`, `inc/utils/polylang-string-translations.php` | translatable post types, ACF options per language, theme strings (`dovira_translate_string()`) | make `service-city` translatable | every theme feature |
 | Front-end build | `vite.config.js`, `postcss.config.cjs`, `source/**` → `assets/**` | ES modules imported by `source/scripts/app.js`, one CSS file per component or block, resolved through `starter_theme_vite_asset()` | be edited in `assets/` by hand | every theme feature |
+| Price list | `inc/features/price-list/` | the price a price row shows, and the command `wp dovira prices-migrate` that brings stored rows to one price | be bypassed by a reader that decides a row's price or visibility itself | price-list, site-search, content-mcp |
 | Check script | `bin/check.sh` | the commit gate (`TECH-STACK.md` → Check command) | be replaced by an ad-hoc shell chain | every feature |
 | Ops tooling | `temp-data/` (read `temp-data/README.md` before touching Yoast meta or the SEO import), `reports/` | one-off imports and exports | be loaded by the theme at runtime | — |
 
@@ -65,12 +66,12 @@ translations. Constraints every step respects:
 
 ### Service price page
 - **Started by:** a visit to a `service` page (`single-service.php`).
-1. The template loads every `service-city` term and the service's ACF repeater `prices`.
-2. Each row is grouped under the city terms ticked in its `cities` checklist, one tab per city, the tab named by the term's Polylang string.
-3. A row prints its general `price`, or its `city_prices.price_city_{term_id}` for that tab's city.
-4. A row with no price for the city prints that city's first phone from the options repeater `contacts_cities` instead of an amount.
+1. The template loads the service's ACF repeater `prices`.
+2. Every row is printed in one list, in the repeater's order.
+3. A row prints its `price`, decided by `price-list`'s rule.
+4. A row without a price prints the first phone of the install's city from the options repeater `contacts_cities` instead of an amount.
 5. On save, `save_post_service` stores the row titles in the postmeta `key_words_services` for search.
-- **State kept in:** the service's ACF fields; the term ids in the field names.
+- **State kept in:** the service's ACF fields.
 - `FIXED`
 
 ### Form submission → record → Telegram
@@ -95,7 +96,7 @@ translations. Constraints every step respects:
 - **Started by:** a results page of the header search, or a visitor leaving the filter of the `services` block or of a service's price list, or a header search form whose suggestions were shown.
 1. `search.php` counts what it lists (`ResultsCount::shown()`) and prints the query and the count as `data-search-stats-*` attributes.
 2. On load, `app.js` calls `recordSiteSearch()`, which sends a non-empty query once through `recordSearch()`.
-3. Each filter input carries `data-search-stats-context` (the hosting page or the service), and `debouncedRecorder()` sends its value with the number of items the filter left (in a price list, in the open city tab) when the field loses focus or the page is hidden, at least 3 letters or digits (`record-logic.js`), never the value that input sent last.
+3. Each filter input carries `data-search-stats-context` (the hosting page or the service), and `debouncedRecorder()` sends its value with the number of items the filter left when the field loses focus or the page is hidden, at least 3 letters or digits (`record-logic.js`), never the value that input sent last.
 4. A header text whose suggestions were shown is sent by `suggestions.js` as a header search with their number: when one is chosen, or once when the focus leaves the form or the page is hidden without a choice (`leftRecordOf()`); a sent form and «Всі результати» are sent by the results page alone.
 5. `recordSearch()` posts JSON with `navigator.sendBeacon`, falling back to `fetch(keepalive)`, to `POST dovira/v1/search-stats/record` and never reads the answer.
 6. The route validates the whole request, normalizes the text once (`Normalizer`) and inserts one row with `Repository::insert()`, or writes nothing.

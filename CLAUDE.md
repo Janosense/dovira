@@ -100,16 +100,14 @@ Outside the step cycle:
 1. A form submission is saved as a record before any Telegram message is sent, and a Telegram failure never loses it.
 2. A form submission missing a required answer is refused and leaves no record.
 3. Each city site serves its own city: what an address shows never depends on who opens it or what they chose before.
-4. A priced item has either one general price or one price per city, never both.
-5. A price row is shown only in the cities ticked for it.
-6. A city without a price for an item shows that city's phone from the contacts instead of an amount, never a blank or an invented price.
-7. City names are one list shared by both languages; only their spelling is translated.
-8. Ukrainian is the source of every text; a Russian page says what the Ukrainian page says and is not indexed by search engines.
-9. Staff build pages only from the clinic's own blocks; a blog article may also use WordPress's standard blocks.
-10. The connector writes only what the person saw in a preview and agreed to, in every language.
-11. Before a session's first change the connector saves a dump of the database, and if it cannot, it changes nothing.
-12. A saved change of content, settings, menus or translations is on the site for the next visitor.
-13. What depends on the request — search results, suggestions, forms, the admin, the connector — is never answered from a copy.
+4. A price row without a price shows the city's phone from the contacts instead of an amount, never a blank or an invented price.
+5. City names are one list shared by both languages; only their spelling is translated.
+6. Ukrainian is the source of every text; a Russian page says what the Ukrainian page says and is not indexed by search engines.
+7. Staff build pages only from the clinic's own blocks; a blog article may also use WordPress's standard blocks.
+8. The connector writes only what the person saw in a preview and agreed to, in every language.
+9. Before a session's first change the connector saves a dump of the database, and if it cannot, it changes nothing.
+10. A saved change of content, settings, menus or translations is on the site for the next visitor.
+11. What depends on the request — search results, suggestions, forms, the admin, the connector — is never answered from a copy.
 
 ## Features
 This table is the router: a feature's docs are `docs/features/{feature}/`,
@@ -125,6 +123,7 @@ the file hierarchy.
 | content-mcp | `docs/features/content-mcp/` | `wp-content/themes/dovira/inc/features/content-mcp/` (theme feature; tests in `tests/Unit/ContentMcp/`; transport = third-party plugin `wp-content/plugins/mcp-adapter/`) |
 | site-search | `docs/features/site-search/` | `wp-content/themes/dovira/inc/features/site-search/` (theme feature; JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`) |
 | page-cache | `docs/features/page-cache/` | `wp-content/themes/dovira/inc/features/page-cache/` (theme feature; tests in `tests/Unit/PageCache/`; the kept list of price rows in `inc/features/site-search/PriceRows.php`; per install `WP_CACHE` and `wp-content/advanced-cache.php`, outside git) |
+| price-list | `docs/features/price-list/` | `wp-content/themes/dovira/inc/features/price-list/` (theme feature; tests in `tests/Unit/PriceList/`; the command `wp dovira prices-migrate`; changes the price row's fields in `inc/acf/fields/post-type-service.php` and its readers in `site-search` and `content-mcp`) |
 
 ## Commands
 ```bash
