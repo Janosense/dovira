@@ -238,4 +238,13 @@ final class PriceRowsTest extends TestCase {
 
 		$this->assertSame( 'Щеплення', PriceRows::all( 'uk' )[0]->name );
 	}
+
+	public function test_a_kept_list_made_by_older_code_is_made_anew(): void {
+		$this->keep_lists();
+		// What the code before the one-price rework kept for the Ukrainian page.
+		$this->transients['dovira_price_rows_uk_'] = 'a:1:{i:0;O:26:"dovira\\SiteSearch\\PriceRow":10:{s:7:"post_id";i:60;s:5:"index";i:0;s:5:"title";O:23:"dovira\\SiteSearch\\Title":1:{s:5:"forms";a:1:{i:0;a:2:{i:0;s:12:"старий";i:1;s:10:"рядок";}}}s:7:"service";s:20:"Ендоскопія";s:4:"name";s:23:"Старий рядок";s:11:"description";s:0:"";s:11:"linked_page";a:0:{}s:10:"price_page";i:0;s:4:"link";N;s:6:"prices";a:4:{s:5:"title";s:23:"Старий рядок";s:16:"is_price_general";b:1;s:5:"price";s:3:"999";s:6:"cities";a:1:{i:0;s:6:"city_4";}}}}';
+		$this->service( [ [ 'title' => 'Щеплення', 'price' => '425' ] ], [ [ 'title' => 'Прививка', 'price' => '425' ] ] );
+
+		$this->assertSame( [ 'Щеплення' ], array_map( static fn( PriceRow $row ): string => $row->name, PriceRows::all( 'uk' ) ) );
+	}
 }

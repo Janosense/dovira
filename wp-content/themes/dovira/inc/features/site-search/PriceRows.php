@@ -15,8 +15,12 @@ final class PriceRows {
 	/** The option holding the generation of the kept lists. */
 	public const GENERATION_OPTION = 'dovira_price_rows_generation';
 
-	/** The start of a kept list's transient name: then the language and the generation. */
-	private const KEPT = 'dovira_price_rows_';
+	/**
+	 * The start of a kept list's transient name: then the language and the
+	 * generation. It names the shape of the rows kept, so a list kept by code
+	 * whose rows had another shape is never read, and expires by itself.
+	 */
+	private const KEPT = 'dovira_price_rows_v2_';
 
 	/** How long a kept list lives at most; any change of content drops it before. */
 	private const KEPT_FOR = DAY_IN_SECONDS;

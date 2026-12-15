@@ -40,3 +40,39 @@ none
 - The loader shown while a city tab switched went with the tabs.
 - `RowPrice` is loaded by the feature's `bootstrap.php`, for the templates that print a price.
 - The local database still held rows stored per city, and its migration deletes rows (Core rule 8), so the guide's first item is the user's run of `prices-migrate`, not this session's.
+
+## Plan — Sprint 2, Step 2: The search and the price page   (status: approved, in progress)
+### Branch
+`price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. A kept list made by older code is made anew.** `site-search`'s `PriceRows` names its kept lists by the shape of the row they hold (`dovira_price_rows_v2_{lang}_{generation}`), so a list kept before this step is never read again and simply expires → `fix(price-list): a kept list of price rows made by older code is made anew`. Touches shared code — may affect other features: the kept list is `page-cache`'s rule, read by `site-search`'s results, suggestions and price pages.
+- [ ] **2. The search and the price page show a row's one price.** `PriceRow` loses `linked_page` and the stored row and carries its one price — `price-list`'s `RowPrice` of the Ukrainian row of the same position, or of the copy's own row when the copies differ in rows (`PriceRows`); `offered_in()` goes, so `PriceSearch::among()` and `PricePage::among()` keep every row of a published service; `SiteCity::shown()` takes the row's price and carries no linked page; `site-search`'s `bootstrap.php` no longer loads `content-mcp`'s `CityPrice`; `search.php` loses the «More» of a linked page; the box of what other services have and the suggestions follow through `PriceSearch` and `SiteCity::shown()` → `feat(price-list): the search and the price page show a row's one price`. Touches shared code — may affect other features: `site-search`'s classes and `core`'s `search.php`, consumed by `search-stats` (what the results page counts) and `page-cache` (the kept list's rows).
+- [ ] **3. The found row without tabs.** `price-row-logic.js` and `price-row.js` open a found row in the one list — clear the filter if it hides the row — with no city tab to open → `refactor(price-list): a found row opens in the one price list`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/site-search/PriceRow.php`, `PriceRows.php`, `SiteCity.php`, `PriceSearch.php`, `PricePage.php`, `bootstrap.php`
+- `wp-content/themes/dovira/search.php`
+- `wp-content/themes/dovira/tests/Unit/SiteSearch/PriceRowsTest.php`, `PriceSearchTest.php`, `PricePageTest.php`, `SuggestionsTest.php`, `SuggestionsControllerTest.php`, `StaffSearchTest.php`, `PriceRowAddressTest.php`
+- task 3: `wp-content/themes/dovira/source/scripts/features/site-search/price-row-logic.js`, `price-row.js`, `tests/js/site-search/price-row-logic.test.js`, `assets/**` (rebuilt)
+- `docs/features/site-search/FEATURE.md`
+- `docs/features/price-list/verification/sprint-2/step-2.md` (new, at the hand-over)
+### Tests to write
+- `PriceRowsTest` (theme unit, changed) — a kept list made by older code is made anew
+- `PriceSearchTest` (theme unit, changed) — a found row shows its price, and without one the city's phone; every row of a published service is found, whatever was stored for its cities (its row ticked only for Kyiv, until now left out, is found)
+- `PricePageTest` (theme unit, changed) — a price page shows the lowest price of the rows that name it, every one of them whatever was stored for its cities (its row «У Києві», until now left out, is listed)
+- `SuggestionsTest`, `SuggestionsControllerTest`, `StaffSearchTest`, `PriceRowAddressTest` (theme unit, changed) — their rows lose the per-city fields and the linked page; `SuggestionsTest`'s «Стерилізація у Києві», until now not suggested, is suggested
+- task 3: `price-row-logic.test.js` (theme JS unit, changed) — a row opened at its address is shown, the filter cleared when it hides the row
+### Docs to update
+- `docs/features/site-search/FEATURE.md` → Fit → Depends on: `content-mcp`'s `CityPrice::resolve()` gives way to `price-list`'s `RowPrice` (task 2)
+- `docs/features/price-list/verification/sprint-2/step-2.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step lists `suggestions-logic.js`, which reads no city, price rule or linked page → unchanged
+- Docs vs reality: mismatch: `price-row.js` and `price-row-logic.js` still work out a city tab (`WORKLOG.md` → Open), and the step does not name them → task 3, by the question below
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `site-search` (`PriceRow`, `PriceRows` with `page-cache`'s kept list, `SiteCity`, `PriceSearch`, `PricePage`, `bootstrap.php`; task 3 `price-row.js`, `price-row-logic.js`) and `core`'s `search.php` — consuming features: `site-search`, `page-cache`, `search-stats` — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+- **The found row's city tab.** Since Step 1 the service page has one list, but `site-search`'s script that opens a found row still works out a city tab and clicks one that no longer exists (the click never fires). (a) Remove that tab code in this step (task 3; its test changes) — recommended: it is the search's last per-city code and the sprint's goal is that none is left. (b) Leave it to an `/adhoc` — task 3 is dropped.
+  Resolved: as recommended — (a), task 3 in this step.
