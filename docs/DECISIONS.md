@@ -655,6 +655,12 @@
 - **Consequences:** A price and a price page are still changed in the Ukrainian copy and follow into the Russian one, and a row's text is changed in the copy the action names; where the copies differ in rows the Ukrainian copy alone is written and the result warns; `create-post` writes a new service's rows as plain rows, and `find-price-rows` no longer says whether a row is priced per city.
 - **Supersedes:** 2026-11-05 — [content-mcp] A new service's price rows are written by `create-post` as general rows of this city
 
+## 2026-12-15 — [price-list] A price row's old fields leave the field group only after their last reader, and the migration command carries their definitions
+- **Context:** ACF returns no value of a sub-field that is no longer in the field group, though the value stays stored; Sprint 2 removed `cities`, `is_price_general`, `city_prices` and `linked_page` in its first step while the search and the connector still read them through `get_field()`, and `wp dovira prices-migrate` reads stored rows the same way in the runs that follow the second deploy.
+- **Decision:** Switch every reader — the service page, the search and the price page, the connector, the translate commands — to the row's one price first, remove the fields from the field group after them, and let `prices-migrate` register the removed sub-fields' definitions for its own run, so its write and its clean-up still see what is stored.
+- **Alternatives rejected:** Removing the fields first and switching the readers in the steps after — between those steps the search finds no row and the connector shows no price. Reading the stored values by their meta keys in the command — it rebuilds ACF's repeater layout by hand, the idiom ANTI-PATTERNS forbid. Running the last write before the second deploy instead of after it — a row staff add in between is never migrated, and the clean-up could not tell.
+- **Consequences:** No step of the rework leaves a reader of a removed field; the removed fields' definitions live in `price-list` for the command alone and are deleted with it; the order of the runs after the second deploy — the write once more, then the clean-up — stands.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

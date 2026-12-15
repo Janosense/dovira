@@ -1,4 +1,4 @@
-# SPRINT 2 — One price in the admin and the code (after Sprint 1)
+# SPRINT 2 — One price in the code and the admin (after Sprint 1)
 
 <!-- playbook: v3.0.4. Written by discovery (Phase C) together with every
      other sprint of the plan — never by Claude Code. Rewritten by a
@@ -19,6 +19,7 @@ values.
 
 ## Fixed decisions
 - A price row is `title`, `description`, `price`, `price_page`; every row of a service is shown on its install; the price a row shows is decided by `price-list`'s rule, which replaces `content-mcp`'s `CityPrice` — `docs/DECISIONS.md` → «2026-12-15 — [price-list] The one-price rework is a feature of its own, with the price a row shows as its code».
+- A field leaves the field group only after every reader of it reads the row's one price, and `prices-migrate` registers the removed sub-fields' definitions for its own run — «2026-12-15 — [price-list] A price row's old fields leave the field group only after their last reader, and the migration command carries their definitions»; `docs/TECH-STACK.md` → ANTI-PATTERNS.
 - The fields are removed only after the stored rows were migrated, and the clean-up deletes the removed fields' stored values with `delete_post_meta()` after a dump — «2026-12-15 — [price-list] Stored rows are brought to one price by a WP-CLI command between two deploys, in a shape the old code shows correctly».
 - `create-post` writes a new service's rows as plain rows, and `find-price-rows` no longer says whether a row is priced per city — «2026-12-15 — [price-list] The connector changes a price list through one tool that takes a list of actions».
 - A price and a price page are changed in the Ukrainian copy and follow into the Russian row of the same position — «2026-11-05 — [content-mcp] Only a row's price follows into the Russian copy, and a price is changed only in the Ukrainian copy», «2026-12-01 — [site-search] A row's price page is stored in the row of each language copy, and the connector sets the Russian row from the Ukrainian one».
@@ -28,17 +29,17 @@ values.
 
 ## Steps
 
-### [ ] Step 1 — The row's one price, the admin fields and the service page
+### [x] Step 1 — The row's one price and the service page
 - **Tasks:**
   - The rule of `price-list`: the price a row shows is its `price` when that is a number above zero, otherwise none.
-  - `inc/acf/fields/post-type-service.php` (touches shared code): remove `city_prices`, `linked_page`, `cities` and `is_price_general` with the condition on `price` and the query of the city terms; the `image` field shows its picture in wp-admin at thumbnail size.
-  - `single-service.php`, `init-service-price-lists.js` and the price list's styles (touch shared code): one list of every row in the repeater's order, without city tabs and without the «More» link of a linked page; a row keeps its price or the city's phone, its price-page link, «Записатись», its filter text and the address the search's links open (`PriceRowAddress`).
+  - `single-service.php`, `init-service-price-lists.js` and the price list's styles (touch shared code): one list of every row in the repeater's order, read by that rule, without city tabs and without the «More» link of a linked page; a row keeps its price or the city's phone, its price-page link, «Записатись», its filter text and the address the search's links open (`PriceRowAddress`).
   - The price-list filter's count for `search-stats` is the number of rows the filter left in the one list.
+  - The field group of `inc/acf/fields/post-type-service.php` is not touched in this step.
 - **Tests:**
   - a row with a price above zero shows it
   - a row whose price is empty, zero or not a number shows none
   - a row's address on the service page is the one a suggested or found row opens
-- **Verification (manual):** in wp-admin a service's price row has four fields — title, description, price, price page — and the cover above them is a thumbnail; saving the service keeps every row. On the site «Репродуктологія та допомога новонародженим» shows one list without a city tab, in both languages, with the same rows and prices as before the step, the city's phone where a row has no price, the price-page link and «Записатись» on each row, and no «Детальніше»; the list's filter narrows it and a suggestion of the header search opens the list at its row.
+- **Verification (manual):** «Репродуктологія та допомога новонародженим» shows one list without a city tab, in both languages, with the same rows and prices as before the step, the city's phone where a row has no price, the price-page link and «Записатись» on each row, and no «Детальніше»; the list's filter narrows it and a suggestion of the header search opens the list at its row; the search, the price page and wp-admin are as before the step.
 - **Depends on:** —
 
 ### [ ] Step 2 — The search and the price page
@@ -55,7 +56,7 @@ values.
 
 ### [ ] Step 3 — The connector reads and writes the plain row
 - **Tasks:**
-  - `content-mcp` (touches another feature's code): `Schema` and `describe-site` show a price row's four fields with no special case; `PostReader` and `find-price-rows` return the row's price by `price-list`'s rule, without `per_city`; `update-price-row` writes `price`; `create-post` stores a new service's rows `{title, description, price, price_page?}` as given; `create-translation` copies the source's rows with their prices.
+  - `content-mcp` (touches another feature's code): `PostReader` and `find-price-rows` return the row's price by `price-list`'s rule, without `per_city`; `update-price-row` writes `price`; `create-post` stores a new service's rows `{title, description, price, price_page?}` as given; `create-translation` copies the source's rows with their prices; `Schema` and `describe-site` show a price row as title, description, price and price page.
   - Remove `CityPrice` and its uses; the tools' descriptions and `Server::INSTRUCTIONS` no longer speak of a city's price or a linked page.
 - **Tests:**
   - a price changed in the Ukrainian copy is the row's price and follows into the Russian row of the same position
@@ -65,16 +66,27 @@ values.
 - **Verification (manual):** on `dev.dovira.vet`, after its rows were migrated, from Claude: «яка ціна на "Стерилізація лапароскопічно кішки"?» answers with the price of the page; «зміни її на …» shows a preview and, after the yes, the service page shows the new price in both languages; a service created with two price rows shows both on its page.
 - **Depends on:** Step 2
 
-### [ ] Step 4 — The translate commands and the clean-up
+### [ ] Step 4 — The translate commands, and the old fields leave the admin
 - **Tasks:**
   - `inc/cli/` (touches shared code): `wp dovira translate`, `translations-export` and `translations-import` copy a service's price rows as plain rows with the source's prices and the Russian copies of their price pages.
+  - Confirm from the audit's list of readers that nothing but `prices-migrate` still reads `city_prices`, `cities`, `is_price_general` or `linked_page`; a reader that is left is switched here.
+  - `inc/acf/fields/post-type-service.php` (touches shared code): remove `city_prices`, `linked_page`, `cities` and `is_price_general` with the condition on `price` and the query of the city terms; the `image` field shows its picture in wp-admin at thumbnail size.
+  - `prices-migrate` registers the removed sub-fields' definitions for its own run, so its list and its write read stored rows as before.
+- **Tests:**
+  - a translated service has the source's rows, in its order, with its prices
+  - the migration reads a stored row's old values after the fields left the field group
+  - a row saved in wp-admin after the removal keeps its title, description, price and price page
+- **Verification (manual):** in wp-admin a service's price row has four fields — title, description, price, price page — and the cover above them is a thumbnail; saving the service keeps every row; the service pages, the search, the suggestions and a price page show the same rows and prices as before the step; `ddev wp dovira prices-migrate --dry-run` still prints its list and says nothing is left to change; `ddev wp dovira translate --post-type=service --dry-run` runs as before.
+- **Depends on:** Step 3
+
+### [ ] Step 5 — The clean-up of the old stored values
+- **Tasks:**
   - `wp dovira prices-migrate --clean-up`: refused while a stored row is still unmigrated; otherwise it takes a dump and deletes, with `delete_post_meta()`, every stored value of `city_prices`, `cities`, `is_price_general` and `linked_page` of the services' rows, leaving `title`, `description`, `price` and `price_page`.
   - `docs/ops/price-list-production-checklist.md` gains the runs after the second deploy: the write once more, then the clean-up.
 - **Tests:**
-  - a translated service has the source's rows, in its order, with its prices
   - the clean-up is refused while a row is unmigrated
   - no dump, no clean-up
   - after the clean-up a row has its title, description, price and price page and nothing else
   - a second clean-up changes nothing
-- **Verification (manual):** `ddev wp dovira prices-migrate --clean-up` names its dump and the number of values deleted; the service pages, the search and wp-admin show the same rows and prices as before it, and a second run says nothing is left; `ddev wp dovira translate --post-type=service --dry-run` runs as before. The production installs are verified by the owner's runs after the next deploy from `main`.
-- **Depends on:** Step 3
+- **Verification (manual):** `ddev wp dovira prices-migrate --clean-up` names its dump and the number of values deleted; the service pages, the search and wp-admin show the same rows and prices as before it, and a second run says nothing is left. The production installs are verified by the owner's runs after the next deploy from `main`.
+- **Depends on:** Step 4

@@ -16,54 +16,8 @@
 }
 
 
-.service__prices-toggles {
-  display: flex;
-  padding-top: 24px;
-}
-
 .service__prices-holder {
   position: relative;
-}
-
-.service__prices-toggle {
-  -webkit-appearance: none;
-  flex-grow: 1;
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 12px;
-  box-sizing: border-box;
-  text-decoration: none;
-  border: none;
-  border-right: 1px solid var(--color-gray-light);
-  border-bottom: 2px solid var(--color-violet-light);
-  border-radius: 10px 10px 0 0;
-  font-family: "Inter", sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--color-violet-light);
-  background-color: var(--color-white);
-  line-height: 1;
-  cursor: pointer;
-  transition: all 0.4s ease-in-out;
-
-  @media (hover: hover) {
-    &:hover:not(.service__prices-toggle--active) {
-      background-color: rgba(255, 255, 255, 0.53);
-    }
-  }
-}
-
-.service__prices-toggle--active {
-  color: var(--color-white);
-  background-color: var(--color-violet-light);
-  cursor: default;
-  font-weight: 500;
 }
 
 .service__price-list {

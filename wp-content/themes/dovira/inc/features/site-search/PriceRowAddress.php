@@ -18,20 +18,13 @@ final class PriceRowAddress {
 	}
 
 	/**
-	 * The `id` of the row in one tab of the price list. A row stands in the tab
-	 * of every city it is ticked for, and only one of them carries its address.
+	 * The `id` of the row in the service's price list: every row of the one
+	 * list carries its address.
 	 *
-	 * @param int          $index   The row's place in the price list of its copy, from 0.
-	 * @param string       $tab     The tab printed, `city_{term_id}`.
-	 * @param list<string> $tabs    Every tab the row stands in, in their order.
-	 * @param int|null     $term_id This install's city.
-	 * @return string '' in a tab that does not carry the address.
+	 * @param int $index The row's place in the price list of its copy, from 0.
 	 */
-	public static function id( int $index, string $tab, array $tabs, ?int $term_id ): string {
-		$own     = 'city_' . $term_id;
-		$carrier = in_array( $own, $tabs, true ) ? $own : ( $tabs[0] ?? '' );
-
-		return $tab === $carrier ? self::fragment( $index ) : '';
+	public static function id( int $index ): string {
+		return self::fragment( $index );
 	}
 
 	/** The part after `#`. */
