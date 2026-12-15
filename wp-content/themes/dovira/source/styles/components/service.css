@@ -18,6 +18,7 @@
 
 .service__prices-holder {
   position: relative;
+  padding-top: 20px;
 }
 
 .service__price-list {
@@ -26,7 +27,7 @@
   margin: 0;
   padding: 0;
   background-color: var(--color-white);
-  border-radius:  0 0 12px 12px;
+  border-radius: 12px;
 }
 
 .service__price-list--active {
