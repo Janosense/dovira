@@ -45,7 +45,7 @@
 - Task 1 kept the old one-row tool working by passing its one change through the new plan, so the branch stayed green until task 2 removed it.
 - The local write in the guide (item 4) is the user's run, because it changes the local database outside a test database (Core rule 8).
 
-## Plan — Sprint 3, Step 2: Adding rows, and the connector's instructions   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 2: Adding rows, and the connector's instructions   (status: closed)
 ### Branch
 `price-list/sprint-3-connector-price-rows` ← `master`   (the **Branch** of `SPRINT-3.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
