@@ -17,6 +17,8 @@ if ( ! function_exists( 'wp_register_ability' ) || ! class_exists( 'WP\MCP\Core\
 
 // The template of a price page; site-search is loaded after this feature.
 require_once __DIR__ . '/../site-search/PricePageFields.php';
+// The price a row shows; price-list is loaded after this feature.
+require_once __DIR__ . '/../price-list/RowPrice.php';
 
 require_once __DIR__ . '/Catalogue.php';
 require_once __DIR__ . '/Session.php';

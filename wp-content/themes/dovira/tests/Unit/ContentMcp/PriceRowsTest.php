@@ -1,8 +1,7 @@
 <?php
 /**
  * Tests for dovira\ContentMcp\PriceRows — finding and changing a service's
- * price rows (test-critical zone «per-city price grouping of a Service»,
- * root CLAUDE.md).
+ * price rows, each with one price or none.
  */
 
 declare( strict_types=1 );
@@ -16,21 +15,20 @@ use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 
-foreach ( [ 'Catalogue', 'Scope', 'CityPrice', 'DescribeSite', 'Diff', 'ReadTools', 'PriceRows', 'FindPriceRows' ] as $dovira_class ) {
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
+
+foreach ( [ 'Catalogue', 'Scope', 'DescribeSite', 'Diff', 'ReadTools', 'PriceRows', 'FindPriceRows' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
 /**
- * The price in this city is read and written in the row's own column; the
- * price follows into the Russian copy by index; nothing else of the row moves.
+ * A row's one price is read and written in `price`; the price follows into
+ * the Russian copy by index; nothing else of the row moves.
  */
 final class PriceRowsTest extends TestCase {
 
 	private const UK = 18;
 	private const RU = 1641;
-
-	/** Kharkiv's `service-city` term on this install. */
-	private const KHARKIV = 4;
 
 	/** @var array<int, list<array<string, mixed>>> Raw rows (keyed by field key) per post. */
 	private array $raw = [];
@@ -49,21 +47,18 @@ final class PriceRowsTest extends TestCase {
 
 		$this->raw = [
 			self::UK => [
-				self::row( 'Екстрений прийом', '1', '450', [] ),
-				self::row( 'Аналіз крові', '0', '', [ 'field_c4' => '300', 'field_c7' => '320' ] ),
-				self::row( 'УЗД', '0', '', [ 'field_c4' => '', 'field_c7' => '700' ] ),
+				self::row( 'Екстрений прийом', '450' ),
+				self::row( 'Аналіз крові', '300' ),
+				self::row( 'УЗД', '' ),
 			],
 			self::RU => [
-				self::row( 'Экстренный приём', '1', '450', [] ),
-				self::row( 'Анализ крови', '0', '', [ 'field_c4' => '300', 'field_c7' => '320' ] ),
-				self::row( 'УЗИ', '0', '', [ 'field_c4' => '', 'field_c7' => '700' ] ),
+				self::row( 'Экстренный приём', '450' ),
+				self::row( 'Анализ крови', '300' ),
+				self::row( 'УЗИ', '' ),
 			],
 		];
 
 		Functions\when( 'get_site_url' )->justReturn( 'https://dev.dovira.vet' );
-		Functions\when( 'get_term_by' )->alias(
-			static fn( string $by, string $slug ) => 'kharkiv' === $slug ? (object) [ 'term_id' => self::KHARKIV ] : false
-		);
 		Functions\when( 'get_post' )->alias(
 			static fn( int $id ) => match ( $id ) {
 				self::UK, self::RU => (object) [ 'ID' => $id, 'post_type' => 'service', 'post_title' => 'Терапія' ],
@@ -95,7 +90,7 @@ final class PriceRowsTest extends TestCase {
 		);
 	}
 
-	public function test_rows_are_found_by_title_or_description_in_any_case_with_the_price_in_this_city(): void {
+	public function test_a_found_row_is_returned_with_its_price_or_none(): void {
 		$rows = $this->rows()->find( 'АНАЛІЗ' );
 
 		$this->assertSame(
@@ -106,7 +101,6 @@ final class PriceRowsTest extends TestCase {
 					'title'       => 'Аналіз крові',
 					'description' => 'Опис: Аналіз крові',
 					'price'       => 300,
-					'per_city'    => true,
 					'price_page'  => null,
 				],
 			],
@@ -116,12 +110,13 @@ final class PriceRowsTest extends TestCase {
 		$this->assertSame( [], $this->rows()->find( '   ' ) );
 	}
 
-	public function test_a_general_row_gives_its_price_and_an_empty_city_column_gives_null_never_a_number(): void {
-		$rows = $this->rows()->find( 'опис' );
+	public function test_a_row_without_a_price_is_found_with_none_never_a_number(): void {
+		// Still stored from the time of the city tabs: a Kyiv column, which is no price of the row.
+		$this->raw[ self::UK ][2]['field_cp'] = [ 'field_c7' => '700' ];
 
-		$by_title = array_column( $rows, 'price', 'title' );
-		$this->assertSame( 450, $by_title['Екстрений прийом'] );
-		$this->assertNull( $by_title['УЗД'], 'Kyiv has 700, Kharkiv has none' );
+		$by_title = array_column( $this->rows()->find( 'опис' ), 'price', 'title' );
+
+		$this->assertSame( [ 'Екстрений прийом' => 450, 'Аналіз крові' => 300, 'УЗД' => null ], $by_title );
 	}
 
 	public function test_only_ukrainian_services_are_searched(): void {
@@ -141,7 +136,7 @@ final class PriceRowsTest extends TestCase {
 		$this->assertNotContains( 'trash', $asked['post_status'] );
 	}
 
-	public function test_a_general_price_is_written_to_price_and_follows_into_the_russian_row_of_the_same_index(): void {
+	public function test_a_price_changed_in_the_ukrainian_copy_is_the_rows_price_and_follows_into_the_russian_row_of_the_same_position(): void {
 		$plan = $this->rows()->update( self::UK, 0, [ 'price' => 550 ] );
 
 		$this->assertSame(
@@ -162,24 +157,14 @@ final class PriceRowsTest extends TestCase {
 		$this->assertSame( self::RU, $this->updated[1][2] );
 	}
 
-	public function test_a_per_city_price_is_written_to_this_citys_column_only_and_nothing_else_of_the_repeater_moves(): void {
-		$plan = $this->rows()->update( self::UK, 1, [ 'price' => 350 ] );
+	public function test_a_row_without_a_price_gets_one_and_nothing_else_of_the_repeater_moves(): void {
+		$plan = $this->rows()->update( self::UK, 2, [ 'price' => 650 ] );
 		$this->rows()->apply( $plan['writes'] );
 
-		$expected                            = $this->raw[ self::UK ];
-		$expected[1]['field_cp']['field_c4'] = '350';
-		$this->assertSame( $expected, $this->updated[0][1], 'is_price_general, cities, the Kyiv column, the other rows: as read' );
-		$this->assertSame( [ 'city_4', 'city_7' ], $this->updated[0][1][1]['field_cities'] );
-		$this->assertSame( '0', $this->updated[0][1][1]['field_g'] );
-		$this->assertSame( 300, $plan['diff']->lines()[0]['from'] );
-	}
-
-	public function test_an_empty_city_column_is_shown_as_null_and_gets_the_price(): void {
-		$plan = $this->rows()->update( self::UK, 2, [ 'price' => 650 ] );
-
+		$expected                   = $this->raw[ self::UK ];
+		$expected[2]['field_p']     = '650';
 		$this->assertNull( $plan['diff']->lines()[0]['from'] );
-		$this->assertSame( '650', $plan['writes'][ self::UK ]['rows'][2]['field_cp']['field_c4'] );
-		$this->assertSame( '700', $plan['writes'][ self::UK ]['rows'][2]['field_cp']['field_c7'] );
+		$this->assertSame( $expected, $this->updated[0][1], 'the other values and rows: as read' );
 	}
 
 	public function test_a_russian_copy_with_another_row_count_gets_a_warning_and_only_ukrainian_is_written(): void {
@@ -274,16 +259,6 @@ final class PriceRowsTest extends TestCase {
 		$this->assertStringContainsString( '503 не опублікована', $this->rows()->update( self::UK, 0, [ 'price_page' => 503 ] )['diff']->warnings()[0] );
 	}
 
-	public function test_a_per_city_row_on_an_install_without_its_city_term_is_refused_but_a_general_row_is_not(): void {
-		Functions\when( 'get_term_by' )->justReturn( false );
-
-		$per_city = $this->rows()->update( self::UK, 1, [ 'price' => 350 ] );
-		$general  = $this->rows()->update( self::UK, 0, [ 'price' => 550 ] );
-
-		$this->assertSame( 'dovira_city_term_missing', $per_city->get_error_code() );
-		$this->assertIsArray( $general );
-	}
-
 	/**
 	 * @return array<string, array{int, int, array<string, mixed>, string}>
 	 */
@@ -336,19 +311,16 @@ final class PriceRowsTest extends TestCase {
 	}
 
 	/**
-	 * @param array<string, string> $columns
+	 * A stored row, raw.
+	 *
 	 * @return array<string, mixed>
 	 */
-	private static function row( string $title, string $general, string $price, array $columns ): array {
+	private static function row( string $title, string $price ): array {
 		return [
-			'field_t'      => $title,
-			'field_d'      => "Опис: {$title}",
-			'field_cp'     => $columns,
-			'field_p'      => $price,
-			'field_l'      => '',
-			'field_cities' => [ 'city_4', 'city_7' ],
-			'field_g'      => $general,
-			'field_pp'     => '',
+			'field_t'  => $title,
+			'field_d'  => "Опис: {$title}",
+			'field_p'  => $price,
+			'field_pp' => '',
 		];
 	}
 
@@ -360,17 +332,14 @@ final class PriceRowsTest extends TestCase {
 	 */
 	public static function formatted( array $raw ): array {
 		return [
-			'title'            => $raw['field_t'],
-			'description'      => $raw['field_d'],
-			'city_prices'      => [
+			'title'       => $raw['field_t'],
+			'description' => $raw['field_d'],
+			'city_prices' => [
 				'price_city_4' => $raw['field_cp']['field_c4'] ?? '',
 				'price_city_7' => $raw['field_cp']['field_c7'] ?? '',
 			],
-			'price'            => $raw['field_p'],
-			'linked_page'      => '',
-			'cities'           => $raw['field_cities'],
-			'is_price_general' => '1' === $raw['field_g'],
-			'price_page'       => (int) $raw['field_pp'] ?: false,
+			'price'       => $raw['field_p'],
+			'price_page'  => (int) $raw['field_pp'] ?: false,
 		];
 	}
 

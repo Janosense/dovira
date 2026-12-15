@@ -43,7 +43,6 @@ final class FindPriceRows {
 					'title'       => [ 'type' => 'string' ],
 					'description' => [ 'type' => 'string' ],
 					'price'       => [ 'type' => [ 'number', 'null' ] ],
-					'per_city'    => [ 'type' => 'boolean' ],
 					'price_page'  => [ 'type' => [ 'object', 'null' ] ],
 				]
 			),

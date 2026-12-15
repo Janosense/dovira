@@ -2,6 +2,7 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\PriceList\RowPrice;
 use dovira\SiteSearch\PricePageFields;
 
 /**
@@ -9,11 +10,9 @@ use dovira\SiteSearch\PricePageFields;
  * row at a time (DECISIONS 2026-11-05 — … prices have their own tools, and a
  * price change mirrors into the Russian copy by row index).
  *
- * A row's price is the price in this install's city (`CityPrice`): the general
- * `price`, or the row's `city_prices.price_city_{term}` column of the install's
- * own `service-city` term. A change writes into that same column through
- * `update_field()` on the whole repeater, so `is_price_general`, `cities` and
- * every other value go back as they were read.
+ * A row's price is its one `price` (`price-list`'s `RowPrice`). A change
+ * writes `price` through `update_field()` on the whole repeater, so every
+ * other value goes back as it was read.
  */
 final class PriceRows {
 
@@ -26,8 +25,6 @@ final class PriceRows {
 	/** @var callable(): list<object> */
 	private $services;
 
-	private ?int $term = null;
-	private bool $term_known = false;
 
 	/**
 	 * @param bool|null     $polylang Whether Polylang's API is there; null asks.
@@ -54,7 +51,7 @@ final class PriceRows {
 	/**
 	 * Every price row whose title or description contains the text, any case.
 	 *
-	 * @return list<array{service: array{id: int, title: string}, row_index: int, title: string, description: string, price: int|float|null, per_city: bool, price_page: array{id: int, title: string}|null}>
+	 * @return list<array{service: array{id: int, title: string}, row_index: int, title: string, description: string, price: int|float|null, price_page: array{id: int, title: string}|null}>
 	 */
 	public function find( string $text ): array {
 		$text  = trim( $text );
@@ -87,8 +84,7 @@ final class PriceRows {
 					'row_index'   => $index,
 					'title'       => $title,
 					'description' => $description,
-					'price'       => CityPrice::resolve( $row, $this->term() ),
-					'per_city'    => empty( $row['is_price_general'] ),
+					'price'       => RowPrice::of( $row ),
 					'price_page'  => self::page_shown( $row[ PricePageFields::ROW_FIELD ] ?? 0 ),
 				];
 			}
@@ -102,7 +98,7 @@ final class PriceRows {
 	 * to write. Nothing is written here.
 	 *
 	 * - `title` / `description`: the targeted copy only (text is per language).
-	 * - `price`: the row's own column in this city; from the Ukrainian copy it
+	 * - `price`: the row's one price; from the Ukrainian copy it
 	 *   follows into the Russian copy's row of the same index when both have
 	 *   as many rows — otherwise a warning and the Ukrainian copy only. A price
 	 *   change on a Russian copy is refused.
@@ -341,7 +337,7 @@ final class PriceRows {
 	/**
 	 * The row with its price page set, 0 for none.
 	 *
-	 * @param array{key: string, keys: array<string, string>, columns: array<string, string>, rows: list<array<string, mixed>>} $copy
+	 * @param array{key: string, keys: array<string, string>, rows: list<array<string, mixed>>} $copy
 	 * @param array<string, mixed>                                                                                                  $row
 	 * @return array{row: array<string, mixed>, from: array{id: int, title: string}|null, to: array{id: int, title: string}|null}|\WP_Error
 	 */
@@ -364,58 +360,35 @@ final class PriceRows {
 	}
 
 	/**
-	 * The row with its price in this city set: `price` when the row is
-	 * general, otherwise the install's own city column.
+	 * The row with its one price set.
 	 *
-	 * @param array{key: string, keys: array<string, string>, columns: array<string, string>, rows: list<array<string, mixed>>} $copy
-	 * @param array<string, mixed>                                                                                                  $row
-	 * @param int|float|string                                                                                                      $price
+	 * @param array{key: string, keys: array<string, string>, rows: list<array<string, mixed>>} $copy
+	 * @param array<string, mixed>                                                               $row
+	 * @param int|float|string                                                                   $price
 	 * @return array{row: array<string, mixed>, from: int|float|null, to: int|float}|\WP_Error
 	 */
 	private function set_price( array $copy, array $row, $price ) {
-		$keys    = $copy['keys'];
-		$general = ! empty( $row[ $keys['is_price_general'] ?? '' ] );
-		$term    = $this->term();
-		$to      = 0 + $price;
-		$value   = (string) $to;
-
-		$by_name = [
-			'is_price_general' => $general,
-			'price'            => $row[ $keys['price'] ?? '' ] ?? null,
-			'city_prices'      => [],
-		];
-
-		if ( $general ) {
-			if ( ! isset( $keys['price'] ) ) {
-				return new \WP_Error( 'dovira_price_field_missing', 'У рядка немає поля price.' );
-			}
-			$row[ $keys['price'] ] = $value;
-		} else {
-			$column = null !== $term ? ( $copy['columns'][ 'price_city_' . $term ] ?? null ) : null;
-			if ( null === $column || ! isset( $keys['city_prices'] ) ) {
-				return new \WP_Error( 'dovira_city_term_missing', 'Рядок має ціни за містами, а місто цього сайту не знайдено серед міст послуг — ціну не змінено.' );
-			}
-			$group = $row[ $keys['city_prices'] ] ?? [];
-			$group = is_array( $group ) ? $group : [];
-
-			$by_name['city_prices'][ 'price_city_' . $term ] = $group[ $column ] ?? null;
-
-			$group[ $column ]             = $value;
-			$row[ $keys['city_prices'] ] = $group;
+		$key = $copy['keys']['price'] ?? null;
+		if ( null === $key ) {
+			return new \WP_Error( 'dovira_price_field_missing', 'У рядка немає поля price.' );
 		}
+
+		$from        = RowPrice::of( [ 'price' => $row[ $key ] ?? null ] );
+		$to          = 0 + $price;
+		$row[ $key ] = (string) $to;
 
 		return [
 			'row'  => $row,
-			'from' => CityPrice::resolve( $by_name, $term ),
+			'from' => $from,
 			'to'   => $to,
 		];
 	}
 
 	/**
 	 * The repeater of one service, raw: its field key, the sub-field keys by
-	 * name, the city columns by name and the rows keyed by field key.
+	 * name and the rows keyed by field key.
 	 *
-	 * @return array{key: string, keys: array<string, string>, columns: array<string, string>, rows: list<array<string, mixed>>}|\WP_Error
+	 * @return array{key: string, keys: array<string, string>, rows: list<array<string, mixed>>}|\WP_Error
 	 */
 	private function repeater( int $post_id ) {
 		$field = get_field_object( 'prices', $post_id, false, false );
@@ -423,24 +396,17 @@ final class PriceRows {
 			return new \WP_Error( 'dovira_prices_missing', sprintf( 'У послуги %d немає поля prices.', $post_id ) );
 		}
 
-		$keys    = [];
-		$columns = [];
+		$keys = [];
 		foreach ( (array) ( $field['sub_fields'] ?? [] ) as $sub ) {
 			$keys[ (string) $sub['name'] ] = (string) $sub['key'];
-			if ( 'city_prices' === $sub['name'] ) {
-				foreach ( (array) ( $sub['sub_fields'] ?? [] ) as $column ) {
-					$columns[ (string) $column['name'] ] = (string) $column['key'];
-				}
-			}
 		}
 
 		$rows = get_field( (string) $field['key'], $post_id, false );
 
 		return [
-			'key'     => (string) $field['key'],
-			'keys'    => $keys,
-			'columns' => $columns,
-			'rows'    => is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : [],
+			'key'  => (string) $field['key'],
+			'keys' => $keys,
+			'rows' => is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : [],
 		];
 	}
 
@@ -451,14 +417,5 @@ final class PriceRows {
 		$lang = pll_get_post_language( $post_id );
 
 		return is_string( $lang ) && '' !== $lang ? $lang : null;
-	}
-
-	private function term(): ?int {
-		if ( ! $this->term_known ) {
-			$this->term       = CityPrice::term_id( DescribeSite::city( (string) get_site_url() ) );
-			$this->term_known = true;
-		}
-
-		return $this->term;
 	}
 }

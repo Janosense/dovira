@@ -18,8 +18,9 @@ use dovira\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
-foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'CityPrice', 'PostReader', 'PostWriter', 'PriceRows', 'WriteAbility', 'UpdatePost', 'Translator', 'CreateTranslation' ] as $dovira_class ) {
+foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'PostReader', 'PostWriter', 'PriceRows', 'WriteAbility', 'UpdatePost', 'Translator', 'CreateTranslation' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
@@ -69,8 +70,8 @@ final class TranslatorTest extends TestCase {
 
 	/** The source service's stored price rows: keyed by sub-field key, as ACF loads them raw. */
 	private const RAW_ROWS = [
-		[ 'field_p_title' => 'Огляд', 'field_p_desc' => 'первинний', 'field_p_price' => '450', 'field_p_general' => '1', 'field_p_cities' => [ 'city_4' ], 'field_p_city' => [] ],
-		[ 'field_p_title' => 'Аналіз', 'field_p_desc' => '', 'field_p_price' => '', 'field_p_general' => '0', 'field_p_cities' => [ 'city_4', 'city_5' ], 'field_p_city' => [ 'price_city_4' => '320', 'price_city_5' => '300' ] ],
+		[ 'field_p_title' => 'Огляд', 'field_p_desc' => 'первинний', 'field_p_price' => '450', 'field_p_page' => '' ],
+		[ 'field_p_title' => 'Аналіз', 'field_p_desc' => '', 'field_p_price' => '', 'field_p_page' => '' ],
 	];
 
 	protected function setUp(): void {
@@ -159,8 +160,8 @@ final class TranslatorTest extends TestCase {
 				}
 				$fields = array_column( self::service_fields(), null, 'name' );
 				$rows   = [
-					[ 'title' => 'Огляд', 'description' => 'первинний', 'price' => '450', 'is_price_general' => true, 'cities' => [ 'city_4' ], 'city_prices' => [] ],
-					[ 'title' => 'Аналіз', 'description' => '', 'price' => '', 'is_price_general' => false, 'cities' => [ 'city_4', 'city_5' ], 'city_prices' => [ 'price_city_4' => '320', 'price_city_5' => '300' ] ],
+					[ 'title' => 'Огляд', 'description' => 'первинний', 'price' => '450', 'price_page' => null ],
+					[ 'title' => 'Аналіз', 'description' => '', 'price' => '', 'price_page' => null ],
 				];
 				return [
 					'image'       => $fields['image'] + [ 'value' => 768 ],
@@ -262,16 +263,16 @@ final class TranslatorTest extends TestCase {
 		$this->assertSame( [ 'link', [ 'uk' => 300, 'ru' => 777 ] ], $this->writes[2] );
 		$this->assertContains( [ 'acf:field_service_description', 'Описание' ], $this->writes );
 		$this->assertContains( [ 'acf:field_service_image', 768 ], $this->writes, 'raw, never re-converted' );
-		$this->assertContains( [ 'acf:field_service_prices', self::RAW_ROWS ], $this->writes, 'prices, per-city columns and cities as stored' );
+		$this->assertContains( [ 'acf:field_service_prices', self::RAW_ROWS ], $this->writes, 'a Russian copy gets the source\'s rows with the source\'s prices' );
 		$this->assertNotContains( 'acf:field_service_note', array_column( $this->writes, 0 ), 'an empty field is not written' );
 		$this->assertSame( [ 'terms:service-city', [ 4 ] ], $this->writes[ count( $this->writes ) - 1 ] );
 	}
 
-	public function test_the_preview_shows_prices_in_this_city_and_names_what_stays_ukrainian(): void {
+	public function test_the_preview_shows_the_sources_prices_and_names_what_stays_ukrainian(): void {
 		$plan   = $this->translator()->plan( [ 'id' => 300, 'title' => 'Осмотр', 'status' => 'draft', 'acf' => [ 'description' => 'Описание' ] ] );
 		$prices = array_values( array_filter( $plan['diff']->lines(), static fn( $l ) => 'acf.prices' === $l['field'] ) )[0]['to'];
 
-		$this->assertSame( [ 450, 320 ], array_column( $prices, 'price' ) );
+		$this->assertSame( [ 450, null ], array_column( $prices, 'price' ) );
 		$this->assertCount( 1, $plan['diff']->warnings() );
 		$this->assertStringContainsString( 'acf.prices', $plan['diff']->warnings()[0] );
 		$this->assertStringContainsString( 'blocks', $plan['diff']->warnings()[0] );
@@ -307,7 +308,7 @@ final class TranslatorTest extends TestCase {
 		$this->assertSame( 'первичный', $rows[0]['field_p_desc'] );
 		$this->assertSame( 'Анализ', $rows[1]['field_p_title'] );
 		$this->assertSame( '', $rows[1]['field_p_desc'], 'a text not named stays' );
-		foreach ( [ 'field_p_price', 'field_p_general', 'field_p_cities', 'field_p_city' ] as $key ) {
+		foreach ( [ 'field_p_price', 'field_p_page' ] as $key ) {
 			$this->assertSame( array_column( self::RAW_ROWS, $key ), array_column( $rows, $key ) );
 		}
 		$this->assertStringNotContainsString( 'acf.prices', $plan['diff']->warnings()[0] );

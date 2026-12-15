@@ -71,12 +71,11 @@ final class SchemaTest extends TestCase {
 		$this->assertTrue( $fields[0]['required'] );
 	}
 
-	public function test_the_service_price_columns_per_city_are_hidden_and_price_means_this_city(): void {
+	public function test_a_price_row_is_described_as_title_description_price_and_price_page(): void {
 		$prices = ( new Schema( true, false ) )->post_types()[0]['fields'][1];
 
-		$this->assertSame( [ 'title', 'price', 'cities', 'is_price_general' ], array_column( $prices['sub_fields'], 'name' ) );
-		$this->assertSame( Schema::CITY_PRICE_DESCRIPTION, $prices['sub_fields'][1]['description'] );
-		$this->assertSame( [ 'city_4' => 'Харків' ], $prices['sub_fields'][2]['choices'] );
+		$this->assertSame( [ 'title', 'description', 'price', 'price_page' ], array_column( $prices['sub_fields'], 'name' ), 'the old fields the group still has are hidden' );
+		$this->assertSame( Schema::PRICE_DESCRIPTION, $prices['sub_fields'][2]['description'] );
 	}
 
 	public function test_the_options_page_group_is_never_described(): void {
@@ -201,6 +200,7 @@ final class SchemaTest extends TestCase {
 					'type'       => 'repeater',
 					'sub_fields' => [
 						[ 'name' => 'title', 'label' => 'Title', 'type' => 'textarea' ],
+						[ 'name' => 'description', 'label' => 'Description', 'type' => 'textarea' ],
 						[
 							'name'       => 'city_prices',
 							'label'      => 'Prices by city:',
@@ -208,6 +208,8 @@ final class SchemaTest extends TestCase {
 							'sub_fields' => [ [ 'name' => 'price_city_4', 'label' => 'Price in Харків', 'type' => 'number' ] ],
 						],
 						[ 'name' => 'price', 'label' => 'Price', 'type' => 'number' ],
+						[ 'name' => 'linked_page', 'label' => 'Linked page', 'type' => 'link' ],
+						[ 'name' => 'price_page', 'label' => 'Price page', 'type' => 'post_object' ],
 						[ 'name' => 'cities', 'label' => 'Cities', 'type' => 'checkbox', 'choices' => [ 'city_4' => 'Харків' ] ],
 						[ 'name' => 'is_price_general', 'label' => 'Is price general?', 'type' => 'true_false' ],
 					],

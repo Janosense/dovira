@@ -14,7 +14,8 @@ use dovira\Tests\TestCase;
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Scope.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/DescribeSite.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/FieldValues.php';
-require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/CityPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/PostReader.php';
 
 /**
@@ -69,7 +70,7 @@ final class PostReaderTest extends TestCase {
 		$this->assertSame( [], $read['blocks'] );
 	}
 
-	public function test_a_service_price_is_the_price_in_this_city_and_the_columns_are_gone(): void {
+	public function test_a_service_shows_each_rows_one_price_or_none_and_no_old_field(): void {
 		Functions\when( 'get_field_objects' )->justReturn(
 			[
 				'prices' => [
@@ -77,8 +78,8 @@ final class PostReaderTest extends TestCase {
 					'type'       => 'repeater',
 					'sub_fields' => [],
 					'value'      => [
-						[ 'title' => 'Прийом', 'price' => '', 'city_prices' => [ 'price_city_4' => '550' ], 'cities' => [ 'city_4' ], 'is_price_general' => false ],
-						[ 'title' => 'Аналіз', 'price' => '', 'city_prices' => [ 'price_city_4' => '' ], 'cities' => [ 'city_4' ], 'is_price_general' => false ],
+						[ 'title' => 'Прийом', 'description' => 'первинний', 'price' => '550', 'price_page' => 1791, 'city_prices' => [ 'price_city_4' => '999' ], 'cities' => [ 'city_4' ], 'is_price_general' => true, 'linked_page' => '' ],
+						[ 'title' => 'Аналіз', 'description' => '', 'price' => '', 'price_page' => null, 'city_prices' => [ 'price_city_4' => '300' ], 'cities' => [ 'city_4' ], 'is_price_general' => false, 'linked_page' => '' ],
 					],
 				],
 			]
@@ -86,10 +87,9 @@ final class PostReaderTest extends TestCase {
 
 		$prices = ( new PostReader( true, false ) )->read( self::post( 18, 'service' ) )['acf']->prices;
 
-		$this->assertSame( 550, $prices[0]['price'] );
-		$this->assertNull( $prices[1]['price'] );
-		$this->assertArrayNotHasKey( 'city_prices', $prices[0] );
-		$this->assertSame( [ 'city_4' ], $prices[0]['cities'] );
+		$this->assertSame( [ 'title' => 'Прийом', 'description' => 'первинний', 'price' => 550, 'price_page' => 1791 ], $prices[0] );
+		$this->assertNull( $prices[1]['price'], 'a stored city column is no price of the row' );
+		$this->assertSame( [ 'title', 'description', 'price', 'price_page' ], array_keys( $prices[1] ) );
 	}
 
 	public function test_another_type_keeps_a_prices_field_as_acf_returns_it(): void {
