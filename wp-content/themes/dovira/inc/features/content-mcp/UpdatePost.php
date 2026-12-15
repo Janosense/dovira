@@ -35,7 +35,7 @@ final class UpdatePost extends WriteAbility {
 
 		return [
 			'label'               => 'Зміна запису',
-			'description'         => 'Змінює наявний запис (послуга, лікар, вакансія, сторінка, блог): лише передані поля — title, status (publish|draft|pending|private), slug, parent, template, menu_order, terms {taxonomy: [id або назва наявного терміна]} — повний новий набір, acf {поле: значення у форматі get-post; repeater замінюється цілком}, blocks — увесь вміст у форматі get-post (у блоці acf/* досить назвати змінені поля, решта лишається). Ціни послуг — лише update-price-row. Російську копію змінює лише translation {id, …} з її id, коли людина на це погодилась. Спершу без confirmation: diff і токен; після згоди — те саме з confirmation.',
+			'description'         => 'Змінює наявний запис (послуга, лікар, вакансія, сторінка, блог): лише передані поля — title, status (publish|draft|pending|private), slug, parent, template, menu_order, terms {taxonomy: [id або назва наявного терміна]} — повний новий набір, acf {поле: значення у форматі get-post; repeater замінюється цілком}, blocks — увесь вміст у форматі get-post (у блоці acf/* досить назвати змінені поля, решта лишається). Ціни послуг — лише change-price-rows. Російську копію змінює лише translation {id, …} з її id, коли людина на це погодилась. Спершу без confirmation: diff і токен; після згоди — те саме з confirmation.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',

@@ -26,7 +26,7 @@ foreach ( [ 'FieldValues', 'PostReader', 'ReadTools' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/DescribeSite.php';
-foreach ( [ 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm' ] as $dovira_class ) {
+foreach ( [ 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'PriceRowActions', 'FieldInput', 'PostWriter', 'WriteAbility', 'ChangePriceRows', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Abilities.php';
@@ -87,7 +87,7 @@ final class ServerTest extends TestCase {
 
 	public function test_the_catalogue_reads_finds_prices_and_changes_a_price_row(): void {
 		$this->assertSame(
-			[ 'dovira/describe-site', 'dovira/list-posts', 'dovira/get-post', 'dovira/find-price-rows', 'dovira/list-terms', 'dovira/list-media', 'dovira/update-price-row', 'dovira/update-post', 'dovira/create-term', 'dovira/update-term', 'dovira/upload-media', 'dovira/create-post', 'dovira/create-translation', 'dovira/trash-post' ],
+			[ 'dovira/describe-site', 'dovira/list-posts', 'dovira/get-post', 'dovira/find-price-rows', 'dovira/list-terms', 'dovira/list-media', 'dovira/change-price-rows', 'dovira/update-post', 'dovira/create-term', 'dovira/update-term', 'dovira/upload-media', 'dovira/create-post', 'dovira/create-translation', 'dovira/trash-post' ],
 			Catalogue::TOOLS
 		);
 		$this->assertSame( Catalogue::TOOLS, array_keys( Abilities::definitions() ) );
@@ -96,7 +96,7 @@ final class ServerTest extends TestCase {
 	public function test_the_instructions_name_the_price_tools_and_the_preview_rule(): void {
 		$this->assertStringContainsString( 'dovira-describe-site first', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-find-price-rows', Server::INSTRUCTIONS );
-		$this->assertStringContainsString( 'dovira-update-price-row', Server::INSTRUCTIONS );
+		$this->assertStringContainsString( 'dovira-change-price-rows', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'without "confirmation"', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'Russian copy', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-update-post', Server::INSTRUCTIONS );

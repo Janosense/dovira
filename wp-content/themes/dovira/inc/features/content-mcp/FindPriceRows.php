@@ -16,7 +16,7 @@ final class FindPriceRows {
 	public static function args(): array {
 		return [
 			'label'               => 'Пошук рядків цін',
-			'description'         => 'Рядки прайсу послуг (українські копії), у назві чи описі яких є текст, без різниці регістру. price — ціна рядка (null — ціни немає, сайт показує телефон); price_page — сторінка ціни, яку називає рядок, або null. Щоб змінити рядок — update-price-row з service.id і row_index.',
+			'description'         => 'Рядки прайсу послуг (українські копії), у назві чи описі яких є текст, без різниці регістру. price — ціна рядка (null — ціни немає, сайт показує телефон); price_page — сторінка ціни, яку називає рядок, або null. Щоб змінити рядок — change-price-rows з service.id і row_index.',
 			'category'            => Catalogue::CATEGORY,
 			'input_schema'        => [
 				'type'                 => 'object',

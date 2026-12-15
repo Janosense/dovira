@@ -390,7 +390,7 @@ final class Translator {
 			if ( array_key_exists( 'price', $row ) && null !== $row['price'] && '' !== $row['price'] ) {
 				$price = $display[ $i ]['price'] ?? null;
 				if ( null === $price || ! is_numeric( $row['price'] ) || (float) $row['price'] !== (float) $price ) {
-					return new \WP_Error( 'dovira_price_in_source', sprintf( 'Рядок %d: ціна копії — та сама, що в українській (%s); змінюють її в українській копії через update-price-row.', $i, null === $price ? 'без ціни' : (string) $price ) );
+					return new \WP_Error( 'dovira_price_in_source', sprintf( 'Рядок %d: ціна копії — та сама, що в українській (%s); змінюють її в українській копії через change-price-rows.', $i, null === $price ? 'без ціни' : (string) $price ) );
 				}
 			}
 			foreach ( [ 'title', 'description' ] as $text ) {

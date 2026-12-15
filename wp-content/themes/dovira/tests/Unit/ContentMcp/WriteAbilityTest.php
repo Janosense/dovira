@@ -1,7 +1,7 @@
 <?php
 /**
  * Tests for dovira\ContentMcp\WriteAbility — the write protocol — and
- * dovira/update-price-row, the first ability behind it.
+ * dovira/change-price-rows, the price rows' ability behind it.
  */
 
 declare( strict_types=1 );
@@ -9,16 +9,16 @@ declare( strict_types=1 );
 namespace dovira\Tests\Unit\ContentMcp;
 
 use Brain\Monkey\Functions;
+use dovira\ContentMcp\ChangePriceRows;
 use dovira\ContentMcp\Diff;
 use dovira\ContentMcp\Session;
-use dovira\ContentMcp\UpdatePriceRow;
 use dovira\ContentMcp\WriteAbility;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
 
-foreach ( [ 'Catalogue', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'PriceRows', 'WriteAbility', 'UpdatePriceRow' ] as $dovira_class ) {
+foreach ( [ 'Catalogue', 'Server', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'PriceRows', 'PriceRowActions', 'WriteAbility', 'ChangePriceRows' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 
@@ -166,75 +166,79 @@ final class WriteAbilityTest extends TestCase {
 		$this->assertContains( 'dump:', $this->events );
 	}
 
-	public function test_update_price_row_needs_edit_post_and_lets_a_missing_id_through(): void {
-		Functions\when( 'get_post' )->alias( static fn( int $id ) => 18 === $id ? (object) [ 'ID' => 18, 'post_type' => 'service' ] : null );
-		Functions\when( 'current_user_can' )->justReturn( false );
-
-		$this->assertFalse( UpdatePriceRow::can( [ 'service_id' => 18 ] ) );
-		$this->assertTrue( UpdatePriceRow::can( [ 'service_id' => 99 ] ) );
-
+	public function test_change_price_rows_needs_edit_post_on_every_service_named_and_lets_a_missing_id_through(): void {
+		Functions\when( 'get_post' )->alias( static fn( int $id ) => in_array( $id, [ 18, 20 ], true ) ? (object) [ 'ID' => $id, 'post_type' => 'service' ] : null );
 		Functions\when( 'current_user_can' )->alias( static fn( string $cap, int $id ) => 'edit_post' === $cap && 18 === $id );
-		$this->assertTrue( UpdatePriceRow::can( [ 'service_id' => 18 ] ) );
+
+		$this->assertTrue( ChangePriceRows::can( [ 'actions' => [ [ 'service_id' => 18 ], [ 'service_id' => 99 ] ] ] ) );
+		$this->assertFalse( ChangePriceRows::can( [ 'actions' => [ [ 'service_id' => 18 ], [ 'service_id' => 20 ] ] ] ) );
 	}
 
-	public function test_update_price_row_refuses_a_missing_post_and_a_non_service_before_any_token(): void {
+	public function test_change_price_rows_refuses_a_missing_post_and_a_non_service_before_any_token(): void {
 		Functions\when( 'get_post' )->alias( static fn( int $id ) => 3 === $id ? (object) [ 'ID' => 3, 'post_type' => 'page' ] : null );
 
-		$missing = ( new UpdatePriceRow( null, $this->dump_spy() ) )->run( [ 'service_id' => 99, 'row_index' => 0, 'price' => 550 ] );
-		$page    = ( new UpdatePriceRow( null, $this->dump_spy() ) )->run( [ 'service_id' => 3, 'row_index' => 0, 'price' => 550 ] );
+		$missing = ( new ChangePriceRows( null, $this->dump_spy() ) )->run( [ 'actions' => [ [ 'service_id' => 99, 'row_index' => 0, 'action' => 'delete' ] ] ] );
+		$page    = ( new ChangePriceRows( null, $this->dump_spy() ) )->run( [ 'actions' => [ [ 'service_id' => 3, 'row_index' => 0, 'action' => 'delete' ] ] ] );
 
 		$this->assertSame( 'dovira_post_not_found', $missing->get_error_code() );
 		$this->assertSame( 'dovira_not_a_service', $page->get_error_code() );
 		$this->assertSame( [], $this->transients );
 	}
 
-	public function test_update_price_row_previews_then_writes_the_row_through_acf(): void {
-		$raw     = [ [ 'field_t' => 'Екстрений прийом', 'field_p' => '450', 'field_g' => '1', 'field_cities' => [ 'city_4' ] ] ];
+	public function test_actions_on_several_services_are_written_after_one_preview_and_one_confirmation(): void {
+		$raw     = [
+			18 => [ [ 'field_t' => 'Стерилізація кішки', 'field_p' => '3500' ], [ 'field_t' => 'Гастроскопія', 'field_p' => '2000' ] ],
+			20 => [ [ 'field_t' => 'Огляд', 'field_p' => '400' ], [ 'field_t' => 'Стерилізація кішки', 'field_p' => '3800' ], [ 'field_t' => 'Кесарів розтин', 'field_p' => '5000' ] ],
+		];
 		$updated = [];
-		Functions\when( 'get_post' )->justReturn( (object) [ 'ID' => 18, 'post_type' => 'service' ] );
-		Functions\when( 'get_site_url' )->justReturn( 'https://dev.dovira.vet' );
-		Functions\when( 'get_term_by' )->justReturn( (object) [ 'term_id' => 4 ] );
+		Functions\when( 'get_post' )->alias( static fn( int $id ) => (object) [ 'ID' => $id, 'post_type' => 'service' ] );
 		Functions\when( 'get_field_object' )->justReturn(
 			[
 				'key'        => 'field_prices',
 				'sub_fields' => [
 					[ 'key' => 'field_t', 'name' => 'title' ],
 					[ 'key' => 'field_p', 'name' => 'price' ],
-					[ 'key' => 'field_g', 'name' => 'is_price_general' ],
-					[ 'key' => 'field_cities', 'name' => 'cities' ],
 				],
 			]
 		);
-		Functions\when( 'get_field' )->justReturn( $raw );
+		Functions\when( 'get_field' )->alias( static fn( string $key, int $id ) => $raw[ $id ] );
 		Functions\when( 'update_field' )->alias(
 			static function ( string $key, $rows, int $id ) use ( &$updated ): bool {
 				$updated[] = [ $key, $rows, $id ];
 				return true;
 			}
 		);
-		$ability = fn() => new UpdatePriceRow( new \dovira\ContentMcp\PriceRows( false, static fn() => [] ), $this->dump_spy() );
-		$input   = [ 'service_id' => 18, 'row_index' => 0, 'price' => 550 ];
+		$ability = fn() => new ChangePriceRows( new \dovira\ContentMcp\PriceRows( false, static fn() => [] ), $this->dump_spy() );
+		$input   = [
+			'actions' => [
+				[ 'service_id' => 18, 'row_index' => 0, 'action' => 'change', 'price' => 4000 ],
+				[ 'service_id' => 20, 'row_index' => 1, 'action' => 'delete' ],
+				[ 'service_id' => 20, 'row_index' => 2, 'action' => 'delete' ],
+			],
+		];
 
 		$preview = $ability()->run( $input );
 		$this->assertSame( [], $updated );
+		$this->assertCount( 3, $preview['diff'] );
 
 		$result = $ability()->run( $input + [ 'confirmation' => $preview['confirmation'] ] );
 
-		$this->assertSame( [ 18 ], $result['written'] );
+		$this->assertSame( [ 18, 20 ], $result['written'] );
 		$this->assertSame( 'dovira-dev.dovira.vet-2026-11-05-101500.sql.gz', $result['dump'] );
-		$raw[0]['field_p'] = '550';
-		$this->assertSame( [ [ 'field_prices', $raw, 18 ] ], $updated );
+		$raw[18][0]['field_p'] = '4000';
+		$this->assertSame( [ [ 'field_prices', $raw[18], 18 ], [ 'field_prices', [ $raw[20][0] ], 20 ] ], $updated );
 		$this->assertSame( [ 'dump:session-a' ], array_values( array_filter( $this->events, static fn( $e ) => str_starts_with( $e, 'dump' ) ) ) );
 	}
 
-	public function test_update_price_row_is_a_write_with_the_confirmation_input(): void {
-		$args = UpdatePriceRow::args();
+	public function test_change_price_rows_is_a_write_with_the_confirmation_input(): void {
+		$args = ChangePriceRows::args();
 
 		$this->assertFalse( $args['meta']['annotations']['readonly'] );
 		$this->assertTrue( $args['meta']['annotations']['destructive'] );
 		$this->assertFalse( $args['meta']['mcp']['public'] );
 		$this->assertArrayHasKey( 'confirmation', $args['input_schema']['properties'] );
-		$this->assertSame( [ 'service_id', 'row_index' ], $args['input_schema']['required'] );
+		$this->assertSame( [ 'actions' ], $args['input_schema']['required'] );
+		$this->assertSame( [ 'service_id', 'row_index', 'action' ], $args['input_schema']['properties']['actions']['items']['required'] );
 	}
 
 	/**

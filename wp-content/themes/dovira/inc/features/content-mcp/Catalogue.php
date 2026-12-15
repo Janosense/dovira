@@ -24,7 +24,7 @@ final class Catalogue {
 		FindPriceRows::NAME,
 		ListTerms::NAME,
 		ListMedia::NAME,
-		UpdatePriceRow::NAME,
+		ChangePriceRows::NAME,
 		UpdatePost::NAME,
 		CreateTerm::NAME,
 		UpdateTerm::NAME,

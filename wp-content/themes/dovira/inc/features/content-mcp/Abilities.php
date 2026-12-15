@@ -46,7 +46,7 @@ final class Abilities {
 			FindPriceRows::NAME     => FindPriceRows::args(),
 			ListTerms::NAME         => ListTerms::args(),
 			ListMedia::NAME         => ListMedia::args(),
-			UpdatePriceRow::NAME    => UpdatePriceRow::args(),
+			ChangePriceRows::NAME   => ChangePriceRows::args(),
 			UpdatePost::NAME        => UpdatePost::args(),
 			CreateTerm::NAME        => CreateTerm::args(),
 			UpdateTerm::NAME        => UpdateTerm::args(),
