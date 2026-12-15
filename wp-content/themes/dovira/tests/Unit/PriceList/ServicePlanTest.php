@@ -72,7 +72,7 @@ final class ServicePlanTest extends TestCase {
 		);
 
 		$this->assertFalse( $plan->unpaired() );
-		$this->assertSame( [ [ 'index' => 0, 'title' => 'Осмотр', 'price' => 550, 'was' => 480, 'from_city' => true ] ], $plan->ru['kept'] ?? null );
+		$this->assertSame( [ [ 'index' => 0, 'title' => 'Осмотр', 'price' => 550, 'was' => 480, 'from_city' => true, 'settled' => false ] ], $plan->ru['kept'] ?? null );
 		$this->assertSame( [ [ 'index' => 1, 'title' => 'Осмотр в Киеве' ] ], $plan->ru['deleted'] ?? null );
 		$this->assertSame( [ 1 ], array_column( $plan->uk['deleted'] ?? [], 'index' ) );
 	}
