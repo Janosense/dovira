@@ -79,7 +79,7 @@ values.
 - **Verification (manual):** in wp-admin a service's price row has four fields — title, description, price, price page — and the cover above them is a thumbnail; saving the service keeps every row; the service pages, the search, the suggestions and a price page show the same rows and prices as before the step; `ddev wp dovira prices-migrate --dry-run` still prints its list and says nothing is left to change; `ddev wp dovira translate --post-type=service --dry-run` runs as before.
 - **Depends on:** Step 3
 
-### [ ] Step 5 — The clean-up of the old stored values
+### [x] Step 5 — The clean-up of the old stored values
 - **Tasks:**
   - `wp dovira prices-migrate --clean-up`: refused while a stored row is still unmigrated; otherwise it takes a dump and deletes, with `delete_post_meta()`, every stored value of `city_prices`, `cities`, `is_price_general` and `linked_page` of the services' rows, leaving `title`, `description`, `price` and `price_page`.
   - `docs/ops/price-list-production-checklist.md` gains the runs after the second deploy: the write once more, then the clean-up.

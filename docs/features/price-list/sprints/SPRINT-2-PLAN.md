@@ -165,7 +165,7 @@ none
 - `price_page` kept its width in the admin table; no other look of the row was changed.
 - `wp dovira translate --dry-run` translates through the Anthropic API, a paid call, so this session did not run it; the guide's item is the user's run.
 
-## Plan — Sprint 2, Step 5: The clean-up of the old stored values   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 5: The clean-up of the old stored values   (status: closed)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
