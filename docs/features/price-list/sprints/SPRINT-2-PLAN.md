@@ -41,7 +41,7 @@ none
 - `RowPrice` is loaded by the feature's `bootstrap.php`, for the templates that print a price.
 - The local database still held rows stored per city, and its migration deletes rows (Core rule 8), so the guide's first item is the user's run of `prices-migrate`, not this session's.
 
-## Plan — Sprint 2, Step 2: The search and the price page   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 2: The search and the price page   (status: closed)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

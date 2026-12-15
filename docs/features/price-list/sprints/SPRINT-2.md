@@ -42,7 +42,7 @@ values.
 - **Verification (manual):** «Репродуктологія та допомога новонародженим» shows one list without a city tab, in both languages, with the same rows and prices as before the step, the city's phone where a row has no price, the price-page link and «Записатись» on each row, and no «Детальніше»; the list's filter narrows it and a suggestion of the header search opens the list at its row; the search, the price page and wp-admin are as before the step.
 - **Depends on:** —
 
-### [ ] Step 2 — The search and the price page
+### [x] Step 2 — The search and the price page
 - **Tasks:**
   - `site-search` (touches another feature's code): `PriceRow`, `PriceRows`, `SiteCity::shown()`, `PriceSearch`, `Suggestions`, `PricePage`, the box of what other services have, `search.php`, `templates/price-page.php` and `suggestions-logic.js` take a row's price from `price-list`'s rule, find every row of a published service, and carry no linked page.
   - A kept list of price rows made by the code before this step is not read (touches `page-cache`'s rule for the list).
