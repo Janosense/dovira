@@ -5,7 +5,6 @@ import {fragmentOf, arrival} from '@scripts/features/site-search/price-row-logic
 import {isPlainClick} from '@scripts/features/city-popup/logic';
 
 const initPriceRow = () => {
-  const lists = [...document.querySelectorAll('.service__price-list')];
   const items = [...document.querySelectorAll('.service__price-item[id]')];
 
   if (items.length === 0) {
@@ -23,11 +22,9 @@ const initPriceRow = () => {
   const arrive = (fragment) => {
     const rows = items.map((item) => ({
       id: item.id,
-      tab: lists.indexOf(item.parentElement),
       isFilteredOut: item.style.display === 'none',
     }));
-    const activeTab = lists.findIndex((list) => list.classList.contains('service__price-list--active'));
-    const found = arrival(fragment, rows, activeTab);
+    const found = arrival(fragment, rows);
 
     if (!found) {
       return;
@@ -39,12 +36,8 @@ const initPriceRow = () => {
       document.querySelector('#service-search-reset')?.click();
     }
 
-    if (found.opensTab !== null) {
-      document.querySelectorAll('.service__prices-toggle')[found.opensTab]?.click();
-    }
-
     // The browser has scrolled by itself to a row it could see.
-    if (found.clearsFilter || found.opensTab !== null) {
+    if (found.clearsFilter) {
       document.getElementById(found.id).scrollIntoView();
     }
   };
