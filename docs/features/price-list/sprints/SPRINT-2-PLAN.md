@@ -83,7 +83,7 @@ none
 - `site-search`'s bootstrap loads `price-list`'s `RowPrice` itself, since `site-search` is loaded before `price-list` in `functions.php`.
 - The local database was again holding rows stored per city (31 services to change), so the guide's first item is the user's run of `prices-migrate` (Core rule 8).
 
-## Plan — Sprint 2, Step 3: The connector reads and writes the plain row   (status: approved, in progress)
+## Plan — Sprint 2, Step 3: The connector reads and writes the plain row   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -118,3 +118,9 @@ none
 - Not locally verifiable: the connector called from Claude — verified on `dev.dovira.vet` after the user's push to `dev` and that install's run of `docs/ops/price-list-production-checklist.md`; locally the same tools are called through WP-CLI as an administrator
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- `update-price-row`'s write of the one `price` came into task 1, since the rebuilt `PriceRowsTest` no longer loads the city rule its old path needed.
+- `PriceRows::price_page()` is public, so `create-post` checks a row's price page as `update-price-row` does; `create-post` refuses any row field but `title`, `description`, `price` and `price_page`.
+- `Server::INSTRUCTIONS` named no city price and no linked page, so it is unchanged; `get-post`'s description, which did, is reworded.
+- `price-list`'s `MigratedRowsTest` compares a migrated row with `RowPrice` instead of the removed `CityPrice`.
+- Locally the tools were called through WP-CLI as an administrator — reads and a preview only; the write and the creation stay the user's runs on `dev.dovira.vet` (Core rule 8).
