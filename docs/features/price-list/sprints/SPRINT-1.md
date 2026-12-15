@@ -25,7 +25,7 @@ it.
 
 ## Steps
 
-### [ ] Step 1 — Delta-audit and the feature's skeleton
+### [x] Step 1 — Delta-audit and the feature's skeleton
 - **Tasks:**
   - Read the `FEATURE.md` of `core`, `site-search`, `content-mcp`, `search-stats`, `page-cache` and `city-popup` and the shared code this feature's Fit → Depends on names, and confirm that the three sprints conflict with none of them.
   - Note in the plan every place — PHP, JavaScript, tests — that reads or writes `is_price_general`, `city_prices`, `cities` or `linked_page` of a price row: the touchpoints of Sprint 2.

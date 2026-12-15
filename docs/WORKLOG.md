@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-15 · Before `/plan-step price-list 2 1`, a re-planning chat reorders Sprint 2 of `price-list`: its Step 1 removes `cities`, `is_price_general` and `city_prices` from the field group while the search (Step 2) and the connector (Step 3) still read them through ACF, which returns no removed sub-field — between those steps the search finds no row and the connector shows no price.
+- 2026-12-15 · At the verification of `price-list` Sprint 1 Step 3, the services list's «Послуг: N» counter and its filter text, which count and read every stored row including the ones this install hides, shrink by the deleted rows — the sprint's goal does not name this list.
 - 2026-12-14 · The sending look was seen locally only with the sending state set by hand (the «Записатись» dialog, the vacancy page, the blood-donor form): a really sent form on each of the four Contact Form 7 places (text-form block, service page, vacancy page, «Записатись») and on the blood-donor form shows the ring on a faded button that cannot be pressed again until the answer, and on a phone a tapped `.button` does not stay coloured.
 - 2026-12-11 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), each install is taken through `docs/ops/page-cache-production-checklist.md` A–C — no other page cache, Polylang's browser detection off, «Dovira SEO» noted, `WP_CACHE` and the drop-in set — and a page opened twice ends with «копія від …» and a changed price is on it at the next visit; its row of table E is filled.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
@@ -58,7 +60,6 @@
 - 2026-11-05 · One more hand deploy of `master` and `kyiv` brings content-mcp's final instructions and tool order to production.
 - 2026-11-05 · Local `master` is not pushed to `origin/main`.
 - 2026-11-05 · A pasted image cannot be uploaded from claude.ai because the model cannot pass its bytes; images go by URL.
-- 2026-11-05 · The local `wp-config.php` sets `DOVIRA_MCP_DUMP_DIR` to dev's path, so connector writes fail in DDEV.
 - 2026-11-05 · `_to_delete/content-mcp-dump-spike.php` can be removed (`/adhoc`).
 - 2026-11-04 · Every install needs Polylang ≥ 3.9 before the language-switcher change is deployed to it.
 - 2026-10-20 · The vacancy notification links to `dev.dovira.vet` and the blood-donor one to `dovira.vet`, unlike the conversation one, which links to its own install.
@@ -67,6 +68,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-15 — [price-list] Sprint 1 Step 1 — Delta-audit and the feature's skeleton
+- **Changed:** `inc/features/price-list/bootstrap.php` (no hook yet) is required from `functions.php`, and `tests/Unit/PriceList/` exists. The audit listed every reader of a price row's `is_price_general`, `city_prices`, `cities` and `linked_page` per Sprint 2 step in the step's verification guide, found no conflict with `page-cache`, `search-stats`, `city-popup` or `content-mcp` (its `Dump` is loaded only with the Abilities API and the MCP adapter, so the migration requires it itself), and `FEATURE.md` → Fit → Depends on gained `service.css`, `price-row.js`, `price-row-logic.js`, `site-search`'s `bootstrap.php` and `CreatePost`.
+- **Decisions:** —
+- **Shared code:** `functions.php` — one `require_once` line; consumers `search-stats`, `city-popup`, `content-mcp`, `site-search`, `page-cache`.
+- **Opened / closed:** opened the re-planning of Sprint 2's step order and the check of the services list's counter at Sprint 1 Step 3; closed «The local `wp-config.php` sets `DOVIRA_MCP_DUMP_DIR` to dev's path, so connector writes fail in DDEV» — the local `wp-config.php` no longer defines it.
 
 ## 2026-12-14 — [adhoc] [core] Sending state for every form, no hover on touch screens
 - **Changed:** `source/styles/components/button.css` gives a submit `.button` in a form Contact Form 7 marks `submitting`, and the disabled blood-donor submit button, one sending look: a spinning ring after the label in the text colour (the `rotation` keyframes of `loader.css`), the `:disabled` opacity, `pointer-events: none`. Every `.button` variant's hover now applies only inside `@media (hover: hover)`, and the red variants got the `:not(:disabled)` guard. `contact-form7.css` hides `.wpcf7-spinner`. The blood-donor script and every form pipeline are unchanged; `assets/` rebuilt. No test: a look only (TESTING → Layers, Core rule 7).
