@@ -6,8 +6,10 @@ use WP_CLI;
 
 require_once __DIR__ . '/StoredRow.php';
 require_once __DIR__ . '/ServicePlan.php';
+require_once __DIR__ . '/MigratedRows.php';
 require_once __DIR__ . '/Migration.php';
 require_once __DIR__ . '/../city-popup/Sites.php';
+require_once __DIR__ . '/../content-mcp/Dump.php';
 
 /**
  * `wp dovira prices-migrate`: brings this install's stored price rows to one
@@ -18,11 +20,13 @@ require_once __DIR__ . '/../city-popup/Sites.php';
 class MigrateCommand {
 
 	/**
-	 * Lists what the migration to one price per row changes on this install.
+	 * Brings every price row of this install to one price, after a database dump.
 	 *
 	 * Every row this install's city shows keeps the price the site shows for it
-	 * today, as its one price; every row it does not show is deleted; the
-	 * Russian copy of a service with as many rows follows the Ukrainian rows.
+	 * today, as its one price, ticked for this city alone; every row it does not
+	 * show is deleted; the Russian copy of a service with as many rows follows
+	 * the Ukrainian rows. The list is printed first; the write takes a database
+	 * dump and changes nothing when the dump fails. A second run changes nothing.
 	 *
 	 * ## OPTIONS
 	 *
@@ -32,14 +36,13 @@ class MigrateCommand {
 	 * ## EXAMPLES
 	 *
 	 *     wp dovira prices-migrate --dry-run
+	 *     wp dovira prices-migrate
 	 *
 	 * @param array<int, string>    $args       Positional arguments (none).
 	 * @param array<string, string> $assoc_args Flags.
 	 */
 	public function __invoke( array $args, array $assoc_args ): void {
-		if ( empty( $assoc_args['dry-run'] ) ) {
-			WP_CLI::error( 'Only the list is available: run "wp dovira prices-migrate --dry-run". Nothing was changed.' );
-		}
+		$dry = ! empty( $assoc_args['dry-run'] );
 
 		$entries = Migration::plan();
 		if ( is_wp_error( $entries ) ) {
@@ -68,7 +71,7 @@ class MigrateCommand {
 			}
 
 			$head = sprintf( '%s (#%d%s, %s)', $service->post_title, $service->ID, null !== $copy ? ', ru #' . $copy->ID : '', $service->post_status );
-			if ( [] === $lines ) {
+			if ( [] === $lines || ! $plan->changes() ) {
 				continue;
 			}
 			WP_CLI::log( '' );
@@ -84,7 +87,24 @@ class MigrateCommand {
 		WP_CLI::log( sprintf( 'Rows deleted: %d.', $totals['deleted'] ) );
 		WP_CLI::log( sprintf( 'Linked-page links lost: %d.', $totals['links'] ) );
 		WP_CLI::log( [] === $unpaired ? 'Services whose copies differ in rows: none.' : 'Services whose copies differ in rows: ' . implode( ', ', $unpaired ) . '.' );
-		WP_CLI::success( 'Dry run: nothing was changed.' );
+
+		$changing = count( array_filter( $entries, static fn( array $entry ): bool => $entry['plan']->changes() ) );
+		if ( 0 === $changing ) {
+			WP_CLI::success( 'Nothing left to change: every row already has one price. Nothing was changed.' );
+			return;
+		}
+		WP_CLI::log( sprintf( 'Services to change: %d.', $changing ) );
+		if ( $dry ) {
+			WP_CLI::success( 'Dry run: nothing was changed.' );
+			return;
+		}
+
+		$written = Migration::write( $entries );
+		if ( $written instanceof \WP_Error ) {
+			WP_CLI::error( $written->get_error_message() );
+		}
+		WP_CLI::log( sprintf( 'Database dump: %s', $written['dump'] ) );
+		WP_CLI::success( sprintf( 'Written: %d copies of %d services.', $written['copies'], $written['services'] ) );
 	}
 
 	/**
