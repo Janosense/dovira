@@ -667,6 +667,12 @@
 - **Alternatives rejected:** Leaving it to the clean-up step — the write after the second deploy comes before the clean-up and would already have deleted the rows. Making the connector and wp-admin keep storing the old tick and flag — every writer would carry the removed fields again.
 - **Consequences:** `LegacyFields` gives the registered `cities` sub-field this install's city as its default; the run after the second deploy and the clean-up keep every row stored after the rework.
 
+## 2026-12-15 — [price-list] Through the connector a price row is deleted or moved only in the Ukrainian copy
+- **Context:** The connector's tool for price rows deletes and moves a row of the Ukrainian copy at the same position in the Russian copy; an action could also name a Russian copy, whose rows would then be deleted or moved alone.
+- **Decision:** Refuse a delete or a move named on a Russian copy (`dovira_price_row_order_in_source`), as a price and a price page on it are refused, and let a Russian copy's action change only a row's title or description.
+- **Alternatives rejected:** Deleting or moving the Russian copy's row alone — the copies would stop having the same rows in the same order, and every later price, delete and move would land on the wrong Russian row.
+- **Consequences:** The Ukrainian and the Russian copy keep the same rows in the same order through the connector; copies that already differ in rows are brought back into line in wp-admin.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

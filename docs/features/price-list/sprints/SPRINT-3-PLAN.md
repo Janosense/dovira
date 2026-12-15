@@ -1,6 +1,6 @@
 # SPRINT 3 — PLAN (price-list)
 
-## Plan — Sprint 3, Step 1: One tool that changes, deletes and moves rows   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 1: One tool that changes, deletes and moves rows   (status: closed)
 ### Branch
 `price-list/sprint-3-connector-price-rows` ← `master`   (the **Branch** of `SPRINT-3.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

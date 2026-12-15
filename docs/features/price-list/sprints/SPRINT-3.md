@@ -23,7 +23,7 @@ price in one service and delete six rows in another» is done whole.
 
 ## Steps
 
-### [ ] Step 1 — One tool that changes, deletes and moves rows
+### [x] Step 1 — One tool that changes, deletes and moves rows
 - **Tasks:**
   - `content-mcp` (touches another feature's code): a write ability that takes a list of actions, each naming a service and a row by its position before the call — change its title, description, price or price page, delete it, or move it to another position — and replaces `dovira/update-price-row` in `Catalogue::TOOLS`.
   - Its preview is one diff of every service and copy the actions touch and one confirmation token; its write stores each touched copy's whole `prices` repeater through `update_field()`.
