@@ -63,3 +63,4 @@ add_filter( 'acf/fields/relationship/query/name=' . PopularServices::SETTING, [ 
 // The price page: its own fields, and the pages a price row may name.
 add_action( 'acf/init', [ PricePageFields::class, 'register' ] );
 add_filter( 'acf/fields/post_object/query/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_args' ], 10, 3 );
+add_filter( 'acf/fields/post_object/result/name=' . PricePageFields::ROW_FIELD, [ PricePageFields::class, 'choice_title' ] );
