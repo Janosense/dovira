@@ -15,19 +15,20 @@ use dovira\CityPopup\Sites;
  */
 final class Migration {
 
+	/** What a write fires: drops the page copies and the kept list of price rows (`page-cache`). */
+	public const CHANGED = 'dovira_content_changed';
+
+	/** The sub-fields a write sets on a kept row. */
+	private const WRITTEN = [ 'is_price_general', 'price', 'cities' ];
+
 	/**
 	 * @return list<Entry>|\WP_Error
 	 */
 	public static function plan() {
-		$city = ( new Sites( (string) get_site_url() ) )->city();
-		$term = get_term_by( 'slug', $city, 'service-city' );
-		if ( ! is_object( $term ) || ! isset( $term->term_id ) ) {
-			return new \WP_Error(
-				'dovira_price_list_no_city',
-				sprintf( 'This install has no "service-city" term with the slug "%s", so it cannot tell which rows it shows. Nothing was changed.', $city )
-			);
+		$term_id = self::term_id();
+		if ( $term_id instanceof \WP_Error ) {
+			return $term_id;
 		}
-		$term_id = (int) $term->term_id;
 
 		$services = get_posts(
 			[
@@ -78,6 +79,89 @@ final class Migration {
 	}
 
 	/**
+	 * Writes what the plan changes: nothing, and no dump, when nothing is left
+	 * to change; otherwise a database dump first — none, no write — then each
+	 * changed copy's whole `prices` repeater, then one change for the page
+	 * copies and the search's kept list.
+	 *
+	 * @param list<Entry> $entries The plan, as `plan()` gave it.
+	 * @param object|null $dump    Has `ensure( string $session ): string`; null is `content-mcp`'s `Dump`.
+	 * @return array{dump: string, copies: int, services: int}|\WP_Error
+	 */
+	public static function write( array $entries, ?object $dump = null ) {
+		$term_id = self::term_id();
+		if ( $term_id instanceof \WP_Error ) {
+			return $term_id;
+		}
+
+		$writes   = [];
+		$services = 0;
+		foreach ( $entries as $entry ) {
+			if ( ! $entry['plan']->changes() ) {
+				continue;
+			}
+			++$services;
+			$copies = [
+				[ $entry['plan']->uk, (int) $entry['service']->ID ],
+				[ $entry['plan']->ru, (int) ( null !== $entry['plan']->uk ? ( $entry['copy']->ID ?? 0 ) : $entry['service']->ID ) ],
+			];
+			foreach ( $copies as [ $copy, $post_id ] ) {
+				if ( null === $copy || $post_id <= 0 || ! ServicePlan::changed( $copy ) ) {
+					continue;
+				}
+				$repeater = self::repeater( $post_id );
+				if ( $repeater instanceof \WP_Error ) {
+					return $repeater;
+				}
+				$writes[] = [ $post_id, $repeater['key'], MigratedRows::of( $repeater['rows'], $repeater['keys'], $copy, $term_id ) ];
+			}
+		}
+
+		if ( [] === $writes ) {
+			return [
+				'dump'     => '',
+				'copies'   => 0,
+				'services' => 0,
+			];
+		}
+
+		try {
+			$file = ( $dump ?? new \dovira\ContentMcp\Dump() )->ensure( '' );
+		} catch ( \Throwable $e ) {
+			return new \WP_Error( 'dovira_price_list_no_dump', 'No database dump could be taken, so nothing was changed: ' . $e->getMessage() );
+		}
+
+		foreach ( $writes as [ $post_id, $key, $rows ] ) {
+			update_field( $key, $rows, $post_id );
+		}
+		do_action( self::CHANGED );
+
+		return [
+			'dump'     => (string) $file,
+			'copies'   => count( $writes ),
+			'services' => $services,
+		];
+	}
+
+	/**
+	 * This install's `service-city` term, or the refusal.
+	 *
+	 * @return int|\WP_Error
+	 */
+	private static function term_id() {
+		$city = ( new Sites( (string) get_site_url() ) )->city();
+		$term = get_term_by( 'slug', $city, 'service-city' );
+		if ( ! is_object( $term ) || ! isset( $term->term_id ) ) {
+			return new \WP_Error(
+				'dovira_price_list_no_city',
+				sprintf( 'This install has no "service-city" term with the slug "%s", so it cannot tell which rows it shows. Nothing was changed.', $city )
+			);
+		}
+
+		return (int) $term->term_id;
+	}
+
+	/**
 	 * A copy's stored rows, formatted, as the service page reads them.
 	 *
 	 * @return list<array<string, mixed>>
@@ -86,5 +170,30 @@ final class Migration {
 		$rows = get_field( 'prices', $post_id );
 
 		return is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : [];
+	}
+
+	/**
+	 * A copy's `prices` repeater, raw: its field key, its sub-field keys by
+	 * name and its rows keyed by field key, in the order of the formatted rows.
+	 *
+	 * @return array{key: string, keys: array<string, string>, rows: list<array<string, mixed>>}|\WP_Error
+	 */
+	private static function repeater( int $post_id ) {
+		$field = get_field_object( 'prices', $post_id, false, false );
+		$keys  = [];
+		foreach ( is_array( $field ) ? (array) ( $field['sub_fields'] ?? [] ) : [] as $sub ) {
+			$keys[ (string) ( $sub['name'] ?? '' ) ] = (string) ( $sub['key'] ?? '' );
+		}
+		if ( ! is_array( $field ) || empty( $field['key'] ) || array_diff( self::WRITTEN, array_keys( array_filter( $keys ) ) ) ) {
+			return new \WP_Error( 'dovira_price_list_no_field', sprintf( 'Service %d has no "prices" field with %s, so nothing was changed.', $post_id, implode( ', ', self::WRITTEN ) ) );
+		}
+
+		$rows = get_field( (string) $field['key'], $post_id, false );
+
+		return [
+			'key'  => (string) $field['key'],
+			'keys' => $keys,
+			'rows' => is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : [],
+		];
 	}
 }

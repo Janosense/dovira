@@ -10,7 +10,7 @@ namespace dovira\PriceList;
  * row's price and is deleted with it; otherwise each copy is decided by its
  * own values and the plan is unpaired.
  *
- * @phpstan-type Kept array{index: int, title: string, price: int|float|null, was: int|float|null, from_city: bool}
+ * @phpstan-type Kept array{index: int, title: string, price: int|float|null, was: int|float|null, from_city: bool, settled: bool}
  * @phpstan-type Gone array{index: int, title: string}
  * @phpstan-type Link array{index: int, title: string, url: string}
  * @phpstan-type Copy array{kept: list<Kept>, deleted: list<Gone>, links: list<Link>}
@@ -51,6 +51,24 @@ final class ServicePlan {
 		return ! $this->paired;
 	}
 
+	/** Whether the migration has anything left to change in this service. */
+	public function changes(): bool {
+		return self::changed( $this->uk ) || self::changed( $this->ru );
+	}
+
+	/**
+	 * Whether a copy has a row to delete or a kept row not yet in its one-price shape.
+	 *
+	 * @param Copy|null $copy
+	 */
+	public static function changed( ?array $copy ): bool {
+		if ( null === $copy ) {
+			return false;
+		}
+
+		return [] !== $copy['deleted'] || in_array( false, array_column( $copy['kept'], 'settled' ), true );
+	}
+
 	/**
 	 * One copy's plan: its rows kept or deleted, and priced, as `$by` decides.
 	 *
@@ -78,6 +96,7 @@ final class ServicePlan {
 					'price'     => StoredRow::price( $rule, $term_id ),
 					'was'       => StoredRow::price( $row, $term_id ),
 					'from_city' => empty( $rule['is_price_general'] ),
+					'settled'   => self::settled( $row, StoredRow::price( $rule, $term_id ), $term_id ),
 				];
 			} else {
 				$plan['deleted'][] = [
@@ -97,5 +116,17 @@ final class ServicePlan {
 		}
 
 		return $plan;
+	}
+
+	/**
+	 * Whether a stored row already is what the migration writes: a general row
+	 * ticked for this city alone, stored with its one price.
+	 *
+	 * @param array<string, mixed> $row
+	 */
+	private static function settled( array $row, int|float|null $price, int $term_id ): bool {
+		return ! empty( $row['is_price_general'] )
+			&& [ 'city_' . $term_id ] === array_values( (array) ( $row['cities'] ?? [] ) )
+			&& StoredRow::price( $row, $term_id ) === $price;
 	}
 }

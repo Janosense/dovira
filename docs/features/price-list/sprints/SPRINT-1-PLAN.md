@@ -71,3 +71,40 @@ none
 - A kept row is listed when its price moves out of the city column or when its copy shows another price today (a Russian row following a Ukrainian one), and the totals count both → no Russian row of the local data changes its price.
 - The list numbers rows from 1, as wp-admin shows them, and prints in English like the other `wp dovira` commands; a row without a title shows as «».
 - Brain\Monkey stubs of the write functions record a call instead of `expect()->never()`, so the "writes nothing" rule is asserted once over every write function.
+
+## Plan — Sprint 1, Step 3: The write   (status: closed)
+### Branch
+`price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. A copy's rows for one price.** `inc/features/price-list/MigratedRows.php` (`dovira\PriceList\MigratedRows`) turns a copy's raw `prices` rows (keyed by field key, as `get_field( $key, $id, false )` gives them) and its plan into the rows to store: the deleted rows gone, each kept row `is_price_general` on, `price` its one price (empty for none) and `cities` this install's city alone, every other value — `title`, `description`, `price_page`, `linked_page`, the city columns — as stored; `ServicePlan` tells whether a copy has anything left to change, a kept row already general, ticked for this city alone and stored with its price being settled → `feat(price-list): a copy's rows rewritten for one price`
+- [x] **2. The write.** `Migration` writes the plan: with nothing left to change it takes no dump and writes nothing; otherwise it takes a dump through `content-mcp`'s `Dump::ensure( '' )` (its file required by path, unchanged) and writes nothing when that throws, then stores each changed copy's whole repeater with `update_field()` by its field key and fires `dovira_content_changed` once. `MigrateCommand` runs it without `--dry-run`, names the dump file and prints what it wrote with the totals, and both modes say «Nothing left to change» on migrated rows → `feat(price-list): wp dovira prices-migrate writes one price per row after a dump`
+- [x] **3. The installs' checklist.** `docs/ops/price-list-production-checklist.md`: for `dovira.vet` and `kyiv.dovira.vet`, after the deploy that brings the command — the dump folder, `--dry-run` read and kept, the write, its dump file, what to look at (a service page, a price page, a search, the services list's «Послуг: N», the rows in wp-admin), a second run saying nothing is left, and a table to fill per install → `docs(price-list): the installs' checklist for the price migration`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/price-list/MigratedRows.php` (new)
+- `wp-content/themes/dovira/inc/features/price-list/ServicePlan.php`, `Migration.php`, `MigrateCommand.php`
+- `wp-content/themes/dovira/tests/Unit/PriceList/MigratedRowsTest.php` (new), `MigrationTest.php`
+- `docs/ops/price-list-production-checklist.md` (new)
+- `docs/features/content-mcp/FEATURE.md`
+- `docs/features/price-list/verification/sprint-1/step-3.md` (new, at the hand-over)
+### Tests to write
+- `MigratedRowsTest` (theme unit) — a migrated row is shown by the untouched code (the service page's rule, `StoredRow`; the search's and the connector's, `CityPrice` with the row's ticks) with the price it had before, the rows not shown are gone; a kept row keeps its title, description and price page; a second plan over the written rows has nothing left to change
+- `MigrationTest` (theme unit, WordPress functions stubbed) — no dump, no write; a write stores each changed copy's whole repeater and fires `dovira_content_changed` once, which drops the page copies and the kept list of price rows; a run with nothing left to change takes no dump and writes nothing
+### Docs to update
+- `docs/features/content-mcp/FEATURE.md` → Fit → Exposes: `Dump::ensure()`, the database dump another feature takes before its write (task 2)
+- `docs/features/price-list/verification/sprint-1/step-3.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step's checklist covers "each of the two deploys", while Sprint 2 Step 4 adds the runs after the second deploy (the write once more, then the clean-up) → this step writes the runs after the first deploy only
+- Docs vs reality: mismatch: the step keeps "`title`, `description` and `price_page` as they were", while the goal asks for the same rows on every page — a dropped «Linked page» would remove its «Детальніше» → `linked_page` and the city columns stay as stored, for the clean-up of Sprint 2 Step 4 to delete (DECISIONS «Stored rows are brought to one price by a WP-CLI command between two deploys…»)
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none — `content-mcp`'s `Dump` and `page-cache`'s `dovira_content_changed` are used, not changed
+- Not locally verifiable: the runs on `dovira.vet` and `kyiv.dovira.vet` — verified by the owner's runs after the next deploy from `main`, by `docs/ops/price-list-production-checklist.md`
+### Questions / ambiguities
+none
+### Mid-step decisions
+- The write on the local database deletes stored rows, an irreversible action (Core rule 8), so this session ran only the list, and the write stays the user's run in the guide, which also keeps their before-and-after comparison.
+- A run with nothing left to change takes no dump, and both modes then answer «Nothing left to change», so a second run leaves no dump file behind.
+- A copy whose repeater lacks `is_price_general`, `price` or `cities` stops the write before the dump, with nothing changed.
+- The checklist covers dev too, since Sprint 2 Step 3 verifies the connector on `dev.dovira.vet` after its rows were migrated.

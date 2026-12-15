@@ -11,8 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-15 · After the next deploy from `main` (a push to `dev`, the hand deploy of `master` to `dovira.vet`, and `kyiv` with `master` merged into it to `kyiv.dovira.vet`), each install is taken through `docs/ops/price-list-production-checklist.md` A–D — the list read, the write with its dump, the pages as before, a second run with nothing left — and its row of table E is filled; until the second deploy of `price-list`, staff add only general rows ticked for the install's city.
 - 2026-12-15 · Before `/plan-step price-list 2 1`, a re-planning chat reorders Sprint 2 of `price-list`: its Step 1 removes `cities`, `is_price_general` and `city_prices` from the field group while the search (Step 2) and the connector (Step 3) still read them through ACF, which returns no removed sub-field — between those steps the search finds no row and the connector shows no price.
-- 2026-12-15 · At the verification of `price-list` Sprint 1 Step 3, the services list's «Послуг: N» counter and its filter text, which count and read every stored row including the ones this install hides, shrink by the deleted rows — the sprint's goal does not name this list.
 - 2026-12-14 · The sending look was seen locally only with the sending state set by hand (the «Записатись» dialog, the vacancy page, the blood-donor form): a really sent form on each of the four Contact Form 7 places (text-form block, service page, vacancy page, «Записатись») and on the blood-donor form shows the ring on a faded button that cannot be pressed again until the answer, and on a phone a tapped `.button` does not stay coloured.
 - 2026-12-11 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), each install is taken through `docs/ops/page-cache-production-checklist.md` A–C — no other page cache, Polylang's browser detection off, «Dovira SEO» noted, `WP_CACHE` and the drop-in set — and a page opened twice ends with «копія від …» and a changed price is on it at the next visit; its row of table E is filled.
 - 2026-12-10 · The staff search in the page's language was not seen with a Russian staff card — the local database has none: on an install with Russian copies, `?s=должн` and the header suggestions list «Должніков Юрій Юрійович» once on a Ukrainian page and «Должников Юрий Юрьевич» once on a Russian page.
@@ -68,6 +68,14 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-15 — [price-list] Sprint 1 Step 3 — The write
+- **Changed:** `wp dovira prices-migrate` without `--dry-run` now prints the list, takes a dump through `content-mcp`'s `Dump::ensure( '' )` (nothing written when it throws), stores each changed copy's whole `prices` repeater by its field key with `update_field()` — kept rows `is_price_general` on, their one price, ticked for this install's city alone, `title`, `description`, `price_page`, `linked_page` and the city columns as stored, the rows not shown deleted (`MigratedRows`) — and fires `dovira_content_changed` once; a run with nothing left to change takes no dump and says so. `docs/ops/price-list-production-checklist.md` takes dev, Kharkiv and Kyiv through the runs after the deploy that brings the command; the runs after the second deploy belong to Sprint 2 Step 4.
+- **Decisions:** —
+- **Shared code:** none — `content-mcp`'s `Dump` (now named in its Fit → Exposes) and `page-cache`'s `dovira_content_changed` are used unchanged.
+- **Opened / closed:** opened the per-install run of `docs/ops/price-list-production-checklist.md` after the next deploy; closed the check of the services list's «Послуг: N» at this step (53 → 48 on «Репродуктологія та допомога новонародженим», the rows its page shows).
+
+Sprint 1 complete — price-list/sprint-1-one-price-rows merged into main.
 
 ## 2026-12-15 — [price-list] Sprint 1 Step 2 — The list of what the migration changes
 - **Changed:** `price-list` gained `StoredRow` (whether a stored row is shown on this install and the price it shows today), `ServicePlan` (each copy's kept rows with their one price, deleted rows and lost «Linked page» links; a Russian copy with as many rows follows the Ukrainian rows, otherwise each copy by its own values and the service reported) and `Migration` (every `service` with rows in every status, the trash included, with its Russian copy; refused without this install's `service-city` term). The command `wp dovira prices-migrate --dry-run` (`MigrateCommand`) prints the list and its totals and writes nothing, and without the flag it stops; locally it lists 34 services, 1380 rows kept, 52 deleted, 2 links lost and no unpaired service.
