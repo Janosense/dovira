@@ -34,7 +34,7 @@ it.
 - **Verification (manual):** the home page, a service page and the results of a search open as before.
 - **Depends on:** —
 
-### [ ] Step 2 — The list of what the migration changes
+### [x] Step 2 — The list of what the migration changes
 - **Tasks:**
   - A class of `price-list` that decides, for a stored row and this install's city, the price the site shows for it today — the general price, or the row's value for this city — and whether the install shows the row at all.
   - A class that plans a service: for each language copy the rows kept with their one price, the rows deleted and the «Linked page» links lost; a service whose copies have as many rows is decided by its Ukrainian rows, another one copy by copy.

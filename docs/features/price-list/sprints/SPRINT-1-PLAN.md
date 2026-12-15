@@ -33,7 +33,7 @@ none
 - The services list's «Послуг: N» counter and its filter text count and read every stored row, the rows this install hides included, so after Sprint 1 Step 3's write they shrink by the deleted rows → reported in the guide; no task of this step changes.
 - `WORKLOG.md` → Open still says the local `wp-config.php` sets `DOVIRA_MCP_DUMP_DIR` to dev's path, but it no longer defines it and `Dump` falls back to `wp-content/backup-db` → noted in the guide for Sprint 1 Step 3.
 
-## Plan — Sprint 1, Step 2: The list of what the migration changes   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 2: The list of what the migration changes   (status: closed)
 ### Branch
 `price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
