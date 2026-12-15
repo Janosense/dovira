@@ -8,6 +8,7 @@ require_once __DIR__ . '/StoredRow.php';
 require_once __DIR__ . '/ServicePlan.php';
 require_once __DIR__ . '/MigratedRows.php';
 require_once __DIR__ . '/LegacyFields.php';
+require_once __DIR__ . '/CleanUp.php';
 require_once __DIR__ . '/Migration.php';
 require_once __DIR__ . '/../city-popup/Sites.php';
 require_once __DIR__ . '/../content-mcp/Dump.php';
@@ -34,10 +35,14 @@ class MigrateCommand {
 	 * [--dry-run]
 	 * : List the rows to delete, the prices to move and the links lost, and write nothing.
 	 *
+	 * [--clean-up]
+	 * : Once every row is migrated: after a database dump, delete the stored values of the fields a price row no longer has.
+	 *
 	 * ## EXAMPLES
 	 *
 	 *     wp dovira prices-migrate --dry-run
 	 *     wp dovira prices-migrate
+	 *     wp dovira prices-migrate --clean-up
 	 *
 	 * @param array<int, string>    $args       Positional arguments (none).
 	 * @param array<string, string> $assoc_args Flags.
@@ -48,6 +53,20 @@ class MigrateCommand {
 		$entries = Migration::plan();
 		if ( is_wp_error( $entries ) ) {
 			WP_CLI::error( $entries->get_error_message() );
+		}
+
+		if ( ! empty( $assoc_args['clean-up'] ) ) {
+			$cleaned = CleanUp::run( $entries );
+			if ( $cleaned instanceof \WP_Error ) {
+				WP_CLI::error( $cleaned->get_error_message() );
+			}
+			if ( 0 === $cleaned['services'] ) {
+				WP_CLI::success( 'Nothing left to clean up: no old value is stored. Nothing was changed.' );
+				return;
+			}
+			WP_CLI::log( sprintf( 'Database dump: %s', $cleaned['dump'] ) );
+			WP_CLI::success( sprintf( 'Deleted %d stored values of the old fields from %d service copies.', $cleaned['deleted'], $cleaned['services'] ) );
+			return;
 		}
 
 		$totals   = array_fill_keys( [ 'kept', 'deleted', 'moved', 'changed', 'links' ], 0 );
