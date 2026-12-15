@@ -11,8 +11,9 @@ deleted with it. Before it writes, it takes a dump of the whole database.
 If the dump fails, it changes nothing. After the write every page shows the
 same rows and prices as before.
 
-This checklist covers the deploy that brings the command. Work through A–E
-**once per install**, in order:
+The rework reaches each install in two deploys. The first brings the
+command: work through A–E. The second removes the old fields from wp-admin:
+work through F–H. Do both **once per install**, in order:
 - dev — `dev.dovira.vet`, webroot `/home/dovirave/dovira.vet/dev`, after a push to `dev`;
 - Kharkiv — `dovira.vet`, deployed by hand from `master`;
 - Kyiv — `kyiv.dovira.vet`, from `kyiv` after `master` is merged into it.
@@ -25,7 +26,9 @@ From the write until the deploy that removes the old fields, staff add only
 rows that have one price and are ticked for this install's city, in
 wp-admin: «Is price general?» switched on, «Price» typed, and only this
 city ticked under «Cities». A row added any other way is migrated by
-running the command again (D3).
+running the command again (D3). After the second deploy a row has only
+«Title», «Description», «Price» and «Price page», and any row staff add is
+already in the one-price shape.
 
 ---
 
@@ -126,3 +129,56 @@ running the command again (D3).
 | dev `dev.dovira.vet` | | | | | | | | | |
 | Kharkiv `dovira.vet` | | | | | | | | | |
 | Kyiv `kyiv.dovira.vet` | | | | | | | | | |
+
+---
+
+## F. After the second deploy: the write once more
+
+The second deploy removes «Prices by city:», «Linked page», «Cities» and
+«Is price general?» from wp-admin. The command still reads their stored
+values for its own run.
+
+- [ ] **F1. The code is there.** In wp-admin, open any service. Its price
+      rows have four columns, «Title», «Description», «Price» and «Price
+      page», and the cover is a small thumbnail.
+- [ ] **F2. The list once more.** Run `wp dovira prices-migrate --dry-run | tail -9`.
+      - If it ends with «Success: Nothing left to change: every row already
+        has one price. Nothing was changed.», go to G.
+      - Otherwise it lists the rows added or changed the old way since C.
+        Read them as in B2–B4, then run `wp dovira prices-migrate | tail -4`.
+        It names a new dump file and ends with «Success: Written: …». Write
+        both into H.
+- [ ] **F3. Nothing left.** `wp dovira prices-migrate --dry-run | tail -1`
+      says «Success: Nothing left to change: …». The clean-up refuses to run
+      until it does.
+
+## G. The clean-up
+
+The old values are no longer read by any page. The clean-up deletes them
+from the database, after a dump of its own.
+
+- [ ] **G1. Note what the site shows now**, as in B5: one service in both
+      languages, one price page, the search for «стерилізація».
+- [ ] **G2. Run** `wp dovira prices-migrate --clean-up | tail -2`. It ends
+      with «Database dump: dovira-{host}-{date}-{time}.sql.gz» and «Success:
+      Deleted N stored values of the old fields from M service copies.».
+      Write the dump file, N and M into H.
+      - «Error: … still have rows to migrate …»: go back to F2. Nothing was
+        deleted.
+      - «Error: No database dump could be taken …»: fix the folder (A2) and
+        run G2 again. Nothing was deleted.
+- [ ] **G3. Every page as before.** Repeat G1 in a new private window: the
+      same rows, prices, phones and price pages.
+- [ ] **G4. A second clean-up changes nothing.** `wp dovira prices-migrate --clean-up | tail -1`
+      says «Success: Nothing left to clean up: no old value is stored.
+      Nothing was changed.».
+- [ ] **G5. If something is wrong**, restore the dump of G2 as D4 describes,
+      and tell the developer.
+
+## H. Installs taken through F–G
+
+| Install | Date | F2: written again (dump file) | G2: dump file | G2: values deleted / service copies | G3–G4 |
+|---|---|---|---|---|---|
+| dev `dev.dovira.vet` | | | | | |
+| Kharkiv `dovira.vet` | | | | | |
+| Kyiv `kyiv.dovira.vet` | | | | | |
