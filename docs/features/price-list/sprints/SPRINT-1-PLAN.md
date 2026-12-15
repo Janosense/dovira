@@ -72,7 +72,7 @@ none
 - The list numbers rows from 1, as wp-admin shows them, and prints in English like the other `wp dovira` commands; a row without a title shows as «».
 - Brain\Monkey stubs of the write functions record a call instead of `expect()->never()`, so the "writes nothing" rule is asserted once over every write function.
 
-## Plan — Sprint 1, Step 3: The write   (status: approved, in progress)
+## Plan — Sprint 1, Step 3: The write   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-1-one-price-rows` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -103,3 +103,8 @@ none
 - Not locally verifiable: the runs on `dovira.vet` and `kyiv.dovira.vet` — verified by the owner's runs after the next deploy from `main`, by `docs/ops/price-list-production-checklist.md`
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The write on the local database deletes stored rows, an irreversible action (Core rule 8), so this session ran only the list, and the write stays the user's run in the guide, which also keeps their before-and-after comparison.
+- A run with nothing left to change takes no dump, and both modes then answer «Nothing left to change», so a second run leaves no dump file behind.
+- A copy whose repeater lacks `is_price_general`, `price` or `cities` stops the write before the dump, with nothing changed.
+- The checklist covers dev too, since Sprint 2 Step 3 verifies the connector on `dev.dovira.vet` after its rows were migrated.
