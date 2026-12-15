@@ -11,7 +11,7 @@ final class PriceSearch {
 	/**
 	 * @param string $query What the visitor typed.
 	 * @param string $lang  The language of the page, `uk` or `ru`.
-	 * @return list<array{service: string, title: string, description: string, linked_page: array<string, mixed>, link: PricePageLink|null, city: string, price: int|float|null, phone: string, service_id: int, index: int, address: string}>
+	 * @return list<array{service: string, title: string, description: string, link: PricePageLink|null, city: string, price: int|float|null, phone: string, service_id: int, index: int, address: string}>
 	 *         As SiteCity::shown() gives them, with the copy of the service the row stands in, its place and its address there.
 	 */
 	public static function find( string $query, string $lang ): array {
@@ -30,23 +30,23 @@ final class PriceSearch {
 			],
 			TitleOrder::of(
 				$query,
-				self::among( PriceRows::all( $lang ), $matcher, $city ),
+				self::among( PriceRows::all( $lang ), $matcher ),
 				static fn( PriceRow $row ): Title => $row->title
 			)
 		);
 	}
 
 	/**
-	 * The rows the query finds in the city.
+	 * The rows the query finds: every row of a published service is this city's.
 	 *
 	 * @param list<PriceRow> $rows
 	 * @return list<PriceRow>
 	 */
-	public static function among( array $rows, Matcher $matcher, SiteCity $city ): array {
+	public static function among( array $rows, Matcher $matcher ): array {
 		return array_values(
 			array_filter(
 				$rows,
-				static fn( PriceRow $row ): bool => $row->offered_in( $city->term_id ) && self::is_found( $matcher, $row )
+				static fn( PriceRow $row ): bool => self::is_found( $matcher, $row )
 			)
 		);
 	}

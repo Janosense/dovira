@@ -81,6 +81,11 @@ require_once TEMPLATE_DIR . '/inc/features/site-search/bootstrap.php';
 require_once TEMPLATE_DIR . '/inc/features/page-cache/bootstrap.php';
 
 /**
+ * Feature: price-list
+ */
+require_once TEMPLATE_DIR . '/inc/features/price-list/bootstrap.php';
+
+/**
  * WP-CLI commands
  */
 if ( defined( 'WP_CLI' ) && WP_CLI ) {

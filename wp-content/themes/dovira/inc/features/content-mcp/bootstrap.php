@@ -17,6 +17,8 @@ if ( ! function_exists( 'wp_register_ability' ) || ! class_exists( 'WP\MCP\Core\
 
 // The template of a price page; site-search is loaded after this feature.
 require_once __DIR__ . '/../site-search/PricePageFields.php';
+// The price a row shows; price-list is loaded after this feature.
+require_once __DIR__ . '/../price-list/RowPrice.php';
 
 require_once __DIR__ . '/Catalogue.php';
 require_once __DIR__ . '/Session.php';
@@ -27,7 +29,6 @@ require_once __DIR__ . '/Scope.php';
 require_once __DIR__ . '/Schema.php';
 require_once __DIR__ . '/FieldValues.php';
 require_once __DIR__ . '/FieldInput.php';
-require_once __DIR__ . '/CityPrice.php';
 require_once __DIR__ . '/PostReader.php';
 require_once __DIR__ . '/PostWriter.php';
 require_once __DIR__ . '/ReadTools.php';
@@ -35,11 +36,12 @@ require_once __DIR__ . '/DescribeSite.php';
 require_once __DIR__ . '/ListPosts.php';
 require_once __DIR__ . '/GetPost.php';
 require_once __DIR__ . '/PriceRows.php';
+require_once __DIR__ . '/PriceRowActions.php';
 require_once __DIR__ . '/FindPriceRows.php';
 require_once __DIR__ . '/ListTerms.php';
 require_once __DIR__ . '/ListMedia.php';
 require_once __DIR__ . '/WriteAbility.php';
-require_once __DIR__ . '/UpdatePriceRow.php';
+require_once __DIR__ . '/ChangePriceRows.php';
 require_once __DIR__ . '/UpdatePost.php';
 require_once __DIR__ . '/CreatePost.php';
 require_once __DIR__ . '/Translator.php';

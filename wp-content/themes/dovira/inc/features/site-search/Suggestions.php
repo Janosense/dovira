@@ -45,7 +45,7 @@ final class Suggestions {
 		private readonly ?SiteCity $city,
 	) {
 		$this->rows  = null === $city ? [] : PriceRows::all( $lang );
-		$this->found = null === $city ? [] : PriceSearch::among( $this->rows, $matcher, $city );
+		$this->found = null === $city ? [] : PriceSearch::among( $this->rows, $matcher );
 	}
 
 	/** The shortest query that is searched, in letters. */

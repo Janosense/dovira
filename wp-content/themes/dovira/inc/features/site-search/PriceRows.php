@@ -2,6 +2,8 @@
 
 namespace dovira\SiteSearch;
 
+use dovira\PriceList\RowPrice;
+
 /**
  * The price rows of this install. The Ukrainian and the Russian row of one
  * position are one row while both copies have as many rows; otherwise each
@@ -15,8 +17,12 @@ final class PriceRows {
 	/** The option holding the generation of the kept lists. */
 	public const GENERATION_OPTION = 'dovira_price_rows_generation';
 
-	/** The start of a kept list's transient name: then the language and the generation. */
-	private const KEPT = 'dovira_price_rows_';
+	/**
+	 * The start of a kept list's transient name: then the language and the
+	 * generation. It names the shape of the rows kept, so a list kept by code
+	 * whose rows had another shape is never read, and expires by itself.
+	 */
+	private const KEPT = 'dovira_price_rows_v2_';
 
 	/** How long a kept list lives at most; any change of content drops it before. */
 	private const KEPT_FOR = DAY_IN_SECONDS;
@@ -141,10 +147,10 @@ final class PriceRows {
 				(string) $shown_from->post_title,
 				(string) ( $row['title'] ?? '' ),
 				(string) ( $row['description'] ?? '' ),
-				is_array( $row['linked_page'] ?? null ) ? $row['linked_page'] : [],
 				$price_page,
 				PricePageLink::of( $price_page, $lang ),
-				$uk[ $index ] ?? $row,
+				// The Ukrainian row decides the price of its position (DECISIONS 2026-11-05).
+				RowPrice::of( $uk[ $index ] ?? $row ),
 			);
 		}
 

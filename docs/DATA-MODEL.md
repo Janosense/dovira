@@ -23,7 +23,7 @@
 
 ### service
 - **Purpose:** a clinic service with its price list (post type, public, hierarchical, slug `services/`; a child page on the template «Sub-Service» or «Сторінка ціни» has no price group, and the latter has `lead` and `picture` instead).
-- **Written by:** wp-admin; `content-mcp` (`PostWriter`, `PriceRows`, `Translator`); `save_post_service` writes `key_words_services`.
+- **Written by:** wp-admin; `content-mcp` (`PostWriter`, `PriceRows`, `Translator`); `price-list`'s `wp dovira prices-migrate` (`Migration`); `save_post_service` writes `key_words_services`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -31,12 +31,9 @@
 | `description` | wysiwyg | |
 | `prices` | repeater | |
 | `prices_*_title`, `prices_*_description` | textarea | |
-| `prices_*_is_price_general` | true_false | default 1 |
-| `prices_*_price` | number | used when `is_price_general` = 1 |
-| `prices_*_city_prices_price_city_{term_id}` | number (in group `city_prices`) | one subfield per `service-city` term, generated from the terms |
-| `prices_*_cities` | checkbox | values `city_{term_id}` |
-| `prices_*_linked_page` | link | |
+| `prices_*_price` | number | the row's one price; empty — none, and the site shows the city's phone |
 | `prices_*_price_page` | post_object | null; the id of a `service` on the template «Сторінка ціни», in the language of the copy |
+| `prices_*_is_price_general`, `prices_*_city_prices_price_city_{term_id}`, `prices_*_cities`, `prices_*_linked_page` | postmeta | values of sub-fields the group no longer has, read only by `prices-migrate` (`LegacyFields`) and deleted by its clean-up |
 | `key_words` | textarea | |
 | `seo_description` | wysiwyg | |
 | `key_words_services` | postmeta | generated on save |

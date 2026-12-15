@@ -31,7 +31,7 @@ final class SessionTest extends TestCase {
 	}
 
 	public function test_another_routes_header_is_ignored(): void {
-		Session::capture( null, [], self::request( '/wp-abilities/v1/abilities/dovira/update-price-row/run', 'forged' ) );
+		Session::capture( null, [], self::request( '/wp-abilities/v1/abilities/dovira/change-price-rows/run', 'forged' ) );
 		Session::capture( null, [], self::request( '/mcp/mcp-adapter-default-server', 'other' ) );
 
 		$this->assertSame( '', Session::id() );

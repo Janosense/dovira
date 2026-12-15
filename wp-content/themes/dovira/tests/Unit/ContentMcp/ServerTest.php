@@ -10,6 +10,7 @@ namespace dovira\Tests\Unit\ContentMcp;
 use Brain\Monkey\Functions;
 use dovira\ContentMcp\Abilities;
 use dovira\ContentMcp\Catalogue;
+use dovira\ContentMcp\ChangePriceRows;
 use dovira\ContentMcp\DescribeSite;
 use dovira\ContentMcp\Schema;
 use dovira\ContentMcp\Server;
@@ -20,11 +21,13 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Catalogue.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Scope.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Schema.php';
-foreach ( [ 'FieldValues', 'CityPrice', 'PostReader', 'ReadTools' ] as $dovira_class ) {
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
+
+foreach ( [ 'FieldValues', 'PostReader', 'ReadTools' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/DescribeSite.php';
-foreach ( [ 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'FieldInput', 'PostWriter', 'WriteAbility', 'UpdatePriceRow', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm' ] as $dovira_class ) {
+foreach ( [ 'ListPosts', 'GetPost', 'ListTerms', 'ListMedia', 'FindPriceRows', 'Session', 'Confirmation', 'Diff', 'Dump', 'PriceRows', 'PriceRowActions', 'FieldInput', 'PostWriter', 'WriteAbility', 'ChangePriceRows', 'UpdatePost', 'CreatePost', 'Translator', 'CreateTranslation', 'MediaWriter', 'UploadMedia', 'TrashPost', 'TermWriter', 'CreateTerm', 'UpdateTerm' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
 }
 require_once dirname( __DIR__, 3 ) . '/inc/features/content-mcp/Abilities.php';
@@ -85,7 +88,7 @@ final class ServerTest extends TestCase {
 
 	public function test_the_catalogue_reads_finds_prices_and_changes_a_price_row(): void {
 		$this->assertSame(
-			[ 'dovira/describe-site', 'dovira/list-posts', 'dovira/get-post', 'dovira/find-price-rows', 'dovira/list-terms', 'dovira/list-media', 'dovira/update-price-row', 'dovira/update-post', 'dovira/create-term', 'dovira/update-term', 'dovira/upload-media', 'dovira/create-post', 'dovira/create-translation', 'dovira/trash-post' ],
+			[ 'dovira/describe-site', 'dovira/list-posts', 'dovira/get-post', 'dovira/find-price-rows', 'dovira/list-terms', 'dovira/list-media', 'dovira/change-price-rows', 'dovira/update-post', 'dovira/create-term', 'dovira/update-term', 'dovira/upload-media', 'dovira/create-post', 'dovira/create-translation', 'dovira/trash-post' ],
 			Catalogue::TOOLS
 		);
 		$this->assertSame( Catalogue::TOOLS, array_keys( Abilities::definitions() ) );
@@ -94,7 +97,7 @@ final class ServerTest extends TestCase {
 	public function test_the_instructions_name_the_price_tools_and_the_preview_rule(): void {
 		$this->assertStringContainsString( 'dovira-describe-site first', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-find-price-rows', Server::INSTRUCTIONS );
-		$this->assertStringContainsString( 'dovira-update-price-row', Server::INSTRUCTIONS );
+		$this->assertStringContainsString( 'dovira-change-price-rows', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'without "confirmation"', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'Russian copy', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-update-post', Server::INSTRUCTIONS );
@@ -104,6 +107,14 @@ final class ServerTest extends TestCase {
 		$this->assertStringContainsString( 'dovira-create-translation', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-upload-media', Server::INSTRUCTIONS );
 		$this->assertStringContainsString( 'dovira-update-term', Server::INSTRUCTIONS );
+	}
+
+	public function test_the_instructions_find_the_rows_first_send_one_requests_row_changes_in_one_call_and_give_a_new_rows_russian_texts(): void {
+		foreach ( [ 'first find the rows', 'every row change of one request', 'one dovira-change-price-rows call', 'before that call', 'title_ru and description_ru' ] as $said ) {
+			$this->assertStringContainsString( $said, Server::INSTRUCTIONS );
+		}
+		$this->assertStringContainsString( 'одним викликом', ChangePriceRows::args()['description'] );
+		$this->assertStringContainsString( 'title_ru та description_ru', ChangePriceRows::args()['description'] );
 	}
 
 	public function test_the_instructions_say_how_a_price_page_is_made_and_named(): void {

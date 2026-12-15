@@ -14,9 +14,7 @@
 | Філія / місто (city) | A clinic location with its own site, prices, team, vacancies and contacts, and one or more clinic addresses: Харків (`dovira.vet`) and Київ (`kyiv.dovira.vet`). | `service-city` |
 | Послуга (service) | A category of veterinary work shown as one page with a price list. | `service` |
 | Підпослуга (sub-service) | A service page without a price list, usually a child of a service. | template `templates/sub-service.php` |
-| Прайс / вартість (price list) | The priced items of a service, each priced for the cities it is offered in. | `service` → `prices` |
-| Загальна ціна (general price) | One price valid in every city the item is offered in. | `is_price_general` |
-| Ціна по місту (city price) | A price of one item in one city, different between cities. | `city_prices` |
+| Прайс / вартість (price list) | The priced items of a service on its city's site, each with one price or none. | `service` → `prices` |
 | Команда / співробітник (employee) | A vet or staff member of a city shown on the team page. | `employee` |
 | Вакансія (vacancy) | A job offer of a city, open or closed, with a fixed salary, a "from" salary or a range. | `vacancy` |
 | Заявка (application) | A candidate's response to a vacancy, with contacts and a CV. | `application` |
@@ -41,6 +39,7 @@
 | Нічого не знайдено (nothing found) | A header-search query whose results page showed no results every time it was searched in the period. | `TopQuery::$nothing_found` |
 | Рядок прайсу / ціна (price row) | One priced item of a service's price list — what a visitor actually searches for. | `service` → `prices` row |
 | Сторінка ціни (price page) | A page of the «Послуги» section about one priced item, with its price, a description, the city's addresses and «Записатись», added by an administrator for the rows they choose. | page template «Сторінка ціни» of `service` |
+| Перенесення цін (price migration) | Bringing an install's stored price rows to one price each — the price the site shows for a row today, the rows the install does not show deleted, the Russian copy following the Ukrainian one — listed first and written only after a database dump. | `dovira\PriceList\Migration` |
 | Запис (booking request) | A conversation a visitor sends through «Записатись», carrying the price row it was sent from. | `conversation` → `price_row` |
 | Підказки (suggestions) | The list shown under the header search while a visitor types. | `site-search` |
 | Словник синонімів (synonym dictionary) | Staff's list of groups of words the search treats as one word. | setting `search_synonyms` |
@@ -91,9 +90,9 @@
 - City names are one list shared by both languages; only their spelling is translated.
 
 ### Prices
-- A priced item has either one general price or one price per city, never both.
-- A price row is shown only in the cities ticked for it.
-- A city without a price for an item shows that city's phone from the contacts instead of an amount, never a blank or an invented price.
+- A price row has one price or none.
+- Every price row of a service is shown on its city's site.
+- A price row without a price shows the city's phone from the contacts instead of an amount, never a blank or an invented price.
 - Where one phone stands for the city, it is the first phone of the city's first address.
 - Staff change prices in the admin and a change takes effect on publish.
 - A price page shows the price of the price rows that name it, taken from the price list and never typed a second time.
@@ -112,8 +111,8 @@
 - A record's content is shown only to staff who may process records, and anyone else gets no page, list, sitemap entry or API answer of it.
 - A request sent through «Записатись» is a conversation that names the price row it was sent from.
 - «Записатись» is offered only where the site's settings name the form it opens.
-- «Записатись» stands beside every found price row of the results page and every row of a service's price list, in each city tab, with that tab's price or, without one, its city's phone.
-- The booking dialog names the price row it was opened for and repeats its price only when the row has one in this city; it never shows the city's phone.
+- «Записатись» stands beside every found price row of the results page and every row of a service's price list, with the row's price or, without one, the city's phone.
+- The booking dialog names the price row it was opened for and repeats its price only when the row has one; it never shows the city's phone.
 
 ### Daily report
 - A daily report covers one calendar day of the site's own GA4 property and is delivered at most once per day, except when an administrator sends it by hand.
@@ -138,7 +137,7 @@
 - A price row is found by a query whose every word is in the row's title in Ukrainian or in Russian, whatever the letter case, also when a word is only begun or has one letter mistyped.
 - A query word of one or two letters or digits is passed over, a query of only such words finds nothing, and a word shorter than five letters may not be mistyped.
 - The words of one query are all looked for in the title of one language, never some in the Ukrainian and some in the Russian title.
-- A found price row is shown in the language of the page with the price of this site's city, and never when it is not offered in this city.
+- A found price row is shown in the language of the page with its price or, without one, the city's phone.
 - The Ukrainian and the Russian row of one position are one price row while both copies of the service have as many rows; otherwise each is found by its own title and shown only in its own language.
 - A price page is found by its own title and through the price rows that name it.
 - Words of one group of the synonym dictionary are one word for the header search, the suggestions and both filters, and never when a staff member is looked for.
@@ -160,7 +159,7 @@
 - The results come in the order quick link, prices, services, pages, the team, blog articles.
 - Among the found prices and services a title that is exactly the query comes first, then one that begins with it, then the rest, in either language of the title and whatever the letter case and punctuation.
 - A results page that found nothing offers «Записатись», the city's phone and the popular services staff chose, in their order and in the language of the page; a service that is not published in that language is left out.
-- A price-list filter that finds nothing in its service lists what the other services have: every price row of this city the header search's rule finds, and never a row of the service itself.
+- A price-list filter that finds nothing in its service lists what the other services have: every price row the header search's rule finds, and never a row of the service itself.
 
 ### City question
 - A blog reader is asked their city only when they tap a link to the services list, a service or the contacts page on a blog page — never when a page opens, never on another page.
@@ -175,7 +174,11 @@
 - A dump is never overwritten and is kept for 90 days.
 - Prices are the same in every language: a price is changed in the Ukrainian copy and follows into the Russian copy by itself.
 - Russian wording is changed on the Russian copy.
-- A service created through the connector gets one price per row for this site's city; prices for the other city are added in the admin.
+- A service created through the connector gets its price rows as the person gave them, each with one price or none.
+- Through the connector a price row is changed, added, deleted and moved, in one service or several at once, after one preview of all of it.
+- A price row added, deleted or moved in the Ukrainian copy through the connector is added, deleted or moved at the same position in the Russian copy.
+- Through the connector a price row is added with its title and description in Ukrainian and in Russian.
+- Where the two copies of a service differ in the number of price rows, the connector changes the rows of the Ukrainian copy alone and says so.
 - A Russian copy is made through the connector only from a Ukrainian post that has none, and whatever the agent leaves untranslated stays Ukrainian on the copy until it is translated.
 - Through the connector administrators and editors edit the same content, and only administrators delete, only to the trash.
 - Through the connector a price page is created as a child of a service and named in a price row of the Ukrainian copy, and the Russian row follows with the page's Russian copy.

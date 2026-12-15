@@ -2,13 +2,17 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\PriceList\RowPrice;
+use dovira\SiteSearch\PricePageFields;
+
 /**
  * One post in the connector's shape:
  * `{id, type, status, lang, translations, title, slug, parent, template, link,
  * menu_order, modified, terms, acf, blocks}`.
  *
  * - `acf`: the post's ACF values by field name (`FieldValues`); a service's
- *   `prices[].price` is the price in this install's city (`CityPrice`).
+ *   `prices` rows are `{title, description, price, price_page}`, `price`
+ *   the row's one price or null (`price-list`'s `RowPrice`).
  * - `blocks`: the post content of every type, `acf/*` blocks as
  *   `{block, fields}` read through ACF's own block meta, any other block as
  *   `{block, html}` (its serialized markup).
@@ -17,10 +21,6 @@ final class PostReader {
 
 	private bool $acf;
 	private bool $polylang;
-
-	/** The install's own `service-city` term id, looked up once. */
-	private ?int $city_term = null;
-	private bool $city_term_known = false;
 
 	/**
 	 * @param bool|null $acf      Whether ACF's API is there; null asks.
@@ -106,7 +106,7 @@ final class PostReader {
 		$values = FieldValues::from_objects( (array) ( get_field_objects( $id ) ?: [] ) );
 
 		if ( 'service' === $type && isset( $values['prices'] ) && is_array( $values['prices'] ) ) {
-			$values['prices'] = CityPrice::rows( $values['prices'], $this->city_term() );
+			$values['prices'] = self::price_rows( $values['prices'] );
 		}
 
 		return (object) $values;
@@ -175,12 +175,24 @@ final class PostReader {
 		return (object) FieldValues::from_objects( $objects );
 	}
 
-	private function city_term(): ?int {
-		if ( ! $this->city_term_known ) {
-			$this->city_term       = CityPrice::term_id( DescribeSite::city( (string) get_site_url() ) );
-			$this->city_term_known = true;
-		}
+	/**
+	 * A service's price rows as the connector shows them: the row's four
+	 * fields, its price by the one-price rule.
+	 *
+	 * @param array<int, mixed> $rows
+	 * @return list<mixed>
+	 */
+	private static function price_rows( array $rows ): array {
+		return array_map(
+			static function ( $row ) {
+				if ( ! is_array( $row ) ) {
+					return $row;
+				}
+				$row['price'] = RowPrice::of( $row );
 
-		return $this->city_term;
+				return array_intersect_key( $row, array_flip( [ 'title', 'description', 'price', PricePageFields::ROW_FIELD ] ) );
+			},
+			array_values( $rows )
+		);
 	}
 }

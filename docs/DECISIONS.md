@@ -432,6 +432,7 @@
   - No prices on create: the person would add every row in wp-admin before the connector could price it.
   - Accepting `is_price_general` / `cities` / `city_prices` from the agent: it exposes the legacy per-city columns the reader hides, and lets one install write the other city's prices.
 - **Consequences:** FEATURE.md → Invariants and Interfaces; DATA-MODEL → Writing posts. A new service shows its prices only on the install that created it. Prices for the other city, or another row later, go through wp-admin.
+- **Superseded by:** 2026-12-15 — [price-list] The connector changes a price list through one tool that takes a list of actions
 
 ## 2026-11-12 — [core] Theme UI strings are Polylang strings keyed in English
 - **Context:** The public templates, ACF blocks and the donor form's JS held Ukrainian literals, so `/ru/` showed Ukrainian. The theme `CLAUDE.md` said a new string is keyed by its Ukrainian text (city-popup Sprint 1); the breadcrumbs commit `479b210e` already keyed new strings in English.
@@ -622,6 +623,55 @@
 - **Decision:** The block prints no nonce; `dovira/v1/questionary/save` keeps accepting a signed-out visitor as it did, and «Банк крові» / «Банк крови» get a copy under the same rule and lifetime as every page.
 - **Alternatives rejected:** A page carrying a nonce gets no copy — the form's pages would be built for every visit, and every future form with a nonce would silently fall out of the cache; a default lifetime under 12 h — every page would be rebuilt twice as often for the sake of one form; keeping the nonce — an anonymous visitor's nonce protects nothing anyone who loads the page cannot obtain (as for the search-stats route).
 - **Consequences:** A form a signed-out visitor sends from a public page carries no nonce; its route stands on its own validation and `permission_callback`.
+
+## 2026-12-15 — The one-price rework of a service's price list has no UI design phase
+- **Context:** The design question was asked once the rework's shape was known: a service page loses the city tab above its price list, and in wp-admin a price row gets shorter and the service's cover becomes a thumbnail.
+- **Decision:** Nothing is designed before coding; the service page keeps its look without the tab, and the admin is standard ACF.
+- **Alternatives rejected:** Screens drawn in Claude Design or in the chat — the rework removes elements and adds none.
+- **Consequences:** `FEATURE.md` → UI names no artboard, and `docs/DESIGN.md` stays as it is.
+
+## 2026-12-15 — [price-list] The one-price rework is a feature of its own, with the price a row shows as its code
+- **Context:** A price row was built for one site with two cities (`is_price_general`, `city_prices`, `cities`, `linked_page`); each city now has its own install, and the rework touches the field group, the service page, the search, the price page, the connector, the translate commands and the stored data of both installs.
+- **Decision:** Make the rework the feature `price-list` at `wp-content/themes/dovira/inc/features/price-list/` (tests in `tests/Unit/PriceList/`), owning the rule of the price a row shows and the migration of the stored rows, and changing the other features' code as plan tasks that touch another feature's code.
+- **Alternatives rejected:** New sprints of `content-mcp` and `site-search` — one change of the row would be planned in three places and the migration would belong to none. A sprint of `core` — new work never goes into `core`.
+- **Consequences:** `content-mcp`'s `CityPrice` gives way to `price-list`'s rule, which `site-search` and `content-mcp` read; a price row is `title`, `description`, `price`, `price_page` and nothing else; every row of a service is shown on its install.
+
+## 2026-12-15 — [price-list] Stored rows are brought to one price by a WP-CLI command between two deploys, in a shape the old code shows correctly
+- **Context:** About 80% of the stored rows keep their price in the city column, some rows are hidden on an install because its city is not ticked, and production is deployed by hand, per install, by an owner who can run a command over SSH and wants to see what will be deleted before it is.
+- **Decision:** Ship first only the command `wp dovira prices-migrate`, which lists what it would change and, when told to write, takes a database dump and then gives every row of this install's city the price the site shows today as a general price ticked for this city and deletes the rows this install does not show; ship the removal of the fields and of the per-city code second, and let the command's clean-up mode delete the stored values of the removed fields last.
+- **Alternatives rejected:** One deploy whose code reads both shapes — the per-city rule stays in the code with no moment at which it can go. A migration that runs by itself after a deploy — rows would be deleted before the owner saw the list. A page in wp-admin with buttons — a screen built to be used twice per install, where the owner has SSH and WP-CLI.
+- **Consequences:** The command is safe to run again and changes nothing the second time; an install without a `service-city` term of its own city is refused; after the first run and until the second deploy staff add only general rows ticked for the install's city, or the command is run again; the dump is taken by `content-mcp`'s `Dump`; the clean-up deletes the removed fields' stored values with `delete_post_meta()`, since `update_field()` cannot reach a field that no longer exists; the production runs are the owner's own action after each deploy.
+
+## 2026-12-15 — [price-list] At the migration a Russian row follows the Ukrainian row of the same position
+- **Context:** A service's Russian copy has its own stored rows, typed separately in wp-admin, and 12 price settings differ between the copies of the local data; the connector already copies a price from the Ukrainian row into the Russian one by position.
+- **Decision:** Where both copies of a service have as many rows, the command decides by the Ukrainian row — the Russian row of the same position gets its price and is deleted with it; where they differ in number, each copy is migrated by its own values and the service is named in the command's report.
+- **Alternatives rejected:** Migrating each copy by its own values everywhere — the two copies could lose different rows and keep different prices, breaking the pairing by position the search and the connector rely on.
+- **Consequences:** After the migration a paired service has the same rows, in the same order, with the same prices in both languages; services whose copies differ in rows stay for staff to align by hand.
+
+## 2026-12-15 — [price-list] The connector changes a price list through one tool that takes a list of actions
+- **Context:** The owner asked the connector to change one price and delete six rows in two services; `update-price-row` changes one existing row and `update-post` refuses `prices`, so nothing could be deleted, and a row is known only by its position, which shifts with every deletion.
+- **Decision:** Replace `dovira/update-price-row` with one write ability that takes actions on rows of one or several services — change a row's title, description, price or price page, add a row with its Ukrainian and Russian texts, delete rows, move a row — all positions meaning the lists as they are before the call, shown in one preview and written after one confirmation, with the Russian copy given the same rows in the same order.
+- **Alternatives rejected:** Separate abilities to add, delete and move — a preview and a confirmation per action, and positions that shift between the calls of one request. Letting `update-post` replace the whole `prices` list — the agent would send back every row of a service to remove one, and a row it left out would be deleted silently.
+- **Consequences:** A price and a price page are still changed in the Ukrainian copy and follow into the Russian one, and a row's text is changed in the copy the action names; where the copies differ in rows the Ukrainian copy alone is written and the result warns; `create-post` writes a new service's rows as plain rows, and `find-price-rows` no longer says whether a row is priced per city.
+- **Supersedes:** 2026-11-05 — [content-mcp] A new service's price rows are written by `create-post` as general rows of this city
+
+## 2026-12-15 — [price-list] A price row's old fields leave the field group only after their last reader, and the migration command carries their definitions
+- **Context:** ACF returns no value of a sub-field that is no longer in the field group, though the value stays stored; Sprint 2 removed `cities`, `is_price_general`, `city_prices` and `linked_page` in its first step while the search and the connector still read them through `get_field()`, and `wp dovira prices-migrate` reads stored rows the same way in the runs that follow the second deploy.
+- **Decision:** Switch every reader — the service page, the search and the price page, the connector, the translate commands — to the row's one price first, remove the fields from the field group after them, and let `prices-migrate` register the removed sub-fields' definitions for its own run, so its write and its clean-up still see what is stored.
+- **Alternatives rejected:** Removing the fields first and switching the readers in the steps after — between those steps the search finds no row and the connector shows no price. Reading the stored values by their meta keys in the command — it rebuilds ACF's repeater layout by hand, the idiom ANTI-PATTERNS forbid. Running the last write before the second deploy instead of after it — a row staff add in between is never migrated, and the clean-up could not tell.
+- **Consequences:** No step of the rework leaves a reader of a removed field; the removed fields' definitions live in `price-list` for the command alone and are deleted with it; the order of the runs after the second deploy — the write once more, then the clean-up — stands.
+
+## 2026-12-15 — [price-list] A price row stored without the old city values is taken by the migration as already migrated
+- **Context:** Since the connector and wp-admin store a row as title, description, price and price page, such a row has no stored city tick and no general flag, which the migration's rule read as «not shown on this install»; its write after the second deploy would have deleted every such row.
+- **Decision:** While `prices-migrate` runs, read a missing city tick as this install's city alone and a missing general flag as general, so a row stored without the old values is kept with its price and has nothing left to change; a row whose stored tick is empty is still deleted.
+- **Alternatives rejected:** Leaving it to the clean-up step — the write after the second deploy comes before the clean-up and would already have deleted the rows. Making the connector and wp-admin keep storing the old tick and flag — every writer would carry the removed fields again.
+- **Consequences:** `LegacyFields` gives the registered `cities` sub-field this install's city as its default; the run after the second deploy and the clean-up keep every row stored after the rework.
+
+## 2026-12-15 — [price-list] Through the connector a price row is deleted or moved only in the Ukrainian copy
+- **Context:** The connector's tool for price rows deletes and moves a row of the Ukrainian copy at the same position in the Russian copy; an action could also name a Russian copy, whose rows would then be deleted or moved alone.
+- **Decision:** Refuse a delete or a move named on a Russian copy (`dovira_price_row_order_in_source`), as a price and a price page on it are refused, and let a Russian copy's action change only a row's title or description.
+- **Alternatives rejected:** Deleting or moving the Russian copy's row alone — the copies would stop having the same rows in the same order, and every later price, delete and move would land on the wrong Russian row.
+- **Consequences:** The Ukrainian and the Russian copy keep the same rows in the same order through the connector; copies that already differ in rows are brought back into line in wp-admin.
 
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
