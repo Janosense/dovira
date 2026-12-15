@@ -29,7 +29,7 @@ values.
 
 ## Steps
 
-### [ ] Step 1 — The row's one price and the service page
+### [x] Step 1 — The row's one price and the service page
 - **Tasks:**
   - The rule of `price-list`: the price a row shows is its `price` when that is a number above zero, otherwise none.
   - `single-service.php`, `init-service-price-lists.js` and the price list's styles (touch shared code): one list of every row in the repeater's order, read by that rule, without city tabs and without the «More» link of a linked page; a row keeps its price or the city's phone, its price-page link, «Записатись», its filter text and the address the search's links open (`PriceRowAddress`).

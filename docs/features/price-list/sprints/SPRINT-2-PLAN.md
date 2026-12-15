@@ -1,6 +1,6 @@
 # SPRINT 2 — PLAN (price-list)
 
-## Plan — Sprint 2, Step 1: The row's one price and the service page   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 1: The row's one price and the service page   (status: closed)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
