@@ -36,6 +36,12 @@ class PostCopier {
 	private const PRICE_PAGE_META = '/^prices_\d+_price_page$/';
 
 	/**
+	 * A price row's values of the fields it no longer has (feature
+	 * price-list): never copied, so a copy's rows are plain rows.
+	 */
+	private const OLD_ROW_META = '/^_?prices_\d+_(cities|is_price_general|linked_page|city_prices(_.*)?)$/';
+
+	/**
 	 * Meta keys never copied to the translation.
 	 */
 	private const META_BLACKLIST = [ '_edit_lock', '_edit_last', '_wp_old_slug' ];
@@ -126,7 +132,7 @@ class PostCopier {
 	 */
 	private function copy_all_meta( int $source_id, int $post_id, array $translations, string $to ): void {
 		foreach ( get_post_meta( $source_id ) as $key => $values ) {
-			if ( in_array( $key, self::META_BLACKLIST, true ) || str_starts_with( $key, '_pll_' ) ) {
+			if ( in_array( $key, self::META_BLACKLIST, true ) || str_starts_with( $key, '_pll_' ) || preg_match( self::OLD_ROW_META, $key ) ) {
 				continue;
 			}
 
@@ -143,8 +149,9 @@ class PostCopier {
 		}
 
 		foreach ( $translations as $path => $value ) {
-			if ( str_starts_with( $path, MetaExtractor::PREFIX ) ) {
-				update_post_meta( $post_id, substr( $path, strlen( MetaExtractor::PREFIX ) ), wp_slash( $value ) );
+			$key = substr( $path, strlen( MetaExtractor::PREFIX ) );
+			if ( str_starts_with( $path, MetaExtractor::PREFIX ) && ! preg_match( self::OLD_ROW_META, $key ) ) {
+				update_post_meta( $post_id, $key, wp_slash( $value ) );
 			}
 		}
 	}
