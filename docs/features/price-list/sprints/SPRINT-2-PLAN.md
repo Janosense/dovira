@@ -1,6 +1,6 @@
 # SPRINT 2 — PLAN (price-list)
 
-## Plan — Sprint 2, Step 1: The row's one price and the service page   (status: approved, in progress)
+## Plan — Sprint 2, Step 1: The row's one price and the service page   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -34,3 +34,9 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The re-planning chat's uncommitted `SPRINT-2.md`, `DECISIONS.md` and `TECH-STACK.md` were committed as the branch's first commit, apart from the step's code.
+- The one list keeps `service__price-list--active`, so `site-search`'s found-row arrival reads it unchanged; its click on a city tab no longer fires and goes with `site-search`'s own step.
+- The loader shown while a city tab switched went with the tabs.
+- `RowPrice` is loaded by the feature's `bootstrap.php`, for the templates that print a price.
+- The local database still held rows stored per city, and its migration deletes rows (Core rule 8), so the guide's first item is the user's run of `prices-migrate`, not this session's.
