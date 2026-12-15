@@ -661,6 +661,12 @@
 - **Alternatives rejected:** Removing the fields first and switching the readers in the steps after — between those steps the search finds no row and the connector shows no price. Reading the stored values by their meta keys in the command — it rebuilds ACF's repeater layout by hand, the idiom ANTI-PATTERNS forbid. Running the last write before the second deploy instead of after it — a row staff add in between is never migrated, and the clean-up could not tell.
 - **Consequences:** No step of the rework leaves a reader of a removed field; the removed fields' definitions live in `price-list` for the command alone and are deleted with it; the order of the runs after the second deploy — the write once more, then the clean-up — stands.
 
+## 2026-12-15 — [price-list] A price row stored without the old city values is taken by the migration as already migrated
+- **Context:** Since the connector and wp-admin store a row as title, description, price and price page, such a row has no stored city tick and no general flag, which the migration's rule read as «not shown on this install»; its write after the second deploy would have deleted every such row.
+- **Decision:** While `prices-migrate` runs, read a missing city tick as this install's city alone and a missing general flag as general, so a row stored without the old values is kept with its price and has nothing left to change; a row whose stored tick is empty is still deleted.
+- **Alternatives rejected:** Leaving it to the clean-up step — the write after the second deploy comes before the clean-up and would already have deleted the rows. Making the connector and wp-admin keep storing the old tick and flag — every writer would carry the removed fields again.
+- **Consequences:** `LegacyFields` gives the registered `cities` sub-field this install's city as its default; the run after the second deploy and the clean-up keep every row stored after the rework.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

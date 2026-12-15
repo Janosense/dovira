@@ -124,3 +124,43 @@ none
 - `Server::INSTRUCTIONS` named no city price and no linked page, so it is unchanged; `get-post`'s description, which did, is reworded.
 - `price-list`'s `MigratedRowsTest` compares a migrated row with `RowPrice` instead of the removed `CityPrice`.
 - Locally the tools were called through WP-CLI as an administrator — reads and a preview only; the write and the creation stay the user's runs on `dev.dovira.vet` (Core rule 8).
+
+## Plan — Sprint 2, Step 4: The translate commands, and the old fields leave the admin   (status: closed)
+### Branch
+`price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The translate commands copy plain rows.** `inc/cli/PostCopier.php` copies a service's price rows with the source's titles translated, its prices and the Russian copies of its price pages, and leaves out the stored `cities`, `is_price_general`, `city_prices` and `linked_page` values (and their `_` key rows); `wp dovira translate`, `translations-export` and `translations-import` all copy through it → `feat(price-list): the translate commands copy a service's rows as plain rows`. Touches shared code — may affect other features: `core`'s `inc/cli/`, a way content changes that `page-cache` follows.
+- [x] **2. The migration keeps reading the old values.** `price-list` registers, for `prices-migrate`'s own run only, the removed sub-fields `is_price_general`, `cities` (whose missing value reads as this install's city alone), `city_prices` with one column per `service-city` term and `linked_page`, under the keys the field group gave them, so its list and its write read stored rows as before; a row with no stored city ticks and no general flag — stored by `create-post` or saved in wp-admin once the fields are gone — is kept with its price and has nothing left to change (`WORKLOG.md` → Open) → `feat(price-list): prices-migrate reads the old values without the old fields`
+- [x] **3. The old fields leave the admin.** `inc/acf/fields/post-type-service.php` loses `city_prices`, `linked_page`, `cities` and `is_price_general`, the condition on `price` and the query of the city terms; `price` is a plain number field; `image` shows its picture at thumbnail size (`preview_size`); nothing but `prices-migrate` reads the four fields → `feat(price-list): a price row in wp-admin is title, description, price and price page`. Touches shared code — may affect other features: the field group is read by `site-search` (rows, filter text), `content-mcp` (`Schema`, `PriceRows`, `PostWriter`, `Translator`) and `price-list`.
+### Files to create/change
+- `wp-content/themes/dovira/inc/cli/PostCopier.php`
+- `wp-content/themes/dovira/inc/features/price-list/LegacyFields.php` (new), `Migration.php`, `ServicePlan.php`, `MigrateCommand.php`
+- `wp-content/themes/dovira/inc/acf/fields/post-type-service.php`
+- `wp-content/themes/dovira/tests/Unit/Cli/PostCopierTest.php`, `tests/Unit/PriceList/LegacyFieldsTest.php` (new), `ServicePlanTest.php`, `MigrationTest.php`
+- `docs/DATA-MODEL.md`
+- `docs/features/price-list/verification/sprint-2/step-4.md` (new, at the hand-over)
+### Tests to write
+- `PostCopierTest` (theme unit, changed) — a translated service has the source's rows, in its order, with its prices and the Russian copies of its price pages, and none of the old stored values
+- `LegacyFieldsTest` (theme unit) — the migration reads a stored row's old values after the fields left the field group: during its run `prices` carries the four removed sub-fields under their old keys, a missing city tick reading as this install's city
+- `ServicePlanTest` (theme unit, changed) — a row with no stored city ticks and no general flag is kept with its price and has nothing left to change
+- `MigrationTest` (theme unit, changed) — the list registers the old definitions before it reads and removes them after
+### Docs to update
+- `docs/DATA-MODEL.md` → the `service` block, replaced: a `prices` row is `title`, `description`, `price` (the row's one price; empty — none), `price_page`; the stored values of the removed sub-fields stay until `prices-migrate --clean-up` (task 3)
+- `docs/features/price-list/verification/sprint-2/step-4.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step's test «a row saved in wp-admin after the removal keeps its title, description, price and price page» is ACF's own saving, which Core rule 7 leaves untested → an item of the verification guide
+- Docs vs reality: mismatch: the step does not name the migration's reading of a row with no stored city ticks or general flag, which `WORKLOG.md` → Open asks of this step's plan → task 2, by the question below
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/cli/PostCopier.php` and `inc/acf/fields/post-type-service.php` (`core`) — consuming features: `site-search`, `content-mcp`, `page-cache` (the translate commands are a way content changes) — approved
+- Not locally verifiable: n/a
+### Questions / ambiguities
+- **Rows stored without the old values.** A row `create-post` stores since Step 3, and a row saved in wp-admin once the fields are gone, has no stored city ticks; `prices-migrate`'s run after the second deploy reads that as «not shown here» and would delete it. (a) In this step, the migration takes such a row as already migrated: kept with its price, nothing to change (task 2's second half) — recommended: this step is the one that gives the command its old definitions, and the run after the second deploy needs it. (b) Leave it to Step 5 — the clean-up step; the write after the second deploy comes before the clean-up and would already have deleted those rows.
+  Resolved: as recommended — (a), in task 2.
+### Mid-step decisions
+- `LegacyFields` gives the old sub-fields back through `acf/load_field/key=field_service_prices` and drops ACF's kept copy of the field on registering and unregistering, since ACF keeps a loaded field for the whole request.
+- A missing city tick reads as this install's city through the registered `cities` sub-field's default, which ACF applies only to a value never stored — a row ticked for no city keeps its stored empty value and is still deleted, as in Sprint 1.
+- `price_page` kept its width in the admin table; no other look of the row was changed.
+- `wp dovira translate --dry-run` translates through the Anthropic API, a paid call, so this session did not run it; the guide's item is the user's run.

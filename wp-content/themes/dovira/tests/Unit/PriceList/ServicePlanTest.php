@@ -77,6 +77,18 @@ final class ServicePlanTest extends TestCase {
 		$this->assertSame( [ 1 ], array_column( $plan->uk['deleted'] ?? [], 'index' ) );
 	}
 
+	public function test_a_row_stored_without_the_old_values_is_kept_with_its_price_and_has_nothing_left_to_change(): void {
+		// As ACF reads it with the old sub-fields given back: no tick and no flag were stored.
+		$plan = ServicePlan::of(
+			[ [ 'title' => 'Новий рядок', 'description' => '', 'price' => '300', 'price_page' => 0, 'cities' => [ 'city_4' ], 'is_price_general' => 1, 'city_prices' => [], 'linked_page' => '' ] ],
+			null,
+			self::CITY
+		);
+
+		$this->assertSame( [ 300 ], array_column( $plan->uk['kept'] ?? [], 'price' ) );
+		$this->assertFalse( $plan->changes() );
+	}
+
 	public function test_a_service_whose_copies_differ_in_rows_is_planned_copy_by_copy_and_reported(): void {
 		$plan = ServicePlan::of(
 			[

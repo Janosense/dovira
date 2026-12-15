@@ -66,7 +66,7 @@ values.
 - **Verification (manual):** on `dev.dovira.vet`, after its rows were migrated, from Claude: «яка ціна на "Стерилізація лапароскопічно кішки"?» answers with the price of the page; «зміни її на …» shows a preview and, after the yes, the service page shows the new price in both languages; a service created with two price rows shows both on its page.
 - **Depends on:** Step 2
 
-### [ ] Step 4 — The translate commands, and the old fields leave the admin
+### [x] Step 4 — The translate commands, and the old fields leave the admin
 - **Tasks:**
   - `inc/cli/` (touches shared code): `wp dovira translate`, `translations-export` and `translations-import` copy a service's price rows as plain rows with the source's prices and the Russian copies of their price pages.
   - Confirm from the audit's list of readers that nothing but `prices-migrate` still reads `city_prices`, `cities`, `is_price_general` or `linked_page`; a reader that is left is switched here.

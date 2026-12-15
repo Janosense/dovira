@@ -16,6 +16,7 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/city-popup/Sites.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/StoredRow.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/ServicePlan.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/MigratedRows.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/LegacyFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/Migration.php';
 
 /**
@@ -34,6 +35,7 @@ final class MigrationTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Functions\when( 'get_site_url' )->justReturn( 'https://dovira.vet' );
+		Functions\when( 'get_terms' )->justReturn( [ 4, 7 ] );
 		foreach ( [ 'update_field', 'update_sub_field', 'delete_field', 'update_post_meta', 'add_post_meta', 'delete_post_meta', 'wp_update_post', 'wp_insert_post' ] as $write ) {
 			Functions\when( $write )->alias(
 				function ( ...$args ) use ( $write ) {
@@ -76,9 +78,18 @@ final class MigrationTest extends TestCase {
 			12 => [ self::row( 'Осмотр', [ 'city_4' ] ) ],
 			13 => null,
 		];
-		Functions\when( 'get_field' )->alias( static fn( string $name, int $id ) => $rows[ $id ] );
+		$old_fields = [];
+		Functions\when( 'get_field' )->alias(
+			function ( string $name, int $id ) use ( $rows, &$old_fields ) {
+				$old_fields[] = has_filter( 'acf/load_field/key=field_service_prices' );
+				return $rows[ $id ];
+			}
+		);
 
 		$entries = Migration::plan();
+
+		$this->assertNotContains( false, $old_fields, 'every row is read with the old sub-fields given back' );
+		$this->assertFalse( has_filter( 'acf/load_field/key=field_service_prices' ), 'and they are gone after the list' );
 
 		$this->assertIsArray( $entries );
 		$this->assertSame( [ 10, 12 ], array_map( static fn( array $e ): int => $e['service']->ID, $entries ), 'the Russian copy goes with its source; a service without rows is left out' );
