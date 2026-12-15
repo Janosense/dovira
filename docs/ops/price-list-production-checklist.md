@@ -75,8 +75,9 @@ running the command again (D3).
         допомога новонародженим», in Ukrainian and in Russian, and note the
         number of rows and three prices of each, including a row that shows
         the phone;
-      - open one price page (a row whose title is a link opens it) and note
-        its price;
+      - from a row's «Детальніше», open its price page (a page under
+        «Послуги» with the price at the top and «Записатись») and note its
+        price;
       - search for «стерилізація» in the header and note the number of rows
         under «Ціни:» and their prices;
       - on the services list, note the «Послуг: N» of that service.
