@@ -125,7 +125,7 @@ none
 - `price-list`'s `MigratedRowsTest` compares a migrated row with `RowPrice` instead of the removed `CityPrice`.
 - Locally the tools were called through WP-CLI as an administrator — reads and a preview only; the write and the creation stay the user's runs on `dev.dovira.vet` (Core rule 8).
 
-## Plan — Sprint 2, Step 4: The translate commands, and the old fields leave the admin   (status: approved, in progress)
+## Plan — Sprint 2, Step 4: The translate commands, and the old fields leave the admin   (status: implemented, awaiting verification)
 ### Branch
 `price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -159,3 +159,8 @@ none
 ### Questions / ambiguities
 - **Rows stored without the old values.** A row `create-post` stores since Step 3, and a row saved in wp-admin once the fields are gone, has no stored city ticks; `prices-migrate`'s run after the second deploy reads that as «not shown here» and would delete it. (a) In this step, the migration takes such a row as already migrated: kept with its price, nothing to change (task 2's second half) — recommended: this step is the one that gives the command its old definitions, and the run after the second deploy needs it. (b) Leave it to Step 5 — the clean-up step; the write after the second deploy comes before the clean-up and would already have deleted those rows.
   Resolved: as recommended — (a), in task 2.
+### Mid-step decisions
+- `LegacyFields` gives the old sub-fields back through `acf/load_field/key=field_service_prices` and drops ACF's kept copy of the field on registering and unregistering, since ACF keeps a loaded field for the whole request.
+- A missing city tick reads as this install's city through the registered `cities` sub-field's default, which ACF applies only to a value never stored — a row ticked for no city keeps its stored empty value and is still deleted, as in Sprint 1.
+- `price_page` kept its width in the admin table; no other look of the row was changed.
+- `wp dovira translate --dry-run` translates through the Anthropic API, a paid call, so this session did not run it; the guide's item is the user's run.
