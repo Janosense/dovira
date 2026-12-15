@@ -39,6 +39,7 @@
 | Нічого не знайдено (nothing found) | A header-search query whose results page showed no results every time it was searched in the period. | `TopQuery::$nothing_found` |
 | Рядок прайсу / ціна (price row) | One priced item of a service's price list — what a visitor actually searches for. | `service` → `prices` row |
 | Сторінка ціни (price page) | A page of the «Послуги» section about one priced item, with its price, a description, the city's addresses and «Записатись», added by an administrator for the rows they choose. | page template «Сторінка ціни» of `service` |
+| Перенесення цін (price migration) | Bringing an install's stored price rows to one price each — the price the site shows for a row today, the rows the install does not show deleted, the Russian copy following the Ukrainian one — listed first and written only after a database dump. | `dovira\PriceList\Migration` |
 | Запис (booking request) | A conversation a visitor sends through «Записатись», carrying the price row it was sent from. | `conversation` → `price_row` |
 | Підказки (suggestions) | The list shown under the header search while a visitor types. | `site-search` |
 | Словник синонімів (synonym dictionary) | Staff's list of groups of words the search treats as one word. | setting `search_synonyms` |
