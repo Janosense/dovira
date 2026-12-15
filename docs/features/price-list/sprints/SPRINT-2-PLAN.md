@@ -164,3 +164,29 @@ none
 - A missing city tick reads as this install's city through the registered `cities` sub-field's default, which ACF applies only to a value never stored — a row ticked for no city keeps its stored empty value and is still deleted, as in Sprint 1.
 - `price_page` kept its width in the admin table; no other look of the row was changed.
 - `wp dovira translate --dry-run` translates through the Anthropic API, a paid call, so this session did not run it; the guide's item is the user's run.
+
+## Plan — Sprint 2, Step 5: The clean-up of the old stored values   (status: approved, in progress)
+### Branch
+`price-list/sprint-2-one-price-code` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The clean-up.** `inc/features/price-list/CleanUp.php` (`dovira\PriceList\CleanUp`): refused while `Migration::plan()` has a service left to change; with no old value stored it takes no dump and deletes nothing; otherwise a dump through `content-mcp`'s `Dump::ensure( '' )` (none — nothing deleted), then `delete_post_meta()` on every stored `prices_{i}_city_prices…`, `prices_{i}_cities`, `prices_{i}_is_price_general` and `prices_{i}_linked_page` value and its `_` key row of every service copy the migration lists, leaving `title`, `description`, `price` and `price_page`. `MigrateCommand` runs it on `--clean-up`, naming the dump and the number of values deleted, or that nothing is left → `feat(price-list): prices-migrate --clean-up deletes the old stored values after a dump`
+- [ ] **2. The checklist after the second deploy.** `docs/ops/price-list-production-checklist.md` gains, per install, the runs after the deploy that removes the old fields: the list and the write once more, then the clean-up, what to look at after each, a second clean-up saying nothing is left, and their columns in table E → `docs(price-list): the installs' runs after the second deploy`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/price-list/CleanUp.php` (new), `MigrateCommand.php`
+- `wp-content/themes/dovira/tests/Unit/PriceList/CleanUpTest.php` (new)
+- `docs/ops/price-list-production-checklist.md`
+- `docs/features/price-list/verification/sprint-2/step-5.md` (new, at the hand-over)
+### Tests to write
+- `CleanUpTest` (theme unit, WordPress functions stubbed) — the clean-up is refused while a row is unmigrated; no dump, no clean-up; after the clean-up a row has its title, description, price and price page and nothing else; a second clean-up changes nothing
+### Docs to update
+- `docs/features/price-list/verification/sprint-2/step-5.md` → the whole file, once (hand-over)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: conflict: ANTI-PATTERNS forbid writing an ACF value other than through `update_field()`, while the values deleted belong to sub-fields ACF no longer has → `delete_post_meta()`, as DECISIONS «Stored rows are brought to one price by a WP-CLI command between two deploys…» fixes
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none — `content-mcp`'s `Dump` is used, not changed
+- Not locally verifiable: the clean-up on `dev.dovira.vet`, `dovira.vet` and `kyiv.dovira.vet` — verified by the owner's runs after the next deploy from `main`, by `docs/ops/price-list-production-checklist.md`
+### Questions / ambiguities
+none
