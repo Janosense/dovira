@@ -18,7 +18,7 @@ $services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $la
 		<div class="wrapper">
 			<ul class="breadcrumbs__list">
 				<li class="breadcrumbs__item">
-					<a href="<?= esc_url( pll_home_url( $language ) ); ?>"
+					<a href="<?= esc_url( \dovira\Seo\HomeLink::url() ); ?>"
 					   class="breadcrumbs__link"><?= dovira_translate_string( 'Home' ); ?></a>
 				</li>
 				<?php if ( $services_page_id > 0 ) : ?>
