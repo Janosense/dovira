@@ -5,6 +5,7 @@
  */
 
 use dovira\Seo\Breadcrumbs;
+use dovira\Seo\ClinicPiece;
 
 // A title or a field as plain text, for structured data.
 require_once __DIR__ . '/PlainText.php';
@@ -20,3 +21,13 @@ add_filter( 'wpseo_breadcrumb_links', [ Breadcrumbs::class, 'links' ] );
 
 // The clinic and the addresses of this site's city.
 require_once __DIR__ . '/Clinic.php';
+
+add_filter(
+	'wpseo_schema_graph_pieces',
+	static function ( array $pieces ): array {
+		require_once __DIR__ . '/ClinicPiece.php';
+		$pieces[] = new ClinicPiece();
+
+		return $pieces;
+	}
+);
