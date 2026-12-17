@@ -1,6 +1,6 @@
 # SPRINT 1 — plans
 
-## Plan — Sprint 1, Step 1: Delta-audit, the feature's skeleton and home links with a slash   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 1: Delta-audit, the feature's skeleton and home links with a slash   (status: closed)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`)
 ### Tasks (ordered)

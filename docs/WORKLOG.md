@@ -11,6 +11,11 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-17 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), a page is saved once in wp-admin on each install — the kept copies are marked by the front-end build, which the home links did not change, so they would show the old links for up to a day — and the source of each home page has the logo and the city switcher with a closing slash (item 9 of `docs/features/seo/verification/sprint-1/step-1.md`; the Kyiv header cannot be seen locally).
+- 2026-12-17 · A deploy that changes only PHP leaves the kept page copies of the older code in place for up to a day, against the rule that a copy made by an older version of the code is never shown — an `/adhoc` on `page-cache` if wanted.
+- 2026-12-17 · `seo` Sprint 1 Step 2 does not name the ordinary pages, whose breadcrumbs `index.php` prints together with the blog list's: its plan covers them.
+- 2026-12-17 · `seo` Sprint 2 Step 1 does not name the connector's `Translator`, which would carry the Ukrainian card of an article's chosen staff member into the Russian copy: its plan covers it.
+- 2026-12-17 · The daily job of `seo` Sprint 4 writes a table no hook of `page-cache` watches, so it fires `dovira_content_changed` itself: its plan covers it.
 - 2026-12-15 · The «Price page» column of a service's price list was seen only by the title ACF gives the local price pages 1823 and 1824 (without «- »), not in the editor: a service's row with a chosen price page shows the page's whole title in its closed field, on the Ukrainian and the Russian copy, its list offers only the copy's language, and after the next deploy the same on dev, `dovira.vet` and `kyiv.dovira.vet`.
 - 2026-12-15 · `price-list` Sprint 3 was closed while `origin/dev` still stood at 72ba53e0: items 7–8 of `verification/sprint-3/step-1.md` (the owner's request through Claude on `dev.dovira.vet` — the Endoscopy price and the six Reproductology rows deleted after one preview, then a row moved to the top) and item 6 of `verification/sprint-3/step-2.md` («Тестовий рядок» added after the first row of «Ендоскопія» in both languages, found by the search, then deleted) are still to be seen once after a push to `dev`, its dump folder and its run of `docs/ops/price-list-production-checklist.md` A–H.
 - 2026-12-15 · `price-list` Sprint 2 Step 3 was closed while `origin/dev` still stood at 72ba53e0: items 4–6 of `verification/sprint-2/step-3.md` (a price asked, changed and a service created through Claude on `dev.dovira.vet`) are still to be seen once after a push to `dev`, its dump folder and its run of `docs/ops/price-list-production-checklist.md`.
@@ -70,6 +75,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-17 — [seo] Sprint 1 Step 1 — Delta-audit, the feature's skeleton and home links with a slash
+- **Changed:** The theme feature `seo` exists (`inc/features/seo/`, namespace `dovira\Seo`, tests in `tests/Unit/Seo/`), and its `HomeLink::url()` gives the home address of the current language with a closing slash; the logo links of both headers and the footer, the «Home» item of the breadcrumbs in all eight templates that have them and the button of `404.php` print it, and the city switcher's links to the other city's home page got the slash. The delta-audit found no conflict with the other features; `TECH-STACK.md` names Yoast SEO 29, and the feature's Fit drops the hero block and names `content-mcp`'s `Translator`.
+- **Decisions:** —
+- **Shared code:** `functions.php`, `template-parts/header/site-header.php`, `site-header-simple.php`, `template-parts/footer/site-footer.php`, `404.php` and the eight templates with breadcrumbs — consumers `core`, `site-search`, `search-stats`, `city-popup`.
+- **Opened / closed:** opened the home links seen on the live sites after the next deploy, the kept copies after a PHP-only deploy, and what the plans of `seo` Sprint 1 Step 2, Sprint 2 Step 1 and Sprint 4 have to cover beyond their text.
 
 ## 2026-12-15 — [adhoc] [site-search] A price row's «Price page» shows the chosen page's title
 - **Changed:** `PricePageFields::choice_title()` on `acf/fields/post_object/result/name=price_page` drops the «- » ACF puts before a child service's title, in the chosen value and the list alike; the `prices` row's columns get widths 30 / 35 / 10 / 25 (title, description, price, price page) instead of 11 for the price page and the rest shared evenly. Stored values and every reader are unchanged.
