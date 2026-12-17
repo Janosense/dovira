@@ -40,7 +40,7 @@
 - A browser shows `https://host` and `https://host/` alike before the click → the guide checks the links in the page's source.
 - The connector's `Translator` carries a chosen post into a Russian copy unchanged, except a price row's page → left to Sprint 2 Step 1, whose text does not name it; named in the guide and in `FEATURE.md` → Fit.
 
-## Plan — Sprint 1, Step 2: One breadcrumb trail for the page and the markup   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 2: One breadcrumb trail for the page and the markup   (status: closed)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

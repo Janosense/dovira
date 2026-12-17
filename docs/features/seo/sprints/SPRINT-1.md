@@ -38,7 +38,7 @@ script of its own beside Yoast's.
 - **Verification (manual):** on the Ukrainian and the Russian home page, a service, a staff member's page, an article, the search results and a missing address: the logo in the header and in the footer, «Головна» in the breadcrumbs and the 404 button lead to `/` and `/ru/` with the slash (seen in the link's address before the click).
 - **Depends on:** —
 
-### [ ] Step 2 — One breadcrumb trail for the page and the markup
+### [x] Step 2 — One breadcrumb trail for the page and the markup
 - **Tasks:**
   - A class of the feature gives the trail of the open page — home, the section page, the parents, the page itself — for a service, a sub-service, a price page, a staff member, an article, the blog list, a vacancy and the search results, as each template shows it today.
   - Every template that prints breadcrumbs prints the row from that trail through one template part (touches shared code).
