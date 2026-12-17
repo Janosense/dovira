@@ -129,7 +129,7 @@ none
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
 - [x] **1. The staff member as a person.** A class of `inc/features/seo/`, loaded by its `bootstrap.php`, gives a staff member's page address and person identifier (`{page address}#person`) for any piece that names them, and their description from the card: name, page address, photo, position as job title, the card's title as description, the social links as `sameAs` and the clinic as `worksFor`, what is empty left out → `feat(seo): a staff member as a person in structured data`
-- [ ] **2. The staff page carries it.** On a staff member's page the person is added to Yoast's graph through `wpseo_schema_graph_pieces`, and Yoast's `WebPage` piece becomes a `ProfilePage` whose main entity is that person → `feat(seo): a staff member's page is the profile of the person`
+- [x] **2. The staff page carries it.** On a staff member's page the person is added to Yoast's graph through `wpseo_schema_graph_pieces`, and Yoast's `WebPage` piece becomes a `ProfilePage` whose main entity is that person → `feat(seo): a staff member's page is the profile of the person`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/seo/StaffMember.php`, `StaffMemberPiece.php`, `ProfilePage.php` (new), `bootstrap.php`
 - `wp-content/themes/dovira/tests/Unit/Seo/StaffMemberTest.php`, `ProfilePageTest.php` (new)
