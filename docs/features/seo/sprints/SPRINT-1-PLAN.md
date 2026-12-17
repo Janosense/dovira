@@ -40,7 +40,7 @@
 - A browser shows `https://host` and `https://host/` alike before the click → the guide checks the links in the page's source.
 - The connector's `Translator` carries a chosen post into a Russian copy unchanged, except a price row's page → left to Sprint 2 Step 1, whose text does not name it; named in the guide and in `FEATURE.md` → Fit.
 
-## Plan — Sprint 1, Step 2: One breadcrumb trail for the page and the markup   (status: approved, in progress)
+## Plan — Sprint 1, Step 2: One breadcrumb trail for the page and the markup   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -76,3 +76,7 @@
 ### Questions / ambiguities
 - The lists of articles by category and by year (`/news/category/…`, `/news/2025/`) are drawn by `index.php` and today print a breadcrumb row above every article, each naming that article. The step does not name them; no page of the theme links to them and they are closed to search engines. (a) They print no breadcrumbs — task 1 as written; (b) they print one row, home → the name of the list — task 1 gains a trail for archives and a test of it. Recommended: (a).
   Resolved: as recommended — (a) the lists by category and by year print no breadcrumbs.
+### Mid-step decisions
+- WordPress gives a title as HTML with entities and repeated spaces → the trail holds plain text, and the row escapes it, so that the row and the markup carry the same name.
+- Yoast drops the last item on a paged address → the open page is given to it twice there; an article split by the «Page break» block has the same gap, is used nowhere and is left as it is.
+- Yoast's own chain stays in the markup of the lists by category and by year, which have no trail and are closed to search engines.
