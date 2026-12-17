@@ -104,16 +104,16 @@ Say so if you want any of these changed.
 10. Go back to the page and click «Главная» in the breadcrumbs. **Must show:** the Russian home page.
 
 ### 7. A missing address, in Ukrainian and Russian
-1. Open `https://dovira.ddev.site/nope-nope/` (Ukrainian). **Must show:** the «page not found» picture with one black button under the text.
+1. Open `https://dovira.ddev.site/nope-nope/` (Ukrainian). **Must show:** the «page not found» picture with the button «Повернутись на головну».
 2. Open the page's source (⌥⌘U) and search it for `header__logo`. **Must show:** `href="https://dovira.ddev.site/"` just before it.
 3. In the same source, search for `footer__logo`. **Must show:** `href="https://dovira.ddev.site/"` just before it.
-4. In the same source, search for `button--black`. **Must show:** `href="https://dovira.ddev.site/"` just before it.
-5. Go back to the page and click the black button. **Must show:** the Ukrainian home page.
-6. Open `https://dovira.ddev.site/ru/nope-nope/` (Russian). **Must show:** the «page not found» picture with one black button under the text.
+4. In the same source, search for `Повернутись на головну`, the text of the button. **Must show:** one match, with `href="https://dovira.ddev.site/"` in the same line.
+5. Go back to the page and click the button «Повернутись на головну». **Must show:** the Ukrainian home page.
+6. Open `https://dovira.ddev.site/ru/nope-nope/` (Russian). **Must show:** the «page not found» picture with the button «Вернуться на главную».
 7. Open the page's source (⌥⌘U) and search it for `header__logo`. **Must show:** `href="https://dovira.ddev.site/ru/"` just before it.
 8. In the same source, search for `footer__logo`. **Must show:** `href="https://dovira.ddev.site/ru/"` just before it.
-9. In the same source, search for `button--black`. **Must show:** `href="https://dovira.ddev.site/ru/"` just before it.
-10. Go back to the page and click the black button. **Must show:** the Russian home page.
+9. In the same source, search for `Вернуться на главную`, the text of the button. **Must show:** one match, with `href="https://dovira.ddev.site/ru/"` in the same line.
+10. Go back to the page and click the button «Вернуться на главную». **Must show:** the Russian home page.
 
 ### 8. The city switcher
 1. Open `https://dovira.ddev.site/`, open its source (⌥⌘U) and search it for `data-city="kyiv"`. **Must show:** two matches, each with `href="https://kyiv.dovira.vet/"` just before it.
