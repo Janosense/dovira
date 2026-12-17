@@ -124,7 +124,7 @@ none
 - The logo is named by the identifier of Yoast's own logo piece, which is in the graph only when Yoast has the organisation's name and logo.
 - Filling Contacts, Yoast and Polylang in the guide (items 2–4) is the user's run, because it changes the local database outside a test database and needs their photos and logo (Core rule 8).
 
-## Plan — Sprint 1, Step 4: A staff member's page describes the person   (status: approved, in progress)
+## Plan — Sprint 1, Step 4: A staff member's page describes the person   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -149,3 +149,6 @@ none
 - Not locally verifiable: the staff pages of `dovira.vet` and `kyiv.dovira.vet` — verified in Google's Rich Results Test after the next deploy from `main`
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- Yoast names the organisation as what a page is about once its own page type is `ProfilePage` → the type is changed on the finished `WebPage` piece, not through `wpseo_schema_webpage_type`.
+- Entering a position in the guide (item 4) is the user's run, because it changes the local database outside a test database (Core rule 8).
