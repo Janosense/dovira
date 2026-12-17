@@ -6,3 +6,5 @@
 
 // The address of the home page, for every template that links to it.
 require_once __DIR__ . '/HomeLink.php';
+// The breadcrumb trail of the open page, for the row on the page and for the markup.
+require_once __DIR__ . '/Trail.php';
