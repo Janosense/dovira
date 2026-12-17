@@ -27,7 +27,7 @@
 | Footer, footer calls, up button, social links | `footer.php`, `template-parts/footer/*`; `footer.css`, `footer-calls.css`, `up-button.css`, `social-links.css` | — |
 | Section with the shared `general` fields (background, gradient, bottom margin) | every `acf/*` block; `section.css`, `gradient-layer.css` | — |
 | Service price list with its filter | `single-service.php` (one `.service__price-list` of every row); `service.css`, `init-service-price-lists.js`, `services-search.js` | — |
-| Breadcrumbs | `breadcrumbs.css` | — |
+| Breadcrumbs | `template-parts/breadcrumbs.php`; `breadcrumbs.css` | — |
 | Employee card and page | `single-employee.php`; `employee.css` | — |
 | Vacancy card and page with the application form | `single-vacancy.php`; `vacancy.css`, `application.css`, `contact-form7.css` | — |
 | Radio group with the paw mark | the blood-donor form's `.questionary-form__radio-group` / `.questionary-form__radio-field` and the contact form's `[data-name="pet-type"]` — one set of rules in `questionary-form.css`; `contact-form7.css` only undoes that form's spacing | — |

@@ -1,26 +1,7 @@
 <?php get_header(); ?>
 	<main>
 		<?php while ( have_posts() ) : the_post(); ?>
-			<!-- BREADCRUMBS start -->
-			<div class="breadcrumbs">
-				<div class="wrapper wrapper--tight">
-					<ul class="breadcrumbs__list">
-						<li class="breadcrumbs__item">
-							<a href="<?= esc_url( \dovira\Seo\HomeLink::url() ); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-						</li>
-						<?php $section_url = dovira_page_url( 'news' ); ?>
-						<?php if ( '' !== $section_url ) : ?>
-							<li class="breadcrumbs__item">
-								<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'News' ); ?></a>
-							</li>
-						<?php endif; ?>
-						<li class="breadcrumbs__item">
-							<span class="breadcrumbs__current"><?php the_title(); ?></span>
-						</li>
-					</ul>
-				</div>
-			</div>
-			<!-- BREADCRUMBS end -->
+			<?php get_template_part( 'template-parts/breadcrumbs', null, [ 'wrapper' => 'wrapper--tight' ] ); ?>
 			<article class="article">
 				<div class="wrapper wrapper--tight article__wrapper">
 					<div class="article__meta"><?php the_date( 'd.m.Y' ) ?></div>
