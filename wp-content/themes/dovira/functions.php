@@ -86,6 +86,11 @@ require_once TEMPLATE_DIR . '/inc/features/page-cache/bootstrap.php';
 require_once TEMPLATE_DIR . '/inc/features/price-list/bootstrap.php';
 
 /**
+ * Feature: seo
+ */
+require_once TEMPLATE_DIR . '/inc/features/seo/bootstrap.php';
+
+/**
  * WP-CLI commands
  */
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
