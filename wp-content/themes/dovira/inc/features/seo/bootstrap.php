@@ -22,6 +22,9 @@ add_filter( 'wpseo_breadcrumb_links', [ Breadcrumbs::class, 'links' ] );
 // The clinic and the addresses of this site's city.
 require_once __DIR__ . '/Clinic.php';
 
+// A staff member as a person, on their page and wherever they are named.
+require_once __DIR__ . '/StaffMember.php';
+
 add_filter(
 	'wpseo_schema_graph_pieces',
 	static function ( array $pieces ): array {

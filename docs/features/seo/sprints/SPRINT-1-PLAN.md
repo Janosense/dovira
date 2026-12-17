@@ -123,3 +123,29 @@ none
 - A phone written from its zero gets `+38`.
 - The logo is named by the identifier of Yoast's own logo piece, which is in the graph only when Yoast has the organisation's name and logo.
 - Filling Contacts, Yoast and Polylang in the guide (items 2–4) is the user's run, because it changes the local database outside a test database and needs their photos and logo (Core rule 8).
+
+## Plan — Sprint 1, Step 4: A staff member's page describes the person   (status: approved, in progress)
+### Branch
+`seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The staff member as a person.** A class of `inc/features/seo/`, loaded by its `bootstrap.php`, gives a staff member's page address and person identifier (`{page address}#person`) for any piece that names them, and their description from the card: name, page address, photo, position as job title, the card's title as description, the social links as `sameAs` and the clinic as `worksFor`, what is empty left out → `feat(seo): a staff member as a person in structured data`
+- [ ] **2. The staff page carries it.** On a staff member's page the person is added to Yoast's graph through `wpseo_schema_graph_pieces`, and Yoast's `WebPage` piece becomes a `ProfilePage` whose main entity is that person → `feat(seo): a staff member's page is the profile of the person`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/seo/StaffMember.php`, `StaffMemberPiece.php`, `ProfilePage.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/StaffMemberTest.php`, `ProfilePageTest.php` (new)
+### Tests to write
+- `StaffMemberTest` (theme unit) — a person's identifier is the page's address with `#person`, the Russian card's that of the Russian page; a card without a position gives a person without a job title; a card without social links gives a person without `sameAs`
+- `ProfilePageTest` (theme unit) — a staff member's page is a `ProfilePage` whose main entity is the person, and any other page keeps Yoast's piece
+### Docs to update
+none
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: every stored card holds a space as its position, which is not empty to the code → a position of spaces counts as empty in the markup; the page's own template is not changed
+- Docs vs reality: mismatch: the clinic's own piece stands only on the home page, so a staff page has nothing to refer to → `worksFor` names the clinic itself (name, address of the site) under the identifier of Yoast's organisation
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: the staff pages of `dovira.vet` and `kyiv.dovira.vet` — verified in Google's Rich Results Test after the next deploy from `main`
+### Questions / ambiguities
+none
