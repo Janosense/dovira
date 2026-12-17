@@ -81,7 +81,7 @@
 - Yoast drops the last item on a paged address → the open page is given to it twice there; an article split by the «Page break» block has the same gap, is used nowhere and is left as it is.
 - Yoast's own chain stays in the markup of the lists by category and by year, which have no trail and are closed to search engines.
 
-## Plan — Sprint 1, Step 3: The clinic and its addresses in the home page's markup   (status: approved, in progress)
+## Plan — Sprint 1, Step 3: The clinic and its addresses in the home page's markup   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -116,3 +116,10 @@
 - Not locally verifiable: the markup of `dovira.vet` and `kyiv.dovira.vet` — verified in Google's Rich Results Test after the next deploy from `main`, once Contacts and Yoast's «Site representation» are filled on each install
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The clinic's texts need the same cleaning as the trail's names → it moved from `Trail` into a class of its own, `PlainText`.
+- The clinic of a city with several addresses carries no opening hours of its own, because they differ from address to address.
+- A city without a row in Contacts gives no clinic in the markup, because Google refuses a business without an address.
+- A phone written from its zero gets `+38`.
+- The logo is named by the identifier of Yoast's own logo piece, which is in the graph only when Yoast has the organisation's name and logo.
+- Filling Contacts, Yoast and Polylang in the guide (items 2–4) is the user's run, because it changes the local database outside a test database and needs their photos and logo (Core rule 8).
