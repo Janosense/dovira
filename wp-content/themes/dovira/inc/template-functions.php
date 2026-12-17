@@ -611,48 +611,6 @@ add_action( 'save_post_service', 'dovira_save_post_action', 10, 3 );
 
 
 /**
- * Outputs the microdata markup in JSON-LD format for the veterinary clinic,
- * including details about its main departments, their addresses, phone numbers,
- * opening hours, and descriptions.
- *
- * @return void
- */
-function dovira_add_micro_markup(): void {
-
-	if ( is_front_page() ) {
-		$contacts     = dovira_get_acf_field( 'contacts_cities', 'option' );
-		$micro_markup = [
-			"@context" => "https://schema.org",
-			"@type"    => "VeterinaryCare",
-			"name"     => dovira_translate_string( 'Veterinary clinic' ),
-			"url"      => get_home_url(),
-		];
-		if ( ! empty( $contacts ) ) {
-			foreach ( $contacts as $contact ) {
-				$micro_markup['department'][] = [
-					"@type"        => "VeterinaryCare",
-					"name"         => dovira_translate_string( 'Branch' ) . ' ' . $contact['city'],
-					"address"      => [
-						"@type"           => "PostalAddress",
-						"addressLocality" => $contact['city'],
-						"streetAddress"   => $contact['address']
-					],
-					"telephone"    => array_map( function ( $phone ) {
-						return $phone['number'];
-					}, $contact['phones'] ),
-					"openingHours" => $contact['schedule'],
-					"description"  => str_replace( [ "\r", "\n" ], [ '', ' ' ], strip_tags( $contact['note'] ) ),
-				];
-			}
-		}
-
-		echo '<script type="application/ld+json">' . json_encode( $micro_markup, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
-	}
-}
-
-add_action( 'wp_head', 'dovira_add_micro_markup' );
-
-/**
  * Redirects the user to the lowercase version of the current URL if it is not already lowercase.
  *
  * @return void

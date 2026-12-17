@@ -51,7 +51,6 @@ $strings = [
 	'And always happy to help you!', // І завжди раді вам допомогти!
 	'Search results for', // Результати пошуку для запиту
 	'Veterinary clinic', // Ветеринарна клініка
-	'Branch', // Філія
 	'Read more', // Читати далі
 	'Pages found', // Знайдені сторінки
 	'Team members found', // Знайдені люди, що створюють довіру

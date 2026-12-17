@@ -53,7 +53,7 @@ script of its own beside Yoast's.
 - **Verification (manual):** on `/services/endoscopy/sterilization-of-a-cat-in-kharkiv/`, a price page, a staff member's page, an article and a vacancy, in Ukrainian and Russian: the breadcrumbs on the page look as before, and the page's source has one `BreadcrumbList` whose names are the names on the page, in the same order (the page source pasted into validator.schema.org shows one breadcrumb list and no error).
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The clinic and its addresses in the home page's markup
+### [x] Step 3 — The clinic and its addresses in the home page's markup
 - **Tasks:**
   - `contacts_cities` rows get a postal code, a photo, the opening days, an opening and a closing time and a round-the-clock tick (touches shared code: `inc/acf/fields/option-page-settings.php`).
   - A piece of Yoast's graph on the home page of each language describes the clinic as `VeterinaryCare` named by Yoast's organisation name, with the organisation's logo and a photo; a city with several addresses lists each as a department named by the brand, the city and the address, a city with one address is described by that address itself.
