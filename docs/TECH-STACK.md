@@ -15,7 +15,7 @@
 | Fields & blocks | ACF Pro + StoutLogic ACF Builder | 6 / 1 |
 | Languages | Polylang | 3 |
 | Forms | Contact Form 7 | 6 |
-| SEO | Yoast SEO | 28 |
+| SEO | Yoast SEO | 29 |
 | MCP transport | `mcp-adapter` (WordPress MCP Adapter), committed; the Abilities API of core | 0.7 |
 | Environment loading | vlucas/phpdotenv (theme `composer.json`, `vendor/` committed) | 5 |
 | AI translation | anthropic-ai/sdk + guzzlehttp/guzzle | 0.25 / 7 |
