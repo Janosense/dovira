@@ -77,7 +77,44 @@ function acf_add_options_page_fonts_fields(): void {
 	       ) )
 	       ->addUrl( 'instagram_link', array(
 		       'label' => __( 'Instagram link', 'dovira' ),
-	       ) );
+	       ) )
+	       // Feature seo: what only the home page's structured data says of an address.
+	       ->addText( 'postal_code', array(
+		       'label'        => __( 'Postal code', 'dovira' ),
+		       'instructions' => __( 'Only for search engines, like every field below: visitors do not see it.', 'dovira' ),
+	       ) )
+	       ->addImage( 'photo', array(
+		       'label'         => __( 'Photo of the clinic', 'dovira' ),
+		       'return_format' => 'id',
+		       'preview_size'  => 'thumbnail',
+	       ) )
+	       ->addTrueFalse( 'is_round_the_clock', array(
+		       'label'         => __( 'Open round the clock', 'dovira' ),
+		       'instructions'  => __( 'The schedule above stays what visitors read: when it changes, change the hours here too.', 'dovira' ),
+		       'ui'            => 1,
+		       'ui_on_text'    => __( 'Yes', 'dovira' ),
+		       'ui_off_text'   => __( 'No', 'dovira' ),
+		       'default_value' => 0,
+	       ) )
+	       ->addCheckbox( 'opening_days', array(
+		       'label'         => __( 'Opening days', 'dovira' ),
+		       'choices'       => \dovira\Seo\OpeningHours::day_choices(),
+		       'layout'        => 'horizontal',
+		       'return_format' => 'value',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' )
+	       ->addTimePicker( 'opens_at', array(
+		       'label'          => __( 'Opens at', 'dovira' ),
+		       'display_format' => 'H:i',
+		       'return_format'  => 'H:i',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' )
+	       ->addTimePicker( 'closes_at', array(
+		       'label'          => __( 'Closes at', 'dovira' ),
+		       'display_format' => 'H:i',
+		       'return_format'  => 'H:i',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' );
 
 	$fields->addTab( 'social_links_tab', [
 		'label' => __( 'Social links', 'dovira' ),

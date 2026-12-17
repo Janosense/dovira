@@ -8,6 +8,8 @@ use dovira\Seo\Breadcrumbs;
 
 // The address of the home page, for every template that links to it.
 require_once __DIR__ . '/HomeLink.php';
+// The opening hours of a clinic address, for its fields in «Settings» → Contacts and for the markup.
+require_once __DIR__ . '/OpeningHours.php';
 // The breadcrumb trail of the open page, for the row on the page and for the markup.
 require_once __DIR__ . '/Trail.php';
 require_once __DIR__ . '/Breadcrumbs.php';

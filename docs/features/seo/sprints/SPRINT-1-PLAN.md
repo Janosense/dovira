@@ -80,3 +80,38 @@
 - WordPress gives a title as HTML with entities and repeated spaces → the trail holds plain text, and the row escapes it, so that the row and the markup carry the same name.
 - Yoast drops the last item on a paged address → the open page is given to it twice there; an article split by the «Page break» block has the same gap, is used nowhere and is left as it is.
 - Yoast's own chain stays in the markup of the lists by category and by year, which have no trail and are closed to search engines.
+
+## Plan — Sprint 1, Step 3: The clinic and its addresses in the home page's markup   (status: approved, in progress)
+### Branch
+`seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. An address's new fields in Contacts.** Each `contacts_cities` row of `inc/acf/fields/option-page-settings.php` gets a postal code, a photo, a round-the-clock tick, the opening days, an opening and a closing time; the days and the times are hidden while the tick is on, and the hint under them says that only search engines read them and the schedule text stays what visitors see. Touches shared code — may affect other features: the «Settings» fields of `core`, whose `contacts_cities` is read by `site-search` (`SiteCity`), the header, the footer and the blocks `contacts` and `contacts-simple`, none of which prints the new fields → `feat(seo): a clinic address has a postal code, a photo and opening hours`
+- [ ] **2. The clinic's description.** A class of `inc/features/seo/` gives the description of the clinic from this city's contacts, Yoast's organisation name and logo: an address's street, city, postal code and country `UA`, its phones as plus and digits, its photo and its opening hours; several addresses each as a department named by the brand, the city and the address, the clinic itself standing at the first of them; one address without departments; what is empty left out and the note never printed → `feat(seo): the clinic and its addresses as structured data`
+- [ ] **3. The home page carries it, and the theme's own script goes.** The description is added on the home page of each language as a piece of Yoast's graph through `wpseo_schema_graph_pieces`; `dovira_add_micro_markup()` with its `wp_head` hook and the Polylang string `Branch`, which only it used, are removed. Touches shared code — may affect other features: `inc/template-functions.php` and `inc/utils/polylang-string-translations.php` of `core` (no other feature calls the function or uses the string) → `feat(seo): the home page describes the clinic inside Yoast's graph`
+### Files to create/change
+- `wp-content/themes/dovira/inc/acf/fields/option-page-settings.php`
+- `wp-content/themes/dovira/inc/features/seo/Clinic.php`, `OpeningHours.php`, `ClinicPiece.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/inc/template-functions.php`, `inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/ClinicTest.php`, `OpeningHoursTest.php` (new)
+- the documents below
+### Tests to write
+- `ClinicTest` (theme unit) — a phone written with spaces, brackets and dashes becomes plus and digits; a city with two addresses gives two departments, each named by its address, and the clinic itself has the first address; a city with one address is described without departments; a field left empty in Contacts is absent, and the note is never there
+- `OpeningHoursTest` (theme unit) — a round-the-clock address opens at 00:00 and closes at 23:59 on every day; an address without days, or without one of the times, has no opening hours
+### Docs to update
+- `docs/DATA-MODEL.md` → options page `acf-options-settings`, the `contacts_cities` row
+- `docs/DOMAIN.md` → Rules → Search engines: the sentence on a city with several clinic addresses (the clinic itself stands at the first one)
+- `docs/TECH-STACK.md` → one CONVENTIONS sentence: a piece of Yoast's graph is a thin class on Yoast's `Abstract_Schema_Piece`, loaded inside the filter, that prints what a class without Yoast decides, so the rules are tested without Yoast
+- `docs/features/seo/FEATURE.md` → Fit: Depends on (`dovira_add_micro_markup()` leaves, `site-search`'s `SiteCity` joins)
+- `docs/features/site-search/FEATURE.md` → Fit: Exposes (`SiteCity::current()`, this install's city with its contacts)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step describes a clinic with several addresses by its departments alone, while Google requires an address of the business itself and the step's check asks for no error → the clinic carries the address and the phones of the city's first address, the one that already stands for the city (`DOMAIN.md` → Rules)
+- Docs vs reality: mismatch: in schema.org `VeterinaryCare` is an organisation and not a place, so it may not have opening hours, and Google reads a clinic only as a `LocalBusiness` → the clinic and its departments are both types at once, `VeterinaryCare` and `LocalBusiness`
+- Docs vs reality: mismatch: the `contacts_cities` row of `DATA-MODEL.md` lacks the stored `map_link` → it is named when the row is replaced
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `inc/acf/fields/option-page-settings.php`, `inc/template-functions.php` and `inc/utils/polylang-string-translations.php` — consuming features: `core`, `site-search` — approved
+- Not locally verifiable: the markup of `dovira.vet` and `kyiv.dovira.vet` — verified in Google's Rich Results Test after the next deploy from `main`, once Contacts and Yoast's «Site representation» are filled on each install
+### Questions / ambiguities
+none

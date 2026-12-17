@@ -130,7 +130,7 @@
 | Column | Type | Notes |
 |---|---|---|
 | `contacts_main_phone`, `contacts_telegram`, `contacts_viber` | text | |
-| `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_iframe`, `email`, `instagram_link` | |
+| `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_link`, `map_iframe`, `email`, `instagram_link`, `postal_code` (text), `photo` (image), `is_round_the_clock` (true_false), `opening_days` (checkbox), `opens_at`, `closes_at` (time) | one row per clinic address; `postal_code` and the fields after it null, read only by the structured data; `opening_days`: `Monday` / `Tuesday` / `Wednesday` / `Thursday` / `Friday` / `Saturday` / `Sunday`; a time is `H:i:s` |
 | `social_links` | repeater: `url`, `is_icon_image_file`, `icon_image`, `icon_svg_tag` | |
 | `booking_form` | select | null; the id of a Contact Form 7 form |
 | `search_synonyms` | repeater: `words` (text, the words and phrases of one group separated by commas) | null; kept and read only in the Ukrainian options, for both languages |
