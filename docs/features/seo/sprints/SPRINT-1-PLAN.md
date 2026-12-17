@@ -1,6 +1,6 @@
 # SPRINT 1 — plans
 
-## Plan — Sprint 1, Step 1: Delta-audit, the feature's skeleton and home links with a slash   (status: approved, in progress)
+## Plan — Sprint 1, Step 1: Delta-audit, the feature's skeleton and home links with a slash   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`)
 ### Tasks (ordered)
@@ -35,3 +35,7 @@
 ### Questions / ambiguities
 - The header's city switcher links to the other city's home page without a slash (`https://kyiv.dovira.vet`, `https://dovira.vet`). The step names only the logo, the breadcrumbs and the 404 button, while the sprint's goal says every link to the home page. (a) Add the slash to the four switcher links too — task 4 stays; (b) leave the switcher as it is — task 4 is dropped. Recommended: (a).
   Resolved: as recommended — (a) the four switcher links get the slash.
+### Mid-step decisions
+- Commit `381f6145` carries the message of task 3 but only its documents → the templates follow in `00a5e377`, which says so, because amending would rewrite history (Core rule 8).
+- A browser shows `https://host` and `https://host/` alike before the click → the guide checks the links in the page's source.
+- The connector's `Translator` carries a chosen post into a Russian copy unchanged, except a price row's page → left to Sprint 2 Step 1, whose text does not name it; named in the guide and in `FEATURE.md` → Fit.
