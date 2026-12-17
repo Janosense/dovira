@@ -39,3 +39,44 @@
 - Commit `381f6145` carries the message of task 3 but only its documents → the templates follow in `00a5e377`, which says so, because amending would rewrite history (Core rule 8).
 - A browser shows `https://host` and `https://host/` alike before the click → the guide checks the links in the page's source.
 - The connector's `Translator` carries a chosen post into a Russian copy unchanged, except a price row's page → left to Sprint 2 Step 1, whose text does not name it; named in the guide and in `FEATURE.md` → Fit.
+
+## Plan — Sprint 1, Step 2: One breadcrumb trail for the page and the markup   (status: closed)
+### Branch
+`seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The trail of a page.** A class of `inc/features/seo/`, loaded by its `bootstrap.php`, gives the trail of the open page as names with addresses, the page itself last and without an address: a service, a sub-service and a price page (home, the services page, every parent, the page), a staff member, an article and a vacancy (home, the section page, the page), any ordinary page (home, the page), the search results (home, «Search»), the home page (home alone). A missing address and an archive have none → `feat(seo): the breadcrumb trail of a page`
+- [x] **2. Every template prints its row from the trail.** A template part `template-parts/breadcrumbs.php` prints the row with the markup and classes of today, taking the wrapper's width class as an argument, and prints nothing for the home page or a page without a trail; `index.php`, `search.php`, `single.php`, `single-employee.php`, `single-service.php`, `single-vacancy.php`, `templates/sub-service.php` and `templates/price-page.php` use it instead of their own lists. Touches shared code — may affect other features: the public templates of `core`, consumed by `site-search` (`search.php`, `single-service.php`, `templates/price-page.php`) and `search-stats` (`search.php`, `single-service.php`) → `feat(seo): every template prints its breadcrumbs from the page's trail`
+- [x] **3. The markup carries the same trail.** Through `wpseo_breadcrumb_links` Yoast's breadcrumb piece gets the trail of the open page, whole on a paged address too, where Yoast drops the last item; a page without a trail keeps Yoast's own. The `BreadcrumbList` branch of `dovira_add_micro_markup()` is removed. Touches shared code — may affect other features: `inc/template-functions.php` of `core` (the function prints markup only, and no other feature calls it) → `feat(seo): a page's markup has one breadcrumb list, the one on the page`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/seo/Trail.php`, `Breadcrumbs.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/template-parts/breadcrumbs.php` (new)
+- `wp-content/themes/dovira/index.php`, `search.php`, `single.php`, `single-employee.php`, `single-service.php`, `single-vacancy.php`, `templates/sub-service.php`, `templates/price-page.php`
+- `wp-content/themes/dovira/inc/template-functions.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/TrailTest.php`, `BreadcrumbsTest.php` (new)
+- the documents below
+### Tests to write
+- `TrailTest` (theme unit) — the trail of a service under another service is home, the services page, the parent, the service; the trail of a staff member's page passes through the team page; a section page that does not exist in the page's language is left out; the page itself is the last item and has no address
+- `BreadcrumbsTest` (theme unit) — the trail given to the markup is the trail printed on the page, on a paged address too; a page without a trail prints no row and keeps Yoast's own list
+### Docs to update
+- `docs/features/seo/FEATURE.md` → Fit: Exposes (the trail and its template part)
+- `docs/features/site-search/FEATURE.md` → Fit: Depends on (`seo`'s breadcrumb row in `templates/price-page.php`, in place of `HomeLink::url()`)
+- `docs/ARCHITECTURE.md` → Modules row of `inc/features/seo/`
+- `docs/DESIGN.md` → Components row of the breadcrumbs (`template-parts/breadcrumbs.php`)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step's list of pages names the blog list but not the other ordinary pages, whose row `index.php` prints too → task 1 covers every ordinary page
+- Docs vs reality: mismatch: the step says «the parents», while the templates print only the direct parent → the trail holds every parent; no stored service is deeper than one parent, so no row changes
+- Docs vs reality: mismatch: `templates/price-page.php` links to the services page without checking that it is published, unlike the other templates → it follows the same rule as they do
+- Docs vs reality: mismatch: on the Russian pages Yoast names the home page «Головна» → the trail names it in the page's language, on the Russian home page too
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches the eight templates with breadcrumbs, a new template part and `inc/template-functions.php` — consuming features: `core`, `site-search`, `search-stats` — approved
+- Not locally verifiable: the breadcrumb list on `dovira.vet` and `kyiv.dovira.vet` — verified by the next deploy from `main`, after one save in wp-admin that drops the kept copies
+### Questions / ambiguities
+- The lists of articles by category and by year (`/news/category/…`, `/news/2025/`) are drawn by `index.php` and today print a breadcrumb row above every article, each naming that article. The step does not name them; no page of the theme links to them and they are closed to search engines. (a) They print no breadcrumbs — task 1 as written; (b) they print one row, home → the name of the list — task 1 gains a trail for archives and a test of it. Recommended: (a).
+  Resolved: as recommended — (a) the lists by category and by year print no breadcrumbs.
+### Mid-step decisions
+- WordPress gives a title as HTML with entities and repeated spaces → the trail holds plain text, and the row escapes it, so that the row and the markup carry the same name.
+- Yoast drops the last item on a paged address → the open page is given to it twice there; an article split by the «Page break» block has the same gap, is used nowhere and is left as it is.
+- Yoast's own chain stays in the markup of the lists by category and by year, which have no trail and are closed to search engines.

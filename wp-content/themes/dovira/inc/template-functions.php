@@ -648,44 +648,6 @@ function dovira_add_micro_markup(): void {
 
 		echo '<script type="application/ld+json">' . json_encode( $micro_markup, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
 	}
-
-	if ( is_singular( 'service' ) ) {
-		global $post;
-		$micro_markup = [
-			'@context'        => 'https://schema.org',
-			'@type'           => 'BreadcrumbList',
-			'itemListElement' => [
-				[
-					'@type'    => 'ListItem',
-					'position' => 1,
-					'name'     => dovira_translate_string( 'Home' ),
-					'item'     => pll_home_url(),
-				],
-			]
-		];
-
-		$services_url = dovira_page_url( 'services' );
-
-		if ( '' !== $services_url ) {
-			$micro_markup['itemListElement'][] = [
-				'@type'    => 'ListItem',
-				'position' => count( $micro_markup['itemListElement'] ) + 1,
-				'name'     => dovira_translate_string( 'Services' ),
-				'item'     => $services_url,
-			];
-		}
-
-		if ( ! empty( $post ) ) {
-			$micro_markup['itemListElement'][] = [
-				'@type'    => 'ListItem',
-				'position' => count( $micro_markup['itemListElement'] ) + 1,
-				'name'     => $post->post_title,
-			];
-
-			echo '<script type="application/ld+json">' . json_encode( $micro_markup, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
-		}
-
-	}
 }
 
 add_action( 'wp_head', 'dovira_add_micro_markup' );

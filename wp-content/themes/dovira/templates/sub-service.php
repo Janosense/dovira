@@ -4,34 +4,8 @@
  * Template Post Type: service
  */
 
-get_header();
-global $post; ?>
-<!-- BREADCRUMBS start -->
-<div class="breadcrumbs">
-	<div class="wrapper">
-		<ul class="breadcrumbs__list">
-			<li class="breadcrumbs__item">
-				<a href="<?= esc_url( \dovira\Seo\HomeLink::url() ); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-			</li>
-			<?php $section_url = dovira_page_url( 'services' ); ?>
-			<?php if ( '' !== $section_url ) : ?>
-				<li class="breadcrumbs__item">
-					<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
-				</li>
-			<?php endif; ?>
-			<?php if ( ! empty( $post->post_parent ) ) : ?>
-				<li class="breadcrumbs__item">
-					<a href="<?= get_permalink( $post->post_parent ); ?>"
-					   class="breadcrumbs__link"><?= get_the_title( $post->post_parent ); ?></a>
-				</li>
-			<?php endif; ?>
-			<li class="breadcrumbs__item">
-				<span class="breadcrumbs__current"><?php the_title(); ?></span>
-			</li>
-		</ul>
-	</div>
-</div>
-<!-- BREADCRUMBS end -->
+get_header(); ?>
+<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 <?php while ( have_posts() ) :
 	the_post(); ?>
 	<section class="section section--mb-small">
