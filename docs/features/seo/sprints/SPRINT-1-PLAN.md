@@ -81,7 +81,7 @@
 - Yoast drops the last item on a paged address → the open page is given to it twice there; an article split by the «Page break» block has the same gap, is used nowhere and is left as it is.
 - Yoast's own chain stays in the markup of the lists by category and by year, which have no trail and are closed to search engines.
 
-## Plan — Sprint 1, Step 3: The clinic and its addresses in the home page's markup   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 3: The clinic and its addresses in the home page's markup   (status: closed)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

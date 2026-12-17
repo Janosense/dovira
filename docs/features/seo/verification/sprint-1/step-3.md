@@ -6,7 +6,7 @@ Written by `/do-step` on 2026-12-17; followed on the task branch `seo/sprint-1-l
 - About forty minutes, most of it filling in settings.
 - Chrome, signed in to `https://dovira.ddev.site/wp-admin/` with your own administrator account.
 - Two more tabs: `https://validator.schema.org` and `https://search.google.com/test/rich-results`. Neither can open the local site by its address, so you paste the page's source into them.
-- The postal code of each of the two Kharkiv addresses, a photo of each (at least about 250 × 250 pixels), and the clinic's logo as a square PNG or JPG. This computer has none of them filled in: the postal codes, the photos and the hours are empty, and so are the name and the logo in Yoast.
+- The postal code of each of the two Kharkiv addresses, a photo of each (at least about 250 × 250 pixels), and the clinic's logo as a square PNG or JPG. This computer has none of them filled in: the postal codes, the photos and the hours are empty. Yoast holds the sample name «Бренд» and a sample photo as the logo, left by the agent's trial run, which item 4 replaces.
 - A terminal in `/Users/tymofii/Projects/php/dovira` for item 1.
 - The local site running in DDEV (`https://dovira.ddev.site`). It was running when this guide was written, and no database change is waiting.
 - What you fill in here stays on this computer. The live sites are filled in separately (item 9).
@@ -28,7 +28,7 @@ Say so if you want any of these changed.
 
 ## What I saw myself
 - In a terminal I requested both home pages. Each has one markup script instead of two, one clinic with the two addresses and the phones as `+380…`, in its own language, and no error. With nothing filled in yet, there is no postal code, photo, hours or logo, as it should be. Other pages do not describe the clinic.
-- I also built the Ukrainian page's markup with the new fields, a name and a logo filled in for that one run only, without saving anything. The postal code, the photo, the logo, 00:00–23:59 for the round-the-clock address and 09:00–20:00 for the other all came out as they should.
+- I also built the Ukrainian page's markup with the new fields, a name and a logo filled in for that run. It was meant to save nothing, but Yoast saved the sample name «Бренд» and a sample photo as the logo in its settings on this computer; item 4 replaces both. The postal code, the photo, the logo, 00:00–23:59 for the round-the-clock address and 09:00–20:00 for the other all came out as they should.
 - I did not open wp-admin, and I did not use validator.schema.org or Google's test.
 
 ## Items

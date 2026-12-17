@@ -11,6 +11,9 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-17 · `seo` Sprint 1 Step 3 was closed while the local «Settings» held none of the new address fields and Yoast only the agent's sample name and logo: items 2–8 of `docs/features/seo/verification/sprint-1/step-3.md` (Contacts filled in both languages, the name and logo in Yoast, both home pages in validator.schema.org and Google's Rich Results Test, the contacts page as before) are still to be seen once, before the deploy.
+- 2026-12-17 · The local Yoast settings hold the sample organisation name «Бренд» and the attachment 1833 as its logo, left by a trial run; `company_name`, `company_logo`, `company_logo_id` and `company_logo_meta` are emptied after the user's yes, or replaced by the real ones in item 4 of the same guide.
+- 2026-12-17 · After the next deploy to `dovira.vet` and to `kyiv.dovira.vet`, each install's Contacts get the postal code, the photo and the hours of every address in both languages, Yoast the organisation's name and logo, and Polylang the Russian name, and both home pages of each are valid «Local businesses» in Google's Rich Results Test (item 9 of the same guide).
 - 2026-12-17 · After the same deploy and one save in wp-admin on each install, the source of a service on `dovira.vet` and on `kyiv.dovira.vet` has `BreadcrumbList` once, with the names of the breadcrumbs on the page (item 8 of `docs/features/seo/verification/sprint-1/step-2.md`).
 - 2026-12-17 · An article split by the «Page break» block would lose its own name from the breadcrumb list, because Yoast drops the last item there; no published page uses the block — an `/adhoc` if staff start to.
 - 2026-12-17 · After the next deploy of `master` (dev, `dovira.vet`) and of `kyiv` (`kyiv.dovira.vet`), a page is saved once in wp-admin on each install — the kept copies are marked by the front-end build, which the home links did not change, so they would show the old links for up to a day — and the source of each home page has the logo and the city switcher with a closing slash (item 9 of `docs/features/seo/verification/sprint-1/step-1.md`; the Kyiv header cannot be seen locally).
@@ -76,6 +79,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-17 — [seo] Sprint 1 Step 3 — The clinic and its addresses in the home page's markup
+- **Changed:** A `contacts_cities` row has a postal code, a photo, a round-the-clock tick, opening days and an opening and a closing time, read only by the structured data. `seo`'s `Clinic` describes the clinic as `VeterinaryCare` and `LocalBusiness` at once from this city's rows (`SiteCity`), Yoast's organisation name and logo: one address stands for the clinic itself, several are departments with the clinic at the first; `OpeningHours` gives the hours, and `ClinicPiece` puts the description into Yoast's graph on the home page of each language. `dovira_add_micro_markup()` and the Polylang string `Branch` are gone, so the theme prints no markup script of its own; `PlainText` cleans every name and text of the markup.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php`, `inc/template-functions.php` and `inc/utils/polylang-string-translations.php` — consumers `core`, `site-search`.
+- **Opened / closed:** opened the guide's local items not seen here, the sample name and logo in the local Yoast settings, and the filling of both live installs with Google's test.
 
 ## 2026-12-17 — [seo] Sprint 1 Step 2 — One breadcrumb trail for the page and the markup
 - **Changed:** `seo`'s `Trail::of_page()` gives the breadcrumb trail of the open page — services with their parents, price pages, staff, articles, vacancies, every ordinary page, the search results and the home page — as plain names with addresses; the new template part `template-parts/breadcrumbs.php` prints the row from it in all eight templates, and `Breadcrumbs` gives Yoast's breadcrumb piece the same trail through `wpseo_breadcrumb_links`, whole on a paged address too. The `BreadcrumbList` branch of `dovira_add_micro_markup()` is gone, and the lists of articles by category and by year print no breadcrumbs.
