@@ -124,7 +124,7 @@ none
 - The logo is named by the identifier of Yoast's own logo piece, which is in the graph only when Yoast has the organisation's name and logo.
 - Filling Contacts, Yoast and Polylang in the guide (items 2–4) is the user's run, because it changes the local database outside a test database and needs their photos and logo (Core rule 8).
 
-## Plan — Sprint 1, Step 4: A staff member's page describes the person   (status: implemented, awaiting verification)
+## Plan — Sprint 1, Step 4: A staff member's page describes the person   (status: closed)
 ### Branch
 `seo/sprint-1-links-and-markup` ← `master`   (the **Branch** of `SPRINT-1.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)

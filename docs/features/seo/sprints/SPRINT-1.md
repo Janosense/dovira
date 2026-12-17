@@ -69,7 +69,7 @@ script of its own beside Yoast's.
 - **Verification (manual):** in «Settings» → Contacts fill the postal code, the hours and the photo of each address and move the reserve phone from the note into the phones, in Ukrainian and Russian; set the organisation's name and logo in Yoast → Settings → Site representation. The source of `/` and `/ru/` pasted into validator.schema.org and Google's Rich Results Test shows one `VeterinaryCare` with the brand name, the addresses with postal code and `UA`, phones as `+380…`, `openingHoursSpecification`, and no error; the page has no second markup script.
 - **Depends on:** Step 1
 
-### [ ] Step 4 — A staff member's page describes the person
+### [x] Step 4 — A staff member's page describes the person
 - **Tasks:**
   - On a staff member's page Yoast's `WebPage` piece becomes a `ProfilePage` whose main entity is a `Person` piece with the identifier `{page address}#person`.
   - The person carries the name, the page address, the photo, the position as job title, the card's title as description, the social links as `sameAs` and the clinic as `worksFor`; an empty field is left out.
