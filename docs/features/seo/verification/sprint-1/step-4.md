@@ -10,7 +10,7 @@ Written by `/do-step` on 2026-12-17; followed on the task branch `seo/sprint-1-l
 - A terminal in `/Users/tymofii/Projects/php/dovira` for item 1.
 - The local site running in DDEV (`https://dovira.ddev.site`). It was running when this guide was written, and no database change is waiting. Eight staff members are published on it, each in Ukrainian and Russian. Each of their cards has a photo and a «Заголовок»; none has a position.
 - Yoast on this computer still holds the sample organisation name «Бренд» that my trial run left in the previous step. Until it is replaced (item 4 of `step-3.md`) or emptied, the clinic is called «Бренд» in the markup here. The live sites are not affected.
-- The page's source opens in Chrome with ⌥⌘U (or View → Developer → View Source); ⌘F searches it.
+- The page's source opens in Chrome with ⌥⌘U (or View → Developer → View Source); ⌘F searches it. Addresses inside the markup are written with a backslash before every slash (`https:\/\/dovira.ddev.site\/…`); that is correct, and they are the same addresses.
 
 ## What was built
 A staff member's page now tells search engines that it is the profile of a person, and who that person is: the name, the page's address, the photo, the position, the line under «Заголовок» on the card as the description, the links to social networks, and the clinic they work for. What the card leaves empty is not mentioned. Nothing visitors see has changed.
@@ -40,7 +40,7 @@ Say so if you want any of these changed.
 
 ### 3. The Russian page
 1. Open `https://dovira.ddev.site/ru/employees/dolzhnikov-yurij-yurevich/`. **Must show:** the page of «Должников Юрий Юрьевич» as before, with the breadcrumbs «Главная → Люди, создающие доверие → Должников Юрий Юрьевич».
-2. Open its source and search it for `#person`. **Must show:** two matches, both with `https://dovira.ddev.site/ru/employees/dolzhnikov-yurij-yurevich/#person`.
+2. Open its source and search it for `#person`. **Must show:** two matches, both ending with `\/ru\/employees\/dolzhnikov-yurij-yurevich\/#person`.
 3. Search the source for `"Person"`. **Must show:** exactly one match, followed by the name «Должников Юрий Юрьевич» and the description «Практикующий специалист с 2016 года».
 4. Paste the whole source into validator.schema.org. **Must show:** the same as in item 2.5, in Russian, with 0 errors.
 
