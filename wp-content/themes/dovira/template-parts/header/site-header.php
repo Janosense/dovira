@@ -46,12 +46,12 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 					</div>
 				</li>
 				<li class="location-switcher__item">
-					<a href="https://dovira.vet" data-city="kharkiv"
+					<a href="https://dovira.vet/" data-city="kharkiv"
 					   class="location-switcher__link"><?= dovira_translate_string( 'Харків' ); ?></a>
 				</li>
 			<?php elseif ( $current_site_id === 'kharkiv' ) : ?>
 				<li class="location-switcher__item">
-					<a href="https://kyiv.dovira.vet" data-city="kyiv"
+					<a href="https://kyiv.dovira.vet/" data-city="kyiv"
 					   class="location-switcher__link"><?= dovira_translate_string( 'Київ' ); ?></a>
 				</li>
 				<li class="location-switcher__item">
@@ -163,12 +163,12 @@ $current_site_id       = ( str_contains( get_site_url(), 'kyiv' ) ) ? 'kyiv' : '
 					</div>
 				</li>
 				<li class="location-switcher__item">
-					<a href="https://dovira.vet" data-city="kharkiv"
+					<a href="https://dovira.vet/" data-city="kharkiv"
 					   class="location-switcher__link"><?= dovira_translate_string( 'Харків' ); ?></a>
 				</li>
 			<?php elseif ( $current_site_id === 'kharkiv' ) : ?>
 				<li class="location-switcher__item">
-					<a href="https://kyiv.dovira.vet" data-city="kyiv"
+					<a href="https://kyiv.dovira.vet/" data-city="kyiv"
 					   class="location-switcher__link"><?= dovira_translate_string( 'Київ' ); ?></a>
 				</li>
 				<li class="location-switcher__item">
