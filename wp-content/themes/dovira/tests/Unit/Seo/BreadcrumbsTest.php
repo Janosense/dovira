@@ -13,6 +13,7 @@ use dovira\Seo\Breadcrumbs;
 use dovira\Tests\TestCase;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/seo/HomeLink.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/seo/PlainText.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/seo/Trail.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/seo/Breadcrumbs.php';
 

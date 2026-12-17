@@ -212,7 +212,7 @@
 - The sitemap lists only pages that are open to search engines and answer 200.
 - A page has one breadcrumb trail in its structured data, and it is the trail the visitor sees on the page.
 - A home page describes the clinic by its brand name, with a logo and a photo, in both languages.
-- A city with several clinic addresses describes each as a branch named by its address, and a city with one address describes the clinic by that address.
+- A city with several clinic addresses describes each as a branch named by its address, with the clinic itself at the first of them, and a city with one address describes the clinic by that address.
 - A clinic address in structured data has its street, city, postal code and country, its phones and its opening hours, and what staff left empty is absent.
 - A phone in structured data is a plus followed by digits only.
 - Opening hours in structured data are days of the week with an opening and a closing time, and a round-the-clock address opens at 00:00 and closes at 23:59.

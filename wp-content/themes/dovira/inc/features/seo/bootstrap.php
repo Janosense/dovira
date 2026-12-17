@@ -6,6 +6,8 @@
 
 use dovira\Seo\Breadcrumbs;
 
+// A title or a field as plain text, for structured data.
+require_once __DIR__ . '/PlainText.php';
 // The address of the home page, for every template that links to it.
 require_once __DIR__ . '/HomeLink.php';
 // The opening hours of a clinic address, for its fields in «Settings» → Contacts and for the markup.
@@ -15,3 +17,6 @@ require_once __DIR__ . '/Trail.php';
 require_once __DIR__ . '/Breadcrumbs.php';
 
 add_filter( 'wpseo_breadcrumb_links', [ Breadcrumbs::class, 'links' ] );
+
+// The clinic and the addresses of this site's city.
+require_once __DIR__ . '/Clinic.php';

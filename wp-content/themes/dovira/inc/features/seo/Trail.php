@@ -80,16 +80,13 @@ final class Trail {
 	}
 
 	/**
-	 * A name is plain text, as a visitor reads it: WordPress gives a title as
-	 * HTML, where an apostrophe is an entity.
+	 * A name is plain text, as a visitor reads it.
 	 *
 	 * @return Item
 	 */
 	private static function item( string $name, ?string $url = null ): array {
-		$plain = html_entity_decode( wp_strip_all_tags( $name ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-
 		return [
-			'name' => trim( (string) preg_replace( '/\s+/u', ' ', $plain ) ),
+			'name' => PlainText::of( $name ),
 			'url'  => $url,
 		];
 	}
