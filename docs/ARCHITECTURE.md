@@ -36,6 +36,7 @@ translations. Constraints every step respects:
 | Polylang glue | `inc/polylang.php`, `inc/utils/polylang-string-translations.php` | translatable post types, ACF options per language, theme strings (`dovira_translate_string()`) | make `service-city` translatable | every theme feature |
 | Front-end build | `vite.config.js`, `postcss.config.cjs`, `source/**` → `assets/**` | ES modules imported by `source/scripts/app.js`, one CSS file per component or block, resolved through `starter_theme_vite_asset()` | be edited in `assets/` by hand | every theme feature |
 | Price list | `inc/features/price-list/` | the price a price row shows, and the command `wp dovira prices-migrate` that brings stored rows to one price | be bypassed by a reader that decides a row's price or visibility itself | price-list, site-search, content-mcp |
+| Search engines | `inc/features/seo/` | the home address every link to the home page prints (`HomeLink::url()`) | be bypassed by a template that writes the home address itself | seo, core, site-search |
 | Check script | `bin/check.sh` | the commit gate (`TECH-STACK.md` → Check command) | be replaced by an ad-hoc shell chain | every feature |
 | Ops tooling | `temp-data/` (read `temp-data/README.md` before touching Yoast meta or the SEO import), `reports/` | one-off imports and exports | be loaded by the theme at runtime | — |
 

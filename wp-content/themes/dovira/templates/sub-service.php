@@ -11,7 +11,7 @@ global $post; ?>
 	<div class="wrapper">
 		<ul class="breadcrumbs__list">
 			<li class="breadcrumbs__item">
-				<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
+				<a href="<?= esc_url( \dovira\Seo\HomeLink::url() ); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
 			</li>
 			<?php $section_url = dovira_page_url( 'services' ); ?>
 			<?php if ( '' !== $section_url ) : ?>

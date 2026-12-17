@@ -27,7 +27,7 @@ script of its own beside Yoast's.
 
 ## Steps
 
-### [ ] Step 1 — Delta-audit, the feature's skeleton and home links with a slash
+### [x] Step 1 — Delta-audit, the feature's skeleton and home links with a slash
 - **Tasks:**
   - Delta-audit: read the `FEATURE.md` of `core`, `site-search`, `page-cache`, `content-mcp`, `city-popup` and `search-stats` and the shared code this feature's three sprints touch (the templates' breadcrumbs, the logo links, `dovira_add_micro_markup()`, `contacts_cities`, the employee fields, `single.php`, `templates/price-page.php`, the translate commands), confirm the plan conflicts with none of them and note every shared-code touchpoint; note the installed Yoast SEO major version against `docs/TECH-STACK.md` → Stack.
   - Create `inc/features/seo/bootstrap.php`, required by one line in `functions.php`, with the feature's namespace `dovira\Seo` and its test directory.
