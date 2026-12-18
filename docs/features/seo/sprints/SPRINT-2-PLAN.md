@@ -1,0 +1,41 @@
+# SPRINT 2 — plans
+
+## Plan — Sprint 2, Step 1: An article shows its author and dates   (status: approved, in progress)
+### Branch
+`seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`)
+### Tasks (ordered)
+- [x] **1. The author's fields of an article.** A field group of `post` in `inc/features/seo/`, written with ACF Builder: the author's kind (the publishing user, chosen by default; a staff member; typed by hand), the staff member (an `employee`), the typed name, position and photo, each shown only for its kind and none required → `feat(seo): an article's author is chosen in its editor`
+- [ ] **2. Who wrote an article, and when.** One class of the feature gives an article's author — name, position, photo, and the page of a staff member whose card is published — from the chosen kind, and the publishing user's name when the choice is empty or names nobody; another gives the publication date and the update date, the latter only when it falls on another day → `feat(seo): an article's author and dates`
+- [ ] **3. The article shows them.** `single.php` prints «Опубліковано» with its date and, when there is one, «Оновлено» with its own above the heading, and at the end of the article the author block from a template part: photo, «Автор», name, position, and for an author with a page the name as a link and «Про лікаря»; the four words are Polylang strings keyed in English, the styles are in `source/styles/features/seo/`, and the bundle is rebuilt. Touches shared code — may affect other features: `single.php`, `inc/utils/polylang-string-translations.php`, `source/styles/app.css` and the built `assets/` of `core` (the bundle is read by every theme feature) → `feat(seo): an article shows its author and its dates`
+- [ ] **4. The Russian copy names the same author.** `wp dovira translate`, `translations-export` and `translations-import` give a translated article the same kind of author, the Russian card of its staff member (none, with a warning, when there is no such card), the same photo, and the translated typed name and position. Touches shared code — may affect other features: `PostCopier`, `MetaExtractor`, `TranslateCommand` and `ExportTranslationsCommand` of `core` (`price-list` relies on how a service is copied, which does not change) → `feat(seo): a translated article names its author in Russian`
+- [ ] **5. The connector's copy does the same.** `content-mcp`'s `Translator` names the Russian card of the article's staff member, or none with a warning. Touches shared code — may affect other features: `content-mcp` (every chat that makes a Russian copy) → `feat(seo): the connector's Russian copy names the staff member's Russian card`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/seo/ArticleAuthorFields.php`, `ArticleAuthor.php`, `ArticleDates.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/template-parts/article-author.php` (new), `single.php`
+- `wp-content/themes/dovira/inc/utils/polylang-string-translations.php`
+- `wp-content/themes/dovira/source/styles/features/seo/article-author.css` (new), `source/styles/app.css`, `assets/` (built)
+- `wp-content/themes/dovira/inc/cli/PostCopier.php`, `MetaExtractor.php`, `TranslateCommand.php`, `ExportTranslationsCommand.php`
+- `wp-content/themes/dovira/inc/features/content-mcp/Translator.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/ArticleAuthorTest.php`, `ArticleDatesTest.php` (new), `tests/Unit/Cli/PostCopierTest.php`, `tests/Unit/ContentMcp/TranslatorTest.php`
+- the documents below
+### Tests to write
+- `ArticleAuthorTest` (theme unit) — an article with no author chosen, or with a choice that names nobody, names the user who published it; a staff member has their name, position, photo and page, and the block links to it; a staff member whose card is not published has no page; an author typed by hand has no page, and the block prints no link
+- `ArticleDatesTest` (theme unit) — the update date is shown only when it falls on another day than the publication
+- `PostCopierTest` (theme unit) — a translated article names the Russian card of the same staff member, or none; its typed name and position are the translated ones
+- `TranslatorTest` (theme unit) — the connector's copy of an article names the Russian card of its staff member, or none with a warning
+### Docs to update
+- `docs/DATA-MODEL.md` → a block `post` (the author's fields)
+- `docs/DOMAIN.md` → Rules → Search engines: the sentence on an article's author (a choice that names nobody) and the one on the link to a card (a published card)
+- `docs/features/seo/FEATURE.md` → Fit: Depends on (the commands `TranslateCommand` and `ExportTranslationsCommand`), Exposes (the names of the author's fields for the copies)
+- `docs/features/content-mcp/FEATURE.md` → Fit: Depends on (`seo`'s author fields of an article)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: the step has the connector learn the new fields through `Schema`, which describes, reads and writes every registered field by itself → `Schema` is not changed; `Translator` is, because it carries a chosen post into the Russian copy unchanged
+- Docs vs reality: mismatch: the step names `PostCopier` and `MetaExtractor`, while the fields of an article are read by `TranslateCommand` and `ExportTranslationsCommand` only for services and vacancies → both commands take the author's fields of an article too
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: touches `single.php`, the theme's strings, `app.css` with the built `assets/`, the translate commands and `content-mcp`'s `Translator` — consuming features: `core`, `content-mcp`, `price-list`, and through the bundle every theme feature — approved
+- Not locally verifiable: the Russian copy of an article made through Claude — verified by the next one made on `dovira.vet` after the deploy
+### Questions / ambiguities
+none

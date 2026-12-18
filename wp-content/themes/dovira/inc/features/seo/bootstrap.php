@@ -4,6 +4,7 @@
  * breadcrumb trail and structured data. See docs/features/seo/FEATURE.md.
  */
 
+use dovira\Seo\ArticleAuthorFields;
 use dovira\Seo\Breadcrumbs;
 use dovira\Seo\ClinicPiece;
 use dovira\Seo\ProfilePage;
@@ -27,6 +28,11 @@ require_once __DIR__ . '/Clinic.php';
 // A staff member as a person, on their page and wherever they are named.
 require_once __DIR__ . '/StaffMember.php';
 require_once __DIR__ . '/ProfilePage.php';
+
+// An article's author, chosen in its editor.
+require_once __DIR__ . '/ArticleAuthorFields.php';
+
+add_action( 'acf/init', [ ArticleAuthorFields::class, 'register' ] );
 
 add_filter( 'wpseo_schema_webpage', [ ProfilePage::class, 'piece' ] );
 
