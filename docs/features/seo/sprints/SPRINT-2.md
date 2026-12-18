@@ -26,7 +26,7 @@ list.
 
 ## Steps
 
-### [ ] Step 1 — An article shows its author and dates
+### [x] Step 1 — An article shows its author and dates
 - **Tasks:**
   - A field group of `post`, written with ACF Builder in the feature: the author's kind (the publishing user, a staff member, typed by hand), the staff member (an `employee` of the copy's language) and the typed name, position and photo.
   - A class of the feature gives an article's author — name, position, photo, and for a staff member the address of their page — from the chosen kind, and the publishing user when none is chosen.

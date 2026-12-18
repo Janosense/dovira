@@ -1,6 +1,6 @@
 # SPRINT 2 — plans
 
-## Plan — Sprint 2, Step 1: An article shows its author and dates   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 1: An article shows its author and dates   (status: closed)
 ### Branch
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`)
 ### Tasks (ordered)
