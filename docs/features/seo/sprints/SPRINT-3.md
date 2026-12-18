@@ -26,7 +26,7 @@ in Google. Nothing on it depends on a connection to Google.
 
 ## Steps
 
-### [ ] Step 1 — Staff enter an address's rating and reviews
+### [x] Step 1 — Staff enter an address's rating and reviews
 - **Tasks:**
   - Each `contacts_cities` row gets its rating, its number of reviews, the address of all its reviews in Google, the address of its review form and a list of reviews — author's name, rating from 1 to 5, date, text, the clinic's reply (touches shared code: `inc/acf/fields/option-page-settings.php`); the list, the rating and the number are kept in the Ukrainian options and hidden on the Russian page.
   - A class of the feature gives the reviews of this install's city — each with its address — newest first, and each address's rating and number of reviews, in either language.
