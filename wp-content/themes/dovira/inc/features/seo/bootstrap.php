@@ -13,7 +13,9 @@ use dovira\Seo\ProfilePage;
 use dovira\Seo\HomeLink;
 use dovira\Seo\PlainText;
 use dovira\Seo\PricePhrase;
+use dovira\Seo\Reviews;
 use dovira\Seo\StaffMemberPiece;
+use dovira\SiteSearch\Settings;
 use Yoast\WP\SEO\Config\Schema_IDs;
 
 // A title or a field as plain text, for structured data.
@@ -111,3 +113,10 @@ add_action(
 		);
 	}
 );
+
+// The reviews staff enter for each clinic address, kept in Ukrainian for both languages.
+require_once __DIR__ . '/Reviews.php';
+
+foreach ( Reviews::FIELDS as $dovira_reviews_field ) {
+	add_filter( 'acf/prepare_field/name=' . $dovira_reviews_field, [ Settings::class, 'only_in_source' ] );
+}
