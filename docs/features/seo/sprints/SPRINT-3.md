@@ -40,7 +40,7 @@ in Google. Nothing on it depends on a connection to Google.
 - **Verification (manual):** in the Ukrainian «Settings» → Contacts enter, for each address, the rating and the number of reviews as Google Maps shows them, the two Google addresses and several reviews copied from Google Maps with their dates and the clinic's replies, and save; the Russian «Settings» shows no such fields.
 - **Depends on:** —
 
-### [ ] Step 2 — The block «Відгуки» and the reviews page
+### [x] Step 2 — The block «Відгуки» and the reviews page
 - **Tasks:**
   - A block `acf/reviews` in the feature's `blocks/reviews/`, added to `dovira_allowed_block_types()` (touches shared code), with a heading and the number of reviews per page as fields.
   - It prints each address's rating and number of reviews, then the reviews newest first — author, stars, date, the text as written, the clinic's reply, and the address where the city has several — the buttons «Усі відгуки в Google» and «Залишити відгук» of each address, and paging by plain links `{page}/page/2/`; the words are Polylang strings.

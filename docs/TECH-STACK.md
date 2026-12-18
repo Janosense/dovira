@@ -41,7 +41,7 @@ of it and is run when a task changes `source/`.
 
 ## ANTI-PATTERNS
 - Do not create or edit an ACF field group in the admin UI — write a `FieldsBuilder` in `inc/acf/`, because a group made in the UI lives only in one database and no deploy carries it.
-- Do not register a block outside `inc/acf/blocks/{name}/` (or a feature's `blocks/{name}/`) with its trio `block.json` + `fields.php` + `template.php` — the directory scan in `inc/acf.php` is the only registration, and the name must also be added to `dovira_allowed_block_types()`.
+- Do not register a block outside `inc/acf/blocks/{name}/` or a feature's `blocks/{name}/` with its trio `block.json` + `fields.php` + `template.php` — the directory scan in `inc/acf.php` registers `inc/acf/blocks/` only, so a feature's `bootstrap.php` registers its own on `acf/init` (`inc/features/seo/bootstrap.php`), and the name must also be added to `dovira_allowed_block_types()`.
 - Do not register a post type or a taxonomy inline — one file each in `inc/post-types/` or `inc/taxonomies/`, which are glob-loaded.
 - Do not make `service-city` Polylang-translatable or re-create its terms — price field names and stored postmeta derive from its term ids, and its names are Polylang strings.
 - Do not give a `FieldsBuilder` choice field its numeric values as a plain `[ id => label ]` array, where ACF Builder stores the label — give each choice as an array of its own (`BookingForm::choices()`).
