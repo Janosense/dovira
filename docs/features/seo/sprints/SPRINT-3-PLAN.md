@@ -34,7 +34,7 @@ none
 - A line break written as a tag without a new line joined two words → `PlainText` turns every `<br>` into a space, for every name and address of the markup.
 - Entering ratings and reviews in the guide (items 2–3) is the user's run, because it changes the local database outside a test database (Core rule 8).
 
-## Plan — Sprint 3, Step 2: The block «Відгуки» and the reviews page   (status: approved, in progress)
+## Plan — Sprint 3, Step 2: The block «Відгуки» and the reviews page   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-3-reviews-page` ← `master`   (the **Branch** of `SPRINT-3.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -66,3 +66,9 @@ none
 - Not locally verifiable: the reviews pages of `dovira.vet` and `kyiv.dovira.vet`, their sitemap and hreflang — verified after the next deploy from `main`, once the pages are created there
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The block's markup is printed by a class from a view file, so its states are tested without ACF; the block's template only reads its fields.
+- The block's heading is the page's `h1`, since a page built from blocks has no title of its own.
+- The number of reviews reads «Відгуків: N», which needs no plural forms.
+- The bootstrap lacked the `use` of `ReviewsPage`, which made the not-found rule fail at its first run in memory; added before the commit.
+- Creating the pages, entering strings and reviews in the guide (items 2–5) is the user's run, because it changes the local database outside a test database (Core rule 8).
