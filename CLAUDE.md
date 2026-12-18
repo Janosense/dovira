@@ -102,7 +102,7 @@ Outside the step cycle:
 3. Each city site serves its own city: what an address shows never depends on who opens it or what they chose before.
 4. A price row without a price shows the city's phone from the contacts instead of an amount, never a blank or an invented price.
 5. City names are one list shared by both languages; only their spelling is translated.
-6. Ukrainian is the source of every text; a Russian page says what the Ukrainian page says and is not indexed by search engines.
+6. Ukrainian is the source of every text; a Russian page says what the Ukrainian page says, is open to search engines and is linked with its Ukrainian page as its translation.
 7. Staff build pages only from the clinic's own blocks; a blog article may also use WordPress's standard blocks.
 8. The connector writes only what the person saw in a preview and agreed to, in every language.
 9. Before a session's first change the connector saves a dump of the database, and if it cannot, it changes nothing.
@@ -124,6 +124,7 @@ the file hierarchy.
 | site-search | `docs/features/site-search/` | `wp-content/themes/dovira/inc/features/site-search/` (theme feature; JS in `source/scripts/features/site-search/`, styles in `source/styles/features/site-search/`, tests in `tests/Unit/SiteSearch/` and `tests/js/site-search/`) |
 | page-cache | `docs/features/page-cache/` | `wp-content/themes/dovira/inc/features/page-cache/` (theme feature; tests in `tests/Unit/PageCache/`; the kept list of price rows in `inc/features/site-search/PriceRows.php`; per install `WP_CACHE` and `wp-content/advanced-cache.php`, outside git) |
 | price-list | `docs/features/price-list/` | `wp-content/themes/dovira/inc/features/price-list/` (theme feature; tests in `tests/Unit/PriceList/`; the command `wp dovira prices-migrate`; changes the price row's fields in `inc/acf/fields/post-type-service.php` and its readers in `site-search` and `content-mcp`) |
+| seo | `docs/features/seo/` | `wp-content/themes/dovira/inc/features/seo/` (theme feature; styles in `source/styles/features/seo/`, tests in `tests/Unit/Seo/`; changes the breadcrumbs and logo links of the public templates, `single.php`, `contacts_cities` and `inc/template-functions.php`) |
 
 ## Commands
 ```bash

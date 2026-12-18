@@ -36,6 +36,7 @@ translations. Constraints every step respects:
 | Polylang glue | `inc/polylang.php`, `inc/utils/polylang-string-translations.php` | translatable post types, ACF options per language, theme strings (`dovira_translate_string()`) | make `service-city` translatable | every theme feature |
 | Front-end build | `vite.config.js`, `postcss.config.cjs`, `source/**` → `assets/**` | ES modules imported by `source/scripts/app.js`, one CSS file per component or block, resolved through `starter_theme_vite_asset()` | be edited in `assets/` by hand | every theme feature |
 | Price list | `inc/features/price-list/` | the price a price row shows, and the command `wp dovira prices-migrate` that brings stored rows to one price | be bypassed by a reader that decides a row's price or visibility itself | price-list, site-search, content-mcp |
+| Search engines | `inc/features/seo/` | the home address every link to the home page prints (`HomeLink::url()`) and the breadcrumb trail of a page (`Trail::of_page()`, printed by `template-parts/breadcrumbs.php`) | be bypassed by a template that writes the home address or a breadcrumb list itself | seo, core, site-search |
 | Check script | `bin/check.sh` | the commit gate (`TECH-STACK.md` → Check command) | be replaced by an ad-hoc shell chain | every feature |
 | Ops tooling | `temp-data/` (read `temp-data/README.md` before touching Yoast meta or the SEO import), `reports/` | one-off imports and exports | be loaded by the theme at runtime | — |
 
@@ -154,9 +155,9 @@ translations. Constraints every step respects:
 
 ### AI translation (CLI)
 - **Started by:** `wp dovira translate --post-type=X --lang-from=uk --lang-to=ru`.
-1. `ContentExtractor` and `MetaExtractor` extract the title, ACF block data, core block HTML and Yoast meta.
+1. `ContentExtractor` and `MetaExtractor` extract the title, ACF block data, core block HTML, Yoast meta and an article's typed author name and position.
 2. `AnthropicTranslator` translates them in chunks with the Anthropic Messages API.
-3. `PostCopier` creates the Russian post, copies terms and thumbnail and links it with `pll_save_post_translations()`; a copied price row names the Russian copy of its price page, or none.
+3. `PostCopier` creates the Russian post, copies terms and thumbnail and links it with `pll_save_post_translations()`; a copied price row names the Russian copy of its price page, or none, and a copied article names the Russian card of its staff member author, or none.
 4. `translations-export` writes the result as a JSON bundle keyed by source post id and fingerprint; `translations-import` recreates it on another environment without the API.
 - **State kept in:** the Russian posts; the bundles in `temp-data/`.
 
@@ -186,6 +187,7 @@ translations. Constraints every step respects:
 | `gatb_retry_report` | single, an hour after a failed scheduled run, carrying the day | retries that day's report | plugin `ga-telegram-bridge` |
 | `dovira_search_stats_purge` | daily | deletes search and click rows older than the retention | `inc/features/search-stats/` (`Purge`) |
 | `dovira_mcp_dump_retention` | daily | deletes dump files older than the retention | `inc/features/content-mcp/` (`Dump`) |
+| `dovira_seo_reviews_renew` | daily | reads each clinic address's reviews and review summary from Google and brings the kept ones in line | `inc/features/seo/` |
 
 ## Integrations
 | Service | Used for | Module that talks to it | Auth model | On failure | Docs |
@@ -194,6 +196,8 @@ translations. Constraints every step respects:
 | Telegram Bot API (report bot) | the daily report, the failure notice, the test message | plugin `TelegramClient` | its own bot token (`gatb_settings` or `GATB_TELEGRAM_BOT_TOKEN`) | one mapped `TelegramException` per refusal, logged; a `retry_after` up to 30 s is waited out once; the hourly retry repeats the rest | https://core.telegram.org/bots/api |
 | Google Analytics 4 Data API | the report's figures | plugin `GoogleAuth`, `GaClient` | service-account JWT (RS256, `analytics.readonly`) → access token cached in a transient | one mapped exception per refusal, logged; a refused token is dropped; the day is retried like a Telegram failure | https://developers.google.com/analytics/devguides/reporting/data/v1/rest |
 | Google OAuth 2.0 token endpoint | the access token for the Data API | plugin `GoogleAuth` | the signed JWT | mapped `GoogleAuthException` | https://developers.google.com/identity/protocols/oauth2/service-account |
+| Google Business Profile Reviews API | the reviews, the clinic's replies, the rating and the number of reviews of each clinic address | `inc/features/seo/` | OAuth 2.0 consent of a manager of the profiles (web-server flow), client id and secret as `wp-config.php` constants | one mapped exception per refusal; the kept reviews stay and the next daily run tries again | https://developers.google.com/my-business/content/reviews-api |
+| Google OAuth 2.0 (web-server flow) | the manager's grant and the access token for the Reviews API | `inc/features/seo/` | client id and secret | reported as «not connected»; no request for reviews is made | https://developers.google.com/identity/protocols/oauth2/web-server |
 | Anthropic Messages API | `wp dovira translate*` | `inc/cli/` (`AnthropicTranslator`, SDK `anthropic-ai/sdk`) | `ANTHROPIC_API_KEY` in the theme `.env` | the command stops with `WP_CLI::error`; chunks whose markup changed are retried | https://docs.claude.com/en/api/messages |
 | MCP clients (claude.ai, Claude Desktop) | call the content connector from Anthropic's cloud (user agent `Claude-User`) | plugin `mcp-adapter` + `inc/features/content-mcp/` | the person's own application password as a fixed `authorization: Basic` header | 401 without a valid password; the host's bot protection answers 403/405 before WordPress unless `Claude-User` is allowed | https://modelcontextprotocol.io/specification/2025-11-25 |
 | Dovira Bridge (Dovira Pro) | reads conversations and sets their processed status | plugin `dovira-bridge-conversations` | an application password of a user with `edit_others_conversations` | 401 / 403 from the route's permission check | — |

@@ -2,6 +2,7 @@
 
 namespace dovira\CLI;
 
+use dovira\Seo\ArticleAuthorFields;
 use Throwable;
 use WP_CLI;
 use WP_Post;
@@ -134,6 +135,8 @@ class TranslateCommand {
 
 				if ( in_array( $post->post_type, PostCopier::META_BASED_POST_TYPES, true ) ) {
 					$map += $meta_extractor->extract( $post->ID );
+				} elseif ( PostCopier::ARTICLE === $post->post_type ) {
+					$map += $meta_extractor->extract_keys( $post->ID, ArticleAuthorFields::TEXTS );
 				}
 
 				if ( empty( $map ) ) {

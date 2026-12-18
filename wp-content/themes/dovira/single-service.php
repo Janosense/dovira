@@ -23,32 +23,7 @@
 			);
 		}
 	endif; ?>
-	<!-- BREADCRUMBS start -->
-	<div class="breadcrumbs">
-		<div class="wrapper wrapper--medium">
-			<ul class="breadcrumbs__list">
-				<li class="breadcrumbs__item">
-					<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-				</li>
-				<?php $section_url = dovira_page_url( 'services' ); ?>
-				<?php if ( '' !== $section_url ) : ?>
-					<li class="breadcrumbs__item">
-						<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<?php if ( $post->post_parent ) : ?>
-					<li class="breadcrumbs__item">
-						<a href="<?= get_the_permalink( $post->post_parent ); ?>"
-						   class="breadcrumbs__link"><?= get_the_title( $post->post_parent ); ?></a>
-					</li>
-				<?php endif; ?>
-				<li class="breadcrumbs__item">
-					<span class="breadcrumbs__current"><?php the_title(); ?></span>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<!-- BREADCRUMBS end -->
+	<?php get_template_part( 'template-parts/breadcrumbs', null, [ 'wrapper' => 'wrapper--medium' ] ); ?>
 	<!-- SERVICE start -->
 	<?php if ( ! empty( $price_rows ) ) : ?>
 	<div class="section section--mb-standard service">

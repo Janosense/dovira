@@ -39,6 +39,18 @@ $strings = [
 	'More', // Детальніше
 	'News found', // Знайдені новини
 	'News', // Новини
+	// Feature seo: an article's dates and author.
+	'Published', // Опубліковано
+	'Updated', // Оновлено
+	'Author', // Автор
+	'About the doctor', // Про лікаря
+	// Feature seo: the block «Відгуки».
+	'All reviews in Google', // Усі відгуки в Google
+	'Leave a review', // Залишити відгук
+	'Reviews: %s', // Відгуків: %s
+	'Rating: %s of 5', // Оцінка: %s з 5
+	'Reply of the clinic', // Відповідь клініки
+	'Pages of reviews', // Сторінки відгуків
 	// Page templates: 404, service, search, post, employee, vacancy, schema.org.
 	'Oops! The tail took us the wrong way', // Ой! Хвостик заніс нас не туди
 	'Looks like this page ran off for a walk.', // Схоже, ця сторінка втекла гуляти.
@@ -51,7 +63,6 @@ $strings = [
 	'And always happy to help you!', // І завжди раді вам допомогти!
 	'Search results for', // Результати пошуку для запиту
 	'Veterinary clinic', // Ветеринарна клініка
-	'Branch', // Філія
 	'Read more', // Читати далі
 	'Pages found', // Знайдені сторінки
 	'Team members found', // Знайдені люди, що створюють довіру

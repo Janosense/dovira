@@ -1,0 +1,152 @@
+/* Feature seo: the block «Відгуки» (docs/features/seo/FEATURE.md). */
+.reviews__heading {
+  margin-bottom: 24px;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 32px;
+  }
+}
+
+.reviews__addresses {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.reviews__address {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border-radius: 10px;
+}
+
+.reviews__address-name {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.reviews__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.reviews__rating-number {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.reviews__stars {
+  letter-spacing: 2px;
+  color: var(--color-violet-light);
+}
+
+.reviews__count {
+  color: var(--color-gray);
+}
+
+.reviews__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reviews__list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews__item {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.reviews__item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.reviews__author {
+  font-weight: 700;
+}
+
+.reviews__date,
+.reviews__item-address {
+  color: var(--color-gray);
+}
+
+.reviews__item-address {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.reviews__text {
+  margin: 12px 0 0;
+}
+
+.reviews__reply {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-gray-light);
+  border-radius: 8px;
+
+  & p {
+    margin: 4px 0 0;
+  }
+}
+
+.reviews__reply-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.reviews__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.reviews__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+.reviews__page--current {
+  background-color: var(--color-violet-light);
+  color: var(--color-white);
+}
+
+a.reviews__page {
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-violet-light);
+    }
+  }
+}

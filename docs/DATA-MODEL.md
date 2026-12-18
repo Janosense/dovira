@@ -56,6 +56,17 @@
 | `facts` | repeater: `title`, `fact` | |
 | taxonomy `service-city` | — | |
 
+### post
+- **Purpose:** a blog article (WordPress's own type, Kharkiv only), with the author it names.
+- **Written by:** wp-admin; `content-mcp` (`PostWriter`, `Translator`); `wp dovira translate`, `translations-import` (`PostCopier`).
+
+| Column | Type | Notes |
+|---|---|---|
+| `author_kind` | radio | `user` / `staff` / `typed`; null and `user` mean the user who published it |
+| `author_staff` | post_object | null; an `employee` id of the article's language, read when `author_kind` is `staff` |
+| `author_name`, `author_position` | text | null; read when `author_kind` is `typed` |
+| `author_photo` | image | null; an attachment id, read when `author_kind` is `typed` |
+
 ### vacancy
 - **Purpose:** a job offer of a city (post type, public, hierarchical, slug `vacancies/`).
 - **Written by:** wp-admin; `content-mcp` (`PostWriter`, `Translator`).
@@ -130,7 +141,7 @@
 | Column | Type | Notes |
 |---|---|---|
 | `contacts_main_phone`, `contacts_telegram`, `contacts_viber` | text | |
-| `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_iframe`, `email`, `instagram_link` | |
+| `contacts_cities` | repeater: `city`, `phones` (repeater `number`), `address`, `note`, `schedule`, `schedule_shop`, `map_link`, `map_iframe`, `email`, `instagram_link`, `postal_code` (text), `photo` (image), `is_round_the_clock` (true_false), `opening_days` (checkbox), `opens_at`, `closes_at` (time), `google_rating`, `google_reviews_count` (number), `google_reviews_url`, `google_review_form_url` (url), `reviews` (repeater: `author`, `rating`, `date`, `text`, `reply`) | one row per clinic address; `postal_code` and the fields after it null, the first six read only by the structured data; `google_rating` 1–5, `reviews.rating` a whole number 1–5, `reviews.date` `Ymd`; the `google_*` fields and `reviews` kept and read only in the Ukrainian options, for both languages; `opening_days`: `Monday` / `Tuesday` / `Wednesday` / `Thursday` / `Friday` / `Saturday` / `Sunday`; a time is `H:i:s` |
 | `social_links` | repeater: `url`, `is_icon_image_file`, `icon_image`, `icon_svg_tag` | |
 | `booking_form` | select | null; the id of a Contact Form 7 form |
 | `search_synonyms` | repeater: `words` (text, the words and phrases of one group separated by commas) | null; kept and read only in the Ukrainian options, for both languages |

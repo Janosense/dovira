@@ -673,6 +673,60 @@
 - **Alternatives rejected:** Deleting or moving the Russian copy's row alone — the copies would stop having the same rows in the same order, and every later price, delete and move would land on the wrong Russian row.
 - **Consequences:** The Ukrainian and the Russian copy keep the same rows in the same order through the connector; copies that already differ in rows are brought back into line in wp-admin.
 
+## 2026-12-17 — [seo] One theme feature carries the SEO brief, and the plugin `dovira-seo` leaves the project
+- **Context:** The SEO specialist's December brief asks for home links with a closing slash, valid clinic, breadcrumb, staff and article markup, an author and dates on articles, a price variable for Yoast titles and a reviews page; the repository also holds the third-party one-file plugin `dovira-seo`, active on no production install, with clinic data written in its code and its own update channel.
+- **Decision:** Build all of it as the theme feature `seo` in `inc/features/seo/`, reading clinic data from «Settings» → Contacts; the owner deletes `dovira-seo`, and nothing of it is carried over.
+- **Alternatives rejected:** Activating `dovira-seo` and extending it — addresses, phones and hours live in its code, so a changed schedule needs a release, and it updates itself from a bucket outside the repository. Spreading the items over `core` as ad-hoc fixes — the markup rules would have no home and no tests.
+- **Consequences:** The shared templates (`header`, `footer`, breadcrumbs, `single.php`, `single-employee.php`, `inc/template-functions.php`) change as tasks marked «touches shared code»; `page-cache`'s `FEATURE.md` → Fit stops naming `dovira-seo` when the plugin is gone; robots.txt rules for AI crawlers, `/llms.txt`, automatic descriptions and short titles, which only the plugin had, are not part of this feature.
+
+## 2026-12-17 — [seo] Structured data is printed inside Yoast's graph
+- **Context:** A page carried Yoast's graph and, beside it, the theme's own `VeterinaryCare` and `BreadcrumbList` scripts, which is how a service page came to have two different breadcrumb chains.
+- **Decision:** Add the clinic, the staff member's `ProfilePage` and `Person`, the article's author and the publisher as pieces of Yoast's graph through its Schema API (`wpseo_schema_graph_pieces` and the per-piece filters), and remove `dovira_add_micro_markup()`.
+- **Alternatives rejected:** Switching Yoast's schema off and printing a whole graph of the theme's own — it rebuilds `WebPage`, `WebSite` and `Article`, which Yoast already gets right. Keeping separate scripts of the theme beside Yoast's — the pieces cannot reference each other by `@id`, and the same thing is described twice.
+- **Consequences:** A page has one `application/ld+json` script; the feature's markup exists only while Yoast SEO is active; the publisher's name and logo are Yoast's «Site representation» setting of each install.
+
+## 2026-12-17 — [seo] A page's breadcrumb trail is computed once, for the row on the page and for the markup
+- **Context:** Every template prints its breadcrumbs by hand, and Yoast computes its own chain from the post hierarchy, so the two disagree on services, staff and price pages.
+- **Decision:** One class of the feature gives a page's trail; the templates print the visible row from it and Yoast's breadcrumb piece is given the same trail (`wpseo_breadcrumb_links`).
+- **Alternatives rejected:** Correcting Yoast's chain per template while the templates keep their hand-written rows — the two drift apart again at the next template change.
+- **Consequences:** The breadcrumb markup of every public template changes in one step; a new template gets its trail from the class and prints no list of its own.
+
+## 2026-12-17 — [seo] Opening hours are fields of a clinic address beside its schedule text
+- **Context:** Markup needs days of the week with opening and closing times, while an address's schedule in Contacts is free text («цілодобово», «9:00 – 20:00») shown to visitors.
+- **Decision:** Add to each address of Contacts the days, the opening and the closing time and a round-the-clock tick, read only by the markup; the schedule text visitors see stays as it is.
+- **Alternatives rejected:** Parsing the schedule text — it breaks on any new wording. Building the visible schedule from the new fields — one place to edit, but it changes what the site shows, which the brief does not ask for.
+- **Consequences:** A changed schedule is edited in two places of the same address; an address without the new fields has no opening hours in the markup.
+
+## 2026-12-17 — [seo] The price variable of a Yoast title gives the whole price phrase or nothing
+- **Context:** The owner wants a price page's SEO title to follow the price list («Стерилізація кішки в Харкові від 4000 грн»), and a price page may have no price.
+- **Decision:** Register a Yoast replacement variable that, on a page of the template «Сторінка ціни», gives the price as the page shows it together with its words («від 4000 грн», ru «от 4000 грн») and an empty string when the page has no price or the page is of another template.
+- **Alternatives rejected:** A variable that gives the number alone, with «від» and «грн» typed in the title — a page without a price would read «від грн». A second, price-less title kept by the SEO specialist for such pages — two titles to keep per page.
+- **Consequences:** The words around the price are the same strings the price page prints; the title changes with the price list and with the number of rows that name the page.
+
+## 2026-12-17 — [seo] Reviews are read from the Business Profile Reviews API
+- **Context:** The reviews page must show every review of a clinic address with the clinic's reply, the overall rating and the number of reviews, and renew itself; nobody manages the clinics' Google profiles today, and the owner takes that over on the clinic's Google Workspace.
+- **Decision:** Read reviews, replies and the review summary of each address from Google's Business Profile Reviews API, signed in as a manager of the profiles.
+- **Alternatives rejected:** Places API — it returns at most five reviews of a place and its terms forbid keeping them, so the page could not carry the reviews in its HTML. A third-party reviews widget — the text is not guaranteed to be in the page's HTML, and it is a subscription.
+- **Consequences:** The reviews sprint starts only when the three profiles are verified, the owner is their manager and Google has approved the Cloud project's access to the API; until then the choice stands on the documentation alone.
+
+## 2026-12-17 — [seo] Reviews are kept on the site and the page is drawn from the kept ones
+- **Context:** Public pages never call Google on a visitor's behalf, the review text must be in the page's HTML, and a clinic has hundreds of reviews.
+- **Decision:** A daily job reads each address's reviews and summary and keeps them in a table of the feature; the reviews page is an ordinary page carrying a new block «Відгуки», paged by plain links (`/reviews/page/2/`).
+- **Alternatives rejected:** Showing the last 30–50 reviews with a link to Google — less text for search, and the reviews would be kept anyway. A post per review — hundreds of posts in the admin, in Polylang and in the site search for content staff never edit.
+- **Consequences:** A failed run leaves the kept reviews as they are; the feature owns a custom table and a scheduled job; a review is at most a day old on the site.
+
+## 2026-12-17 — [seo] No UI design phase
+- **Context:** The design question was asked once the approach was fixed: the feature adds an author block and a dates row to an article and a reviews page.
+- **Decision:** Nothing is designed before coding; the new elements follow the site's present style and components.
+- **Alternatives rejected:** Screens drawn in Claude Design or as HTML mockups in the chat — the owner chose to follow the current style.
+- **Consequences:** `FEATURE.md` → UI names no artboard, and `docs/DESIGN.md` stays as it is.
+
+## 2026-12-17 — [seo] The reviews page is built on entered reviews before Google is connected
+- **Context:** Access to the clinics' Google profiles and Google's approval of the API take weeks, while the reviews page is wanted on the sites now.
+- **Decision:** First build the page on a rating, a number of reviews and a list of reviews staff enter for each address in Contacts; then connect Google, and from an address's first successful renewal show Google's reviews and figures for it instead of the entered ones.
+- **Alternatives rejected:** Waiting for Google before building the page — the page and its text reach search weeks later. Importing the entered reviews into the table of Google's reviews — a hand-copied review has no Google id, so the first renewal would double it.
+- **Consequences:** The reviews are two sprints, the first deployable without Google; an entered rating and number go stale until staff update them or the address is connected; the entry fields of a connected address stay in Contacts unused.
+
 ## Open questions from the adoption audit (not decisions — to be settled in a Feature-mode discovery)
 1. **Telegram bot token and join password are string literals in code**
    (`inc/rest-api/TelegramController.php`, `inc/utils/{conversation,application}.php`,

@@ -12,11 +12,12 @@ use Brain\Monkey\Functions;
 use dovira\CLI\PostCopier;
 use dovira\Tests\TestCase;
 
+require_once dirname( __DIR__, 3 ) . '/inc/features/seo/ArticleAuthorFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/cli/MetaExtractor.php';
 require_once dirname( __DIR__, 3 ) . '/inc/cli/PostCopier.php';
 
 /**
- * What the copy of a service names that differs from its source.
+ * What the copy of a service or an article names that differs from its source.
  */
 final class PostCopierTest extends TestCase {
 
@@ -80,5 +81,68 @@ final class PostCopierTest extends TestCase {
 			$written,
 			'the rows in their order, translated, with the source\'s prices and the Russian page; no old stored value'
 		);
+	}
+
+	public function test_a_translated_article_names_the_russian_card_of_its_staff_member_or_none(): void {
+		$article = [
+			'_thumbnail_id'    => '88',
+			'author_kind'      => 'staff',
+			'_author_kind'     => 'field_article_author_author_kind',
+			'author_staff'     => '302',
+			'_author_staff'    => 'field_article_author_author_staff',
+			'author_name'      => 'Олена',
+			'_author_name'     => 'field_article_author_author_name',
+			'author_position'  => 'Кінолог',
+			'_author_position' => 'field_article_author_author_position',
+		];
+		$translations = [ 'pm:author_name' => 'Елена', 'pm:author_position' => 'Кинолог' ];
+
+		$this->assertSame(
+			[
+				'_thumbnail_id'    => '88',
+				'author_kind'      => 'staff',
+				'_author_kind'     => 'field_article_author_author_kind',
+				'author_staff'     => '1932',
+				'_author_staff'    => 'field_article_author_author_staff',
+				'author_name'      => 'Елена',
+				'_author_name'     => 'field_article_author_author_name',
+				'author_position'  => 'Кинолог',
+				'_author_position' => 'field_article_author_author_position',
+			],
+			$this->copied_article( $article, $translations, [ 302 => 1932 ] ),
+			'the same kind, the Russian card, the translated name and position'
+		);
+
+		$this->assertSame( '', $this->copied_article( $article, $translations, [] )['author_staff'], 'a card without a Russian copy is not named' );
+	}
+
+	/**
+	 * What `copy()` writes for an article.
+	 *
+	 * @param array<string, string> $meta         The source's meta.
+	 * @param array<string, string> $translations
+	 * @param array<int, int>       $cards        The Russian copy of each card.
+	 * @return array<string, mixed>
+	 */
+	private function copied_article( array $meta, array $translations, array $cards ): array {
+		$written = [];
+		Functions\when( 'wp_slash' )->returnArg();
+		Functions\when( 'wp_insert_post' )->justReturn( 1828 );
+		Functions\when( 'is_wp_error' )->justReturn( false );
+		Functions\when( 'get_object_taxonomies' )->justReturn( [] );
+		Functions\when( 'pll_set_post_language' )->justReturn( null );
+		Functions\when( 'pll_save_post_translations' )->justReturn( [] );
+		Functions\when( 'pll_get_post' )->alias( static fn( int $id, string $lang ): int => $cards[ $id ] ?? 0 );
+		Functions\when( 'get_post_meta' )->alias( static fn( int $id, string $key, bool $single ): string => $meta[ $key ] ?? '' );
+		Functions\when( 'update_post_meta' )->alias(
+			static function ( int $id, string $key, $value ) use ( &$written ): void {
+				$written[ $key ] = $value;
+			}
+		);
+
+		$source = new \WP_Post( (object) [ 'ID' => 1827, 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Кашель', 'post_parent' => 0 ] );
+		( new PostCopier() )->copy( $source, '', $translations, 'uk', 'ru', 0, 'kashel' );
+
+		return $written;
 	}
 }

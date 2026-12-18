@@ -77,7 +77,99 @@ function acf_add_options_page_fonts_fields(): void {
 	       ) )
 	       ->addUrl( 'instagram_link', array(
 		       'label' => __( 'Instagram link', 'dovira' ),
-	       ) );
+	       ) )
+	       // Feature seo: what only the home page's structured data says of an address.
+	       ->addText( 'postal_code', array(
+		       'label'        => __( 'Postal code', 'dovira' ),
+		       'instructions' => __( 'Only for search engines, like every field below: visitors do not see it.', 'dovira' ),
+	       ) )
+	       ->addImage( 'photo', array(
+		       'label'         => __( 'Photo of the clinic', 'dovira' ),
+		       'return_format' => 'id',
+		       'preview_size'  => 'thumbnail',
+	       ) )
+	       ->addTrueFalse( 'is_round_the_clock', array(
+		       'label'         => __( 'Open round the clock', 'dovira' ),
+		       'instructions'  => __( 'The schedule above stays what visitors read: when it changes, change the hours here too.', 'dovira' ),
+		       'ui'            => 1,
+		       'ui_on_text'    => __( 'Yes', 'dovira' ),
+		       'ui_off_text'   => __( 'No', 'dovira' ),
+		       'default_value' => 0,
+	       ) )
+	       ->addCheckbox( 'opening_days', array(
+		       'label'         => __( 'Opening days', 'dovira' ),
+		       'choices'       => \dovira\Seo\OpeningHours::day_choices(),
+		       'layout'        => 'horizontal',
+		       'return_format' => 'value',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' )
+	       ->addTimePicker( 'opens_at', array(
+		       'label'          => __( 'Opens at', 'dovira' ),
+		       'display_format' => 'H:i',
+		       'return_format'  => 'H:i',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' )
+	       ->addTimePicker( 'closes_at', array(
+		       'label'          => __( 'Closes at', 'dovira' ),
+		       'display_format' => 'H:i',
+		       'return_format'  => 'H:i',
+	       ) )
+	       ->conditional( 'is_round_the_clock', '!=', '1' )
+	       // Feature seo: the address's reviews, kept in Ukrainian for both languages.
+	       ->addNumber( \dovira\Seo\Reviews::RATING, array(
+		       'label'        => __( 'Rating in Google', 'dovira' ),
+		       'instructions' => __( 'As Google Maps shows it. The rating, the reviews and the two Google addresses are one for both languages and are kept in the Ukrainian «Settings».', 'dovira' ),
+		       'min'          => 1,
+		       'max'          => 5,
+		       'step'         => 0.1,
+	       ) )
+	       ->addNumber( \dovira\Seo\Reviews::COUNT, array(
+		       'label' => __( 'Number of reviews in Google', 'dovira' ),
+		       'min'   => 0,
+		       'step'  => 1,
+	       ) )
+	       ->addUrl( \dovira\Seo\Reviews::ALL_URL, array(
+		       'label' => __( 'All reviews in Google', 'dovira' ),
+	       ) )
+	       ->addUrl( \dovira\Seo\Reviews::FORM_URL, array(
+		       'label' => __( 'Review form in Google', 'dovira' ),
+	       ) )
+	       ->addRepeater( \dovira\Seo\Reviews::LIST, array(
+		       'label'        => __( 'Reviews', 'dovira' ),
+		       'instructions' => __( 'Copied from Google Maps, each in the language it was written in.', 'dovira' ),
+		       'layout'       => 'block',
+		       'button_label' => __( 'Add a review', 'dovira' ),
+	       ) )
+	       ->addText( 'author', array(
+		       'label'    => __( 'Author', 'dovira' ),
+		       'required' => 1,
+		       'wrapper'  => array( 'width' => '40' ),
+	       ) )
+	       ->addNumber( 'rating', array(
+		       'label'    => __( 'Rating', 'dovira' ),
+		       'required' => 1,
+		       'min'      => 1,
+		       'max'      => 5,
+		       'step'     => 1,
+		       'wrapper'  => array( 'width' => '20' ),
+	       ) )
+	       ->addDatePicker( 'date', array(
+		       'label'          => __( 'Date', 'dovira' ),
+		       'required'       => 1,
+		       'display_format' => 'd.m.Y',
+		       'return_format'  => 'Y-m-d',
+		       'first_day'      => 1,
+		       'wrapper'        => array( 'width' => '40' ),
+	       ) )
+	       ->addTextarea( 'text', array(
+		       'label' => __( 'Text', 'dovira' ),
+		       'rows'  => 4,
+	       ) )
+	       ->addTextarea( 'reply', array(
+		       'label' => __( 'Reply of the clinic', 'dovira' ),
+		       'rows'  => 3,
+	       ) )
+	       ->endRepeater();
 
 	$fields->addTab( 'social_links_tab', [
 		'label' => __( 'Social links', 'dovira' ),

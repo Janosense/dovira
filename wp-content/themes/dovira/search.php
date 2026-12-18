@@ -2,20 +2,7 @@
 	<main>
 		<div class="search-results">
 
-			<!-- BREADCRUMBS start -->
-			<div class="breadcrumbs">
-				<div class="wrapper">
-					<ul class="breadcrumbs__list">
-						<li class="breadcrumbs__item">
-							<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-						</li>
-						<li class="breadcrumbs__item">
-							<span class="breadcrumbs__current"><?= dovira_translate_string('Search'); ?></span>
-						</li>
-					</ul>
-				</div>
-			</div>
-			<!-- BREADCRUMBS end -->
+			<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 			<?php
 			$search_query_var = get_query_var( 's' );
 			global $posts;

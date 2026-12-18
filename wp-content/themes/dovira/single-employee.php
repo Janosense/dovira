@@ -11,26 +11,7 @@
 	$title                  = dovira_get_acf_field( 'title' );
 	$facts                  = dovira_get_acf_field( 'facts' );
 	?>
-	<!-- BREADCRUMBS start -->
-	<div class="breadcrumbs">
-		<div class="wrapper wrapper--tight">
-			<ul class="breadcrumbs__list">
-				<li class="breadcrumbs__item">
-					<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-				</li>
-				<?php $section_url = dovira_page_url( 'employees' ); ?>
-				<?php if ( '' !== $section_url ) : ?>
-					<li class="breadcrumbs__item">
-						<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'Team' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<li class="breadcrumbs__item">
-					<span class="breadcrumbs__current"><?php the_title(); ?></span>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<!-- BREADCRUMBS end -->
+	<?php get_template_part( 'template-parts/breadcrumbs', null, [ 'wrapper' => 'wrapper--tight' ] ); ?>
 	<!-- EMPLOYEE start -->
 	<div class="employee">
 		<div class="employee__wrapper wrapper wrapper--tight">

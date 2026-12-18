@@ -7,39 +7,10 @@
  */
 
 get_header();
-global $post;
 
-$language         = (string) pll_current_language( 'slug' );
-$services_page    = get_page_by_path( 'services' );
-$services_page_id = $services_page ? (int) pll_get_post( $services_page->ID, $language ) : 0; ?>
+$language = (string) pll_current_language( 'slug' ); ?>
 <main class="price-page">
-	<!-- BREADCRUMBS start -->
-	<div class="breadcrumbs">
-		<div class="wrapper">
-			<ul class="breadcrumbs__list">
-				<li class="breadcrumbs__item">
-					<a href="<?= esc_url( pll_home_url( $language ) ); ?>"
-					   class="breadcrumbs__link"><?= dovira_translate_string( 'Home' ); ?></a>
-				</li>
-				<?php if ( $services_page_id > 0 ) : ?>
-					<li class="breadcrumbs__item">
-						<a href="<?= esc_url( get_permalink( $services_page_id ) ); ?>"
-						   class="breadcrumbs__link"><?= dovira_translate_string( 'Services' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<?php if ( ! empty( $post->post_parent ) ) : ?>
-					<li class="breadcrumbs__item">
-						<a href="<?= esc_url( get_permalink( $post->post_parent ) ); ?>"
-						   class="breadcrumbs__link"><?= get_the_title( $post->post_parent ); ?></a>
-					</li>
-				<?php endif; ?>
-				<li class="breadcrumbs__item">
-					<span class="breadcrumbs__current"><?php the_title(); ?></span>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<!-- BREADCRUMBS end -->
+	<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 	<?php while ( have_posts() ) :
 		the_post();
 		$price_page = \dovira\SiteSearch\PricePage::of( get_the_ID(), $language );

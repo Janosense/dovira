@@ -2,6 +2,7 @@
 
 namespace dovira\CLI;
 
+use dovira\Seo\ArticleAuthorFields;
 use RuntimeException;
 use WP_CLI;
 use WP_Post;
@@ -29,6 +30,11 @@ class PostCopier {
 	 * over and translated "pm:*" values overwrite the copies.
 	 */
 	public const META_BASED_POST_TYPES = [ 'service', 'vacancy' ];
+
+	/**
+	 * The blog article, whose only fields are its author's (feature seo).
+	 */
+	public const ARTICLE = 'post';
 
 	/**
 	 * The meta of a price row's price page.
@@ -102,6 +108,10 @@ class PostCopier {
 					update_post_meta( $post_id, $key, $value );
 				}
 			}
+
+			if ( self::ARTICLE === $source->post_type ) {
+				$this->copy_author( $source, $post_id, $translations, $to );
+			}
 		}
 
 		foreach ( self::TRANSLATED_META as $key ) {
@@ -153,6 +163,40 @@ class PostCopier {
 			if ( str_starts_with( $path, MetaExtractor::PREFIX ) && ! preg_match( self::OLD_ROW_META, $key ) ) {
 				update_post_meta( $post_id, $key, wp_slash( $value ) );
 			}
+		}
+	}
+
+	/**
+	 * Gives the translated article the source's author (feature seo): the
+	 * same kind and photo, the staff member's card in the target language
+	 * (none, with a warning, when the card has no translation), the typed
+	 * name and position as translated. Each field keeps its ACF key row.
+	 *
+	 * @param WP_Post               $source
+	 * @param int                   $post_id
+	 * @param array<string, string> $translations
+	 * @param string                $to
+	 */
+	private function copy_author( WP_Post $source, int $post_id, array $translations, string $to ): void {
+		foreach ( ArticleAuthorFields::ALL as $field ) {
+			$value = get_post_meta( $source->ID, $field, true );
+
+			if ( $value === '' || $value === false ) {
+				continue;
+			}
+
+			if ( ArticleAuthorFields::STAFF === $field && (int) $value > 0 ) {
+				$card = (int) ( pll_get_post( (int) $value, $to ) ?: 0 );
+
+				if ( ! $card && class_exists( 'WP_CLI' ) ) {
+					WP_CLI::warning( "The staff member #{$value} has no \"{$to}\" card — the translated article names the user who published it." );
+				}
+
+				$value = $card ? (string) $card : '';
+			}
+
+			update_post_meta( $post_id, $field, wp_slash( $translations[ MetaExtractor::PREFIX . $field ] ?? $value ) );
+			update_post_meta( $post_id, "_{$field}", (string) get_post_meta( $source->ID, "_{$field}", true ) );
 		}
 	}
 

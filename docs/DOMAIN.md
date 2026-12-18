@@ -55,6 +55,12 @@
 | Дамп (session dump) | A full copy of the site's database the connector saves before a session's first change, so the developer can undo the session by hand. | `Dump` |
 | Копія сторінки (page copy) | A public page as it was built once, kept to answer later visitors without building it again. | `dovira\PageCache` |
 | Рекламні мітки (advertising marks) | Additions to an address that advertising and analytics systems make and that do not change the page. | filter `dovira_page_cache_ignored_query` |
+| Хлібні крихти (breadcrumbs) | The chain of links from the home page to the open page, shown above the page's content. | — |
+| Розмітка (structured data) | What a page tells search engines about itself in schema.org terms: the clinic, a person, an article, the breadcrumbs. | — |
+| Автор статті (article author) | The person a blog article names as its writer: the user who published it, a staff member of the team, or a name, position and photo typed for this article. | — |
+| Змінна ціни (price variable) | A placeholder an SEO title or description of a price page carries, replaced by the price the page shows. | — |
+| Відгук (review) | A client's rating and text about one clinic address left in Google Maps, with the clinic's reply when there is one. | — |
+| Сторінка відгуків (reviews page) | The page «Відгуки» of a city site, listing the reviews and the rating of each clinic address of its city. | — |
 
 ## Lifecycles
 
@@ -86,7 +92,7 @@
 - Each city site serves its own city: what an address shows never depends on who opens it or what they chose before.
 - A service, an employee and a vacancy belong to one or more cities, and a city site shows only its own.
 - Staff build pages only from the clinic's own blocks; a blog article may also use WordPress's standard blocks.
-- Ukrainian is the source of every text; a Russian page says what the Ukrainian page says and is not indexed by search engines.
+- Ukrainian is the source of every text; a Russian page says what the Ukrainian page says, is open to search engines and is linked with its Ukrainian page as its translation.
 - City names are one list shared by both languages; only their spelling is translated.
 
 ### Prices
@@ -201,11 +207,40 @@
 - A copy that cannot be kept or read never fails the page.
 - The list of price rows the search reads is made anew after any change, and the search finds and orders with it exactly as without it.
 
+### Search engines
+- A link to the home page ends with a slash, in every language.
+- The sitemap lists only pages that are open to search engines and answer 200.
+- A page has one breadcrumb trail in its structured data, and it is the trail the visitor sees on the page.
+- A home page describes the clinic by its brand name, with a logo and a photo, in both languages.
+- A city with several clinic addresses describes each as a branch named by its address, with the clinic itself at the first of them, and a city with one address describes the clinic by that address.
+- A clinic address in structured data has its street, city, postal code and country, its phones and its opening hours, and what staff left empty is absent.
+- A phone in structured data is a plus followed by digits only.
+- Opening hours in structured data are days of the week with an opening and a closing time, and a round-the-clock address opens at 00:00 and closes at 23:59.
+- A staff member's page describes the person from the fields of their card alone, and an empty field is left out.
+- A staff member has one identifier in structured data, the same on their page and in every article that names them as author.
+- An article's author is the user who published it, a staff member or a name typed for the article, and with none chosen, or a choice that names nobody, it is the user who published it.
+- An article shows its publication date, and its update date only when the update falls on another day.
+- An article's author links to a card only when the author is a staff member whose card is published.
+- The dates and the author in an article's structured data are the dates and the author the article shows.
+- An article's structured data names the clinic as its publisher.
+- The price variable gives, on a price page, the price the page shows together with its words, and nothing on a price page without a price or on any other page.
+
+### Reviews
+- A city site shows only the reviews of its own city's clinic addresses.
+- A review shows its author's name, rating, date, the text in the language it was written in, and the clinic's reply when there is one.
+- Each clinic address shows its own rating and number of reviews.
+- An address not connected to its Google profile shows the rating, the number and the reviews staff entered for it.
+- An address connected to its Google profile shows the rating, the number and the reviews Google gives, and none of the entered ones.
+- The reviews of a connected address are renewed without staff's work, and a review left in Google is on the site within a day.
+- A renewal that fails leaves the reviews the site shows.
+- The reviews page carries the reviews' text in the page itself and is open to search engines in both languages.
+- Each page of a long list of reviews has an address of its own.
+
 ## Roles
 | Role | Can do |
 |---|---|
-| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; search prices and staff members and leave a request from a found price; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
-| Editor / administrator (clinic staff) | build pages from blocks; edit services and prices, team, vacancies, contacts and translations; add price pages and name them in price rows; keep the synonym dictionary, the quick links and the popular services |
+| Visitor (pet owner) | browse services and prices, the team and vacancies of a city; search prices and staff members and leave a request from a found price; read the reviews of a city's clinic addresses; submit the contact, franchise, vacancy and blood-donor forms; switch language and city |
+| Editor / administrator (clinic staff) | build pages from blocks; edit services and prices, team, vacancies, contacts and translations; add price pages and name them in price rows; keep the synonym dictionary, the quick links and the popular services; choose an article's author; keep each address's postal code, opening hours, entered reviews and Google profile; connect the site to the clinic's Google profiles |
 | Customer support specialist | see and process conversations, applications and questionnaires, and nothing else in the admin |
 | Staff in the Telegram group | receive a message for every new record in the group topic the site is configured with |
 | Developer (Syndicode) | code, deploys, the translation commands |

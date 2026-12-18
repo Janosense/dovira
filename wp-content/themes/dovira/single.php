@@ -1,29 +1,20 @@
 <?php get_header(); ?>
 	<main>
 		<?php while ( have_posts() ) : the_post(); ?>
-			<!-- BREADCRUMBS start -->
-			<div class="breadcrumbs">
-				<div class="wrapper wrapper--tight">
-					<ul class="breadcrumbs__list">
-						<li class="breadcrumbs__item">
-							<a href="<?= home_url(); ?>" class="breadcrumbs__link"><?= dovira_translate_string('Home'); ?></a>
-						</li>
-						<?php $section_url = dovira_page_url( 'news' ); ?>
-						<?php if ( '' !== $section_url ) : ?>
-							<li class="breadcrumbs__item">
-								<a href="<?= esc_url( $section_url ); ?>" class="breadcrumbs__link"><?= dovira_translate_string( 'News' ); ?></a>
-							</li>
-						<?php endif; ?>
-						<li class="breadcrumbs__item">
-							<span class="breadcrumbs__current"><?php the_title(); ?></span>
-						</li>
-					</ul>
-				</div>
-			</div>
-			<!-- BREADCRUMBS end -->
+			<?php get_template_part( 'template-parts/breadcrumbs', null, [ 'wrapper' => 'wrapper--tight' ] ); ?>
 			<article class="article">
 				<div class="wrapper wrapper--tight article__wrapper">
-					<div class="article__meta"><?php the_date( 'd.m.Y' ) ?></div>
+					<?php
+					// Feature seo: the dates of the article, the update only on another day.
+					$updated = \dovira\Seo\ArticleDates::updated( (string) $post->post_date, (string) $post->post_modified );
+					?>
+					<div class="article__meta article__dates">
+						<span><?= esc_html( dovira_translate_string( 'Published' ) ); ?> <time datetime="<?= esc_attr( (string) get_the_date( 'c' ) ); ?>"><?= esc_html( (string) get_the_date( 'd.m.Y' ) ); ?></time></span>
+						<?php if ( null !== $updated ) : ?>
+							<span aria-hidden="true">·</span>
+							<span><?= esc_html( dovira_translate_string( 'Updated' ) ); ?> <time datetime="<?= esc_attr( (string) get_the_modified_date( 'c' ) ); ?>"><?= esc_html( (string) get_the_modified_date( 'd.m.Y' ) ); ?></time></span>
+						<?php endif; ?>
+					</div>
 					<h1 class="heading heading--h2 article__heading"><?php the_title(); ?></h1>
 					<?php the_post_thumbnail( 'full', [
 						'class' => 'article__thumbnail',
@@ -32,6 +23,7 @@
 					<div class="article__content">
 						<?php the_content(); ?>
 					</div>
+					<?php get_template_part( 'template-parts/article-author', null, [ 'author' => \dovira\Seo\ArticleAuthor::of( $post ) ] ); ?>
 				</div>
 			</article>
 		<?php endwhile; ?>

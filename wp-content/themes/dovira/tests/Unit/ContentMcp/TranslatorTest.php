@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once dirname( __DIR__, 3 ) . '/inc/features/site-search/PricePageFields.php';
 require_once dirname( __DIR__, 3 ) . '/inc/features/price-list/RowPrice.php';
+require_once dirname( __DIR__, 3 ) . '/inc/features/seo/ArticleAuthorFields.php';
 
 foreach ( [ 'Catalogue', 'Scope', 'Session', 'Confirmation', 'Diff', 'Dump', 'DescribeSite', 'FieldValues', 'FieldInput', 'PostReader', 'PostWriter', 'PriceRows', 'WriteAbility', 'UpdatePost', 'Translator', 'CreateTranslation' ] as $dovira_class ) {
 	require_once dirname( __DIR__, 3 ) . "/inc/features/content-mcp/{$dovira_class}.php";
@@ -74,6 +75,9 @@ final class TranslatorTest extends TestCase {
 		[ 'field_p_title' => 'Аналіз', 'field_p_desc' => '', 'field_p_price' => '', 'field_p_page' => '' ],
 	];
 
+	/** @var array<string, array<string, mixed>> The field objects of the article 500. */
+	private array $article = [];
+
 	protected function setUp(): void {
 		parent::setUp();
 		Session::reset();
@@ -123,6 +127,7 @@ final class TranslatorTest extends TestCase {
 				'410:ru' => 411,
 				'860:ru' => 861,
 				'810:ru' => $this->russian_service,
+				'302:ru' => 1932,
 			][ "{$id}:{$lang}" ] ?? 0
 		);
 		Functions\when( 'pll_get_post_translations' )->alias( static fn( int $id ) => [ 'uk' => $id ] );
@@ -154,6 +159,9 @@ final class TranslatorTest extends TestCase {
 			function ( $id, $format = true ) {
 				if ( is_string( $id ) ) {
 					return $this->block_objects( $id );
+				}
+				if ( 500 === $id ) {
+					return $this->article ?: false;
 				}
 				if ( 300 !== $id ) {
 					return false;
@@ -487,6 +495,23 @@ final class TranslatorTest extends TestCase {
 		$this->assertSame( [ 'id', 'title', 'status' ], $args['input_schema']['required'] );
 		$this->assertArrayNotHasKey( 'default', $args['input_schema']['properties']['status'] );
 		$this->assertArrayHasKey( 'confirmation', $args['input_schema']['properties'] );
+	}
+
+	public function test_an_articles_staff_member_author_is_named_by_their_russian_card_or_none(): void {
+		$staff = [ 'key' => 'field_article_author_author_staff', 'name' => 'author_staff', 'type' => 'post_object' ];
+
+		$this->article = [ 'author_staff' => $staff + [ 'value' => 302 ] ];
+		$plan          = $this->translator()->plan( [ 'id' => 500, 'title' => 'Кашель', 'status' => 'draft' ] );
+		$plan['apply']();
+		$this->assertContains( [ 'acf:field_article_author_author_staff', '1932' ], $this->writes );
+		$this->assertStringNotContainsString( 'картки', implode( ' ', $plan['diff']->warnings() ) );
+
+		$this->writes  = [];
+		$this->article = [ 'author_staff' => $staff + [ 'value' => 456 ] ];
+		$plan          = $this->translator()->plan( [ 'id' => 500, 'title' => 'Кашель', 'status' => 'draft' ] );
+		$plan['apply']();
+		$this->assertContains( [ 'acf:field_article_author_author_staff', '' ], $this->writes );
+		$this->assertStringContainsString( '456 не має російської картки', implode( ' ', $plan['diff']->warnings() ) );
 	}
 
 	private function translator(): Translator {

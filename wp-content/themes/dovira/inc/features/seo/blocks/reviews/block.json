@@ -1,0 +1,21 @@
+{
+	"apiVersion": 3,
+	"name": "acf/reviews",
+	"title": "Reviews",
+	"description": "The rating of each clinic address and the reviews of this site's city, in pages.",
+	"category": "",
+	"icon": "star-filled",
+	"keywords": [
+		"reviews",
+		"dovira"
+	],
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"multiple": false
+	},
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "template.php"
+	}
+}

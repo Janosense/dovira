@@ -15,7 +15,7 @@
 | Fields & blocks | ACF Pro + StoutLogic ACF Builder | 6 / 1 |
 | Languages | Polylang | 3 |
 | Forms | Contact Form 7 | 6 |
-| SEO | Yoast SEO | 28 |
+| SEO | Yoast SEO | 29 |
 | MCP transport | `mcp-adapter` (WordPress MCP Adapter), committed; the Abilities API of core | 0.7 |
 | Environment loading | vlucas/phpdotenv (theme `composer.json`, `vendor/` committed) | 5 |
 | AI translation | anthropic-ai/sdk + guzzlehttp/guzzle | 0.25 / 7 |
@@ -41,7 +41,7 @@ of it and is run when a task changes `source/`.
 
 ## ANTI-PATTERNS
 - Do not create or edit an ACF field group in the admin UI — write a `FieldsBuilder` in `inc/acf/`, because a group made in the UI lives only in one database and no deploy carries it.
-- Do not register a block outside `inc/acf/blocks/{name}/` (or a feature's `blocks/{name}/`) with its trio `block.json` + `fields.php` + `template.php` — the directory scan in `inc/acf.php` is the only registration, and the name must also be added to `dovira_allowed_block_types()`.
+- Do not register a block outside `inc/acf/blocks/{name}/` or a feature's `blocks/{name}/` with its trio `block.json` + `fields.php` + `template.php` — the directory scan in `inc/acf.php` registers `inc/acf/blocks/` only, so a feature's `bootstrap.php` registers its own on `acf/init` (`inc/features/seo/bootstrap.php`), and the name must also be added to `dovira_allowed_block_types()`.
 - Do not register a post type or a taxonomy inline — one file each in `inc/post-types/` or `inc/taxonomies/`, which are glob-loaded.
 - Do not make `service-city` Polylang-translatable or re-create its terms — price field names and stored postmeta derive from its term ids, and its names are Polylang strings.
 - Do not give a `FieldsBuilder` choice field its numeric values as a plain `[ id => label ]` array, where ACF Builder stores the label — give each choice as an array of its own (`BookingForm::choices()`).
@@ -74,8 +74,14 @@ of it and is run when a task changes `source/`.
 - Do not install a check, lint or test tool globally — it is a committed script or a dev dependency.
 - Do not add a cache plugin, a server cache or a rewrite rule that answers a page — the copies of public pages are kept, answered and dropped by `inc/features/page-cache/` alone (DECISIONS 2026-12-11 — [page-cache] Copies of public pages are kept, served and dropped by the theme's own code, with no cache plugin).
 - Do not mark a change of what a page shows on a whole option that a plugin also rewrites for its own bookkeeping, such as Yoast's `wpseo` (timestamps written while staff only browse wp-admin), which would drop every copy at each admin visit — compare the keys a page prints instead (`Changes::yoast_shown()`).
+- Do not give a field the name `{repeater}_{sub}` beside a repeater with a sub-field `{sub}` — ACF Builder keys a sub-field by its parents' names, so both get the key `field_…_{repeater}_{sub}`; give the field another prefix (`Reviews::RATING`, `google_rating`, beside the list `reviews`).
 - Do not count on an `acf/load_field` filter added after the field may have been loaded in the request — ACF keeps a loaded field for the whole request, so drop it from `acf_get_store( 'fields' )` when adding or removing the filter (`LegacyFields::forget()`).
 - Do not remove a sub-field from an ACF field group while code still reads it through `get_field()` — ACF returns no value of a field the group no longer has, though the value stays stored; switch every reader first, and a command that must still read the stored values registers the removed definitions for its own run (DECISIONS 2026-12-15 — [price-list] A price row's old fields leave the field group only after their last reader, and the migration command carries their definitions).
+- Do not link to the home page with `home_url()`, which gives the address without its closing slash — print `HomeLink::url()` (`inc/features/seo/HomeLink.php`).
+- Do not print an `application/ld+json` script from a template or a `wp_head` hook — add a piece to Yoast's graph through its Schema API (DECISIONS 2026-12-17 — [seo] Structured data is printed inside Yoast's graph).
+- Do not put `get_the_title()` into structured data as it comes, which is HTML with entities (`&#8217;` for an apostrophe) — pass it through `PlainText::of()` (`inc/features/seo/PlainText.php`).
+- Do not write a breadcrumb list by hand in a template, nor leave Yoast its own chain for a page — the row on the page and Yoast's breadcrumb piece both take the page's trail from `inc/features/seo/` (DECISIONS 2026-12-17 — [seo] A page's breadcrumb trail is computed once, for the row on the page and for the markup).
+- Do not call Google while a public page is built — the reviews a page shows are the ones the daily job kept (DECISIONS 2026-12-17 — [seo] Reviews are kept on the site and the page is drawn from the kept ones).
 
 ## CONVENTIONS
 - A theme feature's JavaScript logic is pure modules with no DOM access, unit-tested with Vitest in `tests/js/{feature}/`, and the DOM glue that calls them stays thin and is verified by hand (DECISIONS 2026-09-23 — The theme gets Vitest for the unit tests of its JavaScript).
@@ -85,3 +91,4 @@ of it and is run when a task changes `source/`.
 - A theme feature's WP-CLI command is a class in the feature's own directory, registered in `inc/cli.php` under `wp dovira …`, that only prints what the feature's classes decide, so the rules are tested without WP-CLI (`dovira\PriceList\MigrateCommand`).
 - A transient that keeps serialized objects names the shape of the objects it keeps, and a change of their class's properties changes that name, so a value kept by older code is never read (`PriceRows::KEPT`, `dovira_price_rows_v2_`).
 - A hover effect is written inside `@media (hover: hover)`, and a form's sending state is styled from Contact Form 7's `submitting` class on the form (the blood-donor form: its disabled submit button), not set by a script (`source/styles/components/button.css`).
+- A piece the theme adds to Yoast's graph is a thin class on Yoast's `Abstract_Schema_Piece`, loaded inside the `wpseo_schema_graph_pieces` callback, that only prints what a class without Yoast decides, so the rules are tested without Yoast (`ClinicPiece`, `Clinic`).
