@@ -62,7 +62,7 @@ Say so if you want any of these changed.
 ### 5. The reviews page in Russian
 1. Open `https://dovira.ddev.site/ru/otzyvy/`. **Must show:** the same ratings and the same reviews in the same order, the text and replies in the language they were written in, the addresses named in Russian, and the words in Russian.
 2. Open the source and search for `hreflang`. **Must show:** links to `https://dovira.ddev.site/reviews/` with `hreflang="uk"` and to the Russian page with the Russian code.
-3. Open `https://dovira.ddev.site/page-sitemap.xml`. **Must show:** both the Ukrainian and the Russian reviews page listed.
+3. Open `https://dovira.ddev.site/wp-sitemap-posts-page-1.xml` (Yoast's own sitemap is switched off on this computer, so WordPress's sitemap answers). **Must show:** both the Ukrainian and the Russian reviews page listed.
 
 ### 6. On a phone
 1. On `https://dovira.ddev.site/reviews/`, open Chrome's device toolbar (⌥⌘I, then ⇧⌘M) and choose «iPhone 12 Pro». **Must show:** the address cards one under the other, the reviews and the buttons within the screen's width, nothing cut off.
