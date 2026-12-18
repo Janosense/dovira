@@ -19,7 +19,8 @@ require_once dirname( __DIR__, 3 ) . '/inc/features/seo/ArticleAuthor.php';
 
 /**
  * An article names the author chosen for it, and the user who published it
- * when the choice names nobody; only a published staff card is a page.
+ * when the choice names nobody; only a published staff card is a page, and
+ * only it is a link in the author block.
  */
 final class ArticleAuthorTest extends TestCase {
 
@@ -110,6 +111,31 @@ final class ArticleAuthorTest extends TestCase {
 		$author = $this->author();
 
 		$this->assertSame( [ 'Олена Гість', 'Кінолог', 55, null ], [ $author->name, $author->position, $author->photo, $author->url ] );
+	}
+
+	public function test_the_block_links_only_an_author_with_a_page(): void {
+		Functions\stubEscapeFunctions();
+		Functions\when( 'dovira_translate_string' )->returnArg();
+		Functions\when( 'wp_get_attachment_image' )->justReturn( '<img>' );
+
+		$this->fields[ self::ARTICLE ] = [ 'author_kind' => 'staff', 'author_staff' => self::CARD ];
+		$staff                         = $this->block();
+		$this->assertSame( 2, substr_count( $staff, 'href="https://dovira.vet/employees/dolzhnikov/"' ) );
+		$this->assertStringContainsString( 'About the doctor', $staff );
+
+		$this->fields[ self::ARTICLE ] = [ 'author_kind' => 'typed', 'author_name' => 'Олена Гість' ];
+		$typed                         = $this->block();
+		$this->assertStringContainsString( 'Олена Гість', $typed );
+		$this->assertStringNotContainsString( 'href=', $typed );
+		$this->assertStringNotContainsString( 'About the doctor', $typed );
+	}
+
+	private function block(): string {
+		$args = [ 'author' => $this->author() ];
+		ob_start();
+		require dirname( __DIR__, 3 ) . '/template-parts/article-author.php';
+
+		return (string) ob_get_clean();
 	}
 
 	private function author(): ArticleAuthor {

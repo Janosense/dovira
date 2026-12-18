@@ -1,0 +1,81 @@
+/* Feature seo: an article's dates and its author block (docs/features/seo/FEATURE.md). */
+.article__dates {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--color-gray-light);
+  border-radius: 10px;
+
+  @media (min-width: 1024px) {
+    gap: 24px;
+    margin-top: 48px;
+    padding: 24px;
+  }
+}
+
+.article-author__photo {
+  flex: 0 0 auto;
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+
+  @media (min-width: 1024px) {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.article-author__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.article-author__label {
+  font-size: 14px;
+  color: var(--color-gray);
+}
+
+.article-author__name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-black);
+  overflow-wrap: anywhere;
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+a.article-author__name {
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-violet-light);
+    }
+  }
+}
+
+.article-author__position {
+  color: var(--color-gray-dark);
+}
+
+.article-author__more {
+  margin-top: 4px;
+  color: var(--color-violet-light);
+}
