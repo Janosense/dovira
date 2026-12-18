@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-18 · `seo` Sprint 2 Step 3 was closed while the local price pages 1823 and 1824 kept Yoast titles without the variable: items 2–5 of `docs/features/seo/verification/sprint-2/step-3.md` (the variable chosen in Yoast's editor, the title following a changed and a cleared price, the Russian title, another page unchanged) are still to be seen once, before the deploy.
+- 2026-12-18 · After the next deploy to `dovira.vet` and to `kyiv.dovira.vet`, the SEO specialist puts `%%dovira_price%%` into the Yoast titles of the price pages, and each title shows that site's own price (item 6 of the same guide).
 - 2026-12-18 · `seo` Sprint 2 Step 2 was closed while the local articles 1827 and 1828 still had no author chosen and Yoast the sample name «Бренд»: items 2–5 of `docs/features/seo/verification/sprint-2/step-2.md` (an article by a staff member, its Russian copy, a typed author and none chosen, in the source and in validator.schema.org and Google's Rich Results Test) are still to be seen once, before the deploy.
 - 2026-12-18 · After the next deploy to `dovira.vet` and one save in wp-admin, an article whose author is a staff member is a valid «Articles» result in Google's Rich Results Test, with that staff member as author and the clinic as publisher (item 6 of the same guide).
 - 2026-12-18 · `seo` Sprint 2 Step 1 was closed while the local articles 1827 and 1828 had no author chosen and Polylang held no value of the four new strings: items 2–7 of `docs/features/seo/verification/sprint-2/step-1.md` (the strings entered, a staff member, a typed author and none chosen on an article, the Russian article, the block on a phone) are still to be seen once, before the deploy.
@@ -85,6 +87,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-18 — [seo] Sprint 2 Step 3 — The price of a price page in a Yoast title
+- **Changed:** `seo`'s `PricePhrase` gives a price page's price phrase as the page shows it — the amount of `site-search`'s `PricePage::priced()` with the Polylang words `UAH` and, for several rows, `from`, in the page's language — and nothing for a page without a price or of another template; `bootstrap.php` registers it with Yoast as the variable `%%dovira_price%%` on `wpseo_register_extra_replacements`, offered in Yoast's title and description editors.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** opened the guide's local items not seen here and the variable in the live price pages' titles. Sprint 2 complete — seo/sprint-2-article-and-price merged into main.
 
 ## 2026-12-18 — [seo] Sprint 2 Step 2 — An article's markup names its author and publisher
 - **Changed:** `seo`'s `ArticleMarkup` turns Yoast's `Article` piece of an article into the article's own — a staff member author as the person of their page by `StaffMember::identifier()`, a typed author a person with name and job title, the publishing user as Yoast gives it, the organisation of «Site representation» always the publisher — and drops `dateModified` from it and from the `WebPage` piece when the article shows no update; Yoast's person of the publishing user is left out when the article names another author. `ArticleAuthor` carries which kind of author it turned out to be.

@@ -74,7 +74,7 @@ none
 - A staff member whose card is not published is described like a typed author, without identifier or address.
 - Choosing authors in the guide (items 2–5) is the user's run, because it changes the local database outside a test database (Core rule 8); no sample author was tried locally.
 
-## Plan — Sprint 2, Step 3: The price of a price page in a Yoast title   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 3: The price of a price page in a Yoast title   (status: closed)
 ### Branch
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
