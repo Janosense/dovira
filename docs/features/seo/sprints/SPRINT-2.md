@@ -42,7 +42,7 @@ list.
 - **Verification (manual):** in an article's editor choose a staff member as the author and update: the article shows «Опубліковано 08.11.2026 · Оновлено …» above the heading and, at its end, the photo, the name linked to the staff member's page, the position and «Про лікаря»; with «typed by hand» it shows the typed name, position and photo without a link; with nothing chosen, the publishing user's name. The Russian article shows «Опубликовано», «Обновлено», «Автор», «О враче». On a phone the block fits the article's width.
 - **Depends on:** Sprint 1 Step 4
 
-### [ ] Step 2 — An article's markup names its author and publisher
+### [x] Step 2 — An article's markup names its author and publisher
 - **Tasks:**
   - In Yoast's graph an article's author is the article's chosen author: a staff member is referenced by the person identifier of their page, with name, page address and job title; a typed author is a person with the name and job title; the publishing user stays as Yoast gives it.
   - The `Article` piece names the organisation of Yoast's «Site representation» as its publisher.

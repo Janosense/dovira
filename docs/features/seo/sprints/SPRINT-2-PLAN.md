@@ -46,7 +46,7 @@ none
 - The copies write every author field with its ACF key row, so that ACF reads them on the copy.
 - Choosing authors and entering the four strings in the guide (items 2–6) is the user's run, because it changes the local database outside a test database (Core rule 8).
 
-## Plan — Sprint 2, Step 2: An article's markup names its author and publisher   (status: implemented, awaiting verification)
+## Plan — Sprint 2, Step 2: An article's markup names its author and publisher   (status: closed)
 ### Branch
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
