@@ -33,6 +33,7 @@ require_once __DIR__ . '/ProfilePage.php';
 require_once __DIR__ . '/ArticleAuthorFields.php';
 require_once __DIR__ . '/ArticleAuthor.php';
 require_once __DIR__ . '/ArticleDates.php';
+require_once __DIR__ . '/ArticleMarkup.php';
 
 add_action( 'acf/init', [ ArticleAuthorFields::class, 'register' ] );
 
