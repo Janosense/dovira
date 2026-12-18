@@ -1,6 +1,6 @@
 # SPRINT 3 — plans
 
-## Plan — Sprint 3, Step 1: Staff enter an address's rating and reviews   (status: implemented, awaiting verification)
+## Plan — Sprint 3, Step 1: Staff enter an address's rating and reviews   (status: closed)
 ### Branch
 `seo/sprint-3-reviews-page` ← `master`   (the **Branch** of `SPRINT-3.md`)
 ### Tasks (ordered)

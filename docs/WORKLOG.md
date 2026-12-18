@@ -11,6 +11,7 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-18 · `seo` Sprint 3 Step 1 was closed while the local Contacts held no rating, Google address or review: items 2–3 of `docs/features/seo/verification/sprint-3/step-1.md` (the ratings, addresses and reviews of both Kharkiv addresses entered, a rating of 6 refused, the Russian «Settings» without the fields and its save keeping them) are still to be seen once, before Step 2's guide relies on them.
 - 2026-12-18 · `seo` Sprint 2 Step 3 was closed while the local price pages 1823 and 1824 kept Yoast titles without the variable: items 2–5 of `docs/features/seo/verification/sprint-2/step-3.md` (the variable chosen in Yoast's editor, the title following a changed and a cleared price, the Russian title, another page unchanged) are still to be seen once, before the deploy.
 - 2026-12-18 · After the next deploy to `dovira.vet` and to `kyiv.dovira.vet`, the SEO specialist puts `%%dovira_price%%` into the Yoast titles of the price pages, and each title shows that site's own price (item 6 of the same guide).
 - 2026-12-18 · `seo` Sprint 2 Step 2 was closed while the local articles 1827 and 1828 still had no author chosen and Yoast the sample name «Бренд»: items 2–5 of `docs/features/seo/verification/sprint-2/step-2.md` (an article by a staff member, its Russian copy, a typed author and none chosen, in the source and in validator.schema.org and Google's Rich Results Test) are still to be seen once, before the deploy.
@@ -87,6 +88,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-18 — [seo] Sprint 3 Step 1 — Staff enter an address's rating and reviews
+- **Changed:** A `contacts_cities` row has `google_rating`, `google_reviews_count`, `google_reviews_url`, `google_review_form_url` and the list `reviews` (`author`, `rating`, `date`, `text`, `reply`), kept in the Ukrainian options and hidden on the Russian «Settings» by `site-search`'s `Settings::only_in_source()`. `seo`'s `Reviews` gives this install's city's addresses with their figures and its reviews newest first from the Ukrainian rows, each address named from the rows of the page's language. `PlainText` turns every `<br>` into a space.
+- **Decisions:** —
+- **Shared code:** `inc/acf/fields/option-page-settings.php` — consumers `core`, `site-search`, `seo`.
+- **Opened / closed:** opened the guide's local items not seen here.
 
 ## 2026-12-18 — [seo] Sprint 2 Step 3 — The price of a price page in a Yoast title
 - **Changed:** `seo`'s `PricePhrase` gives a price page's price phrase as the page shows it — the amount of `site-search`'s `PricePage::priced()` with the Polylang words `UAH` and, for several rows, `from`, in the page's language — and nothing for a page without a price or of another template; `bootstrap.php` registers it with Yoast as the variable `%%dovira_price%%` on `wpseo_register_extra_replacements`, offered in Yoast's title and description editors.
