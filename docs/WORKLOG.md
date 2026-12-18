@@ -11,6 +11,8 @@
      2026-11-24. -->
 
 ## Open
+- 2026-12-18 · `seo` Sprint 2 Step 2 was closed while the local articles 1827 and 1828 still had no author chosen and Yoast the sample name «Бренд»: items 2–5 of `docs/features/seo/verification/sprint-2/step-2.md` (an article by a staff member, its Russian copy, a typed author and none chosen, in the source and in validator.schema.org and Google's Rich Results Test) are still to be seen once, before the deploy.
+- 2026-12-18 · After the next deploy to `dovira.vet` and one save in wp-admin, an article whose author is a staff member is a valid «Articles» result in Google's Rich Results Test, with that staff member as author and the clinic as publisher (item 6 of the same guide).
 - 2026-12-18 · `seo` Sprint 2 Step 1 was closed while the local articles 1827 and 1828 had no author chosen and Polylang held no value of the four new strings: items 2–7 of `docs/features/seo/verification/sprint-2/step-1.md` (the strings entered, a staff member, a typed author and none chosen on an article, the Russian article, the block on a phone) are still to be seen once, before the deploy.
 - 2026-12-18 · Before the next deploy, the uk and ru values of the Polylang strings `Published`, `Updated`, `Author` and `About the doctor` («Опубліковано», «Оновлено», «Автор», «Про лікаря»; ru «Опубликовано», «Обновлено», «Автор», «О враче») are entered in Polylang → Strings on dev and Kharkiv, and the articles' authors chosen or the publishing users' public names set — today the articles name «Selin Vladimir», «tymofii.s» and «Форкун Валерія».
 - 2026-12-18 · The next Russian copy of an article with a staff member author, by `wp dovira translate` or through Claude, names that staff member's Russian card (item 8 of the same guide).
@@ -83,6 +85,12 @@
 - 2026-09-24 · After the next hand deploy and the merge into `kyiv`, the Kyiv side of city-popup is checked (from a `dovira.vet` article «Київ» → `kyiv.dovira.vet/services/`; the Kyiv switcher saves `kharkiv`; `kyiv.dovira.vet/services/no-such-service/?city-popup=1` → the Kyiv list) and the ru strings of the dialog are typed on each production.
 
 ## Entries
+
+## 2026-12-18 — [seo] Sprint 2 Step 2 — An article's markup names its author and publisher
+- **Changed:** `seo`'s `ArticleMarkup` turns Yoast's `Article` piece of an article into the article's own — a staff member author as the person of their page by `StaffMember::identifier()`, a typed author a person with name and job title, the publishing user as Yoast gives it, the organisation of «Site representation» always the publisher — and drops `dateModified` from it and from the `WebPage` piece when the article shows no update; Yoast's person of the publishing user is left out when the article names another author. `ArticleAuthor` carries which kind of author it turned out to be.
+- **Decisions:** —
+- **Shared code:** none
+- **Opened / closed:** opened the guide's local items not seen here and the live article in Google's test.
 
 ## 2026-12-18 — [seo] Sprint 2 Step 1 — An article shows its author and dates
 - **Changed:** `post` has the author's fields of `seo`'s `ArticleAuthorFields` (kind, staff member, typed name, position, photo); `ArticleAuthor` gives an article's author, the publishing user when the choice names nobody, with a page only for a published staff card, and `ArticleDates` the update shown only on another day. `single.php` prints the dates above the heading and `template-parts/article-author.php` the author block at the end, with four new Polylang strings and `source/styles/features/seo/article-author.css` in the rebuilt bundle. `PostCopier`, `MetaExtractor`, `TranslateCommand`, `ExportTranslationsCommand` and `content-mcp`'s `Translator` give an article's copy the Russian card of its staff member, or none with a warning, and the translated typed name and position.

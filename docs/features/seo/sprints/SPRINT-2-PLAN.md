@@ -45,3 +45,31 @@ none
 - A staff member without a card in the copy's language leaves the copy's staff field empty, with a warning, so the copy names its publishing user.
 - The copies write every author field with its ACF key row, so that ACF reads them on the copy.
 - Choosing authors and entering the four strings in the guide (items 2–6) is the user's run, because it changes the local database outside a test database (Core rule 8).
+
+## Plan — Sprint 2, Step 2: An article's markup names its author and publisher   (status: closed)
+### Branch
+`seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The article's piece as the article shows it.** A class of `inc/features/seo/` turns Yoast's `Article` piece into the article's own: a staff member author referenced by the identifier of their page with name, page address and job title, a typed author a person with name and job title, the publishing user left as Yoast gives it; the publisher the organisation of Yoast's «Site representation» by its identifier and name; `dateModified` only when the article shows its update, here and on the `WebPage` piece → `feat(seo): an article's markup names the author and dates it shows`
+- [x] **2. Yoast prints it.** `bootstrap.php` hooks it to `wpseo_schema_article` and `wpseo_schema_webpage` on an article, and leaves Yoast's person of the publishing user out of the graph when the article names someone else → `feat(seo): an article's markup carries its own author`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/seo/ArticleMarkup.php` (new), `ArticleAuthor.php`, `bootstrap.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/ArticleMarkupTest.php` (new)
+### Tests to write
+- `ArticleMarkupTest` (theme unit) — an article by a staff member references the identifier of that staff member's page; an article by a typed author has a person with no page address; an article with no author chosen keeps Yoast's own author; the dates in the markup are the dates the page shows; the publisher is the organisation
+### Docs to update
+none
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: mismatch: Yoast names a publisher only while «Site representation» has a name and a logo, and always adds its person of the publishing user → the article names the organisation as publisher in any case, and Yoast's person is left out when the article names another author
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: the articles of `dovira.vet` — verified in validator.schema.org and Google's Rich Results Test after the next deploy from `main`
+### Questions / ambiguities
+none
+### Mid-step decisions
+- Yoast names an author on the `WebPage` piece too while no organisation is represented → there it is replaced by the article's own author as well.
+- A staff member whose card is not published is described like a typed author, without identifier or address.
+- Choosing authors in the guide (items 2–5) is the user's run, because it changes the local database outside a test database (Core rule 8); no sample author was tried locally.

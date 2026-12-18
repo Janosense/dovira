@@ -14,6 +14,8 @@ final class ArticleAuthor {
 	 * @param string      $position '' when there is none.
 	 * @param int         $photo    An attachment id, 0 when there is none.
 	 * @param string|null $url      The staff member's page; null for anyone else.
+	 * @param int         $card     The staff member's card; 0 for anyone else.
+	 * @param string      $kind     One of `ArticleAuthorFields::BY_*`: who the author turned out to be.
 	 */
 	private function __construct(
 		public readonly string $name,
@@ -21,6 +23,7 @@ final class ArticleAuthor {
 		public readonly int $photo,
 		public readonly ?string $url,
 		public readonly int $card,
+		public readonly string $kind,
 	) {
 	}
 
@@ -41,7 +44,7 @@ final class ArticleAuthor {
 				$author = null;
 		}
 
-		return $author ?? new self( PlainText::of( (string) get_the_author_meta( 'display_name', (int) $article->post_author ) ), '', 0, null, 0 );
+		return $author ?? new self( PlainText::of( (string) get_the_author_meta( 'display_name', (int) $article->post_author ) ), '', 0, null, 0, ArticleAuthorFields::BY_USER );
 	}
 
 	/** Whether the author is a staff member with a page to lead to. */
@@ -61,7 +64,8 @@ final class ArticleAuthor {
 			PlainText::of( (string) dovira_get_acf_field( 'position', $card ) ),
 			(int) ( $photo['id'] ?? 0 ),
 			'publish' === get_post_status( $card ) ? StaffMember::url( $card ) : null,
-			$card
+			$card,
+			ArticleAuthorFields::BY_STAFF
 		);
 	}
 
@@ -73,7 +77,8 @@ final class ArticleAuthor {
 			PlainText::of( (string) dovira_get_acf_field( ArticleAuthorFields::POSITION, $id ) ),
 			(int) dovira_get_acf_field( ArticleAuthorFields::PHOTO, $id ),
 			null,
-			0
+			0,
+			ArticleAuthorFields::BY_HAND
 		);
 	}
 }

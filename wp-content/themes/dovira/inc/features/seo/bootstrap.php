@@ -4,11 +4,16 @@
  * breadcrumb trail and structured data. See docs/features/seo/FEATURE.md.
  */
 
+use dovira\Seo\ArticleAuthor;
 use dovira\Seo\ArticleAuthorFields;
+use dovira\Seo\ArticleMarkup;
 use dovira\Seo\Breadcrumbs;
 use dovira\Seo\ClinicPiece;
 use dovira\Seo\ProfilePage;
+use dovira\Seo\HomeLink;
+use dovira\Seo\PlainText;
 use dovira\Seo\StaffMemberPiece;
+use Yoast\WP\SEO\Config\Schema_IDs;
 
 // A title or a field as plain text, for structured data.
 require_once __DIR__ . '/PlainText.php';
@@ -33,6 +38,7 @@ require_once __DIR__ . '/ProfilePage.php';
 require_once __DIR__ . '/ArticleAuthorFields.php';
 require_once __DIR__ . '/ArticleAuthor.php';
 require_once __DIR__ . '/ArticleDates.php';
+require_once __DIR__ . '/ArticleMarkup.php';
 
 add_action( 'acf/init', [ ArticleAuthorFields::class, 'register' ] );
 
@@ -47,4 +53,45 @@ add_filter(
 
 		return $pieces;
 	}
+);
+
+// An article's markup names the author, the publisher and the dates the article shows.
+add_filter(
+	'wpseo_schema_article',
+	static function ( $piece, $context ) {
+		if ( ! is_array( $piece ) || ! is_singular( 'post' ) ) {
+			return $piece;
+		}
+		$article = get_queried_object();
+
+		return ArticleMarkup::article(
+			$piece,
+			ArticleAuthor::of( $article ),
+			$article,
+			[
+				'@type' => 'Organization',
+				'@id'   => $context->site_url . Schema_IDs::ORGANIZATION_HASH,
+				'name'  => PlainText::of( (string) $context->company_name ),
+				'url'   => HomeLink::url(),
+			]
+		);
+	},
+	10,
+	2
+);
+add_filter(
+	'wpseo_schema_webpage',
+	static function ( $piece ) {
+		if ( ! is_array( $piece ) || ! is_singular( 'post' ) ) {
+			return $piece;
+		}
+		$article = get_queried_object();
+
+		return ArticleMarkup::page( $piece, ArticleAuthor::of( $article ), $article );
+	}
+);
+// Yoast's person of the publishing user only for an article that names them.
+add_filter(
+	'wpseo_schema_needs_author',
+	static fn( $needed ) => $needed && ! ( is_singular( 'post' ) && ! ArticleMarkup::by_user( ArticleAuthor::of( get_queried_object() ) ) )
 );
