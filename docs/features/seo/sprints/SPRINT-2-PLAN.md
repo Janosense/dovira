@@ -1,6 +1,6 @@
 # SPRINT 2 — plans
 
-## Plan — Sprint 2, Step 1: An article shows its author and dates   (status: approved, in progress)
+## Plan — Sprint 2, Step 1: An article shows its author and dates   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`)
 ### Tasks (ordered)
@@ -40,3 +40,8 @@
 - Not locally verifiable: the Russian copy of an article made through Claude — verified by the next one made on `dovira.vet` after the deploy
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- A choice that names nobody — no staff member picked, a deleted card, «typed by hand» without a name — falls back to the publishing user, like no choice at all.
+- A staff member without a card in the copy's language leaves the copy's staff field empty, with a warning, so the copy names its publishing user.
+- The copies write every author field with its ACF key row, so that ACF reads them on the copy.
+- Choosing authors and entering the four strings in the guide (items 2–6) is the user's run, because it changes the local database outside a test database (Core rule 8).
