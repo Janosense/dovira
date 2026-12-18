@@ -28,3 +28,7 @@
 - Not locally verifiable: n/a
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- ACF keys a sub-field by its parents' names, so an address's `reviews_rating` would share its key with the list's `rating` → the address's own figures are named `google_rating`, `google_reviews_count`, `google_reviews_url` and `google_review_form_url`.
+- The two tasks are one commit, because the fields take their names from the class that reads them; that commit (`9d9f2930`) went in with three failing tests, fixed by the next one.
+- A line break written as a tag without a new line joined two words → `PlainText` turns every `<br>` into a space, for every name and address of the markup.
