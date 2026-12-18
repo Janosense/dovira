@@ -74,7 +74,7 @@ none
 - A staff member whose card is not published is described like a typed author, without identifier or address.
 - Choosing authors in the guide (items 2–5) is the user's run, because it changes the local database outside a test database (Core rule 8); no sample author was tried locally.
 
-## Plan — Sprint 2, Step 3: The price of a price page in a Yoast title   (status: approved, in progress)
+## Plan — Sprint 2, Step 3: The price of a price page in a Yoast title   (status: implemented, awaiting verification)
 ### Branch
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
@@ -98,3 +98,6 @@ none
 - Not locally verifiable: the titles of the price pages on `dovira.vet` and `kyiv.dovira.vet` — verified after the next deploy from `main`, once their Yoast titles carry the variable
 ### Questions / ambiguities
 none
+### Mid-step decisions
+- The words are read with `pll_translate_string()` in the page's language, because Yoast also fills the variable outside a page request, in the editor.
+- Changing titles and prices in the guide (items 2–4) is the user's run, because it changes the local database outside a test database (Core rule 8).
