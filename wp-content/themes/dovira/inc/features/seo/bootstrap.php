@@ -121,6 +121,7 @@ foreach ( Reviews::FIELDS as $dovira_reviews_field ) {
 	add_filter( 'acf/prepare_field/name=' . $dovira_reviews_field, [ Settings::class, 'only_in_source' ] );
 }
 require_once __DIR__ . '/ReviewsPage.php';
+require_once __DIR__ . '/ReviewsBlock.php';
 
 // The block «Відгуки», in the feature's own directory (the scan of inc/acf.php reads inc/acf/blocks/ only).
 add_action(
