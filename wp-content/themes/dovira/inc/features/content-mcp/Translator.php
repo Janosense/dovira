@@ -2,6 +2,7 @@
 
 namespace dovira\ContentMcp;
 
+use dovira\Seo\ArticleAuthorFields;
 use dovira\SiteSearch\PricePageFields;
 
 /**
@@ -341,6 +342,9 @@ final class Translator {
 				if ( ! $has_rows ) {
 					$untranslated[] = 'acf.prices';
 				}
+			} elseif ( 'post' === $source->post_type && ArticleAuthorFields::STAFF === $name ) {
+				// An article's staff member author is named by their card in the copy's language (feature seo).
+				[ $value, $display ] = self::card( (int) $value, $diff );
 			} elseif ( in_array( $object['type'] ?? '', self::TEXT_TYPES, true ) ) {
 				$untranslated[] = "acf.{$name}";
 			}
@@ -431,6 +435,28 @@ final class Translator {
 		}
 
 		return [ $raw, $display ];
+	}
+
+	/**
+	 * The Russian card of an article's staff member author, or none.
+	 *
+	 * @return array{0: string, 1: array{id: int, title: string}|null}
+	 */
+	private static function card( int $card, Diff $diff ): array {
+		$copy = $card > 0 ? (int) pll_get_post( $card, self::LANG ) : 0;
+		if ( 0 === $copy ) {
+			$diff->warn( sprintf( 'Співробітник %d не має російської картки — російська стаття назве автором користувача, який її опублікував.', $card ) );
+
+			return [ '', null ];
+		}
+
+		return [
+			(string) $copy,
+			[
+				'id'    => $copy,
+				'title' => (string) get_the_title( $copy ),
+			],
+		];
 	}
 
 	/**

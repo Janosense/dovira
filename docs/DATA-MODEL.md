@@ -56,6 +56,17 @@
 | `facts` | repeater: `title`, `fact` | |
 | taxonomy `service-city` | — | |
 
+### post
+- **Purpose:** a blog article (WordPress's own type, Kharkiv only), with the author it names.
+- **Written by:** wp-admin; `content-mcp` (`PostWriter`, `Translator`); `wp dovira translate`, `translations-import` (`PostCopier`).
+
+| Column | Type | Notes |
+|---|---|---|
+| `author_kind` | radio | `user` / `staff` / `typed`; null and `user` mean the user who published it |
+| `author_staff` | post_object | null; an `employee` id of the article's language, read when `author_kind` is `staff` |
+| `author_name`, `author_position` | text | null; read when `author_kind` is `typed` |
+| `author_photo` | image | null; an attachment id, read when `author_kind` is `typed` |
+
 ### vacancy
 - **Purpose:** a job offer of a city (post type, public, hierarchical, slug `vacancies/`).
 - **Written by:** wp-admin; `content-mcp` (`PostWriter`, `Translator`).

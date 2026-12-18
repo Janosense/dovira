@@ -2,6 +2,7 @@
 
 namespace dovira\CLI;
 
+use dovira\Seo\ArticleAuthorFields;
 use Throwable;
 use WP_CLI;
 use WP_Post;
@@ -191,6 +192,9 @@ class ExportTranslationsCommand {
 					$map[ MetaExtractor::PREFIX . $key ] = $value;
 				}
 			}
+		} elseif ( PostCopier::ARTICLE === $source->post_type ) {
+			// An article's author: its typed name and position as translated.
+			$map += ( new MetaExtractor() )->extract_keys( $translation->ID, ArticleAuthorFields::TEXTS );
 		}
 
 		return $map;

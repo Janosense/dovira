@@ -39,6 +39,11 @@ $strings = [
 	'More', // Детальніше
 	'News found', // Знайдені новини
 	'News', // Новини
+	// Feature seo: an article's dates and author.
+	'Published', // Опубліковано
+	'Updated', // Оновлено
+	'Author', // Автор
+	'About the doctor', // Про лікаря
 	// Page templates: 404, service, search, post, employee, vacancy, schema.org.
 	'Oops! The tail took us the wrong way', // Ой! Хвостик заніс нас не туди
 	'Looks like this page ran off for a walk.', // Схоже, ця сторінка втекла гуляти.

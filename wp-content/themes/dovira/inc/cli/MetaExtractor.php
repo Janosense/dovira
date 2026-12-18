@@ -34,4 +34,27 @@ class MetaExtractor {
 
 		return $map;
 	}
+
+	/**
+	 * The strings of the named meta keys of a post whose other meta is not
+	 * content: an article's author (feature seo, `ArticleAuthorFields::TEXTS`).
+	 *
+	 * @param int      $post_id
+	 * @param string[] $keys
+	 *
+	 * @return array<string, string> Map of "pm:{meta_key}" => source string.
+	 */
+	public function extract_keys( int $post_id, array $keys ): array {
+		$map = [];
+
+		foreach ( $keys as $key ) {
+			$value = get_post_meta( $post_id, $key, true );
+
+			if ( is_string( $value ) && Heuristics::is_translatable( $key, $value ) ) {
+				$map[ self::PREFIX . $key ] = $value;
+			}
+		}
+
+		return $map;
+	}
 }
