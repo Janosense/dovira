@@ -73,3 +73,31 @@ none
 - Yoast names an author on the `WebPage` piece too while no organisation is represented → there it is replaced by the article's own author as well.
 - A staff member whose card is not published is described like a typed author, without identifier or address.
 - Choosing authors in the guide (items 2–5) is the user's run, because it changes the local database outside a test database (Core rule 8); no sample author was tried locally.
+
+## Plan — Sprint 2, Step 3: The price of a price page in a Yoast title   (status: closed)
+### Branch
+`seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
+### Tasks (ordered)
+- [x] **1. The price phrase.** A class of `inc/features/seo/` gives the price phrase of a price page as the page shows it — the amount from `site-search`'s `PricePage` with the Polylang words `UAH` and, when several rows name the page, `from`, in the page's language — and an empty string for a page without a price or of another template → `feat(seo): the price phrase of a price page`
+- [x] **2. Yoast's variable.** `bootstrap.php` registers the variable `%%dovira_price%%` on `wpseo_register_extra_replacements`, with a help text, so Yoast offers it in its title and description editors and replaces it with the phrase; Yoast trims the title, so an empty phrase at its end leaves no space → `feat(seo): a Yoast title variable with the price of a price page`
+### Files to create/change
+- `wp-content/themes/dovira/inc/features/seo/PricePhrase.php` (new), `bootstrap.php`
+- `wp-content/themes/dovira/tests/Unit/Seo/PricePhraseTest.php` (new)
+- the document below
+### Tests to write
+- `PricePhraseTest` (theme unit) — a price page named by one priced row gives the amount with the currency word; by several rows the lowest amount with «від»; a price page without a priced row gives nothing; a page of another template gives nothing; the Russian price page gives the Russian words
+### Docs to update
+- `docs/features/seo/FEATURE.md` → Fit: Exposes (the Yoast variable `%%dovira_price%%`)
+### Checks
+- ANTI-PATTERNS / CONVENTIONS: none violated
+- Docs vs reality: match
+- Design: n/a
+- Check command: `bin/check.sh` (docs/TECH-STACK.md → Check command)
+- New dependencies: none
+- Shared code: none
+- Not locally verifiable: the titles of the price pages on `dovira.vet` and `kyiv.dovira.vet` — verified after the next deploy from `main`, once their Yoast titles carry the variable
+### Questions / ambiguities
+none
+### Mid-step decisions
+- The words are read with `pll_translate_string()` in the page's language, because Yoast also fills the variable outside a page request, in the editor.
+- Changing titles and prices in the guide (items 2–4) is the user's run, because it changes the local database outside a test database (Core rule 8).

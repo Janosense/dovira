@@ -55,7 +55,7 @@ list.
 - **Verification (manual):** the source of an article whose author is a staff member, pasted into validator.schema.org, shows an `Article` with the author's name, the address of the staff member's page, the job title, a publisher «Ветеринарна клініка Довіра» with a logo, and the two dates of the page, with no error; the same for its Russian copy.
 - **Depends on:** Step 1
 
-### [ ] Step 3 — The price of a price page in a Yoast title
+### [x] Step 3 — The price of a price page in a Yoast title
 - **Tasks:**
   - A replacement variable is registered with Yoast and offered in its title and description editors.
   - On a page of the template «Сторінка ціни» it gives the price phrase the page shows — the amount with its currency word, with «від» when several rows name the page — in the page's language; on a page without a price and on any other page it gives an empty string, and the title is left without a trailing space.

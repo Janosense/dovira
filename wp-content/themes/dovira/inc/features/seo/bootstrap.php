@@ -12,6 +12,7 @@ use dovira\Seo\ClinicPiece;
 use dovira\Seo\ProfilePage;
 use dovira\Seo\HomeLink;
 use dovira\Seo\PlainText;
+use dovira\Seo\PricePhrase;
 use dovira\Seo\StaffMemberPiece;
 use Yoast\WP\SEO\Config\Schema_IDs;
 
@@ -94,4 +95,19 @@ add_filter(
 add_filter(
 	'wpseo_schema_needs_author',
 	static fn( $needed ) => $needed && ! ( is_singular( 'post' ) && ! ArticleMarkup::by_user( ArticleAuthor::of( get_queried_object() ) ) )
+);
+
+// The price of a price page, for its Yoast title and description.
+require_once __DIR__ . '/PricePhrase.php';
+
+add_action(
+	'wpseo_register_extra_replacements',
+	static function (): void {
+		wpseo_register_var_replacement(
+			PricePhrase::VARIABLE,
+			[ PricePhrase::class, 'replacement' ],
+			'advanced',
+			'Ціна сторінки ціни так, як її показує сторінка: «4000 грн», «від 4000 грн», або нічого.'
+		);
+	}
 );
