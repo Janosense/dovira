@@ -155,9 +155,9 @@ translations. Constraints every step respects:
 
 ### AI translation (CLI)
 - **Started by:** `wp dovira translate --post-type=X --lang-from=uk --lang-to=ru`.
-1. `ContentExtractor` and `MetaExtractor` extract the title, ACF block data, core block HTML and Yoast meta.
+1. `ContentExtractor` and `MetaExtractor` extract the title, ACF block data, core block HTML, Yoast meta and an article's typed author name and position.
 2. `AnthropicTranslator` translates them in chunks with the Anthropic Messages API.
-3. `PostCopier` creates the Russian post, copies terms and thumbnail and links it with `pll_save_post_translations()`; a copied price row names the Russian copy of its price page, or none.
+3. `PostCopier` creates the Russian post, copies terms and thumbnail and links it with `pll_save_post_translations()`; a copied price row names the Russian copy of its price page, or none, and a copied article names the Russian card of its staff member author, or none.
 4. `translations-export` writes the result as a JSON bundle keyed by source post id and fingerprint; `translations-import` recreates it on another environment without the API.
 - **State kept in:** the Russian posts; the bundles in `temp-data/`.
 
