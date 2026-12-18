@@ -30,11 +30,18 @@ final class ArticleMarkup {
 
 	/**
 	 * Yoast's `WebPage` piece of an article, with the dates the article shows.
+	 * Yoast names an author there only while the site represents no
+	 * organisation; it is then the article's own.
 	 *
 	 * @param array<string, mixed> $piece
 	 * @return array<string, mixed>
 	 */
-	public static function page( array $piece, object $article ): array {
+	public static function page( array $piece, ArticleAuthor $author, object $article ): array {
+		$person = self::person( $author );
+		if ( null !== $person && isset( $piece['author'] ) ) {
+			$piece['author'] = $person;
+		}
+
 		return self::dated( $piece, $article );
 	}
 

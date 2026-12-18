@@ -88,7 +88,10 @@ final class ArticleMarkupTest extends TestCase {
 	public function test_an_article_by_a_typed_author_has_a_person_with_no_page(): void {
 		$this->fields = [ 'author_kind' => 'typed', 'author_name' => 'Олена Коваль', 'author_position' => 'Кінолог' ];
 
-		$this->assertSame( [ '@type' => 'Person', 'name' => 'Олена Коваль', 'jobTitle' => 'Кінолог' ], $this->piece()['author'] );
+		$person = [ '@type' => 'Person', 'name' => 'Олена Коваль', 'jobTitle' => 'Кінолог' ];
+		$this->assertSame( $person, $this->piece()['author'] );
+		// The page names the same person where Yoast names an author there.
+		$this->assertSame( $person, ArticleMarkup::page( [ 'author' => self::YOAST['author'] ], $this->author(), $this->article )['author'] );
 	}
 
 	public function test_an_article_with_no_author_chosen_keeps_yoasts_author(): void {
@@ -107,7 +110,7 @@ final class ArticleMarkupTest extends TestCase {
 		$this->article->post_modified = '2026-11-08 20:28:17';
 		$this->assertArrayNotHasKey( 'dateModified', $this->piece() );
 		$this->assertSame( '2026-11-08T13:50:45+00:00', $this->piece()['datePublished'] );
-		$this->assertArrayNotHasKey( 'dateModified', ArticleMarkup::page( [ 'dateModified' => 'x' ], $this->article ) );
+		$this->assertArrayNotHasKey( 'dateModified', ArticleMarkup::page( [ 'dateModified' => 'x' ], $this->author(), $this->article ) );
 	}
 
 	/**

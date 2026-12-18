@@ -51,7 +51,7 @@ none
 `seo/sprint-2-article-and-price` ← `master`   (the **Branch** of `SPRINT-2.md`; recreated from `master` for each step, deleted at the close)
 ### Tasks (ordered)
 - [x] **1. The article's piece as the article shows it.** A class of `inc/features/seo/` turns Yoast's `Article` piece into the article's own: a staff member author referenced by the identifier of their page with name, page address and job title, a typed author a person with name and job title, the publishing user left as Yoast gives it; the publisher the organisation of Yoast's «Site representation» by its identifier and name; `dateModified` only when the article shows its update, here and on the `WebPage` piece → `feat(seo): an article's markup names the author and dates it shows`
-- [ ] **2. Yoast prints it.** `bootstrap.php` hooks it to `wpseo_schema_article` and `wpseo_schema_webpage` on an article, and leaves Yoast's person of the publishing user out of the graph when the article names someone else → `feat(seo): an article's markup carries its own author`
+- [x] **2. Yoast prints it.** `bootstrap.php` hooks it to `wpseo_schema_article` and `wpseo_schema_webpage` on an article, and leaves Yoast's person of the publishing user out of the graph when the article names someone else → `feat(seo): an article's markup carries its own author`
 ### Files to create/change
 - `wp-content/themes/dovira/inc/features/seo/ArticleMarkup.php` (new), `ArticleAuthor.php`, `bootstrap.php`
 - `wp-content/themes/dovira/tests/Unit/Seo/ArticleMarkupTest.php` (new)
