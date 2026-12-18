@@ -218,9 +218,9 @@
 - Opening hours in structured data are days of the week with an opening and a closing time, and a round-the-clock address opens at 00:00 and closes at 23:59.
 - A staff member's page describes the person from the fields of their card alone, and an empty field is left out.
 - A staff member has one identifier in structured data, the same on their page and in every article that names them as author.
-- An article's author is the user who published it, a staff member or a name typed for the article, and with none chosen it is the user who published it.
+- An article's author is the user who published it, a staff member or a name typed for the article, and with none chosen, or a choice that names nobody, it is the user who published it.
 - An article shows its publication date, and its update date only when the update falls on another day.
-- An article's author links to a card only when the author is a staff member.
+- An article's author links to a card only when the author is a staff member whose card is published.
 - The dates and the author in an article's structured data are the dates and the author the article shows.
 - An article's structured data names the clinic as its publisher.
 - The price variable gives, on a price page, the price the page shows together with its words, and nothing on a price page without a price or on any other page.

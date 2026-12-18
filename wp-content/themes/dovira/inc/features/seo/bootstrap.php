@@ -31,6 +31,8 @@ require_once __DIR__ . '/ProfilePage.php';
 
 // An article's author, chosen in its editor.
 require_once __DIR__ . '/ArticleAuthorFields.php';
+require_once __DIR__ . '/ArticleAuthor.php';
+require_once __DIR__ . '/ArticleDates.php';
 
 add_action( 'acf/init', [ ArticleAuthorFields::class, 'register' ] );
 
