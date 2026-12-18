@@ -14,6 +14,7 @@ use dovira\Seo\HomeLink;
 use dovira\Seo\PlainText;
 use dovira\Seo\PricePhrase;
 use dovira\Seo\Reviews;
+use dovira\Seo\ReviewsPage;
 use dovira\Seo\StaffMemberPiece;
 use dovira\SiteSearch\Settings;
 use Yoast\WP\SEO\Config\Schema_IDs;
@@ -120,3 +121,52 @@ require_once __DIR__ . '/Reviews.php';
 foreach ( Reviews::FIELDS as $dovira_reviews_field ) {
 	add_filter( 'acf/prepare_field/name=' . $dovira_reviews_field, [ Settings::class, 'only_in_source' ] );
 }
+require_once __DIR__ . '/ReviewsPage.php';
+require_once __DIR__ . '/ReviewsBlock.php';
+
+// The block «Відгуки», in the feature's own directory (the scan of inc/acf.php reads inc/acf/blocks/ only).
+add_action(
+	'acf/init',
+	static function (): void {
+		register_block_type( __DIR__ . '/blocks/reviews/block.json' );
+		$fields = require __DIR__ . '/blocks/reviews/fields.php';
+		acf_add_local_field_group( $fields->build() );
+	}
+);
+
+// Each page of the reviews is a page of its own: a number past the last is not found,
+// and a paged address is its own canonical (WordPress answers any /page/N/ of a page).
+add_filter(
+	'pre_handle_404',
+	static function ( $preempt, $query ) {
+		$paged = (int) $query->get( 'paged' );
+		if ( $preempt || $paged <= 1 || ! $query->is_page() ) {
+			return $preempt;
+		}
+		$page     = $query->get_queried_object();
+		$per_page = ReviewsPage::per_page_in( (string) ( $page->post_content ?? '' ) );
+		if ( null === $per_page || null !== ReviewsPage::of( Reviews::of( (string) pll_get_post_language( (int) $page->ID ) ), $per_page, $paged ) ) {
+			return $preempt;
+		}
+
+		$query->set_404();
+		status_header( 404 );
+		nocache_headers();
+
+		return true;
+	},
+	10,
+	2
+);
+add_filter(
+	'wpseo_canonical',
+	static function ( $canonical ) {
+		$paged = (int) get_query_var( 'paged' );
+		$page  = get_queried_object();
+		if ( $paged <= 1 || ! is_page() || null === ReviewsPage::per_page_in( (string) ( $page->post_content ?? '' ) ) ) {
+			return $canonical;
+		}
+
+		return ReviewsPage::url( (string) get_permalink( $page ), $paged );
+	}
+);

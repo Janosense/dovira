@@ -27,7 +27,7 @@ connected, from the clinic's Google profiles.
 | structured data | `inc/features/seo/` | the clinic, staff member, author and publisher pieces of Yoast's graph |
 | article author | `inc/features/seo/` | who an article names as its author, its dates, and the author block |
 | price variable | `inc/features/seo/` | the price phrase of a price page for Yoast titles and descriptions |
-| reviews | `inc/features/seo/` | the entered reviews, the connection to Google, the daily renewal, the kept reviews and the block «Відгуки» |
+| reviews | `inc/features/seo/`, the block «Відгуки» in `inc/features/seo/blocks/reviews/` | the entered reviews, the connection to Google, the daily renewal, the kept reviews and the block «Відгуки» |
 
 ## Data
 —

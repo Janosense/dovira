@@ -44,6 +44,13 @@ $strings = [
 	'Updated', // Оновлено
 	'Author', // Автор
 	'About the doctor', // Про лікаря
+	// Feature seo: the block «Відгуки».
+	'All reviews in Google', // Усі відгуки в Google
+	'Leave a review', // Залишити відгук
+	'Reviews: %s', // Відгуків: %s
+	'Rating: %s of 5', // Оцінка: %s з 5
+	'Reply of the clinic', // Відповідь клініки
+	'Pages of reviews', // Сторінки відгуків
 	// Page templates: 404, service, search, post, employee, vacancy, schema.org.
 	'Oops! The tail took us the wrong way', // Ой! Хвостик заніс нас не туди
 	'Looks like this page ran off for a walk.', // Схоже, ця сторінка втекла гуляти.
