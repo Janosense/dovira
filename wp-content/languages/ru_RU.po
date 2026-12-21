@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.2.x - Development package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-08 17:32:53+0000\n"
+"PO-Revision-Date: 2026-12-16 08:04:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -313,7 +313,7 @@ msgstr "Ссылка навигации"
 #: wp-includes/blocks/more/block.json
 msgctxt "block description"
 msgid "Content before this block is shown in the excerpt on blog and archive pages. Where a theme shows the full content instead, visitors get a “Read more” link to the rest of the post."
-msgstr "Содержимое до этого блока отображается во фрагменте на страницах блога и архива .Если вместо этого в теме отображается полное содержимое, посетители получают ссылку «Читать далее» на остальную часть записи."
+msgstr "Содержимое до этого блока отображается в отрывке на страницах блога и архива. Если вместо этого в теме отображается полное содержимое, посетители получают ссылку «Читать далее» на остальную часть записи."
 
 #: wp-includes/js/dist/editor.js:109706 wp-admin/includes/image-edit.php:178
 msgid "Restore original image"
@@ -349,7 +349,7 @@ msgstr "Отменить запрос"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:485
 msgid "Column styles keyed by field id, for the columns listed in the view fields. The primary column (title, media, and description fields) ignores these styles; in the table layout it takes the width left over by the other columns, or the last column does when there is no primary column."
-msgstr "Стили столбцов, основанные на идентификаторе поля, для столбцов, перечисленных в полях представления. Основной столбец (поля заголовка, мультимедиа и описания) игнорирует эти стили;в макете таблицы он принимает ширину, оставшуюся от других столбцов, или последний столбец, если нет основного столбца."
+msgstr "Стили столбцов, основанные на идентификаторе поля, для столбцов, перечисленных в полях представления. Основной столбец (поля заголовка, мультимедиа и описания) игнорирует эти стили; в макете таблицы он принимает ширину, оставшуюся от других столбцов, или последний столбец, если нет основного столбца."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:465
 msgid "The horizontal alignment of the column content."
@@ -369,7 +369,7 @@ msgstr "Ширина столбца."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2960
 msgid "The current user can set this page as the posts page."
-msgstr "Текущий пользователь может установить эту страницу в качестве страницы сообщений."
+msgstr "Текущий пользователь может установить эту страницу в качестве страницы записей."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2954
 msgid "The current user can set this page as the homepage."
@@ -377,7 +377,7 @@ msgstr "Текущий пользователь может установить 
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2947
 msgid "The current user can move this post to the trash."
-msgstr "Текущий пользователь может переместить это сообщение в корзину."
+msgstr "Текущий пользователь может переместить эту запись в корзину."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:323
 msgid "Additional search terms for the icon."
@@ -506,7 +506,7 @@ msgstr "Заголовок модального действия."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-entity-actions-controller.php:278
 msgid "The context the action is limited to, such as `list` for the lists of items. Without it, the action shows everywhere."
-msgstr "Контекст, которым ограничено действие, например «список» для списков элементов.Без этого действие проявляется повсюду."
+msgstr "Контекст, которым ограничено действие, например `list` для списков элементов. Без этого действие отображается везде."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-entity-actions-controller.php:274
 msgid "Whether the action is disabled."
@@ -605,7 +605,7 @@ msgstr "Реакцию нельзя добавить к удаленной ил�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:779
 msgid "A reaction must be attached to a note on the same post."
-msgstr "Реакцию необходимо прикрепить к заметке в том же посте."
+msgstr "Реакцию необходимо прикрепить к заметке в той же записи."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:764
 msgid "A reaction must be attached to a note."
@@ -613,7 +613,7 @@ msgstr "К заметке необходимо прикрепить реакци
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:754
 msgid "A reaction must have a parent note."
-msgstr "Реакция должна иметь родительское примечание."
+msgstr "Реакция должна иметь родительскую заметку."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:610
 msgid "Sorry, you are not allowed to add a reaction on behalf of another user."
@@ -663,7 +663,7 @@ msgstr "Предыдущий"
 
 #: wp-includes/interactivity-api/class-wp-interactivity-dangerous-html.php:79
 msgid "A token that marks HTML as trusted should not be unserialized. The unserialized token holds no HTML and does not render."
-msgstr "Токен, помечающий HTML как доверенный, не следует десериализовать. Несериализованный токен не содержит HTML и не отображается."
+msgstr "Токен, помечающий HTML как доверенный, не следует десериализовать. Десериализованный токен не содержит HTML и не отображается."
 
 #: wp-includes/interactivity-api/class-wp-interactivity-api.php:1682
 msgid "The \"data-wp-html\" directive requires a reference that resolves to the value returned by wp_interactivity_as_dangerous_html(). Other values, such as strings of HTML, are not rendered and the content of the element is removed."
@@ -682,7 +682,7 @@ msgstr "Директиву «data-wp-html» нельзя комбинирова�
 
 #: wp-includes/icons.php:167
 msgid "Core icon collection manifest must provide a non-empty \"collections\" array for each icon."
-msgstr "Манифест основной коллекции значков должен предоставлять непустой массив «коллекций» для каждого значка."
+msgstr "Манифест основной коллекции значков должен предоставлять непустой массив «collections» для каждого значка."
 
 #: wp-includes/icons.php:108
 msgid "Icon collection used by the WordPress admin interface."
@@ -772,18 +772,18 @@ msgstr "Общедоступное свойство коллекции знач�
 #. folder names.
 #: wp-includes/class-wp-entity-fields-registry.php:1009
 msgid "A field can only be defined once in a field collection. These fields of the field collection \"%1$s\" are skipped because an earlier folder defines their id: %2$s."
-msgstr "Поле может быть определено только один раз в коллекции полей.Эти поля коллекции полей «%1$s» пропускаются, поскольку более ранняя папка определяет их идентификатор: %2$s."
+msgstr "Поле может быть определено только один раз в коллекции полей. Эти поля коллекции полей «%1$s» пропускаются, поскольку более ранняя папка определяет их идентификатор: %2$s."
 
 #. translators: 1: The name of a field collection. 2: Comma-separated list of
 #. folder names. 3: field.php 4: id
 #: wp-includes/class-wp-entity-fields-registry.php:994
 msgid "The %3$s of a field must return an array, with a non-empty string %4$s if it sets one. These fields of the field collection \"%1$s\" are skipped: %2$s."
-msgstr "%3$s поля должно возвращать массив с непустой строкой %4$s, если оно ее устанавливает.Следующие поля коллекции полей «%1$s» пропускаются: %2$s."
+msgstr "%3$s поля должно возвращать массив с непустой строкой %4$s, если оно её устанавливает. Следующие поля коллекции полей «%1$s» пропускаются: %2$s."
 
 #. translators: 1: The name of a field collection. 2: The error.
 #: wp-includes/class-wp-entity-fields-registry.php:915
 msgid "The field collection \"%1$s\" is skipped. %2$s"
-msgstr "Коллекция полей \"%1$s\" пропускается.%2$s"
+msgstr "Коллекция полей «%1$s» пропускается. %2$s"
 
 #. translators: %s: module
 #: wp-includes/class-wp-entity-fields-registry.php:906
@@ -856,7 +856,7 @@ msgstr "Поле можно зарегистрировать только оди
 
 #: wp-includes/class-wp-entity-actions-registry.php:698
 msgid "The rest of the actions of the call are unregistered."
-msgstr "Остальные действия вызова незарегистрированы."
+msgstr "Остальные действия вызова не зарегистрированы."
 
 #. translators: 1: Entity kind, e.g. postType. 2: Entity name, e.g. page. 3:
 #. Comma-separated list of positions, e.g. #2, #4.
@@ -916,7 +916,7 @@ msgstr "%1$s (%2$s может быть получен только из моду
 #. Comma-separated list of action ids.
 #: wp-includes/class-wp-entity-actions-registry.php:197
 msgid "An action can only be registered once. These actions of %1$s \"%2$s\" are skipped because they are already registered: %3$s. Unregister an action first to replace it."
-msgstr "Действие можно зарегистрировать только один раз. Эти действия %1$s \"%2$s\" пропускаются, поскольку они уже зарегистрированы: %3$s.Сначала отмените регистрацию действия, чтобы заменить его."
+msgstr "Действие можно зарегистрировать только один раз. Эти действия %1$s «%2$s» пропускаются, поскольку они уже зарегистрированы: %3$s. Сначала отмените регистрацию действия, чтобы заменить его."
 
 #. translators: 1: Entity kind, e.g. postType. 2: Entity name, e.g. page. 3:
 #. Comma-separated list of action ids.
@@ -994,7 +994,7 @@ msgstr "удалить"
 #: wp-includes/assets/icon-library-manifest.php:771
 msgctxt "icon label"
 msgid "Trash"
-msgstr "Мусор"
+msgstr "Корзина"
 
 #: wp-includes/assets/icon-library-manifest.php:765
 msgctxt "icon label"
@@ -1064,7 +1064,7 @@ msgstr "Реакция"
 #: wp-includes/assets/icon-library-manifest.php:570
 msgctxt "icon label"
 msgid "Post Comments"
-msgstr "Публикация комментариев"
+msgstr "Комментарии к записи"
 
 #: wp-includes/assets/icon-library-manifest.php:552
 msgctxt "icon label"
@@ -1074,7 +1074,7 @@ msgstr "Плагины"
 #: wp-includes/assets/icon-library-manifest.php:546
 msgctxt "icon label"
 msgid "Play"
-msgstr "Играть"
+msgstr "Воспроизвести"
 
 #: wp-includes/assets/icon-library-manifest.php:540
 msgctxt "icon label"
@@ -1555,7 +1555,7 @@ msgstr "Тип записей, доступных для чтения, кото�
 #. translators: %s: Comma-separated list of field paths.
 #: wp-includes/abilities/class-wp-abilities-content.php:1151
 msgid "Limit each returned post to these fields. A field such as `title` returns all of its sub-fields the current user can see, while a path such as `title.rendered` returns only that sub-field. The `id` is always included. If omitted or empty, the default fields are returned: %s. Requested fields that do not apply to a post are left out of it: raw sub-fields, such as `content.raw`, when the current user cannot edit the post, and fields its post type does not support, such as `parent` for a post type that is not hierarchical. A returned post may therefore hold only its `id`. Password-protected posts differ: when the current user cannot edit one, its `excerpt.rendered` and `content.rendered` are returned as empty strings rather than left out, with `protected` set to true."
-msgstr "Ограничить поля каждой возвращаемой записи этим списком. Поле `title` возвращает все свои подполя, видимые текущему пользователю, а путь `title.rendered` — только указанное подполе. Поле `id` включается всегда. Если список не задан или пуст, возвращаются поля по умолчанию: %s. Неприменимые к записи поля пропускаются: например, `content.raw`, если текущий пользователь не может редактировать запись, и поля, которые тип записи не поддерживает, например `parent` для неиерархического типа. Поэтому возвращаемая запись может содержать только `id`. Для записей с паролем действует исключение: если текущий пользователь не может редактировать такую запись, `excerpt.rendered` и `content.rendered` возвращаются пустыми строками, а не пропускаются; поле `protected` имеет значение true."
+msgstr "Ограничивает набор возвращаемых полей каждой записи указанным списком. Поле `title` включает все свои подполя, доступные текущему пользователю для просмотра, а путь `title.rendered` — только указанное подполе. Поле `id` включается всегда. Если список не задан или пуст, возвращаются поля по умолчанию: %s. Запрошенные поля, неприменимые к записи, не включаются в неё: это исходные подполя (например, `content.raw`), если у текущего пользователя нет прав на редактирование записи, и поля, не поддерживаемые типом этой записи (например, `parent` для неиерархического типа). Поэтому в возвращаемой записи может остаться только `id`. Для записей, защищённых паролем, действует исключение: если текущий пользователь не может их редактировать, `excerpt.rendered` и `content.rendered` возвращаются в виде пустых строк, а не опускаются, при этом для `protected` задаётся значение true."
 
 #: wp-includes/abilities/class-wp-abilities-content.php:1104
 msgid "The parent post ID. Present for hierarchical post types."
@@ -1848,7 +1848,7 @@ msgstr "Дорожка списка воспроизведения"
 
 #: wp-includes/build/scripts/core-fields/post_type_supports/post_content_info/field.php:16
 msgid "Post content information"
-msgstr "Публикуйте информацию о содержимом"
+msgstr "Информация о содержимом записи"
 
 #: wp-includes/build/scripts/core-fields/post_type_supports/last_edited_date/field.php:12
 msgid "Last edited"
@@ -1861,7 +1861,7 @@ msgstr "Запланированная дата"
 #: wp-includes/build/scripts/core-fields/root_site/site_icon/field.php:12
 #: wp-includes/js/dist/edit-site.js:67491
 msgid "Shown in browser tabs, bookmarks, and mobile apps. It should be square and at least 512 by 512 pixels."
-msgstr "Отображается на вкладках браузера, в закладках и в мобильных приложениях. Оно должен быть квадратным и размером не менее 512 на 512 пикселей."
+msgstr "Отображается на вкладках браузера, в закладках и в мобильных приложениях. Оно должно быть квадратным и размером не менее 512 на 512 пикселей."
 
 #: wp-includes/build/scripts/core-fields/root_site/site_logo/field.php:12
 #: wp-includes/js/dist/edit-site.js:67478
@@ -1957,7 +1957,7 @@ msgstr "Дата публикации шаблона в часовом пояс�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:351
 msgid "Limit results to icons belonging to the given collection slug."
-msgstr "Ограничить результаты значками, принадлежащими данному фрагменту коллекции."
+msgstr "Ограничить результаты значками, принадлежащими данному ярлыку коллекции."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:317
 msgid "The slug of the collection this icon belongs to."
@@ -1969,7 +1969,7 @@ msgstr "Описание коллекции иконок."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:240
 msgid "The icon collection label."
-msgstr "Этикетка коллекции значков."
+msgstr "Метка коллекции значков."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:234
 msgid "The icon collection slug."
@@ -2025,12 +2025,12 @@ msgstr "Недопустимый идентификатор записи, мож
 #. translators: 1: Image size name, 2: maximum height, 3: actual height.
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2762
 msgid "Uploaded image height (%3$d) exceeds maximum for \"%1$s\" size (%2$d)."
-msgstr "Высота загруженного изображения (%3$d) превышает максимальное значение %1$s и имеет размер %2$d."
+msgstr "Высота загруженного изображения (%3$d) превышает максимум для размера «%1$s» (%2$d)."
 
 #. translators: 1: Image size name, 2: maximum width, 3: actual width.
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2748
 msgid "Uploaded image width (%3$d) exceeds maximum for \"%1$s\" size (%2$d)."
-msgstr "Ширина загруженного изображения (%3$d) превышает максимальное значение %1$s и имеет размер %2$d."
+msgstr "Ширина загруженного изображения (%3$d) превышает максимум для размера «%1$s» (%2$d)."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2730
 msgid "Unknown image size."
@@ -2066,7 +2066,7 @@ msgstr "Выходной тип MIME, в который должно быть п
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1905
 msgid "Encode quality (1-100) from the wp_editor_set_quality filter, resolved against the output MIME type. The \"default\" value applies to the full-size image; \"sizes\" lists per-registered-size overrides where the filtered value differs from \"default\"."
-msgstr "Качество кодирования (1–100) из фильтра wp_editor_set_quality, определяемое по выходному типу MIME. Значение «по умолчанию» применяется к полноразмерному изображению; В разделе «размеры» перечислены переопределения для каждого зарегистрированного размера, в которых отфильтрованное значение отличается от «по умолчанию»."
+msgstr "Качество кодирования (1–100) из фильтра wp_editor_set_quality, определяемое по выходному типу MIME. Значение \"default\" применяется к полноразмерному изображению; \"sizes\" перечисляет переопределения для каждого зарегистрированного размера, если отфильтрованное значение отличается от \"default\"."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:693
 msgid "The provided URL does not point to a supported image file."
@@ -2196,7 +2196,7 @@ msgstr "Этот токен не поддерживает настройку и�
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:4071
 msgid "Processing instruction data cannot start with whitespace. Try ltrim( $plaintext_content, \" \\t\\f\\r\\n\" )."
-msgstr "Данные инструкций обработки не могут начинаться с пробела. Попробуйте ltrim($plaintext_content, \"\\t\\f\\r\\n\" )."
+msgstr "Данные инструкций обработки не могут начинаться с пробела. Попробуйте ltrim( $plaintext_content, \" \\t\\f\\r\\n\" )."
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:4058
 msgid "Processing instruction data cannot contain \">\"."
@@ -2204,7 +2204,7 @@ msgstr "Данные инструкции обработки не могут с�
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:4034
 msgid "Comment text cannot contain a comment closer."
-msgstr "Текст комментария не может содержать комментарий ближе."
+msgstr "Текст комментария не может содержать закрывающий тег комментария."
 
 #. translators: %s: Connector name.
 #: wp-includes/connectors.php:823
@@ -2308,7 +2308,7 @@ msgstr "Описание коллекции значков должно быть
 
 #: wp-includes/class-wp-icon-collections-registry.php:113
 msgid "Icon collection label must be a string."
-msgstr "Этикетка коллекции значков должна быть строкой."
+msgstr "Метка коллекции значков должна быть строкой."
 
 #. translators: %s: The name of a user-provided key.
 #: wp-includes/class-wp-icon-collections-registry.php:101
@@ -2355,7 +2355,7 @@ msgstr "Имена типов блоков не должны содержать 
 #. translators: %s: The received block type name type.
 #: wp-includes/class-wp-block-type-registry.php:61
 msgid "Block type names must be strings, received %s."
-msgstr "Имена типов блоков должны быть строками, полученными %s."
+msgstr "Имена типов блоков должны быть строками, получено: %s."
 
 #: wp-includes/blocks/tab-list.php:26
 msgid "Tabbed content"
@@ -2372,7 +2372,7 @@ msgstr "%1$s из %2$s"
 #: wp-includes/js/dist/block-library.js:74989
 #: wp-includes/js/dist/block-library.js:75089
 msgid "Seek"
-msgstr "Искать"
+msgstr "Перемотка"
 
 #. translators: Visually hidden label for the track duration (screen reader
 #. text).
@@ -2416,7 +2416,7 @@ msgstr "URL личного сайта."
 
 #: wp-includes/abilities.php:212
 msgid "User-authored biography. May be empty."
-msgstr "Биография, написанная пользователем. Может быть пустым."
+msgstr "Биография, написанная пользователем. Может быть пустой."
 
 #: wp-includes/abilities.php:211 wp-admin/user-edit.php:661
 msgid "Biographical Info"
@@ -2466,7 +2466,7 @@ msgstr "Идентификатор входа для пользователя. �
 
 #: wp-includes/abilities.php:174
 msgid "URL-friendly slug for the user. Defaults to the username."
-msgstr "URL удобный для ярлыка пользователя. По умолчанию используется имя пользователя."
+msgstr "Ярлык пользователя, пригодный для URL. По умолчанию используется имя пользователя."
 
 #: wp-includes/abilities.php:173
 msgid "User Nicename"
@@ -2483,7 +2483,7 @@ msgstr "Версия WordPress"
 
 #: wp-includes/abilities.php:94
 msgid "The site locale in dash form (e.g. en-US)."
-msgstr "Региональный стандарт сайта в виде тире (например, ru-RU)."
+msgstr "Локаль сайта в формате с дефисом (например, ru-RU)."
 
 #: wp-includes/abilities.php:88
 msgid "Site Charset"
@@ -2517,7 +2517,7 @@ msgstr "Метаданные возможности должны предост�
 #. 'strategy', 5: 'defer'.
 #: wp-includes/functions.wp-scripts.php:138
 msgid "When the %1$s arg is provided, the \"%2$s\" script must either be printed in the footer (%3$s set to true) or use a deferred loading %4$s (%5$s) so that the import map is printed before the script is evaluated."
-msgstr "Если указан аргумент %1$s, сценарий \"%2$s\" должен быть либо выдаваться в подвале (для %3$s установлено значение true), либо использовать отложенную загрузку %4$s (%5$s), чтобы карта импорта была напечатана до оценки сценария."
+msgstr "Если указан аргумент %1$s, скрипт «%2$s» должен либо выводиться в подвале (для %3$s установлено значение true), либо использовать отложенную загрузку %4$s (%5$s), чтобы карта импорта была выведена до выполнения скрипта."
 
 #: wp-includes/class-wp-customize-manager.php:4331
 #: wp-includes/class-wp-editor.php:1258
@@ -2567,7 +2567,7 @@ msgstr "Подключение \"%s\" is_active в плагине должно �
 #. translators: %s: wp_ai_client_default_request_timeout
 #: wp-includes/ai-client/class-wp-ai-client-builder.php:98
 msgid "The %s filter must return a non-negative number."
-msgstr "Фильтр %s должен возвращать положительное число."
+msgstr "Фильтр %s должен возвращать неотрицательное число."
 
 #: wp-includes/script-loader.php:2008
 msgctxt "datepicker: navigate to previous month"
@@ -2592,17 +2592,17 @@ msgstr "Ключ API для подключения %s."
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:270
 msgid "Connector \"%s\" authentication env_var_name must be a non-empty string."
-msgstr "Значение authentication env_var_name для подлючения %s не должно быть пустой строкой."
+msgstr "Значение authentication env_var_name для подключения %s не должно быть пустой строкой."
 
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:258
 msgid "Connector \"%s\" authentication constant_name must be a non-empty string."
-msgstr "Значение authentication constant_name для подлючения %s не должно быть пустой строкой."
+msgstr "Значение authentication constant_name для подключения %s не должно быть пустой строкой."
 
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:243
 msgid "Connector \"%s\" authentication setting_name must be a non-empty string."
-msgstr "Значение authentication setting_name для подлючения %s не должно быть пустой строкой."
+msgstr "Значение authentication setting_name для подключения %s не должно быть пустой строкой."
 
 #: wp-includes/blocks/verse/block.json
 msgctxt "block keyword"
@@ -2908,7 +2908,7 @@ msgstr "Содержимое значка должно быть строкой."
 
 #: wp-includes/class-wp-icons-registry.php:193
 msgid "Icons must provide either `content` or `file_path`."
-msgstr "Значки должны содержать либо `content`, либо `filePath`."
+msgstr "Значки должны содержать либо `content`, либо `file_path`."
 
 #: wp-includes/class-wp-icons-registry.php:159
 msgid "Icon label must be a string."
@@ -2949,17 +2949,17 @@ msgstr "Подключение \"%s\" не найдено."
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:197
 msgid "Connector \"%s\" requires an \"authentication\" array."
-msgstr "Подключение \"%s\" требует массива \"authentification\"."
+msgstr "Подключение «%s» требует массива \"authentication\"."
 
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:187
 msgid "Connector \"%s\" requires a non-empty \"type\" string."
-msgstr "Подключение \"%s\" требует не пустого строкового значения типа \"type\"."
+msgstr "Подключение «%s» требует непустого строкового значения \"type\"."
 
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:177
 msgid "Connector \"%s\" requires a non-empty \"name\" string."
-msgstr "Подключение \"%s\" требует не пустого строкового значения имени \"name\"."
+msgstr "Подключение «%s» требует непустого строкового значения \"name\"."
 
 #. translators: %s: Connector ID.
 #: wp-includes/class-wp-connector-registry.php:166
@@ -3242,12 +3242,12 @@ msgstr "Следующий"
 #: wp-includes/assets/icon-library-manifest.php:493
 msgctxt "icon label"
 msgid "More Vertical"
-msgstr "Более вертикально"
+msgstr "Ещё (вертикально)"
 
 #: wp-includes/assets/icon-library-manifest.php:487
 msgctxt "icon label"
 msgid "More Horizontal"
-msgstr "Более горизонтально"
+msgstr "Ещё (горизонтально)"
 
 #: wp-includes/assets/icon-library-manifest.php:481
 msgctxt "icon label"
@@ -3625,7 +3625,7 @@ msgstr "Расширенный блок, позволяющий отобража
 #: wp-includes/blocks/terms-query/block.json
 msgctxt "block title"
 msgid "Terms Query"
-msgstr "Условия запроса"
+msgstr "Запрос терминов"
 
 #: wp-includes/blocks/term-template/block.json
 msgctxt "block description"
@@ -3846,11 +3846,11 @@ msgstr "Направление переворота."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2345
 msgid "Flip arguments."
-msgstr "Перевернуть аргументы."
+msgstr "Аргументы отражения."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2340
 msgid "Flip type."
-msgstr "Перевернуть тип."
+msgstr "Тип отражения."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2337
 #: wp-includes/js/dist/editor.js:109140 wp-includes/js/dist/editor.js:109147
@@ -3931,7 +3931,7 @@ msgstr "Возможность не найдена."
 #: wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:264
 #: wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:51
 msgid "Unique identifier for the ability."
-msgstr "Уникальный идентификатор категории."
+msgstr "Уникальный идентификатор возможности."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:257
 msgid "Meta information about the category."
@@ -3972,7 +3972,7 @@ msgstr "решено/открыто повторно"
 #. translators: %s: note excerpt
 #: wp-includes/pluggable.php:1934 wp-includes/js/dist/editor.js:125639
 msgid "Note: %s"
-msgstr "Примечание: %s"
+msgstr "Заметка: %s"
 
 #. translators: %s: Post title.
 #: wp-includes/pluggable.php:1928
@@ -4017,7 +4017,7 @@ msgstr "Неверный приоритет получения `%1$s` опред
 #: wp-includes/class-wp-script-modules.php:147
 #: wp-includes/class-wp-script-modules.php:319
 msgid "Non-empty string required for id."
-msgstr "Для ID требуется не пустая строка."
+msgstr "Для ID требуется непустая строка."
 
 #. translators: %s: $useimap
 #: wp-includes/class-wp-phpmailer.php:92
@@ -4106,7 +4106,7 @@ msgstr "TikTok"
 #: wp-includes/js/dist/block-library.js:92551
 msgctxt "social link block variation name"
 msgid "Threads"
-msgstr "Потоки"
+msgstr "Threads"
 
 #: wp-includes/blocks/social-link.php:290
 #: wp-includes/js/dist/block-library.js:92545
@@ -4130,7 +4130,7 @@ msgstr "SoundCloud"
 #: wp-includes/js/dist/block-library.js:92527
 msgctxt "social link block variation name"
 msgid "Snapchat"
-msgstr "SnapChat"
+msgstr "Snapchat"
 
 #: wp-includes/blocks/social-link.php:274
 #: wp-includes/js/dist/block-library.js:92519
@@ -4171,7 +4171,7 @@ msgstr "Patreon"
 #: wp-includes/js/dist/block-library.js:92489
 msgctxt "social link block variation name"
 msgid "Medium"
-msgstr "Средний"
+msgstr "Medium"
 
 #: wp-includes/blocks/social-link.php:246
 #: wp-includes/js/dist/block-library.js:92483
@@ -4231,13 +4231,13 @@ msgstr "Google"
 #: wp-includes/js/dist/block-library.js:92428
 msgctxt "social link block variation name"
 msgid "Goodreads"
-msgstr "GoodReads"
+msgstr "Goodreads"
 
 #: wp-includes/blocks/social-link.php:206
 #: wp-includes/js/dist/block-library.js:92422
 msgctxt "social link block variation name"
 msgid "Foursquare"
-msgstr "FourSquare"
+msgstr "Foursquare"
 
 #: wp-includes/blocks/social-link.php:202
 #: wp-includes/js/dist/block-library.js:92416
@@ -4403,7 +4403,7 @@ msgstr "Необязательно: Ограничить ответ опреде
 
 #: wp-includes/abilities.php:108
 msgid "Returns site information configured in WordPress. By default returns all fields, or optionally a filtered subset."
-msgstr "Возвращает информацию о сайте настроенную в WordPress. По умолчанию возвращает все поля, или опционально отфильтрованый набор."
+msgstr "Возвращает информацию о сайте, настроенную в WordPress. По умолчанию возвращает все поля или опционально отфильтрованный набор."
 
 #: wp-includes/abilities.php:107
 msgid "Get Site Information"
@@ -4560,7 +4560,7 @@ msgstr "Аргументы возможности должны предоста�
 #. translators: %1$s: ability category slug, %2$s: ability name
 #: wp-includes/abilities-api/class-wp-abilities-registry.php:169
 msgid "Ability category \"%1$s\" is not registered. Please register the ability category before assigning it to ability \"%2$s\"."
-msgstr "Категория возможностей «%1$s» не зарегистрована. зарегистрируйте её перед назначением для возможности «%2$s»."
+msgstr "Категория возможностей «%1$s» не зарегистрирована. Зарегистрируйте её перед назначением для возможности «%2$s»."
 
 #. translators: %s: Ability name.
 #: wp-includes/abilities-api/class-wp-abilities-registry.php:109
@@ -4574,12 +4574,12 @@ msgstr "Имя возможности должно быть строкой, со
 #. translators: 1: wp_abilities_api_categories_init, 2: ability category slug.
 #: wp-includes/abilities-api.php:755
 msgid "Ability categories must be registered on the %1$s action. The ability category %2$s was not registered."
-msgstr "Категории возможностей должны быть зарегистрирован в действии %1$s. Возможность %2$s не зарегистрирована."
+msgstr "Категории возможностей должны быть зарегистрированы в действии %1$s. Категория возможностей %2$s не зарегистрирована."
 
 #. translators: 1: wp_abilities_api_init, 2: string value of the ability name.
 #: wp-includes/abilities-api.php:370
 msgid "Abilities must be registered on the %1$s action. The ability %2$s was not registered."
-msgstr "Возможности должны быть зарегистрирован в действии %1$s. Возможность %2$s не зарегистрирована."
+msgstr "Возможности должны быть зарегистрированы в действии %1$s. Возможность %2$s не зарегистрирована."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:232
 #: wp-admin/users.php:257
@@ -4696,7 +4696,7 @@ msgstr "Игнорировать ли прикрепленные записи."
 #: wp-includes/script-loader.php:1021 wp-includes/js/dist/upload-media.js:3204
 #: wp-includes/js/dist/upload-media.js:3260
 msgid "The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."
-msgstr "Веб -сервер не может генерировать адаптивные размеры изображений для этого изображения. Конвертируйте его в JPEG или PNG перед загрузкой."
+msgstr "Веб-сервер не может генерировать адаптивные размеры изображений для этого изображения. Конвертируйте его в JPEG или PNG перед загрузкой."
 
 #: wp-includes/rest-api.php:478
 msgid "The REST route parameter must be a string."
@@ -4731,7 +4731,7 @@ msgstr "Неподдерживаемый алгоритм хеширования
 
 #: wp-includes/html-api/class-wp-html-processor.php:5801
 msgid "Cannot set bookmarks on tokens that do no appear in the original HTML text."
-msgstr "Не могу установить закладки на токенах, которые не появляются в оригинальном тексте HTML."
+msgstr "Невозможно установить закладки на токенах, которые не появляются в оригинальном тексте HTML."
 
 #. translators: %s: A tag name like IFRAME or TEXTAREA.
 #: wp-includes/html-api/class-wp-html-processor.php:532
@@ -4785,7 +4785,7 @@ msgstr "Добавить рубрику"
 
 #: wp-includes/class-wp-taxonomy.php:626 wp-includes/js/dist/editor.js:99572
 msgid "Add Tag"
-msgstr "Добавьте метку"
+msgstr "Добавить метку"
 
 #. translators: %s: forbidden eagerness value
 #: wp-includes/class-wp-speculation-rules.php:198
@@ -5325,11 +5325,11 @@ msgstr "Переопределить длину отрывка по умолча
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:438
 msgid "The template_lock associated with the post type, or false if none."
-msgstr "template_lock связанный с типом записи или false, при отсутствии."
+msgstr "template_lock, связанный с типом записи, или false при отсутствии."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:431
 msgid "The block template associated with the post type."
-msgstr "Шаблон блока связанный с типом записи."
+msgstr "Шаблон блока, связанный с типом записи."
 
 #: wp-includes/rest-api.php:1197 wp-includes/rest-api.php:1228
 msgctxt "REST API resource link name"
@@ -5494,7 +5494,7 @@ msgstr "… <a class=\"wp-block-latest-posts__read-more\" href=\"%1$s\" rel=\"no
 
 #: wp-includes/block-supports/typography.php:600
 msgid "`boolean` type for second argument `$settings` is deprecated. Use `array()` instead."
-msgstr "Тип `boolean` type для второго аргумента `$settings` устарел. Вместо этого используйте `array()`."
+msgstr "Тип `boolean` для второго аргумента `$settings` устарел. Вместо этого используйте `array()`."
 
 #: wp-includes/block-supports/elements.php:152
 msgid "Use as a `pre_render_block` filter is deprecated. Use with `render_block_data` instead."
@@ -5503,7 +5503,7 @@ msgstr "Использование `pre_render_block` в качестве фил
 #: wp-includes/blocks/footnotes/block.json
 msgctxt "block description"
 msgid "Display footnotes added to the page."
-msgstr "Отображать сноски добавленные на этой странице."
+msgstr "Отображать сноски, добавленные на этой странице."
 
 #: wp-includes/blocks/block/block.json
 msgctxt "block description"
@@ -5628,7 +5628,7 @@ msgstr "Функция %s неправильно используется в PHP
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1196
 msgid "Where the template originally comes from e.g. 'theme'"
-msgstr "Откуда был взят шаблон, например \"тема\""
+msgstr "Откуда был взят шаблон, например 'theme'"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1191
 msgid "Human readable text for the author."
@@ -5654,7 +5654,7 @@ msgstr "Идентификатор родителя редакции глоба�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:441
 msgid "font-family declaration in theme.json format, encoded as a string."
-msgstr "Определение font-face в формате theme.json, закодированное как строка."
+msgstr "Определение font-family в формате theme.json, закодированное как строка."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:351
 msgid "URL to a preview image of the font family."
@@ -5840,7 +5840,7 @@ msgstr "Идентификатор родительского семейства
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:348
 msgid "Sorry, you are not allowed to access font collections."
-msgstr "У вас нет прав доступа к семействам шрифтов."
+msgstr "У вас нет прав доступа к коллекциям шрифтов."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:278
 msgid "The categories for the font collection."
@@ -5948,7 +5948,7 @@ msgstr "Serif"
 #: wp-includes/fonts.php:276
 msgctxt "font category"
 msgid "Display"
-msgstr "Отображаемые"
+msgstr "Декоративные"
 
 #: wp-includes/fonts.php:272
 msgctxt "font category"
@@ -6038,7 +6038,7 @@ msgstr "Для получения дополнительной информац�
 
 #: wp-includes/class-wp-plugin-dependencies.php:420
 msgid "These plugins cannot be activated because their requirements are invalid."
-msgstr "Эти плагины не могут быть активированы, потому что их требования не верны."
+msgstr "Эти плагины не могут быть активированы, потому что их требования неверны."
 
 #. translators: 1: First plugin name, 2: Second plugin name.
 #: wp-includes/class-wp-plugin-dependencies.php:411
@@ -6072,7 +6072,7 @@ msgstr "«%1$s» в %2$s %3$s не является шестнадцатерич
 #: wp-includes/class-wp-customize-manager.php:5208
 #: wp-admin/options-general.php:248
 msgid "The Site Icon is what you see in browser tabs, bookmark bars, and within the WordPress mobile apps. It should be square and at least <strong>%1$s by %2$s</strong> pixels."
-msgstr "Значок сайта, который вы видите во вкладках браузера, строке закладок и внутри мобильных приложений WordPress. Он должен быть квадратной формы с разрешением не менее <code>%1$s на %2$s</code> пикселей."
+msgstr "Значок сайта, который вы видите во вкладках браузера, строке закладок и внутри мобильных приложений WordPress. Он должен быть квадратной формы с разрешением не менее <strong>%1$s на %2$s</strong> пикселей."
 
 #. translators: %s: Block bindings source name.
 #: wp-includes/class-wp-block-bindings-registry.php:197
@@ -6490,7 +6490,7 @@ msgstr "Паттерны, которые могут быть свободно и
 #: wp-includes/build/scripts/core-fields/wp_block/sync_status/field.php:20
 #: wp-includes/js/dist/script-modules/core-fields/wp_block.js:275
 msgid "Patterns that are kept in sync across the site."
-msgstr "Паттерны синхронизируемые в пределах вашего сайта."
+msgstr "Паттерны, синхронизируемые в пределах вашего сайта."
 
 #. translators: Hidden accessibility text.
 #: wp-includes/js/dist/block-editor.js:76212
@@ -6634,7 +6634,7 @@ msgstr "Пользовательские селекторы CSS."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:284
 msgid "Where the pattern comes from e.g. core"
-msgstr "Источник паттерна, например: ядро"
+msgstr "Источник паттерна, например: core"
 
 #: wp-includes/post.php:330
 msgid "Pattern updated."
@@ -7019,7 +7019,7 @@ msgstr "При использовании константы %1$s обязате
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:5068
 msgid "The query argument must be an array or a tag name."
-msgstr "Аргумент запроса должен быть массивом или именем метки."
+msgstr "Аргумент запроса должен быть массивом или именем тега."
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:4684
 msgid "Invalid attribute name."
@@ -7027,7 +7027,7 @@ msgstr "Недопустимое имя атрибута."
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:2765
 msgid "Too many calls to seek() - this can lead to performance issues."
-msgstr "Слишком много вызовов функции seek() , это может приводить к проблемам с производительностью."
+msgstr "Слишком много вызовов функции seek(), это может приводить к проблемам с производительностью."
 
 #: wp-includes/html-api/class-wp-html-tag-processor.php:2747
 msgid "Unknown bookmark name."
@@ -7289,7 +7289,7 @@ msgstr "Редакции отключены."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:89
 msgid "The template prefix for the created template. This is used to extract the main template type, e.g. in `taxonomy-books` extracts the `taxonomy`"
-msgstr "Префикс для создаваемого шаблона. Используется для извлечения типа основного шаблона. Например, в случае «таксономия-книги» это будет «таксономия»"
+msgstr "Префикс для создаваемого шаблона. Используется для извлечения типа основного шаблона, например, из `taxonomy-books` извлекается `taxonomy`"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:85
 msgid "Indicates if a template is custom or part of the template hierarchy"
@@ -7614,7 +7614,7 @@ msgstr "Ссылка ответа на комментарий"
 #: wp-includes/blocks/comment-edit-link/block.json
 msgctxt "block description"
 msgid "Displays a link to edit the comment in the WordPress Dashboard. This link is only visible to users with the edit comment capability."
-msgstr "Отображает ссылку на редактир комментария в панели управления WordPress. Эта ссылка видна только пользователям с возможностью редактирования комментариев."
+msgstr "Отображает ссылку на редактирование комментария в консоли WordPress. Эта ссылка видна только пользователям с правом редактирования комментариев."
 
 #: wp-includes/blocks/comment-edit-link/block.json
 msgctxt "block title"
@@ -7937,12 +7937,12 @@ msgstr "Не удалось зарегистрировать файл «%s» в 
 #. translators: 1: file name; 2: slug value found.
 #: wp-includes/class-wp-theme.php:1976
 msgid "Could not register file \"%1$s\" as a block pattern (invalid slug \"%2$s\")"
-msgstr "Не удалось зарегистрировать файл «%1$s» в качестве паттерна блока (неверный слаг «%2$s»)"
+msgstr "Не удалось зарегистрировать файл «%1$s» в качестве паттерна блока (неверный ярлык «%2$s»)"
 
 #. translators: 1: file name.
 #: wp-includes/class-wp-theme.php:1963
 msgid "Could not register file \"%s\" as a block pattern (\"Slug\" field missing)"
-msgstr "Не удалось зарегистрировать файл «%s» в качестве паттерна блока (поле «Слаг» отсутствует)"
+msgstr "Не удалось зарегистрировать файл «%s» в качестве паттерна блока (отсутствует поле Slug)"
 
 #: wp-includes/block-patterns.php:134
 msgctxt "Block pattern category"
@@ -7957,7 +7957,7 @@ msgstr "Использовать редактор сайта"
 #. button.
 #: wp-includes/script-loader.php:1352
 msgid "Hurray! Your theme supports site editing with blocks. <a href=\"%1$s\">Tell me more</a>. %2$s"
-msgstr "Ура! Ваша тема поддерживает полное редактирование сайта с помощью блоков. <a href=\"%1$s\">Узнать больше</a>.%2$s"
+msgstr "Ура! Ваша тема поддерживает полное редактирование сайта с помощью блоков. <a href=\"%1$s\">Узнать больше</a>. %2$s"
 
 #: wp-includes/blocks/site-logo.php:97
 #: wp-includes/js/dist/block-library.js:50082
@@ -8196,11 +8196,11 @@ msgstr "Ограничьте результаты пользователями, 
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1644
 msgid "Limit result set to users matching at least one specific capability provided. Accepts csv list or single capability."
-msgstr "Ограничить выборку до пользователей удовлетворяющих как минимум одной указанной роли. Можно указать CSV список или одну роль."
+msgstr "Ограничить выборку пользователями, обладающими как минимум одним указанным правом. Принимает CSV-список или одно право."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:224
 msgid "Sorry, you are not allowed to filter users by capability."
-msgstr "Извините, вам не разрешено отфильтровать пользователей по роли."
+msgstr "Извините, вам не разрешено фильтровать пользователей по правам."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:270
 msgid "Unable to retrieve body from response at this URL."
@@ -8244,7 +8244,7 @@ msgstr "URL для обработки."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1234
 msgid "Where the template part is intended for use (header, footer, etc.)"
-msgstr "Где предполагается использовать часть шаблона ( шапка, подвал и т.д.)"
+msgstr "Где предполагается использовать часть шаблона (шапка, подвал и т. д.)"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1219
 msgid "Whether a template is a custom template."
@@ -8356,7 +8356,7 @@ msgstr "Буквенно-цифровой идентификатор распо�
 #. translators: %s: taxonomy name
 #: wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:933
 msgid "The terms assigned to the object in the %s taxonomy."
-msgstr "Элементы назначенные объекту в таксономии %s."
+msgstr "Элементы, назначенные объекту в таксономии %s."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:921
 msgid "Whether the menu item represents an object that no longer exists."
@@ -8682,7 +8682,7 @@ msgstr "Неприкреплённые"
 #. "integer".
 #: wp-includes/functions.php:9229
 msgid "%1$s only accepts a non-empty path string, received %2$s."
-msgstr "%1$s принимает только не пустую строку пути, получено %2$s."
+msgstr "%1$s принимает только непустую строку пути, получено %2$s."
 
 #. translators: 1: Path to the JSON file, 2: Error message.
 #: wp-includes/functions.php:4837
@@ -8778,7 +8778,7 @@ msgstr "Ссылка на формат записи"
 
 #: wp-includes/blocks/calendar.php:27
 msgid "The calendar block is hidden because there are no published posts."
-msgstr "Блок календаря скрыт, потому что нет опубликованных сообщений."
+msgstr "Блок календаря скрыт, потому что нет опубликованных записей."
 
 #: wp-includes/block-template-utils.php:1510
 msgid "Unable to open export file (archive) for writing."
@@ -8792,7 +8792,7 @@ msgstr "Экспорт Zip не поддерживается."
 #. value.
 #: wp-includes/block-template-utils.php:279
 msgid "\"%1$s\" is not a supported wp_template_part area value and has been added as \"%2$s\"."
-msgstr "%1$s: Тип области шаблона, %2$s: незарегистрированное значение области шаблона."
+msgstr "«%1$s» не является поддерживаемым значением области wp_template_part и было добавлено как «%2$s»."
 
 #: wp-includes/block-template-utils.php:191
 msgctxt "Template name"
@@ -9030,7 +9030,7 @@ msgstr "Логотип сайта"
 #: wp-includes/js/dist/block-library.js:46559
 #: wp-includes/js/dist/block-library.js:46660
 msgid "Embed of %s."
-msgstr "Вставка %s"
+msgstr "Вставка %s."
 
 #: wp-includes/blocks/file.php:45 wp-includes/js/dist/block-library.js:46446
 #: wp-includes/js/dist/block-library.js:46557
@@ -9305,12 +9305,12 @@ msgstr "Показывает названия записи, страницы и�
 #: wp-includes/blocks/post-terms/block.json
 msgctxt "block description"
 msgid "Post terms."
-msgstr "Метки записи."
+msgstr "Термины записи."
 
 #: wp-includes/blocks/post-terms/block.json
 msgctxt "block title"
 msgid "Post Terms"
-msgstr "Метки записи"
+msgstr "Термины записи"
 
 #: wp-includes/blocks/post-template/block.json
 msgctxt "block description"
@@ -9674,7 +9674,7 @@ msgstr "музыка"
 #: wp-includes/blocks/audio/block.json
 msgctxt "block description"
 msgid "Embed a simple audio player."
-msgstr "Вставляет простой аудио плеер."
+msgstr "Вставляет простой аудиоплеер."
 
 #: wp-includes/blocks/archives/block.json
 msgctxt "block description"
@@ -9888,7 +9888,7 @@ msgstr "Указанный экземпляр испорчен."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:474
 msgid "Cannot preview a widget that does not extend WP_Widget."
-msgstr "Предварительный просмотр виджета не доступен для виджетов без поддержки WP_Widget."
+msgstr "Предварительный просмотр виджета недоступен для виджетов без поддержки WP_Widget."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:428
 msgid "Class name"
@@ -9935,7 +9935,7 @@ msgstr "Сортировать коллекцию по пользователь�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1172
 msgid "Theme file exists."
-msgstr "Файл темы существует"
+msgstr "Файл темы существует."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:1166
 msgid "Post ID."
@@ -10005,7 +10005,7 @@ msgstr "К сожалению, вам не разрешен доступ к ша
 #: wp-includes/rest-api/endpoints/class-wp-rest-template-revisions-controller.php:124
 #: wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:115
 msgid "The id of a template"
-msgstr "Id  шаблона"
+msgstr "ID шаблона"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:505
 msgid "Nested widgets."
@@ -10025,11 +10025,11 @@ msgstr "HTML-контент, добавляемый перед заголовк�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:477
 msgid "HTML content to append to each widget's HTML output when assigned to this sidebar. Default is a closing list item element."
-msgstr "HTML-содержимое, добавляемое после HTML-вывода каждого виджета при назначении этой боковой панели. По умолчанию - это закрывающий список элемент."
+msgstr "HTML-содержимое, добавляемое после HTML-вывода каждого виджета при назначении этой боковой панели. По умолчанию — закрывающий элемент пункта списка."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:470
 msgid "HTML content to prepend to each widget's HTML output when assigned to this sidebar. Default is an opening list item element."
-msgstr "HTML-содержимое, добавляемое перед HTML-выводом каждого виджета при назначении этой боковой панели. По умолчанию - это открывающий список элемент."
+msgstr "HTML-содержимое, добавляемое перед HTML-выводом каждого виджета при назначении этой боковой панели. По умолчанию — открывающий элемент пункта списка."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:464
 msgid "Extra CSS class to assign to the sidebar in the Widgets interface."
@@ -10134,7 +10134,7 @@ msgstr "Ярлыки категории паттернов."
 #: wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:230
 #: wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:256
 msgid "The pattern content."
-msgstr "Контекст паттерна."
+msgstr "Содержимое паттерна."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:224
 #: wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:249
@@ -10172,7 +10172,7 @@ msgstr "Список назначений для применения вариа
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:713
 msgid "The initial values for attributes."
-msgstr "Начальные значания атрибутов."
+msgstr "Начальные значения атрибутов."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:707
 msgid "Indicates whether the current variation is the default one."
@@ -10335,7 +10335,7 @@ msgstr "%1$s: %2$s"
 
 #: wp-includes/blocks/site-logo.php:78
 msgid "Site logo."
-msgstr "Логотип сайта"
+msgstr "Логотип сайта."
 
 #: wp-includes/blocks/site-logo.php:47
 msgid "(Home link, opens in a new tab)"
@@ -10676,7 +10676,7 @@ msgstr "Срок действия запроса персональных дан
 #: wp-includes/user.php:5141 wp-admin/includes/privacy-tools.php:23
 #: wp-admin/includes/privacy-tools.php:52
 msgid "Invalid personal data request."
-msgstr "Неверный запрос пераональных данных."
+msgstr "Неверный запрос персональных данных."
 
 #: wp-includes/user.php:4859
 msgid "Invalid request status."
@@ -10746,7 +10746,7 @@ msgstr "В процентах от размера изображения, шир
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2452
 msgid "As a percentage of the image, the y position to start the crop from. DEPRECATED: Use `modifiers` instead."
-msgstr "В процентах от размера изображения, позиция по оси X для кадрирования. УСТАРЕЛО: используйте модификаторы (`modifiers`)."
+msgstr "В процентах от размера изображения, позиция по оси Y для начала кадрирования. УСТАРЕЛО: используйте модификаторы (`modifiers`)."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2446
 msgid "As a percentage of the image, the x position to start the crop from. DEPRECATED: Use `modifiers` instead."
@@ -10810,7 +10810,7 @@ msgstr "Невозможно проанализировать пароль пр�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:494
 msgid "The authenticated application password can only be introspected for the current user."
-msgstr "Пароль авторизованого приложения может быть проанализирован только для текущего пользователя."
+msgstr "Пароль авторизованного приложения может быть проанализирован только для текущего пользователя."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:431
 msgid "Sorry, you are not allowed to delete this application password."
@@ -10955,7 +10955,7 @@ msgstr "[%s] Создан новый сайт"
 #. translators: %s: PHP function name.
 #: wp-includes/class-wp-image-editor-imagick.php:1200
 msgid "%s failed while writing image to stream."
-msgstr "Запись изображения в поток функцией %s не удался."
+msgstr "Запись изображения в поток функцией %s не удалась."
 
 #: wp-includes/user.php:504
 msgid "The provided password is an invalid application password."
@@ -10997,14 +10997,14 @@ msgstr "Используется как:"
 #. translators: 1: Parameter, 2: Multiplier.
 #: wp-includes/rest-api.php:2736
 msgid "%1$s must be a multiple of %2$s."
-msgstr "%1$s должно быть множеством %2$s."
+msgstr "%1$s должно быть кратно %2$s."
 
 #. translators: 1: Parameter, 2: Number.
 #: wp-includes/rest-api.php:2627
 msgid "%1$s must contain at most %2$s property."
 msgid_plural "%1$s must contain at most %2$s properties."
-msgstr[0] "%1$s должен содержать не более %2$s свойство."
-msgstr[1] "%1$s должен содержать не более %2$s свойства."
+msgstr[0] "%1$s должен содержать не более %2$s свойства."
+msgstr[1] "%1$s должен содержать не более %2$s свойств."
 msgstr[2] "%1$s должен содержать не более %2$s свойств."
 
 #. translators: 1: Parameter, 2: Number.
@@ -11192,7 +11192,7 @@ msgstr "Эта тема не будет работать с вашей верс�
 #: wp-admin/theme-install.php:577 wp-admin/themes.php:564
 #: wp-admin/themes.php:959 wp-admin/themes.php:1139
 msgid "This theme does not work with your version of WordPress."
-msgstr "Эта тема не будет работать с вашей версией WordPress. "
+msgstr "Эта тема не будет работать с вашей версией WordPress."
 
 #. translators: %s: URL to Update PHP page.
 #: wp-includes/customize/class-wp-customize-theme-control.php:136
@@ -11372,7 +11372,7 @@ msgstr "Ссылка на файл скопирована в буфер обме
 
 #: wp-includes/class-wp-oembed-controller.php:220
 msgid "Embed Handler"
-msgstr "Вставить обработчик"
+msgstr "Обработчик встраивания"
 
 #. translators: %s: Documentation URL.
 #: wp-includes/ms-load.php:503
@@ -11514,7 +11514,7 @@ msgstr "<strong>Ошибка</strong>: Введённый URL сайта уже 
 #. translators: %s: Pattern name.
 #: wp-includes/class-wp-block-patterns-registry.php:149
 msgid "Pattern \"%s\" not found."
-msgstr "Паттерн блока \"%s не найден."
+msgstr "Паттерн «%s» не найден."
 
 #: wp-includes/class-wp-block-patterns-registry.php:112
 msgid "Pattern content must be a string."
@@ -11526,7 +11526,7 @@ msgstr "Название паттерна должно быть строкой."
 
 #: wp-includes/class-wp-block-patterns-registry.php:93
 msgid "Pattern name must be a string."
-msgstr "Имя шаблона должно быть строкой."
+msgstr "Имя паттерна должно быть строкой."
 
 #: wp-includes/media.php:5204
 msgid "Attachment details"
@@ -11597,7 +11597,7 @@ msgstr "%s имеет дублирующиеся элементы."
 #: wp-includes/rest-api.php:2693
 msgid "%1$s must contain at most %2$s item."
 msgid_plural "%1$s must contain at most %2$s items."
-msgstr[0] "%1$s должен содержать минимум %2$s элемент."
+msgstr[0] "%1$s должен содержать максимум %2$s элемент."
 msgstr[1] "%1$s должен содержать максимум %2$s элемента."
 msgstr[2] "%1$s должен содержать максимум %2$s элементов."
 
@@ -11668,7 +11668,7 @@ msgstr "Пожалуйста, рассмотрите возможность на
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:2318
 msgid "URL to the edited image file."
-msgstr "URL отредактированного файла изображения"
+msgstr "URL отредактированного файла изображения."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1245
 msgid "Unable to crop this image."
@@ -11886,7 +11886,7 @@ msgstr "Текущая версия темы."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:635
 msgid "The URI of the theme's webpage, transformed for display."
-msgstr "URL вебстраницы темы, для отображения."
+msgstr "URL веб-страницы темы, преобразованный для отображения."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:630
 msgid "The URI of the theme's webpage, as found in the theme header."
@@ -11974,7 +11974,7 @@ msgstr "Автор темы."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:502
 msgid "The theme's template. If this is a child theme, this refers to the parent theme, otherwise this is the same as the theme's stylesheet."
-msgstr "Шаблон темы. Для дочерней темы это относится к родительской темы, иначе - совпадает с таблицей стиля темы."
+msgstr "Шаблон темы. Для дочерней темы это относится к родительской теме, иначе — совпадает с таблицей стилей темы."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:65
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:491
@@ -12259,7 +12259,7 @@ msgstr "Маленький"
 #. translators: 1: Post status, 2: Capability name.
 #: wp-includes/capabilities.php:353
 msgid "The post status %1$s is not registered, so it may not be reliable to check the capability %2$s against a post with that status."
-msgstr "Тип записей «%1$s» не зарегистрирован, поэтому проверка возможности «%2$s» относительно него может привести к неожиданным результатам."
+msgstr "Статус записи «%1$s» не зарегистрирован, поэтому проверка права «%2$s» относительно записи с таким статусом может быть ненадёжной."
 
 #. translators: %s: Comment link.
 #: wp-includes/comment-template.php:1054 wp-admin/comment.php:220
@@ -12273,7 +12273,7 @@ msgstr "Предыдущий и следующий месяцы"
 
 #: wp-includes/option.php:3114
 msgid "When registering an \"array\" setting to show in the REST API, you must specify the schema for each array item in \"show_in_rest.schema.items\"."
-msgstr "При регистрации метатипа \"массив\" для отображения через REST API вы должны указать схему для каждого элемента массива в \"show_in_rest.schema.items\"."
+msgstr "При регистрации настройки типа \"array\" для отображения через REST API вы должны указать схему для каждого элемента массива в \"show_in_rest.schema.items\"."
 
 #: wp-includes/user.php:4265
 msgid "User&#8217;s Session Tokens data."
@@ -12346,7 +12346,7 @@ msgstr "В ответ на %s."
 
 #: wp-includes/pluggable.php:1523
 msgid "HTTP redirect status code must be a redirection code, 3xx."
-msgstr "HTTP статус перенаправления должен быть кодом перенаправления, 3хх."
+msgstr "HTTP-статус перенаправления должен быть кодом перенаправления, 3xx."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:3368
 msgid "Limit result set based on relationship between multiple taxonomies."
@@ -12356,7 +12356,7 @@ msgstr "Ограничить набор результатов основыва�
 #. or 'name', 3: The conflicting value.
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2797
 msgid "The \"%1$s\" taxonomy \"%2$s\" property (%3$s) conflicts with an existing property on the REST API Posts Controller. Specify a custom \"rest_base\" when registering the taxonomy to avoid this error."
-msgstr "Свойства \"%2$s\" таксономии \"%1$s\" (%3$s) несовместимы с имеющимся свойством контролера записей REST API. Используйте пользовательское значение \"rest_base\" при регистрации таксономии."
+msgstr "Свойство «%2$s» таксономии «%1$s» (%3$s) конфликтует с имеющимся свойством контроллера записей REST API. Укажите пользовательское значение «rest_base» при регистрации таксономии, чтобы избежать этой ошибки."
 
 #: wp-includes/theme.php:4367
 msgid "Whether theme opts in to default WordPress block styles for viewing."
@@ -12380,7 +12380,7 @@ msgstr "Пользовательские предустановки градие
 
 #: wp-includes/theme.php:4211
 msgid "Custom font sizes if defined by the theme."
-msgstr "Пользовательские шрифты, если определяются темой."
+msgstr "Пользовательские размеры шрифтов, если определяются темой."
 
 #: wp-includes/theme.php:4186
 msgid "Custom color palette if defined by the theme."
@@ -12562,11 +12562,11 @@ msgstr "Часовой пояс сайта установлен на %1$s (%2$s)
 #. translators: 1: Block name, 2: Block style name.
 #: wp-includes/class-wp-block-styles-registry.php:139
 msgid "Block \"%1$s\" does not contain a style named \"%2$s\"."
-msgstr "Блок \"%1$s\" не содержит стиля с именем \"%2$s.\"."
+msgstr "Блок «%1$s» не содержит стиля с именем «%2$s»."
 
 #: wp-includes/class-wp-block-styles-registry.php:95
 msgid "Block style name must be a string."
-msgstr "Имена типов блоков должны быть строкой."
+msgstr "Имя стиля блока должно быть строкой."
 
 #: wp-includes/class-wp-icons-registry.php:90
 msgid "Icon name must be a string."
@@ -12578,7 +12578,7 @@ msgstr "На сайте возникла критическая ошибка."
 
 #: wp-includes/class-wp-fatal-error-handler.php:188
 msgid "There has been a critical error on this website, putting it in recovery mode. Please check the Themes and Plugins screens for more details. If you just installed or updated a theme or plugin, check the relevant page for that first."
-msgstr "На вашем сайте возникла критическая ошибка и он был переведен в режим восстановления. Пожалуйста, проверьте экран тем и плагинов для подробной информации. Если вы только что установили или обновили тему или плагин, то сначала проверьте соответстующую страницу."
+msgstr "На вашем сайте возникла критическая ошибка, и он был переведён в режим восстановления. Пожалуйста, проверьте экраны тем и плагинов для получения подробной информации. Если вы только что установили или обновили тему или плагин, сначала проверьте соответствующую страницу."
 
 #: wp-includes/class-wp-image-editor-imagick.php:1038
 msgid "The image cannot be rotated because the embedded meta data cannot be updated."
@@ -12625,9 +12625,9 @@ msgstr "Управление архивами"
 #: wp-includes/post.php:3819
 msgid "Spreadsheet <span class=\"count\">(%s)</span>"
 msgid_plural "Spreadsheets <span class=\"count\">(%s)</span>"
-msgstr[0] "Электронные таблицы  <span class=\"count\">(%s)</span>"
-msgstr[1] "Электронные таблицы  <span class=\"count\">(%s)</span>"
-msgstr[2] "Электронные таблицы  <span class=\"count\">(%s)</span>"
+msgstr[0] "Электронные таблицы <span class=\"count\">(%s)</span>"
+msgstr[1] "Электронные таблицы <span class=\"count\">(%s)</span>"
+msgstr[2] "Электронные таблицы <span class=\"count\">(%s)</span>"
 
 #: wp-includes/post.php:3817
 msgid "Manage Spreadsheets"
@@ -12662,7 +12662,7 @@ msgstr "Пользовательские данные комментария."
 #. translators: Hidden accessibility text.
 #: wp-includes/class-wp-text-diff-renderer-table.php:174
 msgid "Unchanged:"
-msgstr "Не измененно:"
+msgstr "Не изменено:"
 
 #. translators: Hidden accessibility text.
 #: wp-includes/class-wp-text-diff-renderer-table.php:148
@@ -12687,7 +12687,7 @@ msgstr "Не удалось обновить значение мета для %s
 
 #: wp-includes/meta.php:1557
 msgid "When registering an \"array\" meta type to show in the REST API, you must specify the schema for each array item in \"show_in_rest.schema.items\"."
-msgstr "При регистрации метатипа \"массив\" для отображения через REST API вы должны указать схему для каждого элемента массива в \"show_in_rest.schema.items\"."
+msgstr "При регистрации метатипа \"array\" для отображения через REST API вы должны указать схему для каждого элемента массива в \"show_in_rest.schema.items\"."
 
 #: wp-includes/widgets/class-wp-widget-meta.php:75
 msgid "Comments feed"
@@ -12699,7 +12699,7 @@ msgstr "Лента записей"
 
 #: wp-includes/script-loader.php:1004
 msgid "Unexpected response from the server. The file may have been uploaded successfully. Check in the Media Library or reload the page."
-msgstr "От сервера получен неожиданные ответ. Файл возможно не был загружен корректно. Перезагрузите страницу или проверьте медиатеку."
+msgstr "От сервера получен неожиданный ответ. Возможно, файл был успешно загружен. Проверьте медиатеку или перезагрузите страницу."
 
 #: wp-login.php:745
 msgid "Remind me later"
@@ -12895,7 +12895,7 @@ msgstr "Пожалуйста, обратитесь в техническую п�
 
 #: wp-includes/class-wp-recovery-mode.php:178
 msgid "Error occurred on a non-protected endpoint."
-msgstr "Возникла ошибка на не защищенной точке подключения."
+msgstr "Возникла ошибка на незащищённой конечной точке."
 
 #. translators: %s: Login screen title.
 #. translators: %s: Admin screen title.
@@ -13154,7 +13154,7 @@ msgstr[2] "%s комментариев ждут одобрения"
 
 #: wp-content/plugins/hello.php:68 hello.php:68
 msgid "Quote from Hello Dolly song, by Jerry Herman:"
-msgstr "Цитата из песни Dolly song от Jerry Herman:"
+msgstr "Цитата из песни «Hello, Dolly!» Джерри Хермана:"
 
 #: wp-login.php:1442
 msgid "Recovery Mode Initialized. Please log in to continue."
@@ -13336,7 +13336,7 @@ msgstr "Разрешить таксономию для выбора в наст�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:424
 msgid "Whether to allow automatic creation of taxonomy columns on associated post-types table."
-msgstr "Разрешить автоматические создание столбцов таксономии в ассоциированной таблице post-types."
+msgstr "Разрешить автоматическое создание столбцов таксономии в ассоциированной таблице типов записей."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:420
 msgid "Whether to generate a default UI for managing this taxonomy."
@@ -13663,7 +13663,7 @@ msgstr "Поддержка темой адаптивного вставляем�
 #. translators: %s: Duration.
 #: wp-includes/blocks/post-date.php:65 wp-includes/script-loader.php:435
 msgid "%s from now"
-msgstr "%s тому назад"
+msgstr "через %s"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:723
 msgid "Limit result set to themes assigned one or more statuses."
@@ -13840,7 +13840,7 @@ msgstr "Текущий пользователь может сменить авт
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2916
 msgid "The current user can sticky this post."
-msgstr "Текущий пользователь может сделать эту запись прилепленной."
+msgstr "Текущий пользователь может сделать эту запись закреплённой."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2880
 msgid "The current user can publish this post."
@@ -13893,7 +13893,7 @@ msgstr ""
 "\n"
 "Ваш запрос на удаление персональных данных на ###SITENAME### был выполнен.\n"
 "\n"
-" Если у вас есть какие-либо последующие вопросы или проблемы, свяжитесь с администрацией сайта.\n"
+"Если у вас есть какие-либо последующие вопросы или проблемы, свяжитесь с администрацией сайта.\n"
 "\n"
 "Для подробной информации вы также можете прочитать нашу политику конфиденциальности: ###PRIVACY_POLICY_URL###\n"
 "\n"
@@ -14043,7 +14043,7 @@ msgstr "Действие пользователя подтверждено."
 #. translators: %s: Action name.
 #: wp-includes/user.php:4918
 msgid "Confirm the \"%s\" action"
-msgstr "Подтверждение действия \"%s\" "
+msgstr "Подтверждение действия «%s»"
 
 #: wp-includes/user.php:4911 wp-admin/export-personal-data.php:17
 #: wp-admin/export-personal-data.php:107 wp-admin/menu.php:402
@@ -14390,7 +14390,7 @@ msgstr "Одновременно с предварительным просмо�
 
 #: wp-includes/class-wp-customize-manager.php:5074
 msgid "Looking for a theme? You can search or browse the WordPress.org theme directory, install and preview themes, then activate them right here."
-msgstr "Ищите тему? Вы можете посмотреть каталог тем WordPress.org или поискать в нем, устанавливать и просматривать темы, а затем активировать их прямо здесь."
+msgstr "Ищете тему? Вы можете посмотреть каталог тем WordPress.org или поискать в нём, установить и просмотреть темы, а затем активировать их прямо здесь."
 
 #: wp-includes/class-wp-customize-nav-menus.php:712
 msgctxt "menu locations"
@@ -14794,7 +14794,7 @@ msgstr "Албанский"
 
 #: wp-includes/script-loader.php:1097
 msgid "Afrikaans"
-msgstr "Африканский"
+msgstr "Африкаанс"
 
 #: wp-includes/script-loader.php:1087
 msgid "Live Broadcast"
@@ -14816,11 +14816,11 @@ msgstr "Метод '%s' должен быть переопределен."
 
 #: wp-includes/post.php:276
 msgid "oEmbed Response"
-msgstr "ответ oEmbed"
+msgstr "Ответ oEmbed"
 
 #: wp-includes/post.php:275
 msgid "oEmbed Responses"
-msgstr "ответы oEmbed"
+msgstr "Ответы oEmbed"
 
 #. translators: %s: Post custom field name.
 #: wp-includes/post-template.php:1155
@@ -14938,9 +14938,9 @@ msgstr ""
 "Привет,\n"
 "\n"
 "Это уведомление подтверждает смену адреса электронной почты администратора на\n"
-" ###SITENAME###.\n"
+"###SITENAME###.\n"
 "\n"
-"Новый адрес администратора - ###NEW_EMAIL###.\n"
+"Новый адрес администратора — ###NEW_EMAIL###.\n"
 "\n"
 "Это сообщение было отправлено на ###OLD_EMAIL###\n"
 "\n"
@@ -14991,7 +14991,7 @@ msgstr "Неверный URL."
 #. translators: %s: "Add Items" button text.
 #: wp-includes/customize/class-wp-customize-nav-menu-control.php:46
 msgid "Time to add some links! Click &#8220;%s&#8221; to start putting pages, categories, and custom links in your menu. Add as many things as you would like."
-msgstr "Время добавить пару ссылок! , Нажмите &#8220;%s&#8221;, чтобы начать добавлять страницы, рубрики и произвольные ссылки в меню, добавляйте столько, сколько вам нравится."
+msgstr "Время добавить пару ссылок! Нажмите &#8220;%s&#8221;, чтобы начать добавлять страницы, рубрики и произвольные ссылки в меню. Добавляйте столько, сколько вам нравится."
 
 #: wp-includes/customize/class-wp-customize-media-control.php:255
 #: wp-includes/media.php:5230
@@ -15014,21 +15014,21 @@ msgstr "Выбор аудио"
 #. translators: %s: Header height in pixels.
 #: wp-includes/customize/class-wp-customize-header-image-control.php:244
 msgid "Click &#8220;Add Image&#8221; to upload an image file from your computer. Your theme works best with an image with a header height of %s pixels &#8212; you&#8217;ll be able to crop your image once you upload it for a perfect fit."
-msgstr "Нажмите &#8220;Добавить медиафайл&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка высотой %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
+msgstr "Нажмите &#8220;Добавить изображение&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка высотой %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
 
 #. translators: %s: Header width in pixels.
 #: wp-includes/customize/class-wp-customize-header-image-control.php:238
 msgid "Click &#8220;Add Image&#8221; to upload an image file from your computer. Your theme works best with an image with a header width of %s pixels &#8212; you&#8217;ll be able to crop your image once you upload it for a perfect fit."
-msgstr "Нажмите &#8220;Добавить медиафайл&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка шириной %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
+msgstr "Нажмите &#8220;Добавить изображение&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка шириной %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
 
 #. translators: %s: Header size in pixels.
 #: wp-includes/customize/class-wp-customize-header-image-control.php:232
 msgid "Click &#8220;Add Image&#8221; to upload an image file from your computer. Your theme works best with an image with a header size of %s pixels &#8212; you&#8217;ll be able to crop your image once you upload it for a perfect fit."
-msgstr "Нажмите &#8220;Добавить медиафайл&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка размером %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
+msgstr "Нажмите &#8220;Добавить изображение&#8221; для загрузки файла изображения с компьютера. Ваша тема лучше всего смотрится с изображением заголовка размером %s пикселей. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
 
 #: wp-includes/customize/class-wp-customize-header-image-control.php:228
 msgid "Click &#8220;Add Image&#8221; to upload an image file from your computer. Your theme works best with an image that matches the size of your video &#8212; you&#8217;ll be able to crop your image once you upload it for a perfect fit."
-msgstr "Нажмите &#8220;Добавить медиафайл&#8221; для загрузки файла изображения с вашего компьютера. Ваша тема лучше всего смотрится с изображением соответствующим размеру видео. &#8212; Вы сможете обрезать изображение после загрузки, чтобы оно идеально поместилось."
+msgstr "Нажмите &#8220;Добавить изображение&#8221; для загрузки файла изображения с вашего компьютера. Ваша тема лучше всего смотрится с изображением, соответствующим размеру видео. После загрузки изображение можно обрезать, чтобы оно идеально поместилось."
 
 #. translators: 1: Month number (01, 02, etc.), 2: Month abbreviation.
 #: wp-includes/customize/class-wp-customize-date-time-control.php:234
@@ -15039,7 +15039,7 @@ msgstr "%1$s-%2$s"
 #. translators: Hidden accessibility text.
 #: wp-includes/customize/class-wp-customize-date-time-control.php:198
 msgid "Meridian"
-msgstr "Меридиан"
+msgstr "До/после полудня"
 
 #. translators: Hidden accessibility text.
 #: wp-includes/customize/class-wp-customize-date-time-control.php:190
@@ -15136,7 +15136,7 @@ msgstr "Ваша тема может показывать меню в одном
 
 #: wp-includes/class-wp-customize-manager.php:5765
 msgid "CSS code"
-msgstr "код CSS"
+msgstr "Код CSS"
 
 #. translators: 1: Link to user profile, 2: Additional link attributes, 3:
 #. Accessibility text.
@@ -15155,7 +15155,7 @@ msgstr "При использовании программы чтения с э�
 #: wp-includes/widgets/class-wp-widget-custom-html.php:327
 #: wp-admin/plugin-editor.php:146 wp-admin/theme-editor.php:36
 msgid "To move away from this area, press the Esc key followed by the Tab key."
-msgstr "Чтобы покинуть эту область, нажмие Esc и следом Tab."
+msgstr "Чтобы покинуть эту область, нажмите Esc и следом Tab."
 
 #: wp-includes/class-wp-customize-manager.php:5715
 #: wp-includes/widgets/class-wp-widget-custom-html.php:326
@@ -15267,11 +15267,11 @@ msgstr "Просмотр пользователя"
 
 #: wp-includes/widgets/class-wp-widget-text.php:499
 msgid "This widget may have contained code that may work better in the &#8220;Custom HTML&#8221; widget. If you have not yet, how about trying that widget instead?"
-msgstr "Этот виджет мог содержать код, который возможно будет работать лучше с новым виджетом &#8220;HTML-код&#8221; Как насчет того, чтобы попробовать его ?"
+msgstr "Этот виджет мог содержать код, который, возможно, будет работать лучше с новым виджетом &#8220;HTML-код&#8221;. Как насчёт того, чтобы попробовать его?"
 
 #: wp-includes/widgets/class-wp-widget-text.php:560
 msgid "Hey there, looks like you just pasted HTML into the &#8220;Visual&#8221; tab of the Text widget. You may want to paste your code into the &#8220;Code&#8221; tab instead. Alternately, try out the new &#8220;Custom HTML&#8221; widget!"
-msgstr "Эй! Выглядит так, как будто вы только что вставили HTML в визуальный редактор виджета Текст. Наверное лучше было вставить его в вкладку &#8220;Текст&#8221; Альтернативно, попробуйте новый виджет &#8220;Пользовательского HTML&#8221;!"
+msgstr "Похоже, вы только что вставили HTML на вкладку &#8220;Визуально&#8221; виджета &#8220;Текст&#8221;. Возможно, лучше вставить код во вкладку &#8220;Код&#8221;. В качестве альтернативы попробуйте новый виджет &#8220;HTML-код&#8221;!"
 
 #: wp-includes/widgets/class-wp-widget-text.php:559
 msgid "Did you just paste HTML?"
@@ -15279,11 +15279,11 @@ msgstr "Вы только что вставили HTML?"
 
 #: wp-includes/widgets/class-wp-widget-text.php:544
 msgid "Did you know there is a &#8220;Custom HTML&#8221; widget now? You can find it by scanning the list of available widgets on this screen. Check it out to add some custom code to your site!"
-msgstr "Эй! А вы знаете что у нас теперь есть виджет &#8220;HTML-код&#8221; ? Вы можете найти его в списке доступных виджетов на этом экране. Попробуйте его для вставки пользовательского кода на ваш сайт!"
+msgstr "Знаете ли вы, что теперь есть виджет &#8220;HTML-код&#8221;? Вы можете найти его в списке доступных виджетов на этом экране. Попробуйте его для вставки пользовательского кода на ваш сайт!"
 
 #: wp-includes/widgets/class-wp-widget-text.php:542
 msgid "Did you know there is a &#8220;Custom HTML&#8221; widget now? You can find it by pressing the &#8220;<a class=\"add-widget\" href=\"#\">Add a Widget</a>&#8221; button and searching for &#8220;HTML&#8221;. Check it out to add some custom code to your site!"
-msgstr "Эй! А вы знаете что у нас теперь есть виджет &#8220;HTML-код&#8221; ? Вы можете найти его нажав кнопку &#8220;<a class=\"add-widget\" href=\"#\">Добавить виджет</a>&#8221; и поискав &#8220;HTML&#8221;. Попробуйте его для вставки пользовательского кода на ваш сайт!"
+msgstr "Знаете ли вы, что теперь есть виджет &#8220;HTML-код&#8221;? Вы можете найти его, нажав кнопку &#8220;<a class=\"add-widget\" href=\"#\">Добавить виджет</a>&#8221; и выполнив поиск по слову &#8220;HTML&#8221;. Попробуйте его для вставки пользовательского кода на ваш сайт!"
 
 #: wp-includes/widgets/class-wp-widget-text.php:540
 msgid "New Custom HTML Widget"
@@ -15522,7 +15522,7 @@ msgstr "Просмотр файла невозможен из-за неизве�
 #. translators: %s: Audio extension.
 #: wp-includes/widgets/class-wp-widget-media-audio.php:87
 msgid "URL to the %s audio source file"
-msgstr "URL источника %s аудиофайла."
+msgstr "URL источника %s аудиофайла"
 
 #: wp-includes/widgets/class-wp-widget-media-audio.php:50
 msgid "Looks like this is not the correct kind of file. Please link to an audio file instead."
@@ -15585,7 +15585,7 @@ msgstr "Ограничить выборку пользователями с од
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:1207
 msgid "Limit result set to terms with one or more specific slugs."
-msgstr "Ограничить выборку элементами с одним или более специальными ярлыками. "
+msgstr "Ограничить выборку элементами с одним или более специальными ярлыками."
 
 #: wp-includes/abilities/class-wp-abilities-content.php:1809
 #: wp-includes/abilities/class-wp-abilities-users.php:1002
@@ -15699,7 +15699,7 @@ msgstr "Максимальная высота внедряемого объек�
 
 #: wp-includes/class-wp-oembed-controller.php:88
 msgid "The maximum width of the embed frame in pixels."
-msgstr "Максимальная ширина внедряемого объекта в пикселях. "
+msgstr "Максимальная ширина внедряемого объекта в пикселях."
 
 #: wp-includes/class-wp-oembed-controller.php:79
 msgid "The oEmbed format to use."
@@ -15750,7 +15750,7 @@ msgstr "Id"
 
 #: wp-includes/class-wp-editor.php:1212
 msgid "Id should start with a letter, followed only by letters, numbers, dashes, dots, colons or underscores."
-msgstr "Id должен начинаться с буквы, и содержать только буквы, цифры, тире, точки, запятые или знак подчеркивания."
+msgstr "Id должен начинаться с буквы и содержать только буквы, цифры, тире, точки, двоеточия или знак подчёркивания."
 
 #: wp-includes/class-wp-customize-widgets.php:812
 msgid "You can navigate to other pages on your site while using the Customizer to view and edit the widgets displayed on those pages."
@@ -15802,11 +15802,11 @@ msgstr "Буквенно-цифровой идентификатор таксо�
 #: wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:134
 #: wp-includes/rest-api/endpoints/class-wp-rest-template-revisions-controller.php:149
 msgid "Required to be true, as revisions do not support trashing."
-msgstr "Должно быть истинно, так как редакции не поддерживают перемещение в корзину. "
+msgstr "Должно быть истинно, так как редакции не поддерживают перемещение в корзину."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:396
 msgid "REST base route for the post type."
-msgstr "базовый путь REST для типа записи."
+msgstr "Базовый путь REST для типа записи."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:58
 #: wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:369
@@ -16220,12 +16220,12 @@ msgstr "Извините, вам не разрешено назначать ук
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:708
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:919
 msgid "Sorry, you are not allowed to make posts sticky."
-msgstr "Извините, вам не разрешено прилеплять записи."
+msgstr "Извините, вам не разрешено закреплять записи."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:113
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:154
 msgid "Reassign the deleted user's posts and links to this user ID."
-msgstr "Переназначить удаленные записи пользователя и ссылки на этот ID пользователя."
+msgstr "Переназначить записи и ссылки удаляемого пользователя этому ID пользователя."
 
 #: wp-includes/script-loader.php:1322
 msgid "This theme does not support video headers on this page. Navigate to the front page or another page that supports video headers."
@@ -16378,7 +16378,7 @@ msgstr "Медиафайл заголовка"
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:394
 msgid "REST base route for the taxonomy."
-msgstr "базовый путь REST для таксономии."
+msgstr "Базовый путь REST для таксономии."
 
 #. translators: %s: Add Page label.
 #. translators: %s: Add New taxonomy label.
@@ -16425,7 +16425,7 @@ msgstr "Элементы нельзя переместить в корзину. 
 #. translators: %s: force=true
 #: wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:517
 msgid "Revisions do not support trashing. Set '%s' to delete."
-msgstr "Ревизии нельзя переместить в корзину. Установите '%s' для удаления."
+msgstr "Редакции нельзя переместить в корзину. Установите '%s' для удаления."
 
 #. translators: %s: force=true
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1151
@@ -16675,12 +16675,12 @@ msgstr "Статус запрещен."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:3189
 msgid "Limit result set to items that are sticky."
-msgstr "Ограничить выборку прилепленными объектами."
+msgstr "Ограничить выборку закреплёнными объектами."
 
 #. translators: %s: Taxonomy name.
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:3426
 msgid "Limit result set to items except those with specific terms assigned in the %s taxonomy."
-msgstr "Ограничить выборку до объектов с установленным указанным элементом в таксономии %s."
+msgstr "Ограничить выборку объектами, за исключением тех, которым назначены указанные термины в таксономии %s."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:3147
 msgid "Limit result set to all items except those of a particular parent ID."
@@ -16727,7 +16727,7 @@ msgstr "Пароль для защиты содержания и отрывка.
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2771
 msgid "Whether or not the post should be treated as sticky."
-msgstr "Считать ли запись прилепленной или нет."
+msgstr "Считать ли запись закреплённой."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2755
 msgid "The format for the post."
@@ -16756,7 +16756,7 @@ msgstr "HTML отрывок записи, преобразованный для 
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2699
 msgid "Excerpt for the post, as it exists in the database."
-msgstr "Заголовок из записи в том виде, в котором он существует в базе данных."
+msgstr "Отрывок записи в том виде, в котором он существует в базе данных."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:2690
 msgid "The excerpt for the post."
@@ -16819,7 +16819,7 @@ msgstr "Время публикации редакции, по GMT."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:839
 msgid "The date the revision was published, in the site's timezone."
-msgstr "Дата публикации записи, по времени часового пояса сайта."
+msgstr "Дата публикации редакции, по времени часового пояса сайта."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1621
 msgid "Invalid featured media ID."
@@ -16834,15 +16834,15 @@ msgstr "Неверный ID родительской записи."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1438
 msgid "A password protected post can not be set to sticky."
-msgstr "Защищённую паролем запись нельзя прилепить."
+msgstr "Защищённую паролем запись нельзя закрепить."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1427
 msgid "A sticky post can not be password protected."
-msgstr "Прилепленная запись не может быть защищена паролем."
+msgstr "Закреплённая запись не может быть защищена паролем."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1419
 msgid "A post can not be sticky and have a password."
-msgstr "На прилепленную запись нельзя поставить пароль."
+msgstr "На закреплённую запись нельзя поставить пароль."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1160
 msgid "The post has already been deleted."
@@ -16857,7 +16857,7 @@ msgstr "Извините, вам не разрешено редактирова�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:228
 msgid "Sorry, you are not allowed to manage this plugin."
-msgstr "К сожалению, вам не разрешено обновлять этот плагин"
+msgstr "К сожалению, вам не разрешено управлять этим плагином."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:129
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:690
@@ -17035,7 +17035,7 @@ msgstr "Ограничить выборку комментариями назн�
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:3028
 msgid "Limit response to posts published after a given ISO8601 compliant date."
-msgstr "Ограничить ответ записями опубликованными после заданной ISO8601 совместимой даты. "
+msgstr "Ограничить ответ записями, опубликованными после заданной ISO8601-совместимой даты."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:2124
 msgid "Avatar URLs for the comment author."
@@ -17045,7 +17045,7 @@ msgstr "URL изображения аватара автора коммента�
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:2116
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1546
 msgid "Avatar URL with image size of %d pixels."
-msgstr "URL аватары с размером изображения в %d пикселей."
+msgstr "URL аватара с размером изображения в %d пикселей."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:2070
 msgid "State of the comment."
@@ -17188,7 +17188,7 @@ msgstr "Данные не указаны."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1844
 msgid "The ID for the associated post of the attachment."
-msgstr "ID для ассоциированых записей для вложения."
+msgstr "ID ассоциированной записи для вложения."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1837
 msgid "Details about the media file, specific to its type."
@@ -17215,7 +17215,7 @@ msgstr "Извините, вам не разрешено загружать ме
 #. translators: %s: rest_authentication_errors
 #: wp-includes/rest-api/class-wp-rest-server.php:403
 msgid "The REST API can no longer be completely disabled, the %s filter can be used to restrict access to the API, instead."
-msgstr "REST API более не может быть полностью отключен, вместо этого для ограничения доступа к API может быть использован фильтр rest_authentication_errors."
+msgstr "REST API более не может быть полностью отключён, вместо этого для ограничения доступа к API может быть использован фильтр %s."
 
 #: wp-includes/class-wp-post-type.php:1015 wp-admin/edit-form-advanced.php:412
 msgid "Page Attributes"
@@ -17235,11 +17235,11 @@ msgstr "Просмотр записей"
 
 #: wp-includes/post.php:239
 msgid "No changesets found in Trash."
-msgstr "В корзине не найдено наборов изменений"
+msgstr "В корзине не найдено наборов изменений."
 
 #: wp-includes/post.php:238
 msgid "No changesets found."
-msgstr "Наборов изменений не найдено"
+msgstr "Наборов изменений не найдено."
 
 #: wp-includes/post.php:237
 msgid "Search Changesets"
@@ -17490,7 +17490,7 @@ msgstr "Неверное значение для позиции фона X."
 
 #: wp-includes/class-wp-customize-manager.php:6029
 msgid "Invalid value for background attachment."
-msgstr "Неверное значение для вложения фона."
+msgstr "Неверное значение для фиксации фона."
 
 #: wp-includes/class-wp-customize-manager.php:6025
 msgid "Invalid value for background repeat."
@@ -17567,12 +17567,12 @@ msgstr "Загрузите видеоролик в формате %1$s и мин
 #. translators: 1: .mp4, 2: Header width in pixels.
 #: wp-includes/class-wp-customize-manager.php:5350
 msgid "Upload your video in %1$s format and minimize its file size for best results. Your theme recommends a width of %2$s pixels."
-msgstr "Загрузите видеоролик в формате %1$s и минимизируйте размер файла для лучших результатов. Ваша тема рекомендует ширину в %2$s пикселей. "
+msgstr "Загрузите видеоролик в формате %1$s и минимизируйте размер файла для лучших результатов. Ваша тема рекомендует ширину в %2$s пикселей."
 
 #. translators: 1: .mp4, 2: Header size in pixels.
 #: wp-includes/class-wp-customize-manager.php:5343
 msgid "Upload your video in %1$s format and minimize its file size for best results. Your theme recommends dimensions of %2$s pixels."
-msgstr "Загрузите видеоролик в формате %1$s и минимизируйте размер файла для лучших результатов. Ваша тема рекомендует размеры в %2$s пикселей. "
+msgstr "Загрузите видеоролик в формате %1$s и минимизируйте размер файла для лучших результатов. Ваша тема рекомендует размеры в %2$s пикселей."
 
 #: wp-includes/class-wp-customize-manager.php:5336
 msgid "If you add a video, the image will be used as a fallback while the video loads."
@@ -17803,7 +17803,7 @@ msgstr "Результаты поиска для «%s»"
 #: wp-login.php:1041 wp-admin/install.php:174 wp-admin/user-edit.php:755
 #: wp-admin/user-new.php:631 wp-admin/js/user-profile.js:78
 msgid "Confirm use of weak password"
-msgstr "Разрешить использование слабого пароля."
+msgstr "Разрешить использование слабого пароля"
 
 #: wp-includes/script-loader.php:1211
 msgctxt "password strength"
@@ -17941,7 +17941,7 @@ msgstr "<strong>Ошибка</strong>: Вы не ввели email."
 
 #: wp-includes/taxonomy.php:626
 msgid "Unregistering a built-in taxonomy is not allowed."
-msgstr "Удаление встроенных таксономий не допускается"
+msgstr "Удаление встроенных таксономий не допускается."
 
 #: wp-includes/script-loader.php:1312
 #: wp-includes/js/dist/block-library.js:34652
@@ -18080,7 +18080,7 @@ msgstr "Шаблон не найден. Автономные темы должн
 #: wp-includes/class-wp-metadata-lazyloader.php:82
 #: wp-includes/class-wp-metadata-lazyloader.php:118
 msgid "Invalid object type."
-msgstr "Неверный тип объекта"
+msgstr "Неверный тип объекта."
 
 #: wp-includes/class-wp-editor.php:1398
 #: wp-includes/js/dist/block-editor.js:117521
@@ -19080,7 +19080,7 @@ msgstr "Содержимое:"
 
 #: wp-includes/class-wp-xmlrpc-server.php:710
 msgid "Allow link notifications from other blogs (pingbacks and trackbacks) on new posts."
-msgstr "Разрешить оповещения с других блогов (уведомления и обратные ссылки) на новые статьи"
+msgstr "Разрешить оповещения с других блогов (уведомления и обратные ссылки) на новые записи."
 
 #: wp-includes/class-wp-editor.php:1418
 msgid "Ctrl + letter:"
@@ -19175,9 +19175,9 @@ msgstr "Области для меню"
 #: wp-includes/class-wp-customize-nav-menus.php:701
 msgid "Your theme can display menus in %s location. Select which menu you would like to use."
 msgid_plural "Your theme can display menus in %s locations. Select which menu appears in each location."
-msgstr[0] "Ваша тема поддерживает отображение меню в %s области. Выберите какое меню вы хотите использовать."
-msgstr[1] "Ваша тема поддерживает отображение меню в %s областях. Выберите какое меню вы хотите использовать."
-msgstr[2] "Ваша тема поддерживает отображение меню в %s областях. Выберите какое меню вы хотите использовать."
+msgstr[0] "Ваша тема поддерживает отображение меню в %s области. Выберите, какое меню вы хотите использовать."
+msgstr[1] "Ваша тема поддерживает отображение меню в %s областях. Выберите, какое меню будет отображаться в каждой области."
+msgstr[2] "Ваша тема поддерживает отображение меню в %s областях. Выберите, какое меню будет отображаться в каждой области."
 
 #: wp-includes/class-wp-customize-nav-menus.php:665
 msgid "This panel is used for managing navigation menus for content you have already published on your site. You can create menus and add items for existing content such as pages, posts, categories, tags, formats, or custom links."
@@ -19381,7 +19381,7 @@ msgstr "Не удалось разделить связанные элемент
 
 #: wp-includes/taxonomy.php:538 wp-includes/taxonomy.php:539
 msgid "Taxonomy names must be between 1 and 32 characters in length."
-msgstr "Имена таксономий должны быть от 1 до 20 символов."
+msgstr "Длина названий таксономий должна быть от 1 до 32 символов."
 
 #: wp-includes/script-loader.php:1308 wp-includes/js/dist/edit-site.js:47157
 #: wp-includes/js/dist/script-modules/boot/index.js:12367
@@ -19595,7 +19595,7 @@ msgstr "Полноэкранный режим"
 #. translators: 1: title-tag, 2: wp_loaded
 #: wp-includes/theme.php:2955
 msgid "Theme support for %1$s should be registered before the %2$s hook."
-msgstr "Поддержка функции %1$s в теме дожна быть зарегистрирована раньше действия %2$s."
+msgstr "Поддержка функции %1$s в теме должна быть зарегистрирована раньше действия %2$s."
 
 #: wp-includes/class-wp-customize-widgets.php:811
 msgid "Widget moved down"
@@ -19785,7 +19785,7 @@ msgstr "Неверное значение %1$s для %2$s. Корректное
 #. translators: Comment reply button text. %s: Comment author name.
 #: wp-includes/comment-template.php:1786
 msgid "Reply to %s"
-msgstr "Комментарий к записи %s"
+msgstr "Ответить %s"
 
 #: wp-includes/class-wp-editor.php:1395
 msgid "No alignment"
@@ -19942,7 +19942,7 @@ msgstr "Фильтр по дате"
 #: wp-includes/js/dist/script-modules/core-fields/attachment.js:10418
 #: wp-admin/includes/class-wp-media-list-table.php:647
 msgid "(Unattached)"
-msgstr "(Не прикреплёно)"
+msgstr "(Не прикреплено)"
 
 #: wp-includes/media.php:5175 wp-admin/includes/class-wp-list-table.php:803
 #: wp-admin/includes/media.php:2954
@@ -20379,12 +20379,12 @@ msgstr "Имя"
 #: wp-includes/class-wp-editor.php:1205
 msgctxt "list style"
 msgid "Lower Roman"
-msgstr "Строчные римские буквы"
+msgstr "Строчные римские цифры"
 
 #: wp-includes/class-wp-editor.php:1204
 msgctxt "list style"
 msgid "Upper Roman"
-msgstr "Заглавные римские буквы"
+msgstr "Заглавные римские цифры"
 
 #: wp-includes/class-wp-editor.php:1203
 msgctxt "list style"
@@ -20423,7 +20423,7 @@ msgstr "Маркированный список"
 #: wp-includes/class-wp-editor.php:1163
 msgctxt "HTML elements"
 msgid "Inline"
-msgstr "Строки"
+msgstr "Строчные"
 
 #: wp-includes/class-wp-editor.php:1159
 msgctxt "HTML tag"
@@ -20465,19 +20465,19 @@ msgstr "Неверный ID меню."
 
 #: wp-includes/media.php:5272
 msgid "Add to video Playlist"
-msgstr "Добавить в видео плейлист"
+msgstr "Добавить в плейлист видео"
 
 #: wp-includes/media.php:5271
 msgid "Add to video playlist"
-msgstr "Добавить в плей-лист видео"
+msgstr "Добавить в плейлист видео"
 
 #: wp-includes/media.php:5270
 msgid "Update video playlist"
-msgstr "Обновить плей-лист видео"
+msgstr "Обновить плейлист видео"
 
 #: wp-includes/media.php:5269
 msgid "Insert video playlist"
-msgstr "Вставить плей-лист видео"
+msgstr "Вставить плейлист видео"
 
 #: wp-includes/media.php:5268
 msgid "&#8592; Cancel video playlist"
@@ -20485,11 +20485,11 @@ msgstr "&#8592; Отменить создание плейлиста видео"
 
 #: wp-includes/media.php:5267
 msgid "Edit video playlist"
-msgstr "Изменить видео плейлист"
+msgstr "Изменить плейлист видео"
 
 #: wp-includes/media.php:5266
 msgid "Create video playlist"
-msgstr "Создать видео плейлист"
+msgstr "Создать плейлист видео"
 
 #: wp-includes/media.php:5265
 msgid "Drag and drop to reorder videos."
@@ -20497,7 +20497,7 @@ msgstr "Отсортируйте видеофайлы путём перетас�
 
 #: wp-includes/media.php:5256
 msgid "Create audio playlist"
-msgstr "Создать аудио плейлист"
+msgstr "Создать плейлист аудио"
 
 #: wp-includes/media.php:5255
 msgid "Drag and drop to reorder tracks."
@@ -20558,11 +20558,11 @@ msgstr "Сведения об изображении"
 
 #: wp-includes/media.php:5172
 msgid "Create a new video playlist"
-msgstr "Создать плей-лист видео"
+msgstr "Создать плейлист видео"
 
 #: wp-includes/media.php:5171
 msgid "Create a new playlist"
-msgstr "Создать плей-лист"
+msgstr "Создать плейлист"
 
 #. translators: Hidden accessibility text.
 #: wp-includes/class-wp-customize-nav-menus.php:1161
@@ -20631,12 +20631,12 @@ msgstr "Показывать список треков"
 
 #: wp-includes/media-template.php:1023
 msgid "Playlist Settings"
-msgstr "Настройки плей-листа"
+msgstr "Настройки плейлиста"
 
 #: wp-includes/build/scripts/core-fields/post_type_supports/status/field.php:45
 #: wp-includes/view-config.php:314
 msgid "Trash"
-msgstr "Удалить"
+msgstr "В корзине"
 
 #: wp-includes/widgets/class-wp-widget-search.php:31
 msgctxt "Search widget"
@@ -20968,7 +20968,7 @@ msgstr "Изменить"
 #: wp-includes/build/scripts/core-fields/post_type_supports/notes/field.php:15
 #: wp-includes/js/dist/editor.js:126201 wp-includes/js/dist/editor.js:126555
 msgid "Notes"
-msgstr "Примечания"
+msgstr "Заметки"
 
 #: wp-includes/build/scripts/core-fields/post_type_supports/status/field.php:15
 #: wp-includes/view-config.php:81 wp-includes/js/dist/block-library.js:84369
@@ -21193,7 +21193,7 @@ msgstr "Скачать файл"
 #: wp-includes/js/dist/edit-site.js:66957
 #: wp-includes/js/dist/media-utils.js:57786
 msgid "Invalid"
-msgstr "Ключ неверен"
+msgstr "Неверно"
 
 #. translators: Time difference between two dates, in years. %s: Number of
 #. years.
@@ -21715,7 +21715,7 @@ msgstr "%1$s %2$s"
 
 #: wp-includes/taxonomy.php:3116
 msgid "Could not insert term relationship into the database."
-msgstr "Не удалось вставить связь элемента в базу данных"
+msgstr "Не удалось вставить связь элемента в базу данных."
 
 #: wp-includes/media-template.php:826
 #: wp-includes/js/dist/block-editor.js:124796
@@ -21853,7 +21853,7 @@ msgstr "Методу XML-RPC передано недостаточно аргу�
 
 #: wp-includes/class-wp-xmlrpc-server.php:1452
 msgid "Sorry, you cannot stick a private post."
-msgstr "Извините, личную запись прилепить нельзя."
+msgstr "Извините, личную запись закрепить нельзя."
 
 #: wp-includes/class-wp-xmlrpc-server.php:6152
 msgid "Sorry, you are not allowed to publish this page."
@@ -22253,12 +22253,12 @@ msgstr "Извините, вам не разрешено создавать за
 
 #: wp-includes/class-wp-xmlrpc-server.php:1583
 msgid "Sorry, you are not allowed to create password protected posts in this post type."
-msgstr "Извините, вам не разрешено создавать записи этого типа защищенные паролем."
+msgstr "Извините, вам не разрешено создавать записи этого типа, защищённые паролем."
 
 #: wp-includes/class-wp-xmlrpc-server.php:1566
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1577
 msgid "Sorry, you are not allowed to create private posts in this post type."
-msgstr "Извините, вам не разрешено создавать личные записи этого типа"
+msgstr "Извините, вам не разрешено создавать личные записи этого типа."
 
 #. translators: See https://www.php.net/manual/datetime.format.php
 #: wp-includes/general-template.php:1489 wp-includes/general-template.php:2010
@@ -22673,7 +22673,7 @@ msgstr "Аудио"
 #: wp-includes/class-wp-xmlrpc-server.php:5613
 #: wp-includes/class-wp-xmlrpc-server.php:5985
 msgid "Invalid post format."
-msgstr "Неверный формат записи"
+msgstr "Неверный формат записи."
 
 #: wp-includes/class-wp-editor.php:1918
 msgid "No search term specified. Showing recent items."
@@ -22885,13 +22885,13 @@ msgstr "Вы искали <strong>&#8216;%2$s&#8217;</strong> в архивах 
 #. https://www.php.net/manual/datetime.format.php
 #: wp-includes/theme-compat/sidebar.php:73
 msgid "F, Y"
-msgstr "F Y "
+msgstr "F Y"
 
 #. translators: Daily archives date format. See
 #. https://www.php.net/manual/datetime.format.php
 #: wp-includes/theme-compat/sidebar.php:60
 msgid "l, F jS, Y"
-msgstr "d.m.Y "
+msgstr "l, j F Y"
 
 #. translators: %s: Category name.
 #: wp-includes/theme-compat/sidebar.php:46
@@ -23273,7 +23273,7 @@ msgstr "Ссылки сайта «%s»"
 #. translators: %s: URL to create a new menu.
 #: wp-includes/widgets/class-wp-nav-menu-widget.php:177
 msgid "No menus have been created yet. <a href=\"%s\">Create some</a>."
-msgstr "Ни одного меню ещё не создано. <a href=\"%s\">Создать</a>"
+msgstr "Ни одного меню ещё не создано. <a href=\"%s\">Создать</a>."
 
 #: wp-includes/link-template.php:4302
 msgid "This is the short link."
@@ -23460,7 +23460,7 @@ msgstr "Похоже, что ссылки на наш сайт нет."
 #. translators: 1: File name, 2: Error message.
 #: wp-includes/class-wp-xmlrpc-server.php:6700
 msgid "Could not write file %1$s (%2$s)."
-msgstr "Не удалось записать файл %1$s (%2$s)"
+msgstr "Не удалось записать файл %1$s (%2$s)."
 
 #: wp-includes/class-wp-xmlrpc-server.php:6042
 msgid "Sorry, you are not allowed to change the page author as this user."
@@ -23472,7 +23472,7 @@ msgstr "Извините, вам не разрешено изменять авт
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:911
 msgid "Sorry, you are not allowed to update posts as this user."
-msgstr "Вам не разрешено обновлять записи от лица этого пользователя"
+msgstr "Вам не разрешено обновлять записи от лица этого пользователя."
 
 #: wp-includes/class-wp-customize-nav-menus.php:961
 #: wp-includes/class-wp-xmlrpc-server.php:1512
@@ -23523,7 +23523,7 @@ msgstr "Требуется корректный адрес email."
 
 #: wp-includes/class-wp-xmlrpc-server.php:4167
 msgid "Comment author name and email are required."
-msgstr "Требуются имя и email автора комментария"
+msgstr "Требуются имя и email автора комментария."
 
 #: wp-includes/class-wp-xmlrpc-server.php:1546
 #: wp-includes/class-wp-xmlrpc-server.php:1849
@@ -23625,7 +23625,7 @@ msgstr "Но прежде чем вы начнёте использовать с
 #. translators: %s: Username.
 #: wp-signup.php:719
 msgid "%s is your new username"
-msgstr "%s &#8212 ваше новое имя пользователя"
+msgstr "%s &#8212; ваше новое имя пользователя"
 
 #: wp-includes/class-wp-customize-nav-menus.php:1124 wp-signup.php:671
 #: wp-includes/js/dist/block-library.js:80270
@@ -23767,29 +23767,29 @@ msgstr "Таблица стилей не найдена."
 #. translators: %s: Theme directory name.
 #: wp-includes/class-wp-theme.php:470
 msgid "The parent theme is missing. Please install the \"%s\" parent theme."
-msgstr "Отсутствует родительская тема. Пожалуйста, установите родительскую тему &laquo;%s&raquo;"
+msgstr "Отсутствует родительская тема. Пожалуйста, установите родительскую тему &laquo;%s&raquo;."
 
 #: wp-includes/taxonomy.php:5074
 msgid "Invalid object ID."
-msgstr "Неверный ID объекта"
+msgstr "Неверный ID объекта."
 
 #. translators: %s: Taxonomy term slug.
 #: wp-includes/taxonomy.php:3513
 msgid "The slug &#8220;%s&#8221; is already in use by another term."
-msgstr "Ярлык &#8220;%s&#8221; уже используется другим элементом"
+msgstr "Ярлык &#8220;%s&#8221; уже используется другим элементом."
 
 #: wp-includes/taxonomy.php:2754
 msgid "Could not insert term into the database."
-msgstr "Не удалось вставить элемент в базу данных"
+msgstr "Не удалось вставить элемент в базу данных."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:195
 msgid "Invalid item ID."
-msgstr "Неверный ID элемента"
+msgstr "Неверный ID элемента."
 
 #: wp-includes/taxonomy.php:1000 wp-includes/taxonomy.php:3416
 #: wp-includes/taxonomy.php:4851
 msgid "Empty Term."
-msgstr "Пустой элемент"
+msgstr "Пустой элемент."
 
 #: wp-includes/script-loader.php:1214
 msgctxt "password strength"
@@ -23908,11 +23908,11 @@ msgstr "Нельзя создать редакцию редакции"
 
 #: wp-includes/post.php:5273
 msgid "Could not insert post into the database."
-msgstr "Не удалось вставить запись в базу данных"
+msgstr "Не удалось вставить запись в базу данных."
 
 #: wp-includes/post.php:5241
 msgid "Could not update post in the database."
-msgstr "Не удалось обновить запись в базе данных"
+msgstr "Не удалось обновить запись в базе данных."
 
 #: wp-includes/post.php:4938
 msgid "Content, title, and excerpt are empty."
@@ -24831,7 +24831,7 @@ msgstr "Пожалуйста, попробуйте ещё раз."
 #. translators: %s: Logout URL.
 #: wp-includes/functions.php:3829
 msgid "Do you really want to <a href=\"%s\">log out</a>?"
-msgstr "Вы действительно хотите <a href='%s'>выйти</a>?"
+msgstr "Вы действительно хотите <a href=\"%s\">выйти</a>?"
 
 #. translators: %s: Site title.
 #: wp-includes/functions.php:3819
@@ -24851,7 +24851,7 @@ msgstr "Пустое имя файла"
 #: wp-includes/class-wp-image-editor-imagick.php:1216
 #: wp-includes/functions.php:2488 wp-includes/functions.php:3036
 msgid "Unable to create directory %s. Is its parent directory writable by the server?"
-msgstr "Не могу создать директорию %s. Проверьте, доступна ли родительская директория для записи."
+msgstr "Не удалось создать директорию %s. Доступна ли родительская директория для записи сервером?"
 
 #. translators: %s: Option name.
 #: wp-includes/option.php:570
@@ -25095,7 +25095,7 @@ msgstr "Этот аргумент изменён на массив, чтобы �
 
 #: wp-includes/comment.php:2933
 msgid "Could not update comment status."
-msgstr "Не удалось обновить статус комментария"
+msgstr "Не удалось обновить статус комментария."
 
 #: wp-includes/comment.php:823
 msgid "Duplicate comment detected; it looks as though you&#8217;ve already said that!"

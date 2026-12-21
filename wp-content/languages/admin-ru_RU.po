@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.2.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-24 12:35:08+0000\n"
+"PO-Revision-Date: 2026-12-16 06:13:10+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -83,7 +83,7 @@ msgstr "Откройте для себя публикации по-новому"
 
 #: wp-admin/about.php:81
 msgid "WordPress 7.2 introduces Ipsum, a minimal default theme built around blogging so your writing is the main focus. It starts simple on purpose, with various patterns to match how you want your content to shine and style variations that change the whole look in a click."
-msgstr "В WordPress 7.2 представлена ​​тема Ipsum, минималистичная тема по умолчанию, созданная для ведения блога, где основное внимание уделяется вашим текстам. Она намеренно проста, с различными паттернами, позволяющими подобрать оптимальный вариант для содержимого, и вариациями стиля, которые меняют внешний вид одним щелчком мыши."
+msgstr "В WordPress 7.2 представлена тема Ipsum, минималистичная тема по умолчанию, созданная для ведения блога, где основное внимание уделяется вашим текстам. Она намеренно проста, с различными паттернами, позволяющими подобрать оптимальный вариант для содержимого, и вариациями стиля, которые меняют внешний вид одним щелчком мыши."
 
 #: wp-admin/about.php:80
 msgid "A blank canvas, until real words arrive."
@@ -100,7 +100,7 @@ msgstr "WordPress 7.2 открывает новые возможности дл�
 #. translators: 1: Documentation URL, 2: local
 #: wp-admin/user-edit.php:908
 msgid "If this is a local website, you can <a href=\"%1$s\">set the environment type</a> as %2$s to enable application passwords."
-msgstr "Если это локальный вебсайт, то вы можете <a href=\"%1$s\">установить соответствующий тип окружения</a> как %2$s для включения паролей приложений."
+msgstr "Если это локальный веб-сайт, вы можете <a href=\"%1$s\">установить тип окружения</a> %2$s для включения паролей приложений."
 
 #: wp-admin/update-core.php:1171
 msgid "The unchecked translation updates will remain available until you select them."
@@ -143,7 +143,7 @@ msgstr "Отменить запрос"
 
 #: wp-admin/options-general.php:75
 msgid "Administration email updated."
-msgstr "Административный адрес email обновлён."
+msgstr "Адрес электронной почты администратора обновлён."
 
 #: wp-admin/options-connectors.php:24
 msgid "The Connectors page requires build files. Please build WordPress and try again."
@@ -251,7 +251,7 @@ msgstr "%1$s (ID #%2$s): У этого пользователя нет соде�
 
 #: wp-admin/user-edit.php:402
 msgid "Disable infinite scrolling in the Media Library grid view"
-msgstr "Отключить бесконечную прокрутку в сетке медиа-библиотеки"
+msgstr "Отключить бесконечную прокрутку в сетке медиатеки"
 
 #: wp-admin/user-edit.php:399
 msgid "Infinite Scrolling"
@@ -472,7 +472,7 @@ msgstr "Включение этого кеша может значительно
 
 #: wp-admin/includes/class-wp-site-health.php:2831
 msgid "Opcode cache is not enabled"
-msgstr "Кэш Opcode не включен"
+msgstr "Кеш Opcode не включен"
 
 #: wp-admin/includes/class-wp-site-health.php:2822
 msgid "Learn more about OPcache."
@@ -492,7 +492,7 @@ msgstr "Изменить эти настройки"
 
 #: wp-admin/includes/class-wp-site-health.php:1917
 msgid "Registration is open to anyone, and the default role is set to a privileged role."
-msgstr "Регистрация открыта для всех, а роль по умолчанию установлена ​​на привилегированную роль."
+msgstr "Регистрация открыта для всех, а роль по умолчанию установлена на привилегированную роль."
 
 #: wp-admin/includes/class-wp-site-health.php:1910
 msgid "The combination of open registration setting and the default user role may lead to security issues."
@@ -559,7 +559,7 @@ msgstr "Библиотека шрифтов недоступна."
 
 #: wp-admin/theme-editor.php:257
 msgid "It is likely that this unminified stylesheet will not be served to visitors."
-msgstr "Скорее всего пользователям выдается эта неминифицированная версия стиля."
+msgstr "Скорее всего, пользователям не будет выдаваться эта неминифицированная таблица стилей."
 
 #: wp-admin/theme-editor.php:256
 msgid "There is a minified version of this stylesheet."
@@ -608,7 +608,7 @@ msgstr "Индексация поисковыми системами включ�
 #. translators: %s is the URL to the Serve Happy docs page.
 #: wp-admin/includes/class-wp-site-health.php:770
 msgid "Unable to access the WordPress.org API for <a href=\"%s\">Serve Happy</a>."
-msgstr "API WordPress.org для <a href=\"%s\">Serve Happy</a>."
+msgstr "Не удалось получить доступ к API WordPress.org для <a href=\"%s\">Serve Happy</a>."
 
 #. translators: %s: The server PHP version.
 #: wp-admin/includes/class-wp-site-health.php:764
@@ -622,7 +622,7 @@ msgstr "Ваш сайт использует PHP %s"
 
 #: wp-admin/includes/class-wp-debug-data.php:752
 msgid "Image format transforms"
-msgstr "Преобразование формата избражения"
+msgstr "Преобразование формата изображения"
 
 #: wp-admin/includes/class-wp-debug-data.php:748
 msgid "No format transforms defined"
@@ -637,7 +637,7 @@ msgstr "Не удалось загрузить %s."
 #. 3: The PHP extension name needed.
 #: wp-admin/upgrade.php:64
 msgid "You cannot upgrade because <a href=\"%1$s\">WordPress %2$s</a> requires the %3$s PHP extension."
-msgstr "Обновление не может быть продолжено, так как<a href=\"%1$s\">WordPress %2$s</a> требует расширения PHP %3$s."
+msgstr "Обновление не может быть продолжено, так как <a href=\"%1$s\">WordPress %2$s</a> требует расширения PHP %3$s."
 
 #: wp-admin/themes.php:70
 msgid "An error occurred while deleting the theme."
@@ -699,7 +699,7 @@ msgstr "Во время загрузки произошла ошибка."
 #. 3: The PHP extension name needed.
 #: wp-admin/install.php:310
 msgid "You cannot install because <a href=\"%1$s\">WordPress %2$s</a> requires the %3$s PHP extension."
-msgstr "Установка не может быть продолжена, так как<a href=\"%1$s\">WordPress %2$s</a> требует расширения PHP %3$s."
+msgstr "Установка не может быть продолжена, так как <a href=\"%1$s\">WordPress %2$s</a> требует расширения PHP %3$s."
 
 #: wp-admin/includes/template.php:740
 msgid "Add Custom Field:"
@@ -725,7 +725,7 @@ msgstr "robots.txt"
 #. translators: %s: robots.txt
 #: wp-admin/includes/class-wp-debug-data.php:589
 msgid "WordPress cannot dynamically serve a %s file due to a lack of rewrite rule support."
-msgstr "WordPress не может динамически отдавать файл %s ввиду отсутствия поддержки правил перезаписи URL"
+msgstr "WordPress не может динамически отдавать файл %s из-за отсутствия поддержки правил перезаписи URL."
 
 #. translators: %s: robots.txt
 #: wp-admin/includes/class-wp-debug-data.php:583
@@ -817,7 +817,7 @@ msgstr "Если необходимый плагин будет удален, н
 
 #: wp-admin/plugins.php:619
 msgid "Plugin Dependencies aims to make the process of installing and activating add-ons (dependents) and the plugins they rely on (dependencies) consistent and easy."
-msgstr "Зависимости плагинов призваны сделать процесс установки и активации надстроек (зависимостей) и плагинов, от которых они зависят (зависимости), последовательным и простым."
+msgstr "Зависимости плагинов призваны сделать процесс установки и активации дополнений (зависимых плагинов) и плагинов, от которых они зависят (зависимостей), последовательным и простым."
 
 #: wp-admin/plugins.php:617
 msgid "Dependencies"
@@ -1406,7 +1406,7 @@ msgstr "Не удалось создать целевую директорию."
 #: wp-admin/includes/class-wp-users-list-table.php:397
 #: wp-admin/includes/class-wp-ms-users-list-table.php:224
 msgid "Table ordered by E-mail."
-msgstr "Таблица упорядочена по E-mail."
+msgstr "Таблица упорядочена по адресу электронной почты."
 
 #: wp-admin/includes/class-wp-users-list-table.php:396
 #: wp-admin/includes/class-wp-ms-users-list-table.php:222
@@ -1675,7 +1675,7 @@ msgstr "Приложение WordPress: Kotlin, Java, Swift, Objective-C, Vue, P
 
 #: wp-admin/contribute.php:91
 msgid "WordPress Core and Block Editor: HTML, CSS, PHP, SQL, JavaScript, and React."
-msgstr "Редактор ядра и блоков: HTML, CSS, PHP, SQL, JavaScript и React."
+msgstr "Ядро WordPress и редактор блоков: HTML, CSS, PHP, SQL, JavaScript и React."
 
 #: wp-admin/contribute.php:89
 msgid "WordPress embraces new technologies, while being committed to backward compatibility. The WordPress project uses the following languages and libraries:"
@@ -2314,13 +2314,13 @@ msgstr "После установки страницы политики конф
 #. translators: 1: .htaccess, 2: Documentation URL, 3: Ctrl + A, 4: ⌘ + A
 #: wp-admin/options-permalink.php:585
 msgid "<strong>Error:</strong> Your %1$s file is not <a href=\"%2$s\">writable</a>, so updating it automatically was not possible. These are the mod_rewrite rules you should have in your %1$s file. Click in the field and press %3$s (or %4$s on Mac) to select all."
-msgstr "Ошибка: Если файл %1$s был бы <a href=\"%2$s\">записываемый</a>, то его обновление произошло бы автоматически, но это не так, поэтому вот правила для mod_rewrite, которые у вас должны быть в файле %1$s. Нажмите поле, а затем %3$s (или %4$s на Mac) для выбора всего текста."
+msgstr "<strong>Ошибка:</strong> Файл %1$s <a href=\"%2$s\">недоступен для записи</a>, поэтому его автоматическое обновление невозможно. Вот правила mod_rewrite, которые должны быть в вашем файле %1$s. Нажмите на поле, а затем %3$s (или %4$s на Mac), чтобы выделить весь текст."
 
 #. translators: 1: web.config, 2: Documentation URL, 3: Ctrl + A, 4: ⌘ + A,
 #. 5: Element code.
 #: wp-admin/options-permalink.php:517
 msgid "<strong>Error:</strong> Your %1$s file is not <a href=\"%2$s\">writable</a>, so updating it automatically was not possible. This is the URL rewrite rule you should have in your %1$s file. Click in the field and press %3$s (or %4$s on Mac) to select all. Then insert this rule inside of the %5$s element in %1$s file."
-msgstr "Ошибка: Если файл %1$s был бы <a href=\"%2$s\">записываемый</a>, то его обновление произошло бы автоматически, но это не так, поэтому вот правила перезаписи URL, которые вам нужно разместить в файле %1$s. Нажмите поле, а затем %3$s (или %4$s на Mac) для выбора всего текста. Затем вставьте эти правила внутри элемента %5$s в файле %1$s."
+msgstr "<strong>Ошибка:</strong> Файл %1$s <a href=\"%2$s\">недоступен для записи</a>, поэтому его автоматическое обновление невозможно. Вот правило перезаписи URL, которое должно быть в вашем файле %1$s. Нажмите на поле, а затем %3$s (или %4$s на Mac), чтобы выделить весь текст. Затем вставьте это правило внутри элемента %5$s в файле %1$s."
 
 #: wp-admin/options-discussion.php:211
 msgid "An avatar is an image that can be associated with a user across multiple websites. In this area, you can choose to display avatars of users who interact with the site."
@@ -2354,7 +2354,7 @@ msgid ""
 msgstr ""
 "Привет,\n"
 "\n"
-"Администратор ###USERNAME### недавно запросил смену адреса Email администратора сайта\n"
+"Администратор ###USERNAME### недавно запросил смену адреса электронной почты администратора сайта\n"
 "###SITEURL###\n"
 "\n"
 "Если это так, перейдите по следующей ссылке, чтобы изменить его:\n"
@@ -2441,9 +2441,9 @@ msgstr "Для этой записи создана резервная копи�
 #: wp-admin/authorize-application.php:185
 msgid "This will grant access to <a href=\"%1$s\">the %2$s site on the network as you have Super Admin rights</a>."
 msgid_plural "This will grant access to <a href=\"%1$s\">all %2$s sites on the network as you have Super Admin rights</a>."
-msgstr[0] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайту сати, так как вы являетесь Суперадминистратором</a>."
-msgstr[1] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайтам сати, так как вы являетесь Суперадминистратором</a>."
-msgstr[2] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайтам сати, так как вы являетесь Суперадминистратором</a>."
+msgstr[0] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайту сети, так как вы являетесь суперадминистратором</a>."
+msgstr[1] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайтам сети, так как вы являетесь суперадминистратором</a>."
+msgstr[2] "Это предоставит доступ к <a href=\"%1$s\">%2$s сайтам сети, так как вы являетесь суперадминистратором</a>."
 
 #: wp-admin/includes/dashboard.php:2145
 msgid "Learn about block themes"
@@ -2659,7 +2659,7 @@ msgstr "Плагин %1$s %2$s был деактивирован из-за не�
 #. 3: Current WP version, 4: Compatible plugin version.
 #: wp-admin/includes/plugin.php:2731
 msgid "%1$s %2$s was deactivated due to incompatibility with WordPress %3$s, please upgrade to %1$s %4$s or later."
-msgstr "Плагин %1$s %2$s был деактивирован из-за несовместимости с WordPress %3$s., обновите его до версии %1$s %4$s или более новой."
+msgstr "Плагин %1$s %2$s был деактивирован из-за несовместимости с WordPress %3$s, обновите его до версии %1$s %4$s или более новой."
 
 #: wp-admin/freedoms.php:28
 msgid "The Four Freedoms"
@@ -2749,7 +2749,7 @@ msgstr "Состояние здоровья вашего сайта выгляд
 
 #: wp-admin/includes/dashboard.php:2031
 msgid "Your site has a critical issue that should be addressed as soon as possible to improve its performance and security."
-msgstr "На сайте есть критическая проблема, которую стоит решить как можно быстрее, чтобы улучить безопасность и производительность вашего сайта."
+msgstr "На сайте есть критическая проблема, которую стоит решить как можно быстрее, чтобы улучшить безопасность и производительность вашего сайта."
 
 #. translators: %s: Browse Happy URL.
 #: wp-admin/includes/dashboard.php:1770
@@ -2828,7 +2828,7 @@ msgstr "Вы можете просмотреть документацию пла
 
 #: wp-admin/export-personal-data.php:41
 msgid "<strong>Comments</strong> &mdash; For user comments, Email Address, IP Address, User Agent (Browser/OS), Date/Time, Comment Content, and Content URL."
-msgstr "<strong>Комментарии</strong> &mdash; для всех комментариев пользователя, адрес Email, IP, браузер/ОС (User Agent), дата и время, содержимое комментария, ссылка на содержимое."
+msgstr "<strong>Комментарии</strong> — для всех комментариев пользователя: адрес электронной почты, IP-адрес, браузер/ОС (User Agent), дата и время, содержимое комментария, ссылка на содержимое."
 
 #: wp-admin/export-personal-data.php:25
 msgid "This screen is where you manage requests for an export of personal data."
@@ -2936,7 +2936,7 @@ msgstr "<strong>Медиафайлы</strong> &mdash; список URL меди�
 
 #: wp-admin/erase-personal-data.php:40 wp-admin/export-personal-data.php:40
 msgid "<strong>Session Tokens</strong> &mdash; User login information, IP Addresses, Expiration Date, User Agent (Browser/OS), and Last Login."
-msgstr "<strong>Данные сессии</strong> &mdash; данные о входе пользователя, IP, время ичтечения сессии, тип браузера и ОС (User Agent), время последнего входа."
+msgstr "<strong>Данные сессии</strong> — данные о входе пользователя, IP-адреса, время истечения сессии, тип браузера и ОС (User Agent), время последнего входа."
 
 #: wp-admin/erase-personal-data.php:39
 msgid "<strong>Community Events Location</strong> &mdash; The IP Address of the user which is used for the Upcoming Community Events shown in the dashboard widget."
@@ -2944,7 +2944,7 @@ msgstr "<strong>Локальные мероприятия сообщества</
 
 #: wp-admin/erase-personal-data.php:38 wp-admin/export-personal-data.php:38
 msgid "<strong>Profile Information</strong> &mdash; user email address, username, display name, nickname, first name, last name, description/bio, and registration date."
-msgstr "<strong>Информация профиля</strong> &mdash; адрес Email, имя пользователя, отображаемое имя пользователя, ник, имя, фамилия, описание/биография и дата регистрации."
+msgstr "<strong>Информация профиля</strong> — адрес электронной почты, имя пользователя, отображаемое имя, ник, имя, фамилия, описание/биография и дата регистрации."
 
 #: wp-admin/erase-personal-data.php:35 wp-admin/export-personal-data.php:35
 msgid "Default Data"
@@ -2952,7 +2952,7 @@ msgstr "Данные по умолчанию"
 
 #: wp-admin/erase-personal-data.php:27 wp-admin/export-personal-data.php:27
 msgid "The tool associates data stored in WordPress with a supplied email address, including profile data and comments."
-msgstr "Инструмент связывает данные, хранимые WordPress, с предоставленным адресом Email, включая данные профиля и комментарии."
+msgstr "Инструмент связывает данные, хранимые WordPress, с указанным адресом электронной почты, включая данные профиля и комментарии."
 
 #: wp-admin/includes/dashboard.php:1501
 msgid "https://make.wordpress.org/community/organize-event-landing-page/"
@@ -3011,7 +3011,7 @@ msgstr "Вы зашли на сайт по HTTPS, но <a href=\"%1$s\">адре
 #. translators: %s: URL to Settings > General > Site Address.
 #: wp-admin/includes/class-wp-site-health.php:1522
 msgid "Your <a href=\"%s\">Site Address</a> is not set up to use HTTPS."
-msgstr "<a href=\"%s\">а=Адрес сайта</a> не установлен для поддержки HTTPS."
+msgstr "<a href=\"%s\">Адрес сайта</a> не настроен для использования HTTPS."
 
 #: wp-admin/includes/class-wp-site-health.php:1411
 msgid "Learn more about debugging in WordPress."
@@ -3076,7 +3076,7 @@ msgstr "Неверное действие с персональными данн
 
 #: wp-admin/includes/privacy-tools.php:31
 msgid "Unable to initiate confirmation for personal data request."
-msgstr "Непозвожно создать начальное подтверждение запроса персональных данных."
+msgstr "Невозможно инициировать подтверждение запроса персональных данных."
 
 #. translators: %s: The server PHP version.
 #: wp-admin/includes/dashboard.php:1912
@@ -3193,7 +3193,7 @@ msgstr "Перейти наверх"
 #. possible.
 #: wp-admin/includes/dashboard.php:1458
 msgid "%s could not be located. Please try another nearby city. For example: Kansas City; Springfield; Portland."
-msgstr "Мы не можем найти %s. Попробуйте другой ближайший город. Например: Красногорск; Московская Область; Российская Федерация."
+msgstr "Мы не можем найти %s. Попробуйте другой ближайший город. Например: Москва; Санкт-Петербург; Новосибирск."
 
 #: wp-admin/authorize-application.php:323
 msgid "You will be returned to the WordPress Dashboard, and no changes will be made."
@@ -3382,7 +3382,7 @@ msgstr "URL должен использовать безопасное подк�
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:578
 msgid "If you request a password reset, your IP address will be included in the reset email."
-msgstr "Если вы запросите сброс пароля, ваш IP будет указан в email-сообщении о сбросе."
+msgstr "Если вы запросите сброс пароля, ваш IP-адрес будет указан в письме о сбросе."
 
 #. translators: %s: Plugin search term.
 #: wp-admin/includes/class-wp-plugins-list-table.php:456
@@ -3462,7 +3462,7 @@ msgstr "Невозможно защитить папку экспорта пер
 
 #: wp-admin/includes/privacy-tools.php:331
 msgid "Invalid email address when generating personal data export file."
-msgstr "Неверный адрес email при создании файла экспорта персональных данных."
+msgstr "Неверный адрес электронной почты при создании файла экспорта персональных данных."
 
 #: wp-admin/includes/privacy-tools.php:325
 msgid "Invalid request ID when generating personal data export file."
@@ -3737,7 +3737,7 @@ msgstr "Обратитесь к администратору сети для у�
 #. translators: %s: Human-readable time interval.
 #: wp-admin/index.php:159
 msgid "The admin email verification page will reappear after %s."
-msgstr "Проверка адреса email администратора будет повторена через %s."
+msgstr "Проверка адреса электронной почты администратора будет повторена через %s."
 
 #: wp-admin/includes/class-wp-debug-data.php:1240 wp-admin/plugins.php:602
 #: wp-admin/themes.php:198 wp-admin/update-core.php:1092
@@ -3795,7 +3795,7 @@ msgstr "<strong>Ошибка:</strong> Текущая версия PHP (%1$s) н
 #: wp-admin/includes/plugin.php:1179
 msgctxt "plugin"
 msgid "<strong>Error:</strong> Current versions of WordPress (%1$s) and PHP (%2$s) do not meet minimum requirements for %3$s. The plugin requires WordPress %4$s and PHP %5$s."
-msgstr "<strong>Ошибка:</strong> Текущие версии WordPress (%1$s) и PHP (%2$s) не соответствует минимальным требованиям для %3$s. Этот плагин требует версию WordPress %4$s и версию PHP %5$s."
+msgstr "<strong>Ошибка:</strong> Текущие версии WordPress (%1$s) и PHP (%2$s) не соответствуют минимальным требованиям для %3$s. Этот плагин требует версию WordPress %4$s и версию PHP %5$s."
 
 #: wp-admin/includes/ajax-actions.php:5610
 msgid "Invalid data. The item does not exist."
@@ -5006,12 +5006,12 @@ msgstr "Не удалось проверить подлинность %s, так
 #. translators: %s: Eraser friendly name.
 #: wp-admin/includes/ajax-actions.php:5250
 msgid "Eraser callback is not valid: %s."
-msgstr "Обратный вызов функции стирания неверен: %s"
+msgstr "Обратный вызов функции стирания неверен: %s."
 
 #. translators: %s: Eraser friendly name.
 #: wp-admin/includes/ajax-actions.php:5240
 msgid "Eraser does not include a callback: %s."
-msgstr "Функция стирания не включает обратный вызов: %s"
+msgstr "Функция стирания не включает обратный вызов: %s."
 
 #: wp-admin/includes/ajax-actions.php:4962
 #: wp-admin/includes/ajax-actions.php:5153
@@ -5233,7 +5233,7 @@ msgstr "Петлевой запрос к вашему сайту не удалс
 
 #: wp-admin/includes/class-wp-site-health.php:3099
 msgid "No scheduled events exist on this site."
-msgstr "Запланированых событий на этом сайте нет."
+msgstr "Запланированных событий на этом сайте нет."
 
 #: wp-admin/includes/class-wp-site-health.php:2898
 msgid "REST API availability"
@@ -5410,7 +5410,7 @@ msgstr "Ваш сайт использует активное подключен
 #. translators: %s: URL to Settings > General > Site Address.
 #: wp-admin/includes/class-wp-site-health.php:1513
 msgid "You are accessing this website using HTTPS, but your <a href=\"%s\">Site Address</a> is not set up to use HTTPS by default."
-msgstr "Вы зашли на сайт по HTTPS, но <a href=\"%s\">адрес WordPress</a> не установлен для использования HTTPS по умолчанию."
+msgstr "Вы зашли на сайт по HTTPS, но <a href=\"%s\">адрес сайта</a> не настроен для использования HTTPS по умолчанию."
 
 #: wp-admin/includes/class-wp-site-health.php:1435
 msgid "Your site is set to display errors to site visitors"
@@ -5693,7 +5693,7 @@ msgstr "Тогда, когда вы сможете использовать кн
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:179
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:194
 msgid "You would have received an email because of this."
-msgstr "Вы должны были получить по этому поводу сообщение по эл.почте."
+msgstr "Вы должны были получить по этому поводу сообщение по электронной почте."
 
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:178
 msgid "A previous automatic background update ended with a critical failure, so updates are now disabled."
@@ -5759,12 +5759,12 @@ msgstr "Версия СУБД"
 #. translators: %s: .htaccess
 #: wp-admin/includes/class-wp-debug-data.php:561
 msgid "Your %s file contains only core WordPress features."
-msgstr "Файл .htaccess содержит только основные правила WordPress."
+msgstr "Файл %s содержит только основные правила WordPress."
 
 #. translators: %s: .htaccess
 #: wp-admin/includes/class-wp-debug-data.php:558
 msgid "Custom rules have been added to your %s file."
-msgstr "Пользовательские правила были добавлены в файл .htaccess"
+msgstr "Пользовательские правила были добавлены в файл %s."
 
 #: wp-admin/includes/class-wp-debug-data.php:565
 msgid ".htaccess rules"
@@ -6069,11 +6069,11 @@ msgstr "Структура постоянных ссылок"
 
 #: wp-admin/includes/class-wp-debug-data.php:194
 msgid "Site URL"
-msgstr "Адрес сайта"
+msgstr "Адрес WordPress"
 
 #: wp-admin/includes/class-wp-debug-data.php:189
 msgid "Home URL"
-msgstr "Адрес WordPress"
+msgstr "Адрес сайта"
 
 #: wp-admin/site-health.php:101
 msgid "Site Health"
@@ -6417,8 +6417,8 @@ msgstr "Один паттерн не был обновлен, кто-то ред
 #: wp-admin/edit.php:394
 msgid "%s pattern restored from the Trash."
 msgid_plural "%s patterns restored from the Trash."
-msgstr[0] "%s паттерн восстановлён из корзины."
-msgstr[1] "%s паттерна восстановлено из корзины."
+msgstr[0] "%s паттерн восстановлен из корзины."
+msgstr[1] "%s паттерна восстановлены из корзины."
 msgstr[2] "%s паттернов восстановлено из корзины."
 
 #: wp-admin/setup-config.php:320
@@ -6500,7 +6500,7 @@ msgstr "В этом подразделе следует добавить как�
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:520
 msgid "In this subsection you should note what information may be disclosed by users who can upload media files. All uploaded files are usually publicly accessible."
-msgstr "В этом подразделе нужно указать какая информация становится может открываться поьзователями с возможностью загрузки медиафайлов. Все загруженные файлы обычно публично доступны."
+msgstr "В этом подразделе нужно указать, какая информация может раскрываться пользователями с возможностью загрузки медиафайлов. Все загруженные файлы обычно публично доступны."
 
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:507
@@ -6510,7 +6510,7 @@ msgstr "В этом подразделе нужно отметить какая 
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:491
 msgid "In this section you should note what personal data you collect from users and site visitors. This may include personal data, such as name, email address, personal account preferences; transactional data, such as purchase information; and technical data, such as information about cookies."
-msgstr "В этом подразделе нужно отметить какие персональные данные вы собираете от пользователей и посетителей, они могут включать имя, адрес email, личные настройки учетной записи, операционные данные, такие как данные о покупках, технические данные, такие как информация о куки."
+msgstr "В этом подразделе нужно указать, какие персональные данные вы собираете от пользователей и посетителей. Они могут включать имя, адрес электронной почты, личные настройки учётной записи, операционные данные (например, сведения о покупках) и технические данные (например, информацию о файлах cookie)."
 
 #: wp-admin/includes/class-wp-privacy-policy-content.php:465
 msgid "Suggested text:"
@@ -6569,7 +6569,7 @@ msgstr "Требования к раскрытию отраслевых норм
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:657
 msgid "If your website provides a service which includes automated decision making - for example, allowing customers to apply for credit, or aggregating their data into an advertising profile - you must note that this is taking place, and include information about how that information is used, what decisions are made with that aggregated data, and what rights users have over decisions made without human intervention."
-msgstr "Если ваш сайт предоставляет услуги, включающие автоматическое принятие решений, к примеру возможность клиенту получить кредит или сбор данных для рекламного профиля, то вам нужно указать, что подобное имеет место быть, как используется информация, какие решения принимаются на основе собраных данных и какие права пользователь имеет по принимаемым без вмешательства человека решениям."
+msgstr "Если ваш сайт предоставляет услуги, включающие автоматическое принятие решений, к примеру возможность клиенту получить кредит или сбор данных для рекламного профиля, то вам нужно указать, что подобное имеет место, как используется информация, какие решения принимаются на основе собранных данных и какие права пользователь имеет по принимаемым без вмешательства человека решениям."
 
 #. translators: Default privacy policy heading.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:655
@@ -6644,7 +6644,7 @@ msgstr "Какие у вас права на ваши данные"
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:591
 msgid "For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information."
-msgstr "Для пользователей с регистрацией на нашем сайте мы храним ту личную информацию, которую они указывают в своем профиле. Все пользователи могут видеть, редактировать или удалить свою информацию из профиля в любое время (кроме имени пользователя). Администрация вебсайта также может видеть и изменять эту информацию."
+msgstr "Для пользователей, зарегистрированных на нашем сайте, мы храним ту личную информацию, которую они указывают в своём профиле. Все пользователи могут видеть, редактировать или удалить свою информацию из профиля в любое время (кроме имени пользователя). Администрация веб-сайта также может видеть и изменять эту информацию."
 
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:589
@@ -6699,7 +6699,7 @@ msgstr "Статьи на этом сайте могут включать вст
 #. translators: Default privacy policy heading.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:552
 msgid "Embedded content from other websites"
-msgstr "Встраиваемое содержимое других вебсайтов"
+msgstr "Встраиваемое содержимое других веб-сайтов"
 
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:547
@@ -6714,12 +6714,12 @@ msgstr "При входе в учетную запись мы также уст�
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:543
 msgid "If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser."
-msgstr "Если у вас есть учетная запись на сайте и вы войдете в неё, мы установим временный куки для определения поддержки куки вашим браузером, куки не содержит никакой личной информации и удаляется при закрытии вашего браузера."
+msgstr "Если вы посетите страницу входа, мы установим временный куки для определения поддержки куки вашим браузером. Этот куки не содержит никакой личной информации и удаляется при закрытии вашего браузера."
 
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:541
 msgid "If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year."
-msgstr "Если вы оставляете комментарий на нашем сайте, вы можете включить сохранение вашего имени, адреса email и вебсайта в куки. Это делается для вашего удобства, чтобы не заполнять данные снова при повторном комментировании. Эти куки хранятся в течение одного года."
+msgstr "Если вы оставляете комментарий на нашем сайте, вы можете включить сохранение вашего имени, адреса электронной почты и веб-сайта в куки. Это делается для вашего удобства, чтобы не заполнять данные снова при повторном комментировании. Эти куки хранятся в течение одного года."
 
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:538
@@ -6734,7 +6734,7 @@ msgstr "Куки"
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:512
 msgid "An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment."
-msgstr "Анонимизированная строка создаваемая из вашего адреса email (\"хеш\") может предоставляться сервису Gravatar, чтобы определить используете ли вы его. Политика конфиденциальности Gravatar доступна здесь: https://automattic.com/privacy/ . После одобрения комментария ваше изображение профиля будет видимым публично в контексте вашего комментария."
+msgstr "Анонимизированная строка, создаваемая из вашего адреса электронной почты («хеш»), может предоставляться сервису Gravatar, чтобы определить, используете ли вы его. Политика конфиденциальности Gravatar доступна здесь: https://automattic.com/privacy/. После одобрения комментария ваше изображение профиля будет видимым публично в контексте вашего комментария."
 
 #. translators: Default privacy policy text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:510
@@ -6764,12 +6764,12 @@ msgstr "По умолчанию WordPress не собирает никаких �
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:497
 msgid "Personal data is not just created by a user&#8217;s interactions with your site. Personal data is also generated from technical processes such as contact forms, comments, cookies, analytics, and third party embeds."
-msgstr "Персональные данные создаются не только при взаимодействии пользователя с сайтом, но также генерируются и техническими процессами, такими как формы контактов, комментарии, куки, данные аналитики и вставки от третих сторон."
+msgstr "Персональные данные создаются не только при взаимодействии пользователя с сайтом, но также генерируются и техническими процессами, такими как формы контактов, комментарии, куки, данные аналитики и вставки от третьих сторон."
 
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:495
 msgid "In addition to listing what personal data you collect, you need to note why you collect it. These explanations must note either the legal basis for your data collection and retention or the active consent the user has given."
-msgstr "В дополнению к списку собираемых персональных данных, вам нужно указать зачем вы их собираете. Эти объяснения должны обосновывать законность сбора данных и их хранение или факт согласия данный пользователем."
+msgstr "В дополнение к списку собираемых персональных данных вам нужно указать, зачем вы их собираете. Эти объяснения должны обосновывать законность сбора и хранения данных или факт согласия, данного пользователем."
 
 #. translators: Privacy policy tutorial.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:493
@@ -6815,7 +6815,7 @@ msgstr "Этот текстовый шаблон поможет вам созд�
 
 #: wp-admin/options-privacy.php:203
 msgid "As a website owner, you may need to follow national or international privacy laws. For example, you may need to create and display a privacy policy."
-msgstr "Как владелец вебсайта, вы должны соблюдать национальные или международные законы о конфиденциальности персональных данных. К примеру, вам может потребоваться создать и показывать посетителям страницу политики конфиденциальности."
+msgstr "Как владелец веб-сайта вы должны соблюдать национальные или международные законы о конфиденциальности персональных данных. Например, вам может потребоваться создать и показывать посетителям страницу политики конфиденциальности."
 
 #: wp-admin/includes/class-wp-privacy-data-removal-requests-list-table.php:68
 msgid "Force erasure has failed."
@@ -6823,7 +6823,7 @@ msgstr "Принудительное удаление не удалось."
 
 #: wp-admin/includes/class-wp-privacy-data-export-requests-list-table.php:136
 msgid "Email could not be sent."
-msgstr "Email сообщение не может быть отправлено."
+msgstr "Не удалось отправить сообщение электронной почты."
 
 #: wp-admin/includes/privacy-tools.php:392
 msgctxt "date/time"
@@ -7021,11 +7021,11 @@ msgstr ""
 
 #: wp-admin/includes/class-wp-privacy-data-export-requests-list-table.php:135
 msgid "Email sent."
-msgstr "Email сообщение отправлено."
+msgstr "Сообщение электронной почты отправлено."
 
 #: wp-admin/includes/class-wp-privacy-data-export-requests-list-table.php:134
 msgid "Sending email..."
-msgstr "Отсылка Email..."
+msgstr "Отправка сообщения электронной почты…"
 
 #: wp-admin/includes/class-wp-privacy-data-export-requests-list-table.php:62
 msgid "Download personal data again"
@@ -7033,7 +7033,7 @@ msgstr "Скачать персональные данные еще раз"
 
 #: wp-admin/includes/privacy-tools.php:758
 msgid "Unable to send personal data export email."
-msgstr "Невозможно отослать email сообщение экспорта персональных данных."
+msgstr "Невозможно отправить сообщение электронной почты с экспортом персональных данных."
 
 #. translators: Personal data export notification email subject. %s: Site
 #. title.
@@ -7043,7 +7043,7 @@ msgstr "[%s] Экспорт персональных данных"
 
 #: wp-admin/includes/privacy-tools.php:600
 msgid "Invalid request ID when sending personal data export email."
-msgstr "Неверный ID запроса при отсылке email с экспортом персональных данных."
+msgstr "Неверный ID запроса при отправке сообщения электронной почты с экспортом персональных данных."
 
 #: wp-admin/includes/privacy-tools.php:473
 msgid "Personal Data Export"
@@ -7056,7 +7056,7 @@ msgstr "Экспорт персональных данных для %s"
 
 #: wp-admin/includes/ajax-actions.php:4976
 msgid "A valid email address must be given."
-msgstr "Требуется указать правильный адрес email."
+msgstr "Требуется указать правильный адрес электронной почты."
 
 #: wp-admin/includes/class-wp-privacy-data-removal-requests-list-table.php:65
 msgid "Force erase personal data"
@@ -7094,7 +7094,7 @@ msgstr "Послать запрос"
 
 #: wp-admin/erase-personal-data.php:119 wp-admin/export-personal-data.php:119
 msgid "Username or email address"
-msgstr "Имя пользователя или адрес email"
+msgstr "Имя пользователя или адрес электронной почты"
 
 #: wp-admin/export-personal-data.php:114
 msgid "Add Data Export Request"
@@ -7106,7 +7106,7 @@ msgstr "Запрос на подтверждение успешно создан
 
 #: wp-admin/includes/privacy-tools.php:135
 msgid "Unable to add this request. A valid email address or username must be supplied."
-msgstr "Невозможно добавить этот запрос. Требуется указать верное имя пользователя или адрес email."
+msgstr "Невозможно добавить этот запрос. Требуется указать верное имя пользователя или адрес электронной почты."
 
 #: wp-admin/includes/privacy-tools.php:91
 msgid "Confirmation request sent again successfully."
@@ -7172,7 +7172,7 @@ msgstr "Индекс стирателя не может быть меньше е
 
 #: wp-admin/includes/ajax-actions.php:5168
 msgid "Invalid email address in request."
-msgstr "Неверный адрес email в запросе."
+msgstr "Неверный адрес электронной почты в запросе."
 
 #: wp-admin/includes/plugin-install.php:672
 msgid "Requires PHP Version:"
@@ -7406,7 +7406,7 @@ msgstr "%s (час дня, например 15.)"
 #. translators: %s: Permalink structure tag.
 #: wp-admin/options-permalink.php:300
 msgid "%s (Day of the month, for example 28.)"
-msgstr "%s (день года, например 28.)"
+msgstr "%s (день месяца, например 28.)"
 
 #. translators: %s: Permalink structure tag.
 #: wp-admin/options-permalink.php:298
@@ -7446,20 +7446,20 @@ msgstr "Установка плагина"
 
 #: wp-admin/includes/ms.php:1204
 msgid "<strong>Settings</strong> &mdash; This page shows a list of all settings associated with this site. Some are created by WordPress and others are created by plugins you activate. Note that some fields are grayed out and say Serialized Data. You cannot modify these values due to the way the setting is stored in the database."
-msgstr "<strong>Настройки</strong> &mdash; Эта страница показывает список всех настроек относящихся к этому сайту, некоторые были созданы WordPress, другие же созданы плагинами активированными вами. Обратите внимение на то, что некоторые поля затенены и содержат сериализованные данные, вы не можете напрямую изменять эти значения из за способа сохранения их в базе данных."
+msgstr "<strong>Настройки</strong> — эта страница показывает список всех настроек, относящихся к этому сайту; некоторые были созданы WordPress, другие же созданы активированными вами плагинами. Обратите внимание на то, что некоторые поля затенены и содержат сериализованные данные — вы не можете напрямую изменять эти значения из-за способа их хранения в базе данных."
 
 #. translators: %s: URL to Network Themes screen.
 #: wp-admin/includes/ms.php:1201
 msgid "<strong>Themes</strong> &mdash; This area shows themes that are not already enabled across the network. Enabling a theme in this menu makes it accessible to this site. It does not activate the theme, but allows it to show in the site&#8217;s Appearance menu. To enable a theme for the entire network, see the <a href=\"%s\">Network Themes</a> screen."
-msgstr "<strong>Темы</strong> &mdash; Эта область показывает темы, которые не были разрешены для сети. Включение темы в этом меню сделает ее доступной для этого сайта, это не активирует тему, но сделает ее доступной в меню сайта \"Внешний вид\". Для включения темы для всей сети смотрите экран <a href=\"%s\">Темы сети</a>,"
+msgstr "<strong>Темы</strong> — эта область показывает темы, которые не были разрешены для сети. Включение темы в этом меню сделает её доступной для этого сайта; это не активирует тему, но позволит ей отображаться в меню сайта «Внешний вид». Для включения темы для всей сети перейдите на экран <a href=\"%s\">«Темы сети»</a>."
 
 #: wp-admin/includes/ms.php:1198
 msgid "<strong>Users</strong> &mdash; This displays the users associated with this site. You can also change their role, reset their password, or remove them from the site. Removing the user from the site does not remove the user from the network."
-msgstr "<strong>Пользователи</strong> &mdash; Тут показаны пользователи ассоциированные с сайтом. Вы также можете изменить им роль, сбросить пароль или удалить их с сайта. Удаление пользователя с сайта не удаляет их их сети."
+msgstr "<strong>Пользователи</strong> — здесь показаны пользователи, связанные с сайтом. Вы также можете изменить им роль, сбросить пароль или удалить их с сайта. Удаление пользователя с сайта не удаляет его из сети."
 
 #: wp-admin/includes/ms.php:1197
 msgid "<strong>Info</strong> &mdash; The site URL is rarely edited as this can cause the site to not work properly. The Registered date and Last Updated date are displayed. Network admins can mark a site as archived, spam, deleted and mature, to remove from public listings or disable."
-msgstr "<strong>Информация</strong> &mdash;  URL сайта не должно часто редактироваться, так как это может создать проблемы с корректной работой сайта. Показаны дата регистрации и последнего обновления. Администраторы сети могут пометить сайт как скрытый, спам, удаленный или \"для взрослых\", для удаления его из открытых списков или отключения."
+msgstr "<strong>Информация</strong> — URL сайта редко редактируется, так как это может нарушить его корректную работу. Показаны дата регистрации и последнего обновления. Администраторы сети могут пометить сайт как архивный, спам, удалённый или «для взрослых», чтобы скрыть его из открытых списков или отключить."
 
 #: wp-admin/includes/ms.php:1196
 msgid "The menu is for editing information specific to individual sites, particularly if the admin area of a site is unavailable."
@@ -7472,7 +7472,7 @@ msgstr "Невозможно записать в файл."
 #. translators: 1: Line number, 2: File path.
 #: wp-admin/includes/file.php:318
 msgid "Your PHP code changes were not applied due to an error on line %1$s of file %2$s. Please fix and try saving again."
-msgstr "Ваши изменения в коде PHP были отменены из за ошибки на строке %1$s файла %2$s. Исправьте и попробуйте пересохранить."
+msgstr "Ваши изменения в коде PHP были отменены из-за ошибки на строке %1$s файла %2$s. Исправьте и попробуйте сохранить снова."
 
 #. translators: If a Rosetta site exists (e.g. https://es.wordpress.org/news/),
 #. then use that. Otherwise, leave untranslated.
@@ -7684,7 +7684,7 @@ msgstr "Выберите одну или больше возможностей �
 #. translators: %s: Number of ratings.
 #: wp-admin/includes/theme.php:874 wp-admin/theme-install.php:532
 msgid "(%s ratings)"
-msgstr "(%s рейтинг)"
+msgstr "(оценок: %s)"
 
 #: wp-admin/includes/template.php:2501
 msgid "Current Background Image"
@@ -8151,9 +8151,9 @@ msgstr[2] "%s медиафайлов удалено навсегда."
 #: wp-admin/upload.php:49
 msgid "%s media file detached."
 msgid_plural "%s media files detached."
-msgstr[0] "%s медиафайла отвязан от записи."
+msgstr[0] "%s медиафайл отвязан от записи."
 msgstr[1] "%s медиафайла отвязаны от записей."
-msgstr[2] "%s медиафайлов отвязаны от записей."
+msgstr[2] "%s медиафайлов отвязано от записей."
 
 #: wp-admin/upload.php:45
 msgid "Media file detached."
@@ -8200,11 +8200,11 @@ msgstr "<strong>Опубликовать</strong> &#8212; можно задат�
 #. translators: %s: New email.
 #: wp-admin/user-edit.php:606
 msgid "There is a pending change of your email to %s."
-msgstr "Ожидается подтверждение смены вашего адреса e-mail на %s."
+msgstr "Ожидается подтверждение смены вашего адреса электронной почты на %s."
 
 #: wp-admin/user-edit.php:254
 msgid "Error while saving the new email address. Please try again."
-msgstr "Ошибка при сохранении нового адреса e-mail. Пожалуйста, попробуйте ещё раз."
+msgstr "Ошибка при сохранении нового адреса электронной почты. Пожалуйста, попробуйте ещё раз."
 
 #: wp-admin/upload.php:377
 msgid "You can narrow the list by file type/status or by date using the dropdown menus above the media table."
@@ -8257,7 +8257,7 @@ msgstr "%1$s автора %2$s (плагин также <strong>удалит с�
 #. translators: %s: New administration email address.
 #: wp-admin/options-general.php:305
 msgid "There is a pending change of the administration email to %s."
-msgstr "Ожидается подтверждение смены адреса e-mail администратора на %s."
+msgstr "Ожидается подтверждение смены адреса электронной почты администратора на %s."
 
 #: wp-admin/install.php:453
 msgid "WordPress has been installed. Thank you, and enjoy!"
@@ -9078,7 +9078,7 @@ msgstr "Комментарии (%s)"
 #. translators: 1: Comments count, 2: Post title.
 #: wp-admin/edit-comments.php:175
 msgid "Comments (%1$s) on &#8220;%2$s&#8221;"
-msgstr "Комментарии (%1$s): &laquo;(%2$s)&raquo;"
+msgstr "Комментарии (%1$s): «%2$s»"
 
 #: wp-admin/includes/ajax-actions.php:5598
 msgid "Sorry, you are not allowed to modify themes."
@@ -9688,7 +9688,7 @@ msgstr "Можно просматривать файлы в виде прост�
 
 #: wp-admin/upload.php:181
 msgid "All the files you&#8217;ve uploaded are listed in the Media Library, with the most recent uploads listed first."
-msgstr "Все загруженные вами файлы перечислены в библиотеке файлов, где самые свежие идут впереди."
+msgstr "Все загруженные вами файлы перечислены в медиатеке, где самые свежие идут первыми."
 
 #: wp-admin/plugin-install.php:122
 msgid "If you just want to get an idea of what&#8217;s available, you can browse Featured and Popular plugins by using the links above the plugins list. These sections rotate regularly."
@@ -9743,7 +9743,7 @@ msgstr "Добавить пользователя без отправки пис
 #. translators: %s: List view URL.
 #: wp-admin/upload.php:237
 msgid "The grid view for the Media Library requires JavaScript. <a href=\"%s\">Switch to the list view</a>."
-msgstr "Просмотр библиотеки файлов в режиме сетки требует JavaScript. <a href=\"%s\">Переключиться в режим списка</a>."
+msgstr "Просмотр медиатеки в режиме сетки требует JavaScript. <a href=\"%s\">Переключиться в режим списка</a>."
 
 #: wp-admin/credits.php:25 wp-admin/includes/plugin-install.php:769
 msgid "Contributors"
@@ -9961,7 +9961,7 @@ msgstr "<strong>Темы и плагины</strong> &mdash; чтобы обно�
 #. translators: %s: https://wordpress.org/themes
 #: wp-admin/themes.php:157
 msgid "If you would like to see more themes to choose from, click on the &#8220;Add Theme&#8221; button and you will be able to browse or search for additional themes from the <a href=\"%s\">WordPress Theme Directory</a>. Themes in the WordPress Theme Directory are designed and developed by third parties, and are compatible with the license WordPress uses. Oh, and they are free!"
-msgstr "Если вы хотели бы расширить выбор тем, нажмите на кнопку &#8220;Добавить новую&#8221;, и вы сможете посмотреть или найти дополнительные темы в <a href=\"%s\">каталоге WordPress</a>. Темы в каталоге WordPress создаются третьими лицами и совместимы с лицензией WordPress. Да, и они бесплатны!"
+msgstr "Если вы хотели бы расширить выбор тем, нажмите на кнопку «Добавить тему», и вы сможете посмотреть или найти дополнительные темы в <a href=\"%s\">каталоге WordPress</a>. Темы в каталоге WordPress создаются третьими лицами и совместимы с лицензией WordPress. Да, и они бесплатны!"
 
 #. translators: 1: Number of megabytes, 2: Percentage.
 #: wp-admin/includes/dashboard.php:1701
@@ -10370,7 +10370,7 @@ msgstr "Меню могут отображаться в областях, пре
 #. translators: %s: URL to Widgets screen.
 #: wp-admin/nav-menus.php:696
 msgid "Your theme does not natively support menus, but you can use them in sidebars by adding a &#8220;Navigation Menu&#8221; widget on the <a href=\"%s\">Widgets</a> screen."
-msgstr "Ваша тема не поддерживает произвольные меню, однако вы можете использовать их в боковых колонках, добавив туда виджет &#8220;Меню навигации&#8221; на странице управлния <a href=\"%s\">виджетами</a>."
+msgstr "Ваша тема не поддерживает произвольные меню, однако вы можете использовать их в боковых колонках, добавив туда виджет «Меню навигации» на странице управления <a href=\"%s\">виджетами</a>."
 
 #: wp-admin/install.php:442
 msgid "Sorry, that is not a valid email address. Email addresses look like <code>username@example.com</code>."
@@ -10457,7 +10457,7 @@ msgstr[2] "%s страниц удалено навсегда."
 #: wp-admin/edit.php:375
 msgid "%s page not updated, somebody is editing it."
 msgid_plural "%s pages not updated, somebody is editing them."
-msgstr[0] "%s страница не обновлена, кто-то их редактирует."
+msgstr[0] "%s страница не обновлена, кто-то её редактирует."
 msgstr[1] "%s страницы не обновлены, кто-то их редактирует."
 msgstr[2] "%s страниц не обновлены, кто-то их редактирует."
 
@@ -10490,14 +10490,14 @@ msgstr[2] "%s записей перемещены в корзину."
 msgid "%s post permanently deleted."
 msgid_plural "%s posts permanently deleted."
 msgstr[0] "%s запись удалена навсегда."
-msgstr[1] "%s записи удалены навсегда"
-msgstr[2] "%s записей удалено навсегда"
+msgstr[1] "%s записи удалены навсегда."
+msgstr[2] "%s записей удалено навсегда."
 
 #. translators: %s: Number of posts.
 #: wp-admin/edit.php:362
 msgid "%s post not updated, somebody is editing it."
 msgid_plural "%s posts not updated, somebody is editing them."
-msgstr[0] "%s запись не обновлена, кто-то их редактирует."
+msgstr[0] "%s запись не обновлена, кто-то её редактирует."
 msgstr[1] "%s записи не обновлены, кто-то их редактирует."
 msgstr[2] "%s записей не обновлены, кто-то их редактирует."
 
@@ -11177,7 +11177,7 @@ msgstr "Выбрать комментарий"
 #. translators: %s: URL to Categories to Tags Converter tool.
 #: wp-admin/edit-tags.php:656
 msgid "Tags can be selectively converted to categories using the <a href=\"%s\">tag to category converter</a>."
-msgstr "Рубрики можно выборочно преобразовать в метки с помощью <a href=\"%s\">конвертера рубрик в метки</a>."
+msgstr "Метки можно выборочно преобразовать в рубрики с помощью <a href=\"%s\">конвертера меток в рубрики</a>."
 
 #: wp-admin/edit-tags.php:263
 msgid "You can delete Link Categories in the Bulk Action pull-down, but that action does not delete the links within the category. Instead, it moves them to the default Link Category."
@@ -11336,7 +11336,7 @@ msgstr "Изменить ссылку"
 
 #: wp-admin/includes/user.php:219
 msgid "<strong>Error:</strong> This email is already registered. Please choose another one."
-msgstr "<strong>Ошибка</strong>: Этот email уже зарегистрирован. Пожалуйста, введите другой."
+msgstr "<strong>Ошибка:</strong> Этот адрес электронной почты уже зарегистрирован. Пожалуйста, введите другой."
 
 #: wp-admin/includes/user.php:163
 msgid "<strong>Error:</strong> Please enter a nickname."
@@ -11513,7 +11513,7 @@ msgstr "Удалить мой сайт навсегда"
 #. translators: %s: Site address.
 #: wp-admin/ms-delete-site.php:134
 msgid "I'm sure I want to permanently delete my site, and I am aware I can never get it back or use %s again."
-msgstr "Я уверен(а), что хочу навсегда отключить свой сайт, и осознаю, что никогда не смогу вернуть его или использовать %s снова."
+msgstr "Я уверен(а), что хочу навсегда удалить свой сайт, и осознаю, что никогда не смогу вернуть его или использовать %s снова."
 
 #: wp-admin/ms-delete-site.php:125
 msgid "Remember, once deleted your site cannot be restored."
@@ -11578,7 +11578,7 @@ msgstr "МБ (оставьте пустым для значения по умо�
 #. translators: %s: New administration email address.
 #: wp-admin/options-general.php:95
 msgid "The administration email address has not been updated yet. Please check the inbox at %s for a confirmation email."
-msgstr "Административный адрес email ещё не обновлён. Пожалуйста, проверьте почтовый ящик %s на предмет письма с подтверждением."
+msgstr "Адрес электронной почты администратора ещё не обновлён. Пожалуйста, проверьте почтовый ящик %s на наличие письма с подтверждением."
 
 #. translators: New admin email address notification email subject. %s: Site
 #. title.
@@ -11755,7 +11755,7 @@ msgstr "Несохранённые изменения будут потерян�
 
 #: wp-admin/options-writing.php:35
 msgid "Post via email settings allow you to send your WordPress installation an email with the content of your post. You must set up a secret email account with POP3 access to use this, and any mail received at this address will be posted, so it&#8217;s a good idea to keep this address very secret."
-msgstr "Публикация через e-mail позволяет вам отправлять на свой сайт письма с текстами записей. Для этого вам необходимо создать скрытый e-mail с POP3-доступом. Любое сообщение, пришедшее на этот адрес, будет опубликовано, поэтому лучше держать этот адрес в тайне."
+msgstr "Публикация по электронной почте позволяет отправлять на сайт письма с текстами записей. Для этого необходимо создать скрытый почтовый ящик с POP3-доступом. Любое сообщение, пришедшее на этот адрес, будет опубликовано, поэтому лучше держать его в тайне."
 
 #: wp-admin/users.php:56
 msgid "You can filter the list of users by User Role using the text links above the users list to show All, Administrator, Editor, Author, Contributor, or Subscriber. The default view is to show all users. Unused User Roles are not listed."
@@ -11799,11 +11799,11 @@ msgstr "Таблица %1$s повреждена. Сообщается след�
 
 #: wp-admin/user-new.php:460
 msgid "Enter the email address or username of an existing user on this network to invite them to this site. That person will be sent an email asking them to confirm the invite."
-msgstr "Введите адрес e-mail или имя существующего пользователя сети, чтобы пригласить его на сайт. Ему будет отправлено письмо с просьбой подтвердить приглашение."
+msgstr "Введите адрес электронной почты или имя существующего пользователя сети, чтобы пригласить его на сайт. Ему будет отправлено письмо с просьбой подтвердить приглашение."
 
 #: wp-admin/user-new.php:456
 msgid "Enter the email address of an existing user on this network to invite them to this site. That person will be sent an email asking them to confirm the invite."
-msgstr "Введите адрес e-mail существующего пользователя сети, чтобы пригласить его на сайт. Ему будет отправлено письмо с просьбой подтвердить приглашение."
+msgstr "Введите адрес электронной почты существующего пользователя сети, чтобы пригласить его на сайт. Ему будет отправлено письмо с просьбой подтвердить приглашение."
 
 #: wp-admin/user-edit.php:392
 msgid "Show Toolbar when viewing site"
@@ -11959,11 +11959,11 @@ msgstr "Роли пользователей"
 
 #: wp-admin/user-new.php:294
 msgid "Remember to click the Add User button at the bottom of this screen when you are finished."
-msgstr "Когда закончите, не забудьте нажать кнопку &laquo;Добавить нового пользователя&raquo; в нижней части экрана."
+msgstr "Когда закончите, не забудьте нажать кнопку «Добавить пользователя» в нижней части экрана."
 
 #: wp-admin/user-new.php:283
 msgid "To add a new user to your site, fill in the form on this screen and click the Add User button at the bottom."
-msgstr "Чтобы добавить пользователя на сайт, заполните форму на этом экране и нажмите кнопку &laquo;Добавить нового пользователя&raquo;."
+msgstr "Чтобы добавить пользователя на сайт, заполните форму на этом экране и нажмите кнопку «Добавить пользователя» внизу."
 
 #: wp-admin/options-permalink.php:53
 msgid "Custom Structures"
@@ -11995,7 +11995,7 @@ msgstr "Если нужно, WordPress будет автоматически у�
 
 #: wp-admin/options-writing.php:34
 msgid "Post Via Email"
-msgstr "Публикация через e-mail"
+msgstr "Публикация по электронной почте"
 
 #: wp-admin/options-discussion.php:25
 msgid "This screen provides many options for controlling the management and display of comments and links to your posts/pages. So many, in fact, they will not all fit here! :) Use the documentation links to get information on what each discussion setting does."
@@ -12043,7 +12043,7 @@ msgstr "Если медиафайл не прикреплён ни к одной
 
 #: wp-admin/upload.php:376
 msgid "All the files you&#8217;ve uploaded are listed in the Media Library, with the most recent uploads listed first. You can use the Screen Options tab to customize the display of this screen."
-msgstr "Все загруженные вами файлы перечислены в библиотеке файлов, где самые свежие идут впереди. Чтобы настроить отображение этого экрана, можно использовать вкладку &laquo;Настройки экрана&raquo;."
+msgstr "Все загруженные вами файлы перечислены в медиатеке, где самые свежие идут первыми. Чтобы настроить отображение этого экрана, можно использовать вкладку «Настройки экрана»."
 
 #: wp-admin/edit.php:320
 msgid "You can also perform the same types of actions, including narrowing the list by using the filters, acting on a page using the action links that appear when you hover over a row, or using the Bulk actions menu to edit the metadata for multiple pages at once."
@@ -12063,7 +12063,7 @@ msgstr "Многие пользователи для быстрой провер
 
 #: wp-admin/edit-comments.php:219
 msgid "In the <strong>Author</strong> column, in addition to the author&#8217;s name, email address, and site URL, the commenter&#8217;s IP address is shown. Clicking on this link will show you all the comments made from this IP address."
-msgstr "В столбце <strong>Автор</strong>, помимо имени, e-mail и сайта автора, отображается также его IP-адрес. Нажав на эту ссылку, вы увидите все комментарии, сделанные с этого IP-адреса."
+msgstr "В столбце <strong>Автор</strong>, помимо имени, адреса электронной почты и сайта автора, отображается также его IP-адрес. Нажав на эту ссылку, вы увидите все комментарии, сделанные с этого IP-адреса."
 
 #: wp-admin/edit-comments.php:210
 msgid "You can manage comments made on your site similar to the way you manage posts and other content. This screen is customizable in the same ways as other management screens, and you can act on comments using the on-hover action links or the bulk actions."
@@ -12124,7 +12124,7 @@ msgstr "<strong>&laquo;Редактировать&raquo;</strong> &#8212; отк
 
 #: wp-admin/user-new.php:286
 msgid "Because this is a multisite installation, you may add accounts that already exist on the Network by specifying a username or email, and defining a role. For more options, such as specifying a password, you have to be a Network Administrator and use the hover link under an existing user&#8217;s name to Edit the user profile under Network Admin > All Users."
-msgstr "Поскольку это сеть сайтов, можно добавлять существующие в ней учётные записи, указав имя пользователя или e-mail и выбрав роль. Чтобы иметь больше возможностей &#8212; например, назначать пароль &#8212; нужно быть администратором сети и использовать ссылку для редактирования профиля пользователя, которая появляется под его именем в разделе &laquo;Управление сетью&raquo; &rarr; &laquo;Все пользователи&raquo;."
+msgstr "Поскольку это сеть сайтов, можно добавлять существующие в ней учётные записи, указав имя пользователя или адрес электронной почты и выбрав роль. Чтобы иметь больше возможностей — например, назначать пароль — нужно быть администратором сети и использовать ссылку для редактирования профиля пользователя, которая появляется под его именем в разделе «Управление сетью» &rarr; «Все пользователи»."
 
 #. translators: %s: Version number.
 #: wp-admin/about.php:67
@@ -12335,7 +12335,7 @@ msgstr "Пользователь добавлен."
 #: wp-admin/user-edit.php:505
 #: wp-admin/includes/class-wp-ms-users-list-table.php:294
 msgid "Super Admin"
-msgstr "Администратор"
+msgstr "Суперадминистратор"
 
 #. translators: %s: Plugin version.
 #. translators: %s: Plugin version number.
@@ -12525,7 +12525,7 @@ msgstr "На этом экране вы можете найти дополнит
 #. translators: %s: WordPress Plugin Directory URL.
 #: wp-admin/plugins.php:577
 msgid "If you would like to see more plugins to choose from, click on the &#8220;Add Plugin&#8221; button and you will be able to browse or search for additional plugins from the <a href=\"%s\">WordPress Plugin Directory</a>. Plugins in the WordPress Plugin Directory are designed and developed by third parties, and are compatible with the license WordPress uses. Oh, and they are free!"
-msgstr "Если вы хотели бы расширить выбор плагинов, нажмите на кнопку &#8220;Добавить новый&#8221;, и вы сможете посмотреть или найти дополнительные плагины в <a href=\"%s\">каталоге WordPress</a>. Плагины в каталоге WordPress создаются третьими лицами и совместимы с лицензией WordPress. Да, и они бесплатны!"
+msgstr "Если вы хотели бы расширить выбор плагинов, нажмите на кнопку «Добавить плагин», и вы сможете посмотреть или найти дополнительные плагины в <a href=\"%s\">каталоге WordPress</a>. Плагины в каталоге WordPress создаются третьими лицами и совместимы с лицензией WordPress. Да, и они бесплатны!"
 
 #. translators: %s: MAX_FILE_SIZE
 #: wp-admin/includes/file.php:902
@@ -13063,7 +13063,7 @@ msgstr "Если вы хотите удалить виджет, но сохра�
 
 #: wp-admin/users.php:45
 msgid "To add a new user for your site, click the Add User button at the top of the screen or Add User in the Users menu section."
-msgstr "Чтобы добавить нового пользователя на свой сайт, нажмите кнопку «Добавить нового пользователя» в верхней части экрана или «Добавить нового пользователя» в разделе меню «Пользователи»."
+msgstr "Чтобы добавить нового пользователя на свой сайт, нажмите кнопку «Добавить пользователя» в верхней части экрана или «Добавить пользователя» в разделе меню «Пользователи»."
 
 #: wp-admin/options-media.php:20
 msgid "You can set maximum sizes for images inserted into your written content; you can also insert an image as Full Size."
@@ -13075,7 +13075,7 @@ msgstr "Большинство тем оформления отображают 
 
 #: wp-admin/edit-form-advanced.php:407
 msgid "<strong>Order</strong> &mdash; Pages are usually ordered alphabetically, but you can choose your own order by entering a number (1 for first, etc.) in this field."
-msgstr "<strong>Порядок</strong> &#8212; страницы обычно сортируются по алфавиту, но вы можете задать свой собственный порядок, введя число (1 &#8212 первая и т.д.) в это поле."
+msgstr "<strong>Порядок</strong> — страницы обычно сортируются по алфавиту, но вы можете задать свой собственный порядок, введя число (1 — первая и т. д.) в это поле."
 
 #: wp-admin/includes/file.php:2581
 msgid "If you do not remember your credentials, you should contact your web host."
@@ -13620,9 +13620,9 @@ msgstr "Извините, вам не разрешено перемещать э
 #: wp-admin/edit-comments.php:378
 msgid "%s comment restored from the Trash."
 msgid_plural "%s comments restored from the Trash."
-msgstr[0] "%s комментарий восстановлен из корзины"
-msgstr[1] "%s комментария восстановлены из корзины"
-msgstr[2] "%s комментариев восстановлены из корзины"
+msgstr[0] "%s комментарий восстановлен из корзины."
+msgstr[1] "%s комментария восстановлены из корзины."
+msgstr[2] "%s комментариев восстановлено из корзины."
 
 #. translators: %s: Number of comments.
 #: wp-admin/edit-comments.php:366
@@ -13630,7 +13630,7 @@ msgid "%s comment moved to the Trash."
 msgid_plural "%s comments moved to the Trash."
 msgstr[0] "%s комментарий перемещён в корзину."
 msgstr[1] "%s комментария перемещены в корзину."
-msgstr[2] "%s комментариев перемещены в корзину."
+msgstr[2] "%s комментариев перемещено в корзину."
 
 #: wp-admin/update-core.php:660
 msgid "The following themes have new versions available. Check the ones you want to update and then click &#8220;Update Themes&#8221;."
@@ -13743,7 +13743,7 @@ msgstr "Это привело к сообщению об ошибке: %s"
 
 #: wp-admin/includes/schema.php:1049
 msgid "You must provide a valid email address."
-msgstr "Необходимо указать корректный адрес e-mail."
+msgstr "Необходимо указать корректный адрес электронной почты."
 
 #: wp-admin/includes/schema.php:1038 wp-admin/includes/schema.php:1044
 msgid "The network already exists."
@@ -14392,11 +14392,11 @@ msgstr "Почтовый сервер"
 #. translators: 1, 2, 3: Examples of random email addresses.
 #: wp-admin/options-writing.php:149
 msgid "To post to WordPress by email, you must set up a secret email account with POP3 access. Any mail received at this address will be posted, so it&#8217;s a good idea to keep this address very secret. Here are three random strings you could use: %1$s, %2$s, %3$s."
-msgstr "Чтобы публиковать записи в WordPress при помощи e-mail, вам необходимо создать скрытый e-mail с POP3-доступом. Любое сообщение, пришедшее на этот адрес, будет опубликовано, поэтому лучше держать этот адрес в тайне. Вот, например, три произвольных имени, которые вы можете использовать: %1$s, %2$s, %3$s."
+msgstr "Чтобы публиковать записи в WordPress по электронной почте, необходимо создать скрытый почтовый ящик с POP3-доступом. Любое сообщение, пришедшее на этот адрес, будет опубликовано, поэтому лучше держать его в тайне. Вот три произвольных имени, которые вы можете использовать: %1$s, %2$s, %3$s."
 
 #: wp-admin/options-writing.php:144
 msgid "Post via email"
-msgstr "Публикация через e-mail"
+msgstr "Публикация по электронной почте"
 
 #: wp-admin/options-writing.php:116
 msgid "Default Link Category"
@@ -14494,7 +14494,7 @@ msgstr "Структура постоянных ссылок изменена."
 #. translators: %s: web.config
 #: wp-admin/options-permalink.php:204
 msgid "Permalink structure updated. Remove write access on %s file now!"
-msgstr "Структура постоянных ссылок обновлена. Теперь уберите разрешение на запись с файла web.config!"
+msgstr "Структура постоянных ссылок обновлена. Теперь уберите разрешение на запись с файла %s!"
 
 #: wp-admin/options-permalink.php:17 wp-admin/options-permalink.php:33
 msgid "Permalink Settings"
@@ -14607,7 +14607,7 @@ msgstr "Пустой"
 
 #: wp-admin/options-discussion.php:263
 msgid "For users without a custom avatar of their own, you can either display a generic logo or a generated one based on their email address."
-msgstr "Для пользователей, не имеющих своего аватара, можно показывать либо стандартное изображение, либо созданное автоматически на основе их e-mail."
+msgstr "Для пользователей, не имеющих своего аватара, можно показывать либо стандартное изображение, либо созданное автоматически на основе их адреса электронной почты."
 
 #. translators: Content suitability rating:
 #. https://en.wikipedia.org/wiki/Motion_Picture_Association_of_America_film_rating_system
@@ -14651,11 +14651,11 @@ msgstr "Аватары"
 
 #: wp-admin/options-discussion.php:200
 msgid "When a comment contains any of these words in its content, author name, URL, email, IP address, or browser&#8217;s user agent string, it will be put in the Trash. One word or IP address per line. It will match inside words, so &#8220;press&#8221; will match &#8220;WordPress&#8221;."
-msgstr "Если комментарий содержит какие-либо из этих слов в своём тексте, имени автора, URL, адресе e-mail или IP, то он будет удалён в корзину. Каждое слово или IP задается с новой строки. Используется поиск по подстроке, то есть по слову &#8220;press&#8221; будет найдено &#8220;WordPress&#8221;."
+msgstr "Если комментарий содержит какие-либо из этих слов в своём тексте, имени автора, URL, адресе электронной почты или IP-адресе, он будет удалён в корзину. Каждое слово или IP-адрес задаётся с новой строки. Используется поиск по подстроке, то есть по слову «press» будет найдено «WordPress»."
 
 #: wp-admin/options-discussion.php:190
 msgid "When a comment contains any of these words in its content, author name, URL, email, IP address, or browser&#8217;s user agent string, it will be held in the <a href=\"edit-comments.php?comment_status=moderated\">moderation queue</a>. One word or IP address per line. It will match inside words, so &#8220;press&#8221; will match &#8220;WordPress&#8221;."
-msgstr "Если комментарий содержит какие-либо из этих слов в своём тексте, имени автора, URL, адресе e-mail или IP, то поместить его в <a href=\"edit-comments.php?comment_status=moderated\">очередь на модерацию</a>. Каждое слово или IP с новой строки. Используется поиск по подстроке, то есть по слову &#8220;press&#8221; будет найдено &#8220;WordPress&#8221;."
+msgstr "Если комментарий содержит какие-либо из этих слов в своём тексте, имени автора, URL, адресе электронной почты или IP-адресе, он будет помещён в <a href=\"edit-comments.php?comment_status=moderated\">очередь на модерацию</a>. Каждое слово или IP-адрес задаётся с новой строки. Используется поиск по подстроке, то есть по слову «press» будет найдено «WordPress»."
 
 #: wp-admin/options-discussion.php:181
 msgid "Comment Moderation"
@@ -14695,7 +14695,7 @@ msgstr "Пользователи должны быть зарегистриро�
 
 #: wp-admin/options-discussion.php:69
 msgid "Comment author must fill out name and email"
-msgstr "Автор комментария должен указать имя и e-mail"
+msgstr "Автор комментария должен указать имя и адрес электронной почты"
 
 #: wp-admin/options-discussion.php:65
 msgid "Other comment settings"
@@ -14799,7 +14799,7 @@ msgid "%s link deleted."
 msgid_plural "%s links deleted."
 msgstr[0] "%s ссылка удалена."
 msgstr[1] "%s ссылки удалены."
-msgstr[2] "%s ссылок удалены."
+msgstr[2] "%s ссылок удалено."
 
 #: wp-admin/install.php:451
 msgid "Success!"
@@ -14823,7 +14823,7 @@ msgstr "Внимательно проверьте адрес электронн�
 
 #: wp-admin/install.php:180
 msgid "Your Email"
-msgstr "Ваш e-mail"
+msgstr "Ваш адрес электронной почты"
 
 #: wp-admin/install.php:120
 msgid "User(s) already exists."
@@ -14835,7 +14835,7 @@ msgstr "WordPress &rsaquo; Установка"
 
 #: wp-admin/includes/user.php:213
 msgid "<strong>Error:</strong> Please enter an email address."
-msgstr "<strong>Ошибка</strong>: Пожалуйста, введите адрес e-mail."
+msgstr "<strong>Ошибка:</strong> Пожалуйста, введите адрес электронной почты."
 
 #: wp-admin/includes/user.php:184
 msgid "<strong>Error:</strong> Passwords may not contain the character \"\\\"."
@@ -16204,11 +16204,11 @@ msgstr "Переход к %s"
 
 #: wp-admin/includes/bookmark.php:241
 msgid "Could not insert link into the database."
-msgstr "Не удалось вставить ссылку в базу данных"
+msgstr "Не удалось вставить ссылку в базу данных."
 
 #: wp-admin/includes/bookmark.php:233
 msgid "Could not update link in the database."
-msgstr "Не удалось обновить ссылку в базе данных"
+msgstr "Не удалось обновить ссылку в базе данных."
 
 #: wp-admin/includes/import.php:205
 msgid "Movable Type and TypePad"
@@ -16445,17 +16445,17 @@ msgstr "Одобренные"
 #: wp-admin/edit-comments.php:386
 msgid "%s comment permanently deleted."
 msgid_plural "%s comments permanently deleted."
-msgstr[0] "%s комментарий удалён навсегда"
-msgstr[1] "%s комментария удалены навсегда"
-msgstr[2] "%s комментариев удалено навсегда"
+msgstr[0] "%s комментарий удалён навсегда."
+msgstr[1] "%s комментария удалены навсегда."
+msgstr[2] "%s комментариев удалено навсегда."
 
 #. translators: %s: Number of comments.
 #: wp-admin/edit-comments.php:356
 msgid "%s comment restored from the spam."
 msgid_plural "%s comments restored from the spam."
-msgstr[0] "%s комментарий восстановлен из спама"
-msgstr[1] "%s комментария восстановлены из спама"
-msgstr[2] "%s комментариев восстановлены из спама"
+msgstr[0] "%s комментарий восстановлен из спама."
+msgstr[1] "%s комментария восстановлены из спама."
+msgstr[2] "%s комментариев восстановлено из спама."
 
 #. translators: %s: Number of comments.
 #: wp-admin/edit-comments.php:344
@@ -16469,9 +16469,9 @@ msgstr[2] "%s комментариев помечены как спам."
 #: wp-admin/edit-comments.php:334
 msgid "%s comment approved."
 msgid_plural "%s comments approved."
-msgstr[0] "%s комментарий одобрен"
-msgstr[1] "%s комментария одобрены"
-msgstr[2] "%s комментариев одобрены"
+msgstr[0] "%s комментарий одобрен."
+msgstr[1] "%s комментария одобрены."
+msgstr[2] "%s комментариев одобрено."
 
 #: wp-admin/includes/class-wp-media-list-table.php:218
 #: wp-admin/includes/class-wp-media-list-table.php:657

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Polylang - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-07 15:24:54+0000\n"
+"PO-Revision-Date: 2026-12-11 15:51:31+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -97,11 +97,6 @@ msgstr "Татарстан"
 msgid "Karakalpakstan"
 msgstr "Каракалпакстан"
 
-#: src/Switcher/Fields/Menu.php:32 src/Switcher/Fields/Widget.php:30
-#: js/build/blocks.js:840 js/build/blocks.js:965
-msgid "Layout"
-msgstr "Компонування"
-
 #: src/Switcher/Fields/Menu.php:34
 msgid "Inline"
 msgstr "Рядки"
@@ -131,19 +126,6 @@ msgstr "Назви мов"
 #: js/build/blocks.js:800 js/build/blocks.js:815
 msgid "Language codes"
 msgstr "Коди мов"
-
-#: polylang.php:56
-msgid "Polylang hasn't been activated: Polylang and Polylang Pro cannot be activated at the same time."
-msgstr "Polylang не активовано: Polylang і Polylang Pro не можна активувати одночасно."
-
-#. translators: %s is a native language name
-#: src/admin/admin-filters-post.php:302
-msgid "Untranslated in %s"
-msgstr "Неперекладено на %s"
-
-#: src/admin/admin-filters-post.php:309
-msgid "All translation statuses"
-msgstr "Всі статуси перекладів"
 
 #: src/admin/admin-filters-post.php:323
 msgid "Filter untranslated items"
@@ -185,13 +167,31 @@ msgstr "Бретань"
 msgid "Cornwall"
 msgstr "Корнуолл"
 
-#: src/settings/flags.php:111
-msgid "Guernsey"
-msgstr "Гуернсі"
-
 #: src/settings/flags.php:137
 msgid "Ido language"
 msgstr "Мова ідо"
+
+#: src/Switcher/Fields/Menu.php:32 src/Switcher/Fields/Widget.php:30
+#: js/build/blocks.js:840 js/build/blocks.js:965
+msgid "Layout"
+msgstr "Макет"
+
+#: src/settings/flags.php:111
+msgid "Guernsey"
+msgstr "Гернсі"
+
+#: src/admin/admin-filters-post.php:309
+msgid "All translation statuses"
+msgstr "Усі статуси перекладу"
+
+#. translators: %s is a native language name
+#: src/admin/admin-filters-post.php:302
+msgid "Untranslated in %s"
+msgstr "Не перекладено мовою %s"
+
+#: polylang.php:56
+msgid "Polylang hasn't been activated: Polylang and Polylang Pro cannot be activated at the same time."
+msgstr "Polylang не активовано: Polylang та Polylang Pro неможливо активувати одночасно."
 
 #: src/Switcher/Fields/Widget.php:42
 msgctxt "alignment"
@@ -522,11 +522,11 @@ msgstr "Порожній елемент"
 msgid "Language taxonomy properties for terms."
 msgstr "Властивості мовної таксономії для груп таксономій."
 
-#: src/translated-post.php:550
+#: src/translated-post.php:551
 msgid "Invalid post ID."
 msgstr "Невірний ID запису."
 
-#: src/translated-post.php:473
+#: src/translated-post.php:474
 msgid "Language taxonomy properties for post types."
 msgstr "Властивості мовної таксономії для типів записів."
 
@@ -605,7 +605,7 @@ msgstr "Визначте бажану мову браузера на голов�
 msgid "The language %s is unknown and has been discarded."
 msgstr "%s мова невідома, і була відкинута."
 
-#: src/api.php:657 src/api.php:692 src/translated-post.php:555
+#: src/api.php:657 src/api.php:692 src/translated-post.php:556
 #: src/translated-term.php:429
 msgid "Please provide a valid language."
 msgstr "Будь ласка, вкажіть дійсну мову."
@@ -625,7 +625,7 @@ msgid "Search URL in this language."
 msgstr "URL пошуку цією мовою."
 
 #. translators: %s is the name of a database table.
-#: src/translatable-object.php:670
+#: src/translatable-object.php:702
 msgid "Language taxonomy properties for table %s."
 msgstr "Властивості мовних таксономій для таблиці %s."
 
@@ -2722,7 +2722,7 @@ msgstr "Мова видалена."
 msgid "Language updated."
 msgstr "Мова оновлена."
 
-#: src/settings/table-string.php:470
+#: src/settings/table-string.php:473
 msgid "Translations updated."
 msgstr "Переклади оновлені."
 
@@ -2751,8 +2751,8 @@ msgid "Close"
 msgstr "Закрити"
 
 #. translators: Hidden accessibility text.
-#: src/frontend/frontend-filters-search.php:116
-#: src/frontend/frontend-filters-search.php:118
+#: src/frontend/frontend-filters-search.php:117
+#: src/frontend/frontend-filters-search.php:119
 msgid "Search"
 msgstr "Шукати"
 
