@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Loco Translate - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-07 12:10:47+0000\n"
+"PO-Revision-Date: 2026-12-18 12:48:28+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -11,9 +11,73 @@ msgstr ""
 "Language: uk_UA\n"
 "Project-Id-Version: Plugins - Loco Translate - Stable (latest release)\n"
 
+#: src/mvc/Controller.php:80
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Недостатньо прав для доступу до цієї сторінки."
+
+#: src/mvc/Controller.php:72
+msgid "You are not logged in"
+msgstr "Ви не увійшли в систему"
+
+#: tpl/admin/config/settings.php:228
+msgid "Directory restrictions are relative to the WordPress root (ABSPATH)."
+msgstr "Обмеження каталогів діють відносно кореневого каталогу WordPress (ABSPATH)."
+
+#: tpl/admin/config/settings.php:217
+msgid "Restricted base directories"
+msgstr "Обмежені базові каталоги"
+
+#. Translators: %s is replaced with the name of a file that cannot be read due
+#. to a directory restriction
+#: src/gettext/Data.php:38
+msgid "Access to %s is disallowed by the plugin settings"
+msgstr "Доступ до файла %s заборонено в налаштуваннях плагіна"
+
+#. Translators: %s is replaced with a directory path which is denied write
+#. access by the plugin settings
+#: src/fs/FileWriter.php:311
+msgid "Write access to %s is disallowed by the plugin settings"
+msgstr "Доступ на запис до каталогу %s заборонено в налаштуваннях плагіна"
+
+#: src/admin/init/InitPoController.php:372
+msgid "No target locations are writeable. Check your settings"
+msgstr "Жодне цільове розташування недоступне для запису. Перевірте налаштування"
+
+#: tpl/admin/config/settings.php:261
+msgid "Roles marked † have low privileges, and may be assigned to untrusted site users."
+msgstr "Ролі, позначені символом †, мають низькі права доступу, і їх можна призначити ненадійним користувачам сайту."
+
+#: tpl/admin/config/settings.php:257
+msgid "All users with the selected roles will be able to create and update translation files in any writeable location."
+msgstr "Усі користувачі з вибраними ролями зможуть створювати й оновлювати файли перекладу в будь-якому доступному для запису розташуванні."
+
+#: tpl/admin/file/info.php:98
+msgid "Write protected directory"
+msgstr "Захищений від запису каталог"
+
+#: tpl/admin/file/info.php:24
+msgid "Write access denied"
+msgstr "Доступ на запис заборонено"
+
+#: tpl/admin/config/settings.php:223
+msgid "Restricted writeable directories"
+msgstr "Обмежені каталоги для запису"
+
+#: tpl/admin/config/apis.php:158
+msgid "All users granted access to this plugin can use your keys, and some APIs are called directly from the browser"
+msgstr "Усі користувачі з доступом до цього плагіна можуть використовувати ваші ключі, а виклик деяких API відбувається безпосередньо з браузера"
+
+#: tpl/admin/config/settings.php:211
+msgid "Admins only"
+msgstr "Лише адміністратори"
+
+#: tpl/admin/config/settings.php:207
+msgid "Viewing of referenced source code"
+msgstr "Перегляд вихідного коду за посиланнями"
+
 #: tpl/admin/config/settings.php:31
 msgid "Skip source files larger than:"
-msgstr "Пропускати вихідні файли більше, ніж:"
+msgstr "Пропускати вихідні файли розміром понад:"
 
 #: src/js/Strings.php:17 tpl/admin/config/apis.php:146
 msgid "No API key"
@@ -21,12 +85,12 @@ msgstr "Відсутній ключ API"
 
 #: tpl/admin/config/apis.php:146
 msgid "Configured externally"
-msgstr "Конфігурується ззовні"
+msgstr "Налаштовано ззовні"
 
 #. translators: %s will be replaced with a PO file name
 #: src/admin/init/InitPoController.php:396
 msgid "Copy %s instead"
-msgstr "Замість цього скопіюйте %s"
+msgstr "Натомість скопіювати %s"
 
 #: src/admin/config/BaseController.php:22
 msgid "System"
@@ -36,21 +100,21 @@ msgstr "Система"
 msgid "String debugger"
 msgstr "Налагоджувач рядків"
 
-#: src/admin/init/InitPoController.php:248
-msgid "Copy PO file"
-msgstr "Скопіювати файл PO"
+#: tpl/admin/init/init-copy.php:18
+msgid "You can copy an existing PO file (recommended), or extract directly from source (advanced)"
+msgstr "Можна скопіювати наявний PO-файл (рекомендовано) або видобути безпосередньо з вихідного коду (для досвідчених)"
 
 #: src/admin/init/InitPoController.php:407
 msgid "You're creating translations from a POT file"
-msgstr "Ви створюєте переклад з POT-файлу"
+msgstr "Ви створюєте переклади з POT-файла"
 
-#: tpl/admin/init/init-copy.php:18
-msgid "You can copy an existing PO file (recommended), or extract directly from source (advanced)"
-msgstr "Ви можете скопіювати існуючий PO-файл (рекомендовано) або витягти безпосередньо з джерела (розширені можливості)"
+#: src/admin/init/InitPoController.php:248
+msgid "Copy PO file"
+msgstr "Скопіювати PO-файл"
 
 #: src/admin/bundle/ViewController.php:154
 msgid "Custom translations may not work without System translations installed"
-msgstr "Користувацькі переклади можуть не працювати без встановлених системних перекладів"
+msgstr "Власні переклади можуть не працювати без встановлених системних перекладів"
 
 #: tpl/admin/help/side-bar.php:6
 msgid "Useful links:"
@@ -69,10 +133,6 @@ msgstr "Рядки"
 #: src/package/Header.php:89
 msgid "\"%1$s\" %2$s by %3$s"
 msgstr "\"%1$s\" %2$s від %3$s"
-
-#: src/js/Strings.php:57
-msgid "Check the translations marked with a warning sign"
-msgstr "Перевірте переклади, позначені попереджувальним знаком"
 
 #. translators: %s refers to a non-zero amount of errors detected. xgettext:
 #. javascript-format
@@ -93,14 +153,6 @@ msgstr "Помилок форматування не виявлено"
 msgctxt "Editor"
 msgid "Check"
 msgstr "Перевірити"
-
-#. translators: %u is a number of files which were successfully deleted
-#: src/admin/file/DeleteController.php:60
-msgid "%u file deleted"
-msgid_plural "%u files deleted"
-msgstr[0] "%u файл видалено"
-msgstr[1] "%u файли видалено"
-msgstr[2] "%u файлів видалено"
 
 #. Translators: %s will be replaced with a text domain, e.g. "loco-translate"
 #: src/admin/bundle/SetupController.php:235
@@ -133,6 +185,18 @@ msgstr "Виявлено початковий шлях домену \"мови"
 #: src/admin/bundle/SetupController.php:258
 msgid "The domain path is declared by the author as \"%s\""
 msgstr "Шлях до домену вказано автором як \"%s\""
+
+#: src/js/Strings.php:57
+msgid "Check the translations marked with a warning sign"
+msgstr "Перевірте переклади, позначені знаком попередження"
+
+#. translators: %u is a number of files which were successfully deleted
+#: src/admin/file/DeleteController.php:60
+msgid "%u file deleted"
+msgid_plural "%u files deleted"
+msgstr[0] "Видалено %u файл"
+msgstr[1] "Видалено %u файли"
+msgstr[2] "Видалено %u файлів"
 
 #: src/js/Strings.php:186
 msgid "Possible syntax error in string formatting"

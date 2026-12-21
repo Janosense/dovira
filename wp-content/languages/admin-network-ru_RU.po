@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.2.x - Development - Administration - Network Admin package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-22 07:36:03+0000\n"
+"PO-Revision-Date: 2026-12-15 22:45:02+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -98,7 +98,7 @@ msgstr "<a href=\"https://developer.wordpress.org/advanced-administration/multis
 
 #: wp-admin/network/sites.php:125 wp-admin/network/sites.php:220
 msgid "Deleting a site is a permanent action that cannot be undone. This will delete the entire site and its uploads directory."
-msgstr "Удаление сайта - необратимое действие, которое нельзя отменить. Оно удалит весь сайт, включая его папку загрузок."
+msgstr "Удаление сайта — необратимое действие, которое нельзя отменить. Оно удалит весь сайт, включая его папку загрузок."
 
 #: wp-admin/network/sites.php:122
 msgid "Delete this site permanently"
@@ -106,7 +106,7 @@ msgstr "Удалить этот сайт навсегда"
 
 #: wp-admin/network/sites.php:38
 msgid "Visit to go to the front-end of the live site."
-msgstr "Перейти, для открытия внешней части сайта для посетителей."
+msgstr "Перейти, для открытия внешней сайти сайта для посетителей."
 
 #: wp-admin/network/settings.php:70
 msgid "<a href=\"https://developer.wordpress.org/advanced-administration/multisite/admin/settings/\">Documentation on Network Settings</a>"
@@ -164,7 +164,7 @@ msgstr "Правила конфигурации сети для %s"
 
 #: wp-admin/network/upgrade.php:142
 msgid "WordPress has been updated! Next and final step is to individually upgrade the sites in your network."
-msgstr "WordPress был обновлён! Следующим (и последним шагом) будет обновление каждого сайта в сети."
+msgstr "WordPress был обновлён! Следующим (и последним) шагом будет обновление каждого сайта в сети."
 
 #: wp-admin/network/site-new.php:40
 msgid "Cannot create an empty site."
@@ -234,7 +234,7 @@ msgstr "d.m.Y H:i:s"
 #. translators: %s: Documentation URL.
 #: wp-admin/includes/network.php:682
 msgid "It seems your network is running with Nginx web server. <a href=\"%s\">Learn more about further configuration</a>."
-msgstr "Ваша установка похоже использует веб-сервер Nginx. <a href=\"%s\">Узнайте больше о его конфигурации</a>."
+msgstr "Ваша установка, похоже, использует веб-сервер Nginx. <a href=\"%s\">Узнайте больше о его конфигурации</a>."
 
 #. translators: %s: Number of sites.
 #: wp-admin/includes/class-wp-ms-sites-list-table.php:250
@@ -293,7 +293,7 @@ msgstr "Основной"
 
 #: wp-admin/network.php:69 wp-admin/network.php:82
 msgid "<a href=\"https://wordpress.org/documentation/article/tools-network-screen/\">Documentation on the Network Screen</a>"
-msgstr "<a href=\"https://codex.wordpress.org/Tools_Network_Screen\">Документация по экрану &laquo;Сеть&raquo;</a>"
+msgstr "<a href=\"https://wordpress.org/documentation/article/tools-network-screen/\">Документация по экрану «Сеть»</a>"
 
 #. translators: %s: DO_NOT_UPGRADE_GLOBAL_TABLES
 #: wp-admin/includes/network.php:120
@@ -332,7 +332,7 @@ msgstr "Активная дочерняя тема"
 #. translators: %s: File size in kilobytes.
 #: wp-admin/network/settings.php:470
 msgid "%s KB"
-msgstr "%s KB"
+msgstr "%s КБ"
 
 #. translators: %s: Default network title.
 #: wp-admin/includes/network.php:179
@@ -606,12 +606,12 @@ msgstr "Ссылка для сброса пароля будет отправл�
 #. translators: 1: NOBLOGREDIRECT, 2: wp-config.php
 #: wp-admin/network/settings.php:255
 msgid "If registration is disabled, please set %1$s in %2$s to a URL you will redirect visitors to if they visit a non-existent site."
-msgstr "Если регистрация отключена, присвойте переменной %1$s в файле %2$s адрес, на который следует перенаправлять пользователей, зашедших на несуществующий сайт."
+msgstr "Если регистрация отключена, задайте в константе %1$s в файле %2$s адрес, на который следует перенаправлять пользователей, зашедших на несуществующий сайт."
 
 #. translators: 1: WP_ALLOW_MULTISITE, 2: wp-config.php
 #: wp-admin/network.php:44
 msgid "You must define the %1$s constant as true in your %2$s file to allow creation of a Network."
-msgstr "Чтобы разрешить создание сети, необходимо добавить константу %1$s в файл %2$s."
+msgstr "Чтобы разрешить создание сети, необходимо определить константу %1$s со значением true в файле %2$s."
 
 #: wp-admin/network/themes.php:346
 msgid "Themes list navigation"
@@ -703,7 +703,7 @@ msgstr "Путь"
 
 #: wp-admin/includes/class-wp-ms-sites-list-table.php:390
 msgid "Domain"
-msgstr "домен"
+msgstr "Домен"
 
 #: wp-admin/network/user-new.php:29 wp-admin/network/users.php:297
 msgid "<a href=\"https://codex.wordpress.org/Network_Admin_Users_Screen\">Documentation on Network Users</a>"
@@ -724,7 +724,7 @@ msgid "%s theme deleted."
 msgid_plural "%s themes deleted."
 msgstr[0] "%s тема удалена."
 msgstr[1] "%s темы удалены."
-msgstr[2] "%s тем удалены."
+msgstr[2] "%s тем удалено."
 
 #. translators: %s: Number of themes.
 #: wp-admin/network/site-themes.php:214 wp-admin/network/themes.php:405
@@ -732,7 +732,7 @@ msgid "%s theme disabled."
 msgid_plural "%s themes disabled."
 msgstr[0] "%s тема запрещена."
 msgstr[1] "%s темы запрещены."
-msgstr[2] "%s тем запрещены."
+msgstr[2] "%s тем запрещено."
 
 #. translators: %s: Number of themes.
 #: wp-admin/network/site-themes.php:197 wp-admin/network/themes.php:394
@@ -740,7 +740,7 @@ msgid "%s theme enabled."
 msgid_plural "%s themes enabled."
 msgstr[0] "%s тема разрешена."
 msgstr[1] "%s темы разрешены."
-msgstr[2] "%s тем разрешены."
+msgstr[2] "%s тем разрешено."
 
 #: wp-admin/network/themes.php:190
 msgid "Yes, delete these themes"
@@ -856,7 +856,7 @@ msgstr "Языковые настройки"
 
 #: wp-admin/network/settings.php:281
 msgid "Allow site administrators to add new users to their site via the \"Users &rarr; Add User\" page"
-msgstr "Разрешить администраторам добавлять новых пользователей к своим сайтам с помощью страницы \"Пользователи &rarr; Добавить нового\""
+msgstr "Разрешить администраторам добавлять новых пользователей к своим сайтам с помощью страницы «Пользователи &rarr; Добавить пользователя»"
 
 #: wp-admin/network/settings.php:64
 msgid "Super admins can no longer be added on the Options screen. You must now go to the list of existing users on Network Admin > Users and click on Username or the Edit action link below that name. This goes to an Edit User page where you can check a box to grant super admin privileges."
@@ -981,7 +981,7 @@ msgstr "&laquo;Изменить&raquo; &#8212; ссылка на отдельн�
 
 #: wp-admin/network/sites.php:31
 msgid "Add Site takes you to the screen for adding a new site to the network. You can search for a site by Name, ID number, or IP address. Screen Options allows you to choose how many sites to display on one page."
-msgstr "Кнопка &laquo;Добавить новый&raquo; ведёт на экран добавления нового сайта. Можно найти сайт по названию, идентификатору или IP-адресу. На вкладке &laquo;Настройки экрана&raquo; можно выбрать количество сайтов для отображения на одной странице."
+msgstr "Кнопка «Добавить сайт» ведёт на экран добавления нового сайта. Можно найти сайт по названию, идентификатору или IP-адресу. На вкладке «Настройки экрана» можно выбрать количество сайтов для отображения на одной странице."
 
 #: wp-admin/network/settings.php:279
 msgid "Add Users"
@@ -1013,7 +1013,7 @@ msgstr "Все сайты"
 
 #: wp-admin/includes/network.php:743
 msgid "Once you complete these steps, your network is enabled and configured. You will have to log in again."
-msgstr "После завершения этих трёх шагов ваша сеть будет активирована и настроена. Вам потребуется авторизоваться снова."
+msgstr "После завершения этих шагов ваша сеть будет активирована и настроена. Вам потребуется авторизоваться снова."
 
 #: wp-admin/includes/network.php:589
 msgid "To make your installation more secure, you should also add:"
@@ -1111,7 +1111,7 @@ msgstr "Добро пожаловать в программу установки
 
 #: wp-admin/includes/network.php:161
 msgid "The network could not be created."
-msgstr "ОШИБКА: Не удалось создать сеть."
+msgstr "Не удалось создать сеть."
 
 #: wp-admin/includes/network.php:146
 msgid "Once the network is created, you may reactivate your plugins."
@@ -1165,7 +1165,7 @@ msgstr "Если e-mail администратора не существует �
 
 #: wp-admin/network/sites.php:36
 msgid "Flag for Deletion, Archive, and Spam which lead to confirmation screens. These actions can be reversed later."
-msgstr "&laquo;Деактивировать&raquo;, &laquo;В архив&raquo; и &laquo;Спам&raquo; ведут на экраны подтверждения. Эти действия обратимы."
+msgstr "«Отметить для удаления», «В архив» и «Спам» ведут на экраны подтверждения. Эти действия обратимы."
 
 #: wp-admin/network/sites.php:33
 msgid "Hovering over each site reveals seven options (three for the primary site):"
